@@ -77,7 +77,7 @@ document.querySelector('.apex-inquiry form').addEventListener('submit',e=>{
 },{capture:true});
 document.querySelector('#review').addEventListener('click',()=>{
  const receipt=details.rows.map(([label,price])=>'<div><dt>'+label+'</dt><dd>'+price+'</dd></div>').join('');
- show('APEX / ESTIMATE','Your service work order','<p>Starting estimate for <strong>'+details.vehicle+'</strong> · '+details.duration+'</p><p>'+details.scope+'</p><dl class="apex-receipt">'+receipt+'<div><dt>Estimated starting total</dt><dd>'+money(details.total)+'</dd></div></dl><p class="meter-note">'+(details.special?'Condition needs review; extra treatment is not priced here. ':'')+'Demo only. No request or payment was sent.</p><div class="estimate-actions"><button type="button" data-edit>Edit service plan</button> <a href="#inquiry" data-inquire>Use this plan in my quote</a></div>');
+ show('LAKEGLASS / ESTIMATE','Your service work order','<p>Starting estimate for <strong>'+details.vehicle+'</strong> · '+details.duration+'</p><p>'+details.scope+'</p><dl class="apex-receipt">'+receipt+'<div><dt>Estimated starting total</dt><dd>'+money(details.total)+'</dd></div></dl><p class="meter-note">'+(details.special?'Condition needs review; extra treatment is not priced here. ':'')+'Demo only. No request or payment was sent.</p><div class="estimate-actions"><button type="button" data-edit>Edit service plan</button> <a href="#inquiry" data-inquire>Use this plan in my quote</a></div>');
 });
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-package],[data-package-detail],[data-use-package],[data-edit],[data-inquire]');if(!el)return;
@@ -85,7 +85,7 @@ document.addEventListener('click',e=>{
  if(el.dataset.packageDetail){
    const id=el.dataset.packageDetail, card=document.querySelector('[data-card="'+id+'"]'), text=card.querySelector('.package-content').cloneNode(true);
    const title=text.querySelector('h3').textContent;text.querySelector('h3').remove();text.querySelector('.package-actions').remove();
-   show('APEX / PACKAGE GUIDE',title,'<div class="apex-spec-sheet"><div class="detail-image">'+card.querySelector('.package-media img').outerHTML+'</div><div>'+text.innerHTML+'<button type="button" data-use-package="'+id+'">Use this package in my estimate</button></div></div>');
+   show('LAKEGLASS / PACKAGE GUIDE',title,'<div class="apex-spec-sheet"><div class="detail-image">'+card.querySelector('.package-media img').outerHTML+'</div><div>'+text.innerHTML+'<button type="button" data-use-package="'+id+'">Use this package in my estimate</button></div></div>');
  }
  if(el.dataset.usePackage){setPlan(el.dataset.usePackage);modal.close();document.querySelector('#estimate-panel').scrollIntoView({block:'start'});selected('package').focus({preventScroll:true});}
  if('inquire' in el.dataset){if(modal.open)modal.close();document.querySelector('#inquiry input').focus({preventScroll:true});}

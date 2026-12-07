@@ -4,7 +4,7 @@ document.querySelectorAll('[data-plan]').forEach(link=>link.addEventListener('cl
 
 const examples={
  barber:['ORTEGA STREET BARBERS','Good cuts.\nGood company.','Find your barber','Pick a barber, choose a service, then try the booking cart.','barber-work','barber'],
- apex:['APEX MOBILE DETAILING','Skip the\ncar wash.','Build your detail','Choose a package and extras, then turn the estimate into a quote request.','apex-polish','detailing'],
+ apex:['LAKEGLASS MOBILE DETAILING','Skip the\ncar wash.','Build your detail','Choose a package and extras, then turn the estimate into a quote request.','apex-polish','detailing'],
  field:['FIELDSTONE OUTDOOR','A yard you’ll\nactually use.','Explore the garden','Read project journals or prepare a yard-visit brief.','fieldstone-path','landscaping'],
  venue:['JUNIPER HOUSE','Close enough\nto feel it.','Pick your seats','Try a 96-seat map, find a pair, and review a demo reservation.','juniper-stage','venue']
 };
