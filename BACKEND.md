@@ -4,23 +4,24 @@ Hand this file to whoever builds the frontend (ChatGPT or anyone else) so the wo
 
 ## Hosting
 
-- Moving from GitHub Pages to Cloudflare Workers (static assets), deployed automatically from repo `mart23inez/canyonwakewebdesign`, branch `main`, on every push.
-- `wrangler.jsonc` tells Cloudflare to serve the repo root as the site. `.assetsignore` keeps repo-only files (this file, `CNAME`, config) from being served. **Never delete or rename `wrangler.jsonc` or `.assetsignore`.**
-- Until the move is finished, GitHub Pages still serves the live domain, and the `CNAME` file in the repo root sets it. **Don't delete `CNAME` until the domain is attached in Cloudflare.**
+- Cloudflare Workers (static assets), free plan. Deploys automatically from repo `mart23inez/canyonwakewebdesign`, branch `main`, on every push. A deploy takes about a minute.
+- `wrangler.jsonc` tells Cloudflare to serve the repo root as the site. `.assetsignore` keeps repo-only files (this file, config) from being served. **Never delete or rename `wrangler.jsonc` or `.assetsignore`.** If you add a new repo-only file (notes, drafts), add its name to `.assetsignore` so it isn't public.
+- GitHub Pages is turned off. Don't turn it back on, and don't add a `CNAME` file.
 - Everything is static files. No build step, no server code. Any `.html` file in the repo is served, and `page.html` is also reachable at `/page`.
+- `www.canyonwakewebdesign.com` and `http://` both redirect (301) to `https://canyonwakewebdesign.com`, set in Cloudflare (Redirect Rules and "Always Use HTTPS").
 
-## DNS (Porkbun)
+## DNS (Cloudflare, domain registered at Porkbun)
+
+Nameservers moved from Porkbun to Cloudflare on 2026-12-07. Edit DNS in Cloudflare, not Porkbun.
 
 | Type | Host | Value | Purpose |
 |---|---|---|---|
-| A | (root) | 185.199.108.153 | GitHub Pages |
-| A | (root) | 185.199.109.153 | GitHub Pages |
-| A | (root) | 185.199.110.153 | GitHub Pages |
-| A | (root) | 185.199.111.153 | GitHub Pages |
-| CNAME | www | mart23inez.github.io | GitHub Pages, www |
-| MX | (root) | fwd1.porkbun.com / fwd2.porkbun.com | Email forwarding |
+| (managed by Cloudflare) | (root) | Worker custom domain | The website |
+| A, proxied | www | 192.0.2.1 (placeholder) | Only exists so the www redirect rule runs |
+| MX | (root) | fwd1.porkbun.com (10) / fwd2.porkbun.com (20) | Email forwarding |
 | TXT | (root) | v=spf1 include:_spf.porkbun.com ~all | Email forwarding |
-| TXT | _github-pages-challenge-mart23inez | (verification code) | GitHub domain verification |
+| TXT | _github-pages-challenge-mart23inez | (verification code) | Keeps the domain verified to this GitHub account. Keep it. |
+| TXT x2 | _acme-challenge | (old codes) | Leftover from Porkbun SSL. Safe to delete. |
 
 ## Email
 
