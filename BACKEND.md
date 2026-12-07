@@ -4,9 +4,10 @@ Hand this file to whoever builds the frontend (ChatGPT or anyone else) so the wo
 
 ## Hosting
 
-- GitHub Pages, repo `mart23inez/canyonwakewebdesign`, branch `main`, folder `/` (root).
-- Custom domain: `canyonwakewebdesign.com`. The `CNAME` file in the repo root sets it. **Never delete or rename `CNAME`**, or the domain stops working.
-- Everything is static files. No build step, no server code. Any `.html` file in the repo is served as-is.
+- Moving from GitHub Pages to Cloudflare Workers (static assets), deployed automatically from repo `mart23inez/canyonwakewebdesign`, branch `main`, on every push.
+- `wrangler.jsonc` tells Cloudflare to serve the repo root as the site. `.assetsignore` keeps repo-only files (this file, `CNAME`, config) from being served. **Never delete or rename `wrangler.jsonc` or `.assetsignore`.**
+- Until the move is finished, GitHub Pages still serves the live domain, and the `CNAME` file in the repo root sets it. **Don't delete `CNAME` until the domain is attached in Cloudflare.**
+- Everything is static files. No build step, no server code. Any `.html` file in the repo is served, and `page.html` is also reachable at `/page`.
 
 ## DNS (Porkbun)
 
