@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ortega Street Barbers | Sample site by Canyon Wake Web Design</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sample.css">
+<style>
+:root{--paper:#f6efe5;--ink:#241a15;--muted:#6b5a4e;--line:#dccdbb;--dark:#231a16;--on-dark:#f6efe5;--accent:#c9a24d;--on-accent:#1b1410;--soft:#ece1d2;--radius:6px;--display:"DM Serif Display",Georgia,serif}
+.hero::after{content:"";position:absolute;right:clamp(20px,8vw,120px);top:-40px;bottom:-40px;width:clamp(46px,7vw,84px);border-radius:60px;background:repeating-linear-gradient(135deg,#f6efe5 0 22px,#b4442f 22px 44px,#f6efe5 44px 66px,#2f5d8a 66px 88px);opacity:.92;transform:rotate(6deg);box-shadow:inset -10px 0 18px rgba(0,0,0,.25)}
+@media (max-width:640px){.hero::after{opacity:.35}}
+.hero h1{max-width:9ch}
+</style>
+</head>
+<body>
+<div class="sample-bar"><div class="wide"><span>Sample site. Ortega Street Barbers is a made-up business, and nothing here is real.</span><a href="../#samples">Back to Canyon Wake Web Design</a></div></div>
+
+<header class="wide top">
+  <strong>Ortega Street Barbers</strong>
+  <nav aria-label="Sample site"><a href="#prices">Prices</a><a href="#visit">Hours and location</a><a href="#" data-demo data-title="Book a cut" data-what="On a real site this would open your booking page, like Booksy or Square.">Book</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wide">
+    <h1>Sharp cuts on Main Street.</h1>
+    <p>Fades, classic cuts, beard work and kids' cuts. Walk in when you can, or book a chair so you don't wait.</p>
+    <div class="actions">
+      <a class="solid" href="#" data-demo data-title="Book a cut" data-what="On a real site this would open your booking page, like Booksy or Square.">Book a cut</a>
+      <a class="ghost" href="#" data-demo data-title="Call the shop" data-what="On a phone, a real site would start a call to the shop with one tap.">Call (951) 555-0142</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="wide"><span>Walk-ins welcome</span><span>Tue to Sat 9 to 6, Sun 10 to 3</span></div></div>
+
+<section class="section" id="prices">
+  <div class="wide">
+    <h2>Prices</h2>
+    <p class="sub">No surprises at the chair. Cash, card and tap all work.</p>
+    <div class="menu">
+      <div class="item"><h3>Classic cut</h3><span class="cost">$30</span><p>Scissor or clipper cut, shaped and finished with a hot towel on the neck.</p><button class="outline" type="button" data-demo data-title="Book a cut" data-choice="Classic cut, $30" data-what="A real site would open your booking page with this service already picked.">Book this</button></div>
+      <div class="item"><h3>Skin fade</h3><span class="cost">$35</span><p>Tight fade down to the skin, blended clean with a sharp lineup.</p><button class="outline" type="button" data-demo data-title="Book a cut" data-choice="Skin fade, $35" data-what="A real site would open your booking page with this service already picked.">Book this</button></div>
+      <div class="item"><h3>Beard trim</h3><span class="cost">$15</span><p>Shape, line and tidy with a straight razor edge.</p><button class="outline" type="button" data-demo data-title="Book a cut" data-choice="Beard trim, $15" data-what="A real site would open your booking page with this service already picked.">Book this</button></div>
+      <div class="item"><h3>Kids' cut</h3><span class="cost">$22</span><p>Ages 12 and under. Patient barbers, a booster seat and no rush.</p><button class="outline" type="button" data-demo data-title="Book a cut" data-choice="Kids' cut, $22" data-what="A real site would open your booking page with this service already picked.">Book this</button></div>
+      <div class="item"><h3>Cut and beard</h3><span class="cost">$42</span><p>Any cut plus a full beard trim, finished with a hot towel.</p><button class="outline" type="button" data-demo data-title="Book a cut" data-choice="Cut and beard, $42" data-what="A real site would open your booking page with this service already picked.">Book this</button></div>
+      <div class="item"><h3>Senior cut</h3><span class="cost">$24</span><p>Ages 65 and up, every day we're open.</p><button class="outline" type="button" data-demo data-title="Book a cut" data-choice="Senior cut, $24" data-what="A real site would open your booking page with this service already picked.">Book this</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section visit" id="visit">
+  <div class="wide">
+    <div>
+      <h2>Hours</h2>
+      <ul class="hours">
+        <li>Monday <b>Closed</b></li>
+        <li>Tuesday to Saturday <b>9 AM to 6 PM</b></li>
+        <li>Sunday <b>10 AM to 3 PM</b></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Find us</h2>
+      <address>Main Street, Lake Elsinore, CA<br>(Sample address)<br>Street parking out front</address>
+      <div class="actions" style="margin-top:20px">
+        <a class="solid" href="#" data-demo data-title="Get directions" data-what="A real site would open Google Maps or Apple Maps with directions to the shop.">Get directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wide foot">Sample site built by <a href="../">Canyon Wake Web Design</a>. The business, prices and phone number are made up.</footer>
+
+<dialog id="demo-dialog" aria-labelledby="demo-title"><div class="dlg"><h2 id="demo-title">Book a cut</h2><p class="picked" id="demo-picked" hidden></p><p id="demo-what"></p><p>This is a sample site, so nothing is booked or sent.</p><form method="dialog"><button class="solid" type="submit">Close</button></form></div></dialog>
+<script src="sample.js"></script>
+</body>
+</html>
