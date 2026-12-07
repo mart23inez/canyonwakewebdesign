@@ -5,153 +5,364 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Canyon Wake Web Design | Websites for Lake Elsinore businesses</title>
 <meta name="description" content="Canyon Wake Web Design builds simple, fast websites for small businesses in Lake Elsinore and the Inland Empire. See a free mockup of your site before you pay anything.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#14213d; --muted:#4a5568; --bg:#fbfaf7; --card:#ffffff;
-    --lake:#1f6f8b; --lake-dark:#174f63; --sun:#f2a541; --line:#e6e2d8;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-  a{color:var(--lake)}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-  header{padding:20px 0;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
-  header .wrap{display:flex;justify-content:space-between;align-items:center}
-  .logo{font-weight:800;font-size:1.15rem;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
-  .logo span{color:var(--lake)}
-  nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-weight:500}
-  nav a:hover{color:var(--ink)}
-  .hero{padding:88px 0 72px}
-  .hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;letter-spacing:-.02em;max-width:760px}
-  .hero h1 em{font-style:normal;color:var(--lake)}
-  .hero p{font-size:1.2rem;color:var(--muted);max-width:620px;margin:22px 0 32px}
-  .btn{display:inline-block;background:var(--lake);color:#fff;padding:14px 26px;border-radius:10px;text-decoration:none;font-weight:600}
-  .btn:hover{background:var(--lake-dark)}
-  .btn.ghost{background:transparent;color:var(--lake);border:2px solid var(--lake);margin-left:10px}
-  section{padding:64px 0;border-top:1px solid var(--line)}
-  h2{font-size:1.9rem;letter-spacing:-.01em;margin-bottom:10px}
-  .lead{color:var(--muted);max-width:640px;margin-bottom:36px}
-  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
-  .card h3{font-size:1.15rem;margin-bottom:8px}
-  .card p{color:var(--muted)}
-  .step-num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:800;align-items:center;justify-content:center;margin-bottom:12px}
-  .price{font-size:2.2rem;font-weight:800;margin:8px 0}
-  .price small{font-size:1rem;font-weight:500;color:var(--muted)}
-  .card ul{list-style:none;margin-top:14px}
-  .card li{padding:6px 0;border-top:1px solid var(--line);color:var(--muted)}
-  .card.featured{border:2px solid var(--lake)}
-  .tag{display:inline-block;background:#e3f1f5;color:var(--lake-dark);font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:99px}
-  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
-  .faq summary{font-weight:600;cursor:pointer}
-  .faq details p{color:var(--muted);margin-top:10px}
-  .contact{background:var(--ink);color:#fff;border-top:none}
-  .contact .lead{color:#c9d3e0}
-  .contact a.btn{background:var(--sun);color:var(--ink)}
-  footer{padding:28px 0;color:var(--muted);font-size:.9rem}
-  @media (max-width:640px){nav{display:none}.btn.ghost{margin:12px 0 0}}
+/*
+  VOICE: friendly local shop sign, plain talk, one person not an agency
+  IDEA: the lake at dusk from the Ortega overlook, a boat wake spreading out = word getting around
+  PICTURE: layered hills, teal lake, a wake fanning across the hero
+  COLOUR: lake teal leads, dusk pink support, chaparral ochre accent, white ground
+  TYPE: Young Serif headlines (sign-painter warmth), Figtree body
+*/
+:root{
+  --lake:#0e4d5a; --lake-deep:#0a3a44; --lake-soft:#e3f0f1;
+  --dusk:#f6c9b8; --dusk-soft:#fdf0ea;
+  --ochre:#c9933f; --plum:#4a3b57;
+  --ink:#1b2629; --muted:#556367; --line:#dfe6e7; --paper:#ffffff;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:17px/1.6 "Figtree",system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+a{color:var(--lake)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem;transition:background .15s}
+.btn-main{background:var(--lake);color:#fff}
+.btn-main:hover{background:var(--lake-deep)}
+.btn-soft{color:var(--lake);background:rgba(255,255,255,.7);border:2px solid var(--lake)}
+.btn-soft:hover{background:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
+<style>
+header{position:sticky;top:0;z-index:10;background:rgba(253,240,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(74,59,87,.12)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Young Serif",serif;font-size:1.2rem}
+.logo svg{flex:none}
+nav{display:flex;align-items:center;gap:26px}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.97rem}
+nav a:hover{color:var(--lake)}
+nav .btn{min-height:42px;padding:0 18px;font-size:.95rem}
+@media (max-width:760px){nav a:not(.btn){display:none}}
+</style>
 <header>
   <div class="wrap">
-    <a class="logo" href="#">Canyon Wake <span>Web Design</span></a>
-    <nav>
+    <a class="logo" href="#top" aria-label="Canyon Wake Web Design, back to top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <circle cx="17" cy="17" r="17" fill="#0e4d5a"/>
+        <path d="M5 20 L13 12 L18 17 L22 13 L29 20 Z" fill="#c9933f"/>
+        <path d="M7 24 Q17 19 27 24" stroke="#f6c9b8" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      Canyon Wake Web Design
+    </a>
+    <nav aria-label="Main">
+      <a href="#difference">Why a website</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
+      <a href="#faq">Questions</a>
+      <a class="btn btn-main" href="#contact">Free mockup</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <div class="wrap hero">
-    <h1>Websites for <em>Lake Elsinore</em> small businesses.</h1>
-    <p>Lots of great local shops still don't have a website, so people searching on their phones can't find their hours, prices or menu. I build simple, fast sites that fix that, and I'll show you a free mockup of yours before you pay a cent.</p>
-    <a class="btn" href="#contact">Get my free mockup</a>
-    <a class="btn ghost" href="#pricing">See pricing</a>
+<style>
+.hero{position:relative;background:linear-gradient(180deg,var(--dusk-soft) 0%,var(--dusk) 55%,#f2b9a3 100%);overflow:hidden}
+.hero .wrap{position:relative;z-index:2;padding-top:clamp(56px,9vw,112px);padding-bottom:clamp(200px,26vw,320px)}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4.1rem);max-width:15ch;color:var(--ink)}
+.hero p{font-size:clamp(1.05rem,1.6vw,1.22rem);max-width:52ch;margin:22px 0 32px;color:#3d3446}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;z-index:1;display:block}
+.wake path{stroke-dasharray:900;stroke-dashoffset:900;animation:wake 2.4s .3s ease-out forwards}
+.wake path:nth-child(2){animation-delay:.45s}
+.wake path:nth-child(3){animation-delay:.6s}
+.wake path:nth-child(4){animation-delay:.75s}
+@keyframes wake{to{stroke-dashoffset:0}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>When people search for your shop, they should find it.</h1>
+    <p>I build simple, fast websites for Lake Elsinore small businesses: your hours, prices, photos and a button to call or book, right where customers are looking. You see a free mockup of your site before you pay anything.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="#contact">Get my free mockup</a>
+      <a class="btn btn-soft" href="#pricing">See pricing</a>
+    </div>
   </div>
+  <svg class="scene" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="1185" cy="96" r="46" fill="#fbe3cf"/>
+    <path d="M0 170 L120 110 L230 150 L360 80 L470 140 L600 95 L720 150 L860 70 L990 135 L1110 90 L1250 145 L1360 100 L1440 130 L1440 260 L0 260 Z" fill="#7d6a8c"/>
+    <path d="M0 205 L150 150 L280 190 L420 135 L560 185 L700 150 L850 195 L980 145 L1120 190 L1260 150 L1440 185 L1440 270 L0 270 Z" fill="#4a3b57"/>
+    <path d="M0 238 Q180 205 360 228 T720 222 T1080 226 T1440 216 L1440 270 L0 270 Z" fill="#c9933f"/>
+    <rect x="0" y="246" width="1440" height="114" fill="#0e4d5a"/>
+    <rect x="0" y="246" width="1440" height="6" fill="#16606e"/>
+    <g opacity=".35" fill="#fbe3cf">
+      <rect x="1070" y="262" width="100" height="3" rx="1.5"/>
+      <rect x="1090" y="276" width="62" height="3" rx="1.5"/>
+      <rect x="1102" y="290" width="38" height="3" rx="1.5"/>
+    </g>
+    <g class="wake" fill="none" stroke="#e3f0f1" stroke-linecap="round">
+      <path d="M560 300 Q420 318 120 352" stroke-width="3"/>
+      <path d="M560 300 Q700 318 1000 352" stroke-width="3"/>
+      <path d="M548 306 Q440 326 260 360" stroke-width="1.6" opacity=".7"/>
+      <path d="M572 306 Q680 326 860 360" stroke-width="1.6" opacity=".7"/>
+    </g>
+    <path d="M540 296 L586 296 L578 306 L548 306 Z" fill="#fdf0ea"/>
+    <rect x="556" y="288" width="12" height="8" rx="2" fill="#fdf0ea"/>
+  </svg>
+</section>
 
-  <section id="how">
-    <div class="wrap">
-      <h2>How it works</h2>
-      <p class="lead">No contracts to sign before you've seen anything. You only pay once you like what you see.</p>
-      <div class="grid">
-        <div class="card"><div class="step-num">1</div><h3>Free mockup</h3><p>I put together a sample homepage using your business info, so you can see what your site would look like.</p></div>
-        <div class="card"><div class="step-num">2</div><h3>We tweak it</h3><p>You tell me what to change. Colors, photos, wording, whatever. Two rounds of changes are included.</p></div>
-        <div class="card"><div class="step-num">3</div><h3>It goes live</h3><p>I set up your domain, put the site online and make sure it works on phones and shows up on Google.</p></div>
-        <div class="card"><div class="step-num">4</div><h3>I keep it current</h3><p>New hours, new prices, holiday closures. Send me a message and I update it. Optional monthly plan.</p></div>
+<style>
+.band{padding:clamp(64px,8vw,112px) 0}
+.band h2{font-size:clamp(1.9rem,3.6vw,2.7rem);max-width:22ch}
+.band .intro{color:var(--muted);max-width:60ch;margin-top:14px;font-size:1.08rem}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:52px;align-items:start}
+@media (max-width:760px){.compare{grid-template-columns:minmax(0,1fr)}}
+.compare figure{display:flex;flex-direction:column;align-items:center;gap:18px}
+.compare figcaption{text-align:center;max-width:36ch}
+.compare figcaption strong{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:1.3rem;margin-bottom:4px}
+.compare figcaption span{color:var(--muted);font-size:.98rem}
+.phone{width:min(280px,100%);aspect-ratio:9/17;border-radius:34px;background:#1b2629;padding:10px;box-shadow:0 24px 48px -24px rgba(14,77,90,.55)}
+.screen{height:100%;border-radius:26px;background:#fff;overflow:hidden;display:flex;flex-direction:column;font-size:12px;line-height:1.4}
+.sbar{background:#f1f3f4;padding:12px 12px 10px;color:#5f6b6e}
+.sbar div{background:#fff;border-radius:99px;padding:6px 12px;border:1px solid #dde3e4}
+.listing{padding:14px}
+.listing h4{font:600 15px/1.3 "Figtree",sans-serif;color:#1b2629}
+.stars{color:#c9933f;font-size:12px;margin:2px 0 8px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #eef1f2;color:#556367}
+.row b{font-weight:600;color:#1b2629}
+.none{color:#b04a3a;font-weight:600}
+.gaps{margin-top:10px;padding:10px;border-radius:10px;background:#fdf0ea;color:#7a3e2e}
+.site-hero{background:linear-gradient(160deg,#0e4d5a,#16606e);color:#fff;padding:18px 14px 16px}
+.site-hero h4{font:400 19px/1.15 "Young Serif",serif}
+.site-hero p{opacity:.85;margin:6px 0 12px}
+.site-btns{display:flex;gap:6px}
+.site-btns span{flex:1;text-align:center;padding:8px 0;border-radius:99px;font-weight:600;background:#c9933f;color:#1b2629}
+.site-btns span+span{background:rgba(255,255,255,.16);color:#fff}
+.site-body{padding:12px 14px;display:grid;gap:8px}
+.price{display:flex;justify-content:space-between;border-bottom:1px dashed #dfe6e7;padding-bottom:6px}
+.price b{font-weight:600}
+.hours{background:#e3f0f1;border-radius:10px;padding:9px 10px;color:#0a3a44}
+.sample-note{margin-top:28px;text-align:center;font-size:.88rem;color:var(--muted)}
+</style>
+<section class="band" id="difference">
+  <div class="wrap">
+    <h2>A Google listing alone leaves customers guessing.</h2>
+    <p class="intro">Most people check their phone before they visit a shop they don't know yet. Here's what they see with and without a website.</p>
+    <div class="compare">
+      <figure>
+        <div class="phone" role="img" aria-label="Phone showing a search listing with no website, no prices and no booking">
+          <div class="screen">
+            <div class="sbar"><div>barber near me</div></div>
+            <div class="listing">
+              <h4>Ortega Street Barbers</h4>
+              <div class="stars">★★★★★ 4.8 (212)</div>
+              <div class="row">Hours <b>Open, closes 6 PM</b></div>
+              <div class="row">Phone <b>(951) 555-0142</b></div>
+              <div class="row">Website <span class="none">None</span></div>
+              <div class="row">Prices <span class="none">Not listed</span></div>
+              <div class="row">Booking <span class="none">Not listed</span></div>
+              <div class="gaps">"How much is a fade? Do they take walk-ins?" The customer has to call to find out, and some just pick the next shop.</div>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>Without a website</strong><span>Great reviews, but the basics people want are missing.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone" role="img" aria-label="Phone showing a simple shop website with prices, hours and a booking button">
+          <div class="screen">
+            <div class="site-hero">
+              <h4>Ortega Street Barbers</h4>
+              <p>Fades, beard work and kids' cuts on Main Street.</p>
+              <div class="site-btns"><span>Book now</span><span>Call</span></div>
+            </div>
+            <div class="site-body">
+              <div class="price">Men's cut <b>$30</b></div>
+              <div class="price">Fade <b>$35</b></div>
+              <div class="price">Kids' cut <b>$22</b></div>
+              <div class="price">Beard trim <b>$15</b></div>
+              <div class="hours">Walk-ins welcome. Tue to Sat 9 to 6, Sun 10 to 3.</div>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>With a simple website</strong><span>Prices, hours and a booking button. The question gets answered before it's asked.</span></figcaption>
+      </figure>
+    </div>
+    <p class="sample-note">Ortega Street Barbers is a made-up shop for this example. The prices and phone number are placeholders.</p>
+  </div>
+</section>
+
+<style>
+#how{background:var(--lake);color:#fff}
+#how .intro{color:#bcd9dc}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:52px;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}}
+@media (max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{position:relative;padding:0 24px 0 0;counter-increment:s}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--ochre);color:var(--ink);font-family:"Young Serif",serif;font-size:1.25rem;margin-bottom:18px;position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;top:23px;left:46px;right:0;height:2px;background:repeating-linear-gradient(90deg,#3f7f8a 0 8px,transparent 8px 14px)}
+.steps li:last-child::after{display:none}
+@media (max-width:900px){.steps li::after{display:none}}
+.steps h3{font-size:1.35rem;margin-bottom:8px}
+.steps p{color:#cfe4e6;font-size:.98rem}
+</style>
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="intro">You don't sign anything or pay anything until you've seen your site and like it.</p>
+    <ol class="steps">
+      <li><h3>Free mockup</h3><p>I make a sample homepage with your business name, services and photos from your listing, then show it to you in person or by email.</p></li>
+      <li><h3>We tweak it</h3><p>Tell me what to change: colors, photos, wording. Two rounds of changes are included.</p></li>
+      <li><h3>It goes live</h3><p>I set up your domain, put the site online and make sure it works on phones and shows up on Google.</p></li>
+      <li><h3>I keep it current</h3><p>New prices or holiday hours? Send me a text or email and I update it. Optional monthly plan.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.plans{margin-top:48px;border-top:2px solid var(--ink)}
+.plan{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.6fr) minmax(0,1.6fr);gap:24px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
+.plan h3{font-size:1.6rem}
+.plan .who{color:var(--muted);font-size:.97rem;margin-top:4px}
+.plan .cost{font-family:"Young Serif",serif;font-size:2.3rem;line-height:1;white-space:nowrap}
+.plan .cost small{font-family:"Figtree",sans-serif;font-size:.95rem;color:var(--muted)}
+.plan ul{list-style:none;display:grid;gap:8px}
+.plan li{padding-left:22px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;border:2px solid var(--lake)}
+.plan.pick{background:var(--lake-soft);margin:0 calc(-1 * max(2vw,12px));padding-left:max(2vw,12px);padding-right:max(2vw,12px);border-bottom-color:transparent;border-radius:14px}
+.plan.pick .tag{display:inline-block;margin-top:10px;background:var(--lake);color:#fff;font-size:.82rem;font-weight:600;padding:3px 12px;border-radius:99px}
+@media (max-width:760px){.plan{grid-template-columns:minmax(0,1fr);gap:12px}}
+.plans-note{margin-top:22px;color:var(--muted);font-size:.95rem;max-width:62ch}
+</style>
+<section class="band" id="pricing">
+  <div class="wrap">
+    <h2>Simple pricing, paid in two halves</h2>
+    <p class="intro">Half when you approve the mockup, half when the site goes live. No contracts that lock you in.</p>
+    <div class="plans">
+      <div class="plan">
+        <div><h3>Starter</h3><p class="who">For shops that just need the basics online.</p></div>
+        <div class="cost">$350</div>
+        <ul>
+          <li>One page with hours, location, map and contact</li>
+          <li>Services or menu section</li>
+          <li>Tap-to-call and directions buttons</li>
+          <li>Looks right on phones</li>
+        </ul>
+      </div>
+      <div class="plan pick">
+        <div><h3>Full site</h3><p class="who">For businesses with more to show.</p><span class="tag">Most popular</span></div>
+        <div class="cost">$750</div>
+        <ul>
+          <li>Everything in Starter, up to 5 pages</li>
+          <li>Photo gallery of your work or food</li>
+          <li>Contact or quote request form</li>
+          <li>Your booking or ordering link set up</li>
+          <li>Basic Google setup so people can find you</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div><h3>Care plan</h3><p class="who">Optional, cancel anytime.</p></div>
+        <div class="cost">$40<small> / month</small></div>
+        <ul>
+          <li>Hosting handled for you</li>
+          <li>Small updates whenever you need them</li>
+          <li>I check that the site stays up and working</li>
+        </ul>
       </div>
     </div>
-  </section>
+    <p class="plans-note">Your domain name (usually $10 to $20 a year) is registered in your name, so you always own it.</p>
+  </div>
+</section>
 
-  <section id="pricing">
-    <div class="wrap">
-      <h2>Simple pricing</h2>
-      <p class="lead">One-time build price. Your domain name (usually around $10 to $20 a year) is registered in your name, so you always own it.</p>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">Starter</span>
-          <div class="price">$350</div>
-          <p>A one-page site that covers the basics.</p>
-          <ul>
-            <li>Hours, location, map and contact</li>
-            <li>Services or menu section</li>
-            <li>Tap-to-call and directions buttons</li>
-            <li>Works great on phones</li>
-          </ul>
-        </div>
-        <div class="card featured">
-          <span class="tag">Most popular</span>
-          <div class="price">$750</div>
-          <p>Up to 5 pages for businesses with more to show.</p>
-          <ul>
-            <li>Everything in Starter</li>
-            <li>Photo gallery</li>
-            <li>Contact or quote request form</li>
-            <li>Booking or ordering link set up</li>
-            <li>Basic Google setup so people can find you</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="tag">Care plan</span>
-          <div class="price">$40<small>/month</small></div>
-          <p>Optional. Cancel anytime.</p>
-          <ul>
-            <li>Hosting handled for you</li>
-            <li>Small updates whenever you need them</li>
-            <li>I check that the site stays up and working</li>
-          </ul>
-        </div>
-      </div>
+<style>
+#about{background:var(--dusk-soft)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media (max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+.about p{margin-top:16px;max-width:58ch;color:#3d3446}
+.pin{width:100%;max-width:360px;height:auto}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <svg class="pin" viewBox="0 0 360 260" role="img" aria-label="Simple map of Lake Elsinore with a pin on the lake">
+      <rect width="360" height="260" rx="20" fill="#fff"/>
+      <path d="M40 60 Q120 30 200 55 T330 70" stroke="#e7d7c4" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M30 200 Q150 170 330 205" stroke="#e7d7c4" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <ellipse cx="185" cy="135" rx="120" ry="52" fill="#0e4d5a" transform="rotate(-12 185 135)"/>
+      <ellipse cx="185" cy="135" rx="96" ry="34" fill="#16606e" transform="rotate(-12 185 135)"/>
+      <path d="M185 72 C168 72 156 85 156 100 C156 122 185 146 185 146 C185 146 214 122 214 100 C214 85 202 72 185 72 Z" fill="#c9933f"/>
+      <circle cx="185" cy="100" r="10" fill="#fdf0ea"/>
+      <text x="185" y="228" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="17" fill="#4a3b57">Lake Elsinore, CA</text>
+    </svg>
+    <div>
+      <h2>One local person, not an agency</h2>
+      <p>Canyon Wake Web Design is me, Derick. I live in Lake Elsinore and build websites for the shops I walk past every week. You get one person who answers your messages and knows the area.</p>
+      <p>I'm happy to come by your shop and show you your mockup in person.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="faq" class="faq">
-    <div class="wrap">
-      <h2>Questions</h2>
-      <p class="lead">If yours isn't here, just ask.</p>
-      <details><summary>Is the mockup really free?</summary><p>Yes. If you don't like it, you don't owe anything and I won't keep bugging you.</p></details>
-      <details><summary>How do I pay?</summary><p>Half up front once you approve the mockup, and the other half when the site goes live. I send an invoice you can pay by card.</p></details>
-      <details><summary>How long does it take?</summary><p>A Starter site is usually done within a week of getting your info and photos. Bigger sites take a bit longer.</p></details>
-      <details><summary>Who owns the website?</summary><p>You do. The domain is registered in your name, and if you ever want to leave, I hand everything over.</p></details>
-      <details><summary>Are you local?</summary><p>Yes, I live in Lake Elsinore. I'm happy to stop by your shop if you'd rather talk in person.</p></details>
+<style>
+.faq{margin-top:40px;max-width:780px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:600;font-size:1.08rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:1.6rem;font-weight:400;color:var(--lake);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{color:var(--muted);padding:0 0 22px;max-width:64ch}
+</style>
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>Questions people ask</h2>
+    <div class="faq">
+      <details><summary>Is the mockup really free?</summary><p>Yes. If you don't like it, you don't owe anything, and I won't keep bugging you about it.</p></details>
+      <details><summary>How long does it take?</summary><p>A Starter site is usually done within a week of getting your info and photos. A Full site takes a bit longer, depending on how many pages.</p></details>
+      <details><summary>How do I pay?</summary><p>Half when you approve the mockup, half when the site goes live. I send an invoice you can pay by card.</p></details>
+      <details><summary>Who owns the website?</summary><p>You do. The domain is registered in your name, and if you ever want to move on, I hand everything over.</p></details>
+      <details><summary>I already have a Facebook or Instagram page. Why do I need this?</summary><p>Social pages are great for updates, but plenty of customers don't use them and they don't always show up well on Google. A website gives everyone one place to find your prices, hours and how to book.</p></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Want to see your free mockup?</h2>
-      <p class="lead">Send me your business name and I'll get back to you within a day or two.</p>
-      <a class="btn" href="mailto:hello@canyonwakewebdesign.com?subject=Free%20website%20mockup">Email Canyon Wake Web Design</a>
-      <p style="margin-top:18px;color:#c9d3e0">or write to <strong style="color:#fff">hello@canyonwakewebdesign.com</strong></p>
+<style>
+#contact{background:var(--lake-deep);color:#fff;position:relative;overflow:hidden}
+#contact .wrap{position:relative;z-index:1}
+#contact h2{max-width:18ch}
+#contact .intro{color:#bcd9dc}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;margin-top:32px}
+.mail .btn{background:var(--ochre);color:var(--ink)}
+.mail .btn:hover{background:#dba65a}
+.mail p{color:#cfe4e6}
+.mail strong{color:#fff;font-weight:600}
+.ripple{position:absolute;right:-80px;bottom:-60px;width:520px;opacity:.18}
+</style>
+<section class="band" id="contact">
+  <svg class="ripple" viewBox="0 0 520 300" aria-hidden="true" fill="none" stroke="#e3f0f1" stroke-width="3" stroke-linecap="round">
+    <path d="M260 40 Q160 90 10 290"/><path d="M260 40 Q360 90 510 290"/>
+    <path d="M260 80 Q190 130 90 290"/><path d="M260 80 Q330 130 430 290"/>
+  </svg>
+  <div class="wrap">
+    <h2>Want to see what your site could look like?</h2>
+    <p class="intro">Send me your business name. I'll get back to you within a day or two with a free mockup.</p>
+    <div class="mail">
+      <a class="btn" href="mailto:hello@canyonwakewebdesign.com?subject=Free%20website%20mockup">Email me for a mockup</a>
+      <p>or write to <strong>hello@canyonwakewebdesign.com</strong></p>
     </div>
-  </section>
-</main>
+  </div>
+</section>
 
+<style>
+footer{padding:28px 0;font-size:.92rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
 <footer>
-  <div class="wrap">Canyon Wake Web Design · Lake Elsinore, CA</div>
+  <div class="wrap">
+    <span>Canyon Wake Web Design, Lake Elsinore, CA</span>
+    <span>&copy; 2026</span>
+  </div>
 </footer>
 
 </body>
