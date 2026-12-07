@@ -17,7 +17,7 @@ Nameservers moved from Porkbun to Cloudflare on 2026-12-07. Edit DNS in Cloudfla
 | Type | Host | Value | Purpose |
 |---|---|---|---|
 | (managed by Cloudflare) | (root) | Worker custom domain | The website |
-| A, proxied | www | 192.0.2.1 (placeholder) | Only exists so the www redirect rule runs |
+| CNAME or A, proxied | www | (any; traffic never reaches it) | Only exists so the www redirect rule runs |
 | MX | (root) | fwd1.porkbun.com (10) / fwd2.porkbun.com (20) | Email forwarding |
 | TXT | (root) | v=spf1 include:_spf.porkbun.com ~all | Email forwarding |
 | TXT | _github-pages-challenge-mart23inez | (verification code) | Keeps the domain verified to this GitHub account. Keep it. |
