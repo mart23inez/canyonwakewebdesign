@@ -347,6 +347,23 @@ nav .btn{min-height:42px;padding:0 18px;font-size:.95rem;color:#fff;white-space:
 .mail p{color:#cfe4e6}
 .mail strong{color:#fff;font-weight:600}
 .ripple{position:absolute;right:-80px;bottom:-60px;width:520px;opacity:.18}
+.cform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:32px;max-width:760px}
+@media (max-width:640px){.cform{grid-template-columns:minmax(0,1fr)}}
+.cform label{display:grid;gap:6px;font-weight:600;font-size:.95rem;color:#e3f0f1}
+.cform .full{grid-column:1/-1}
+.cform input,.cform select,.cform textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid #3f7f8a;background:#fff;color:var(--ink);width:100%}
+.cform textarea{min-height:110px;resize:vertical}
+.cform .opt{font-weight:400;color:#9fc4c8}
+.cform button{border:0;cursor:pointer;justify-self:start;background:var(--ochre);color:var(--ink)}
+.cform button:hover{background:#dba65a}
+.cform button:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+#form-status{grid-column:1/-1;padding:12px 14px;border-radius:10px;font-weight:600}
+#form-status[data-kind="ok"]{background:#e3f0f1;color:#0a3a44}
+#form-status[data-kind="error"]{background:#fdf0ea;color:#8a2f1f}
+#form-status[data-kind="pending"]{background:rgba(255,255,255,.12);color:#fff}
+.alt{margin-top:22px;color:#cfe4e6}
+.alt strong{color:#fff}
 </style>
 <section class="band" id="contact">
   <svg class="ripple" viewBox="0 0 520 300" aria-hidden="true" fill="none" stroke="#e3f0f1" stroke-width="3" stroke-linecap="round">
@@ -356,10 +373,24 @@ nav .btn{min-height:42px;padding:0 18px;font-size:.95rem;color:#fff;white-space:
   <div class="wrap">
     <h2>Want to see what your site could look like?</h2>
     <p class="intro">Send me your business name and what you'd want customers to do first: call, book, order or ask for a quote. I'll get back to you within a day or two with a free mockup.</p>
-    <div class="mail">
-      <a class="btn" href="mailto:hello@canyonwakewebdesign.com?subject=Free%20website%20mockup&amp;body=Business%20name%3A%0AWhat%20we%20do%3A%0AWhat%20customers%20should%20do%20first%3A%0AGoogle%2C%20Instagram%20or%20Facebook%20link%20(optional)%3A">Email me for a mockup</a>
-      <p>or write to <strong>hello@canyonwakewebdesign.com</strong></p>
-    </div>
+    <form class="cform" id="mockup-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="69f31d52-d647-4504-a15b-3460869a3635">
+      <input type="hidden" name="subject" value="New mockup request from canyonwakewebdesign.com">
+      <input type="hidden" name="from_name" value="Canyon Wake website">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+      <label>Business name<input type="text" name="business" autocomplete="organization" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label><span>Phone <span class="opt">(optional)</span></span><input type="tel" name="phone" autocomplete="tel"></label>
+      <label class="full">What should customers do first on your site?
+        <select name="main_action"><option>Call us</option><option>Book an appointment</option><option>Order food</option><option>Ask for a quote</option><option>Not sure yet</option></select>
+      </label>
+      <label class="full"><span>Google, Instagram or Facebook link <span class="opt">(optional)</span></span><input type="url" name="link" placeholder="https://"></label>
+      <label class="full"><span>Anything else I should know? <span class="opt">(optional)</span></span><textarea name="message"></textarea></label>
+      <button class="btn" type="submit">Send my mockup request</button>
+      <p id="form-status" role="status" hidden></p>
+    </form>
+    <p class="alt">Rather email? Write to <strong>hello@canyonwakewebdesign.com</strong></p>
   </div>
 </section>
 </main>
@@ -437,5 +468,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   }));
 }
 </script>
+<script src="contact.js"></script>
 </body>
 </html>
