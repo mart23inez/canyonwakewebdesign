@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#211823">
+ <meta name="description" content="Explore a fictional listening room and try its interactive assigned-seat box office.">
+ <title>Juniper House · Live Music &amp; Box Office</title>
+ <link rel="icon" href="mark.svg"><link rel="stylesheet" href="venue.css"><link rel="stylesheet" href="menu.css"><script defer src="menu.js"></script><script defer src="venue.js"></script>
+</head>
+<body class="juniper-site">
+<a class="venue-skip" href="#main">Skip to content</a>
+<aside class="venue-notice"><div class="venue-wrap"><a href="./#work">Canyon Wake examples</a><span>Fictional venue · No payments or real reservations</span></div></aside>
+<header class="venue-head"><div class="venue-wrap venue-nav">
+<a href="./venue.html" class="venue-brand"><span class="venue-stamp" aria-hidden="true">JH</span><span>Juniper House<small>THE LISTENING ROOM</small></span></a>
+<nav class="site-menu" aria-label="Main navigation">
+<details class="menu-group"><summary aria-controls="venue-menu-shows">Shows<span aria-hidden="true"></span></summary><ul id="venue-menu-shows" class="site-submenu"><li><a href="#shows"><strong>Upcoming performances</strong><small>Jazz, acoustic and indie soul</small></a></li><li><a href="#box-office"><strong>Pick your seats</strong><small>Assigned seating and itemized tickets</small></a></li></ul></details>
+<details class="menu-group"><summary aria-controls="venue-menu-visit">Plan your visit<span aria-hidden="true"></span></summary><ul id="venue-menu-visit" class="site-submenu"><li><a href="#visit"><strong>The room</strong><small>Doors, seating and venue access</small></a></li><li><a href="#seating-access"><strong>Accessible seating</strong><small>Wheelchair spaces and companion seats</small></a></li></ul></details>
+</nav><a class="jh-button jh-light" href="#box-office">Box office</a>
+</div></header>
+<main id="main">
+<section class="venue-hero"><div class="venue-wrap venue-hero-grid">
+<div class="venue-hero-copy"><p class="rubric"><span aria-hidden="true"></span> INDEPENDENT LIVE MUSIC · INLAND SOUTHERN CALIFORNIA</p>
+<h1>Close enough<br>to <em>feel it.</em></h1>
+<p class="venue-lede">A 96-seat listening room for live jazz, acoustic sets and indie soul. Pick your night, then pick exactly where you want to sit.</p>
+<a href="#shows" class="jh-button jh-light">See upcoming shows</a></div>
+<figure class="venue-cover"><picture class="hero-picture"><source media="(max-width: 640px)" srcset="img/juniper-stage-mobile.webp"><img src="img/juniper-stage.webp" alt="Musicians playing live in a dimly lit club" fetchpriority="high" width="1550" height="2325"></picture><figcaption>THE LISTENING ROOM <span>Illustrative photography</span></figcaption></figure>
+</div></section>
+
+<section id="shows" class="venue-wrap venue-section show-section">
+<header class="venue-section-head"><div><p class="rubric">ON THE BILL</p><h2>Pick your night.</h2></div><p>Three sample performances. Every show has its own prices and seat availability.</p></header>
+<div class="show-list" id="show-list"></div><noscript><p>The interactive demo requires JavaScript.</p></noscript>
+</section>
+
+<section id="box-office" class="box-band"><div class="venue-wrap venue-section">
+<header class="venue-section-head"><div><p class="rubric">THE BOX OFFICE</p><h2>Pick your seats.</h2></div><p>Try the map: choose individual seats, or have the box office find a pair in the same row.</p></header>
+<div class="box-journey"><span><b>01</b> Choose a show</span><span><b>02</b> Pick your seats</span><span><b>03</b> Review &amp; reserve</span></div>
+<div class="box-layout">
+ <section class="seat-room" aria-labelledby="map-title">
+ <div class="room-toolbar"><div><p class="rubric">96-SEAT LISTENING ROOM</p><h3 id="map-title" tabindex="-1">The Blue Hour Quartet</h3><p id="map-date"></p></div><label>Performance<select id="show-select"></select></label></div>
+ <div class="seat-tools"><label>Show seats<select id="seat-filter"><option value="all">All seats</option><option value="value">Best value (rear)</option><option value="accessible">Wheelchair &amp; companion</option></select></label><button type="button" class="jh-button jh-outline" id="find-pair">Find 2 together</button></div>
+ <div class="seat-view-bar" role="group" aria-label="Seat browsing mode"><button type="button" data-seat-view="map" aria-controls="map-view" aria-pressed="true">Seat map</button><button type="button" data-seat-view="list" aria-controls="list-view" aria-pressed="false">List view</button></div>
+ <div id="map-view"><p id="map-help" class="venue-small">Use arrow keys to move, Enter or Space to choose. Up to 4 seats per show.</p>
+ <div class="floor-scroll"><div class="room-floor"><div class="stage-sign">STAGE</div><div id="seat-grid" role="grid" aria-labelledby="map-title" aria-describedby="map-help"></div></div></div>
+ <div class="seat-legend"><div id="price-tiers"></div><div><span class="key taken">×</span> Unavailable <span class="key selected">✓</span> Selected <span class="key accessible">W</span> Wheelchair <span class="key accessible">C</span> Companion</div></div>
+ </div><section id="list-view" aria-labelledby="seat-list-title" hidden><h4 id="seat-list-title">Seats you can choose</h4><div class="list-controls"><div><label for="list-row">Row</label><select id="list-row"><option value="all">All rows</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div><div><label for="list-sort">Sort by</label><select id="list-sort"><option value="price">Lowest price</option><option value="row">Closest to stage</option></select></div></div><p id="seat-list-count" class="venue-small"></p><ul id="seat-list-items"></ul><button type="button" class="jh-button jh-outline" id="list-more" hidden>Show more seats</button></section>
+ <p id="seat-status" class="seat-status" role="status">Choose a seat to begin.</p>
+ </section>
+ <aside class="seat-order" aria-labelledby="order-title">
+  <p class="rubric">TICKET SELECTION</p><h3 id="order-title">Your seats <span id="seat-count">0</span></h3><p id="order-show"></p>
+  <p id="empty-order">No seats selected. Start with the map or find two seats together.</p>
+  <ul id="order-seats" aria-label="Selected seats"></ul>
+  <button type="button" class="text-button" id="clear-seats" hidden>Clear selection</button>
+  <dl class="order-totals"><div><dt>Tickets</dt><dd id="order-base">$0</dd></div><div><dt>Booking fee <small>$3 per seat</small></dt><dd id="order-fee">$0</dd></div><div><dt>Total</dt><dd id="order-total">$0</dd></div></dl>
+  <button type="button" id="review-seats" class="jh-button jh-light" disabled>Review reservation</button>
+  <p class="venue-small">Demo checkout. No card or personal information needed.</p>
+ </aside>
+</div></div></section>
+
+<section id="visit" class="venue-wrap venue-section venue-visit">
+<div><p class="rubric">PLAN YOUR VISIT</p><h2>A small room.<br><em>A big night.</em></h2><p>Juniper House is a fictional concept. These sample venue details show how a real box office could answer common questions.</p></div>
+<div class="visit-answers">
+<details><summary>When do doors open?</summary><p>Sample policy: doors open 30 minutes before the performance. Late arrivals may need to wait for a break in the set.</p></details>
+<details id="seating-access"><summary>How do wheelchair and companion seats work?</summary><p>“W” marks missing-chair wheelchair spaces; “C” is an adjacent companion seat. Choose the accessibility filter to see these positions. The map is illustrative, not an accessibility guarantee for a physical venue.</p></details>
+<details><summary>Will I be charged or receive tickets?</summary><p>No. Everything stays in this browser session, and the confirmation is only a demonstration. Reload the page to reset availability.</p></details>
+</div></section>
+</main>
+
+<dialog id="ticket-dialog" class="ticket-dialog" aria-labelledby="receipt-title">
+<form method="dialog" class="ticket-close"><button class="text-button" aria-label="Close reservation review">Close</button></form>
+<div id="ticket-content"></div>
+</dialog>
+<footer class="venue-foot"><div class="venue-wrap"><p>Juniper House · A fictional concept by <a href="./#work">Canyon Wake Web Design</a></p><p><a href="credits.html">Photo credits</a> · <a href="/privacy">Privacy policy</a></p></div></footer>
+</body>
+</html>

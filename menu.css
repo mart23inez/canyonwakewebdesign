@@ -1,0 +1,19 @@
+/* Native disclosures work with a keyboard and taps as well as a mouse. */
+.site-menu{--menu-bg:#f8faf4;--menu-fg:#193327;--menu-muted:#4c6358;--menu-line:#b5c8b8;--menu-active:#e8efdf;position:relative;display:flex;align-items:center;gap:clamp(6px,1.15vw,20px);z-index:10}
+.ortega-site .site-menu{--menu-bg:#263a48;--menu-fg:#f4f6f7;--menu-muted:#c1d4de;--menu-line:#668291;--menu-active:#355265}
+.apex-site .site-menu{--menu-bg:#172c3d;--menu-fg:#f0f7fc;--menu-muted:#bcd5e4;--menu-line:#597c94;--menu-active:#25465d}
+.fieldstone-site .site-menu{--menu-bg:#fcf8ed;--menu-fg:#2b4330;--menu-muted:#49634c;--menu-line:#a9b59a;--menu-active:#e8ebda}
+.site-menu .menu-group{position:relative;margin:0;padding:0;border:0}
+.site-menu .menu-group summary{margin:0;list-style:none;display:flex;align-items:center;gap:6px;padding:7px 3px;cursor:pointer;font:750 .91rem/1.2 system-ui,sans-serif;white-space:nowrap;min-height:40px}
+.site-menu summary::-webkit-details-marker{display:none}
+.site-menu summary span{width:7px;height:7px;border-bottom:1.5px solid;border-right:1.5px solid;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+.site-menu details[open] summary span{transform:rotate(225deg) translate(-1px,-1px)}
+.site-submenu{position:absolute;z-index:3;inset:100% auto auto 50%;transform:translateX(-50%);width:250px;max-width:calc(100vw - 32px);list-style:none;margin:0;padding:6px;background:var(--menu-bg);color:var(--menu-fg);border:1px solid var(--menu-line);border-radius:9px;box-shadow:0 16px 36px #0718142e}
+.site-menu .site-submenu a{display:block;color:inherit;padding:.57rem .65rem;border-radius:5px;text-decoration:none;font:650 .91rem/1.28 system-ui,sans-serif}
+.site-submenu a:hover,.site-submenu a:focus-visible{background:var(--menu-active);text-decoration:none}
+.site-submenu a:focus-visible{outline-offset:-2px}
+.site-submenu small{display:block;font-size:.8rem;font-weight:520;color:var(--menu-muted);margin-top:3px}
+.fieldstone-site .site-submenu strong{font-family:"Fieldstone Serif",Georgia,serif;font-size:1rem}
+.apex-site .site-submenu{border-radius:4px;border-top:3px solid #aee8ff}
+@media(max-width:790px){.nav:has(>.site-menu){flex-wrap:wrap}.nav>.site-menu,.top>.site-menu,.header>.site-menu{display:flex;order:10;width:100%;gap:11px;justify-content:flex-start}.bar .nav>.site-menu{margin-top:-7px;padding-bottom:5px}.site-menu .menu-group{position:static}.site-submenu{left:0;transform:none;width:min(100%,335px)}}
+@media(prefers-reduced-motion:reduce){.site-menu summary span{transition:none}}

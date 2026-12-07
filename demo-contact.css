@@ -1,0 +1,48 @@
+/* Native controls share accessibility behavior; each storefront supplies its own skin. */
+.mast-note{margin:0;padding:0 0 0 14px;border-left:1px solid currentColor;font-size:.87rem;line-height:1.35}
+.mast-note span{display:block;margin-top:3px}
+@media(max-width:1120px){.mast-note{display:none}}
+.inquiry-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(17px,6vw,90px);align-items:start}
+.inquiry-layout>div:first-child>p:not(.tag,.label){max-width:35ch;margin-bottom:15px}
+.demo-inquiry,.inquiry-review{--form-bg:#f7f9fa;--form-ink:#263744;--form-sub:#435865;--form-field:#fff;--form-line:#849dab;--form-selection:#dfeaf3;--form-accent:#a7433d;--form-on:#fff7f4;--form-ring:#356697;background:var(--form-bg);color:var(--form-ink);border:1px solid var(--form-line);border-radius:14px;padding:clamp(14px,3vw,29px)}
+.demo-inquiry{box-shadow:0 12px 35px #10232b14}
+.demo-inquiry h3{font-size:clamp(1.55rem,3vw,2.35rem);margin:0 0 .34rem}
+.demo-inquiry>p,.inquiry-submit small{color:var(--form-sub)}
+.demo-inquiry>p{margin:0 0 14px}
+.inquiry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.inquiry-fields .wide{grid-column:1/-1}
+.inquiry-fields>label,.choice-rows label>span{font-weight:740;font-size:.93rem}
+.inquiry-fields :is(input:not([type=radio]),textarea){background:var(--form-field);color:var(--form-ink);border:1px solid var(--form-line);display:block;width:100%;font:400 1rem/1.35 system-ui;border-radius:6px;padding:.6rem .68rem;min-height:44px;margin-top:4px}
+.inquiry-fields textarea{resize:vertical}
+.inquiry-fields :is(fieldset),#yard-brief fieldset{margin:0;padding:0;border:0;min-width:0}
+.inquiry-fields legend,#yard-brief legend{font-weight:750;margin:0 0 7px;padding:0}
+.choice-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.choice-rows label{position:relative;cursor:pointer;display:flex}
+.choice-rows input{position:absolute;opacity:0;inset:auto;width:1px;height:1px}
+.choice-rows label>span{display:block;width:100%;background:var(--form-field);color:var(--form-ink);border:1px solid var(--form-line);border-radius:7px;padding:8px 9px;line-height:1.28}
+.choice-rows label small{display:block;font-size:.83rem;font-weight:520;margin-top:4px;color:var(--form-sub)}
+.choice-rows input:checked+span{background:var(--form-selection);box-shadow:inset 0 0 0 1px var(--form-ring);border-color:var(--form-ring)}
+.choice-rows input:focus-visible+span,.demo-inquiry :is(input,button,textarea):focus-visible,.inquiry-review button:focus-visible{outline:2px solid var(--form-ring);outline-offset:3px}
+.inquiry-submit{display:flex;gap:9px 14px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.inquiry-submit button,.inquiry-review button{background:var(--form-accent);color:var(--form-on);border:1px solid transparent;min-height:44px;border-radius:6px;padding:.6rem .85rem;cursor:pointer;font:760 .93rem/1.3 system-ui}
+.inquiry-submit button:hover,.inquiry-review button:hover{filter:brightness(.9)}
+.inquiry-review{width:min(590px,calc(100% - 28px));max-height:calc(100dvh - 26px);box-shadow:0 22px 90px #0005;overscroll-behavior:contain}
+.inquiry-review::backdrop{background:#101820b0}
+.inquiry-review h2{font-size:clamp(2rem,6vw,3rem);margin:.35rem 0 .6rem}
+.inquiry-review h2:focus{outline:none}
+.review-kicker{font-size:.8rem;font-weight:800;letter-spacing:.11em;color:var(--form-sub)}
+.inquiry-review dl{margin:14px 0;display:grid;grid-template-columns:minmax(90px,.75fr) 1fr;gap:8px 11px}
+.inquiry-review dt{font-weight:730}
+.inquiry-review dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+html:has(.inquiry-review[open]){overflow:hidden}
+.apex-site :is(.demo-inquiry,.inquiry-review){--form-bg:#152333;--form-ink:#edf7fd;--form-sub:#b9cfdf;--form-field:#101d29;--form-line:#5a7890;--form-selection:#254660;--form-accent:#aee8ff;--form-on:#142131;--form-ring:#9adfff;border-radius:5px}
+.apex-site .demo-inquiry{border-top:4px solid #aee8ff}
+.apex-site .inquiry-fields :is(input,textarea)::placeholder{color:#93adbf}
+.fieldstone-site :is(.demo-inquiry,.inquiry-review,#yard-brief){--form-bg:#f8f4e9;--form-ink:#283e2c;--form-sub:#466049;--form-field:#fffbef;--form-line:#8a9b7d;--form-selection:#e0e9d6;--form-accent:#344f39;--form-on:#fff9e6;--form-ring:#3e6845}
+.fieldstone-site .demo-inquiry{border-radius:18px 18px 7px 7px}
+#yard-brief .choice-rows{grid-template-columns:1fr}
+#yard-brief .choice-rows label>span{border-left:5px solid #adb79c}
+#yard-brief .choice-rows input:checked+span{border-left-color:#e5ac59}
+#yard-brief .choice-rows input:focus-visible+span{outline-color:#f2d090}
+@media(max-width:730px){.inquiry-layout{grid-template-columns:1fr}}
+@media(max-width:490px){.inquiry-fields,.choice-rows{grid-template-columns:1fr}.choice-rows label>span{min-height:47px}.inquiry-review dl{grid-template-columns:minmax(84px,.65fr) 1fr}}

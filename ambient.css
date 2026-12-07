@@ -1,0 +1,92 @@
+/* One short hero animation per page. No looping background motion. */
+.studio-hero,.ortega-site .hero-band,.apex-site .lead,.fieldstone-site .field-hero{position:relative;isolation:isolate}
+.ambient-effect{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.ambient-effect::before,.ambient-effect::after{pointer-events:none}
+.ambient-effect svg{display:block;width:100%;height:100%;overflow:hidden}
+.reading-bar{position:fixed;z-index:30;left:0;top:0;width:100%;height:3px;transform:scaleX(0);transform-origin:left center;background:var(--reading-color,#a5d75d);pointer-events:none}
+.ortega-site{--reading-color:#ee9a83}.apex-site{--reading-color:#a8e8ff}.fieldstone-site{--reading-color:#b8945d}
+html[data-ambient=off] .reading-bar{display:none}
+.wake-contour{fill:none;stroke:#c2f396;stroke-width:1.35;stroke-dasharray:115 885;stroke-linecap:round;opacity:.75;animation:wake-drift 4.35s linear 1 both}.wake-contour.echo{stroke:#ddfbb0;stroke-width:.7;opacity:.46;stroke-dashoffset:92;animation-delay:.26s}
+@keyframes wake-drift{0%{stroke-dashoffset:-55}100%{stroke-dashoffset:-1055}}
+.ortega-site .ambient-effect::after{content:"";position:absolute;right:0;top:0;bottom:0;width:clamp(14px,4.4vw,67px);background:repeating-linear-gradient(145deg,#ffc9b46e 0 14px,#b34f43bb 14px 22px,transparent 22px 41px);mask-image:linear-gradient(90deg,transparent,#000 72%);background-size:100% 72px;animation:barber-stripe 4.4s linear 1 both;opacity:.68}
+@keyframes barber-stripe{to{background-position:0 216px}}
+.apex-site .ambient-effect::before{content:"";position:absolute;width:46%;height:170%;top:-40%;left:-12%;transform:skewX(-21deg);background:linear-gradient(90deg,transparent,#8acefb24 50%,#bcf1ff47 77%,transparent 80%);animation:apex-ambient 4.6s ease-in-out 1 both}
+@keyframes apex-ambient{0%{transform:translateX(17%) skewX(-21deg);opacity:.36}18%,79%{opacity:.9}60%,100%{transform:translateX(245%) skewX(-21deg);opacity:.18}}
+.fieldstone-site .ambient-effect::before{content:"";position:absolute;inset:-25% -20%;background:radial-gradient(ellipse at 49% 30%,#fbd28b39 0%,#edc58021 18%,transparent 41%);animation:field-light 4.6s ease-in-out 1 both}
+@keyframes field-light{from{transform:translate(-15%,-7%) scale(.91);opacity:.72}to{transform:translate(19%,13%) scale(1.08);opacity:1}}
+html[data-ambient=off] .ambient-effect{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.ambient-effect,.reading-bar{display:none!important}}
+
+/* Vary timing and feedback without ever hiding the page behind a scroll trigger. */
+@keyframes section-arrive{from{opacity:.49;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes field-arrive{from{opacity:.52;transform:translateY(22px) scale(.992)}to{opacity:1;transform:none}}
+@keyframes apex-arrive{from{opacity:.57;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes answer-open{from{opacity:.45;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.motion-arrived{animation:section-arrive .65s var(--swing) backwards}.apex-site .motion-arrived{animation:apex-arrive .53s var(--swing) backwards}.fieldstone-site .motion-arrived{animation:field-arrive .75s var(--swing) backwards}
+.run-stages .motion-arrived:nth-child(2),.scope-grid .motion-arrived:nth-child(2){animation-delay:.085s}.run-stages .motion-arrived:nth-child(3),.scope-grid .motion-arrived:nth-child(3){animation-delay:.17s}
+.ortega-site .counter-faq details[open]>p,.apex-site .apex-faq-grid details[open]>p,.fieldstone-site .garden-faq details[open]>p,.question-group details[open] .answer-content,.quote-snapshot details[open] p{animation:answer-open .3s var(--swing) both}
+.site-menu .menu-group[open] .site-submenu{animation:menu-arrive .22s var(--swing) both}
+@keyframes menu-arrive{from{opacity:.25;translate:0 -4px}to{opacity:1;translate:none}}
+.project .project-body h3,.goal-links a{transition:color .22s,background-color .22s,border-color .22s}
+.project:hover .project-body h3{color:#416e40}
+@media(prefers-reduced-motion:reduce){.motion-arrived,.menu-group .site-submenu,.question-group .answer-content{animation:none!important}}
+
+/* The homepage's process is now a continuous, three-stage route. */
+.studio-process{background:radial-gradient(ellipse at 100% 0%,#e9f0d6,#e8efe2 53%,#e1e9de 100%);border-block:1px solid #b9cbb6}
+.process-lead{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:14px 24px;margin-bottom:24px}
+.process-lead h2{margin:0}.process-lead h2 em{font-family:Georgia,serif;font-weight:500;color:#355443;font-style:italic}
+.process-anchor{display:inline-block;margin-top:.8rem;font-weight:790;text-underline-offset:4px}
+.process-route{list-style:none;position:relative;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;isolation:isolate;animation:none}
+.process-route::before{content:"";position:absolute;left:2.1rem;right:2.1rem;top:22px;height:3px;border-radius:12px;background:linear-gradient(90deg,#577d59,#99bc6a 50%,#527854);z-index:-1;transform-origin:left center}
+.process-route.motion-arrived::before{animation:trace-route .9s var(--swing) both}
+@keyframes trace-route{from{transform:scaleX(.14);opacity:.32}to{transform:scaleX(1);opacity:1}}
+.process-route li{min-width:0;display:grid;grid-template-rows:auto 1fr;gap:11px}
+.route-node{width:45px;height:45px;display:grid;place-items:center;background:#1c392c;color:#e4fba1;border:3px solid #e5eddb;border-radius:50%;font:800 .88rem ui-monospace,monospace;letter-spacing:.04em}
+.route-card{border:1px solid #aabfa9;border-radius:10px;background:#f9fbf3;box-shadow:0 5px 15px #253b2b0d;display:flex;flex-direction:column;padding:clamp(13px,2vw,25px)}
+.process-route .route-card h3{font-size:clamp(1.45rem,2.55vw,2.3rem)}
+.route-card>p:not(.type,.route-outcome){color:#435b4e;margin:0 0 14px}
+.route-outcome{margin:auto 0 0;border-top:1px solid #bacab5;padding-top:9px;line-height:1.35}.route-outcome b{display:block;font-size:.77rem;text-transform:uppercase;letter-spacing:.085em;color:#476948}.route-outcome span{display:block;margin-top:4px;font-size:.91rem}
+.process-route.motion-arrived .route-card{animation:section-arrive .6s var(--swing) backwards}
+.process-route.motion-arrived li:nth-child(2) .route-card{animation-delay:.1s}.process-route.motion-arrived li:nth-child(3) .route-card{animation-delay:.2s}
+
+/* FAQs: two editorial panels with a simple answer disclosure. */
+.studio-faq{background:#f1f4e8;border-top:1px solid #bdcdb8}
+.faq-lead{display:grid;grid-template-columns:1.15fr .85fr;gap:9px 16px;align-items:end;margin-bottom:22px}
+.faq-lead h2,.faq-lead>p{margin:0}.faq-lead>p{max-width:32ch;color:#435a4b}
+.question-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.question-group{border:1px solid #b0c2aa;border-radius:12px;background:#f9fbf4;overflow:hidden;min-width:0}
+.question-group>header{display:flex;align-items:center;gap:10px;background:#234334;color:#f1f9eb;padding:clamp(11px,1.9vw,23px)}
+.question-group:nth-child(2)>header{background:#dfead4;color:#1c392c}
+.faq-mark{flex:none;width:36px;height:36px;display:grid;place-items:center;background:#e3fa99;color:#1a3629;border-radius:50%;font-weight:850}
+.question-group:nth-child(2) .faq-mark{background:#294a38;color:#f1f6e6}
+.question-group h3{margin:0 0 2px;font-size:clamp(1.25rem,2.3vw,1.85rem)}
+.question-group>header p{margin:0;font-size:.87rem}
+.question-group details{border:0;border-bottom:1px solid #d8e2d2;padding:0 13px}.question-group details:last-child{border-bottom:0}.question-group details[open]{background:#eaf2e3}
+.question-group summary{list-style:none;display:flex;align-items:center;gap:8px;justify-content:space-between;min-height:52px;padding:.6rem 0;line-height:1.28}
+.question-group summary::-webkit-details-marker{display:none}.question-group summary:hover{color:#3b673d}.question-group summary:focus-visible{outline-offset:1px}
+.answer-icon{flex:none;width:23px;height:23px;position:relative;border-radius:50%;border:1px solid #93ad87;color:#285033;background:#eef3e8}
+.answer-icon::before,.answer-icon::after{content:"";width:9px;height:2px;position:absolute;inset:0;margin:auto;background:currentColor}.answer-icon::after{transform:rotate(90deg);transition:transform .22s var(--swing)}
+.question-group details[open] .answer-icon::after{transform:none}.question-group details[open] .answer-icon{background:#294a38;color:#fff}
+.answer-content p{margin:0 0 .85rem;max-width:49ch;line-height:1.54}
+.question-tail{display:flex;justify-content:space-between;align-items:center;gap:12px 15px;padding:13px 17px;margin-top:14px;border:1px solid #a9bea0;border-radius:9px;background:#e6eedc}
+.question-tail p{margin:3px 0 0;color:#445e4f}.question-tail .button{flex:none;background:#244535;color:#f6f8eb}.question-tail .button:hover{background:#365c47}
+@media(max-width:760px){.faq-lead,.process-lead{grid-template-columns:1fr}.question-tail{align-items:flex-start}}
+@media(max-width:590px){.question-columns,.process-route{grid-template-columns:1fr}.process-route li{grid-template-columns:37px 1fr;grid-template-rows:auto;gap:8px}.route-node{width:37px;height:37px}.process-route::before{left:17px;top:18px;right:auto;height:auto;bottom:22px;width:3px;transform-origin:top center}.process-route.motion-arrived::before{animation:none}.question-tail{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.answer-icon::after{transition:none}.process-route.motion-arrived::before,.process-route.motion-arrived .route-card{animation:none!important}}
+
+/* Apex: no stretchy empty boxes. Keep only the quick-read essentials in the quote header. */
+.apex-site .run-layout{align-items:center;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(12px,2vw,24px)}
+.apex-site .run-layout figure{grid-template-rows:none;display:block;align-self:start}
+.apex-site .run-layout img{height:auto;aspect-ratio:1.22;max-height:480px;min-height:0;object-position:50% 68%}
+.apex-site .run-stages{align-content:start}
+.apex-site .run-stages>li{padding-block:clamp(8px,1.5vw,17px);border-radius:5px;background:#162d3d}
+.run-stages li h3{margin:0 0 2px;font-size:1.15rem}.run-stages li ul{padding-left:1em;margin:6px 0 0;color:#e3eff7}.run-stages li ul li{list-style:disc;counter-increment:none;padding:0 0 .2rem;border:0;background:none;position:static}.run-stages li ul li::before{content:none}
+.apex-site .run-stages>li>p{color:#c6dbe8}
+.quote-snapshot{display:grid;grid-template-columns:1.1fr auto auto auto;gap:8px 14px;align-items:start}
+.snapshot-primary{display:grid;gap:2px;min-width:0}.snapshot-primary span{font-size:.88rem;color:#c5dce8}
+.quote-snapshot .snapshot-total{color:#bceaff;font:800 1.35rem/1.1 "Apex Condensed",system-ui;white-space:nowrap;align-self:center}
+.quote-snapshot details{margin:0;border:0;padding:0;align-self:center}.quote-snapshot details[hidden]{display:none}
+.quote-snapshot summary{cursor:pointer;font-size:.85rem;font-weight:760;color:#c9e9fc}
+.quote-snapshot details p{margin:.28rem 0 0;color:#e6f4fc;font-size:.85rem;max-width:27ch}
+.quote-snapshot>a{grid-column:4;align-self:center;justify-self:end;white-space:nowrap}
+@media(max-width:760px){.apex-site .run-layout{grid-template-columns:1fr}.apex-site .run-layout img{aspect-ratio:1.5;max-height:300px}.quote-snapshot{grid-template-columns:1fr auto}.quote-snapshot details{grid-column:1}.quote-snapshot>a{grid-column:2}}

@@ -31,30 +31,38 @@ Nameservers moved from Porkbun to Cloudflare on 2026-12-07. Edit DNS in Cloudfla
 
 ## Contact form
 
-Uses Web3Forms (free plan, 250 submissions a month). Submissions are emailed to `canyonwakewebdesign@gmail.com`.
+Uses Web3Forms (free plan, 250 submissions a month). Submissions are emailed to `canyonwakewebdesign@gmail.com`. Web3Forms only accepts submissions from a real browser on the free plan, so test it by filling out the live form.
 
 A new frontend must keep these, or the form breaks:
 
-1. A `<form>` with `id="mockup-form"`, `action="https://api.web3forms.com/submit"` and `method="POST"`.
-2. Hidden inputs inside it:
+1. A `<form>` with `id="mockup-form"`, `method="post"`, `action="https://api.web3forms.com/submit"` and the attribute `data-live-contact`.
+2. Inside it, a `[data-form-fallback]` block (shown when JavaScript is off: links to email and the privacy policy) and a `[data-form-ready] hidden` block that holds the real form.
+3. Hidden inputs inside the ready block:
    ```html
    <input type="hidden" name="access_key" value="(the real key, already in index.html)">
-   <input type="hidden" name="subject" value="New mockup request from canyonwakewebdesign.com">
+   <input type="hidden" name="subject" value="Canyon Wake website: Free mockup request">
    <input type="hidden" name="from_name" value="Canyon Wake website">
-   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
    ```
-   The `botcheck` box is a spam trap. Hide it off-screen with CSS (for example `.hp{position:absolute;left:-9999px}`), not with `display:none`.
-3. Fields, by `name`: `name` (required), `business` (required), `email` (required, type email), `phone`, `main_action`, `link`, `message`. Labels and layout can change freely. Keep the names, because the emails and any later automation read them.
-4. A submit button: `<button type="submit">`.
-5. A status element: `<p id="form-status" role="status" hidden></p>` inside the form.
-6. Load the handler at the end of `<body>`: `<script src="contact.js"></script>`. Don't edit `contact.js` for looks. Style the status with `#form-status[data-kind="ok"]`, `[data-kind="error"]` and `[data-kind="pending"]`.
+   `botcheck` is a spam trap. If it is checked, `contact.mjs` refuses to send.
+4. Fields, by `name`: `name` (required), `business` (required), `email` (required, type email), `phone`, `action` (required select), `plan`, `link`, `notes`. Labels and layout can change freely. Keep the names, because the emails read them.
+5. A submit button (`<button type="submit" disabled>`; the script enables it) and a status line `<p role="status" aria-live="polite">`.
+6. Load the handler in `<head>`: `<script type="module" src="contact.mjs"></script>`. Don't edit `contact.mjs` for looks. On success it clears the form; on failure it keeps what the visitor typed and points them to hello@.
+7. Link the privacy policy (`/privacy`) next to the form and in the footer of every page. California law (CalOPPA) requires it because the form collects personal information. If the form fields or providers change, update `privacy.html` to match.
 
 The access key is public by design, so it's safe in the HTML.
 
 ## Sample sites
 
-`samples/barber.html`, `samples/tacos.html` and `samples/yard.html` share `samples/sample.css` and `samples/sample.js`. Each is a made-up business and must keep its "Sample site" banner.
+`barber.html`, `detailing.html`, `landscaping.html` and `venue.html` are fictional demo businesses with their own CSS and JS (`ortega.*`, `apex.*`, `fieldstone.*`, `venue.*`). Each must keep its "fictional" banner. Fonts are open-source (licenses in `fonts/`); photos are credited on `credits.html`.
+
+## Routing files
+
+- `_redirects`: old `/samples/...` and `/demo` links redirect to the current demos. Cloudflare reads this file; it is not served.
+- `_headers`: security headers for every page. Cloudflare reads this file; it is not served.
+- `404.html`: shown for missing pages (`not_found_handling` in `wrangler.jsonc`).
+- `sitemap.xml` and `robots.txt`: update `sitemap.xml` when a page is added or removed.
 
 ## Deploying
 
-Send the new files to Claude. Claude checks them (links, form, phone layout), commits and pushes to `main`. GitHub Pages updates in about a minute.
+Send the new files to Claude. Claude checks them (links, form, phone layout, accessibility), commits and pushes to `main`. Cloudflare deploys in about a minute.

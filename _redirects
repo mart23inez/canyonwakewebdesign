@@ -1,0 +1,7 @@
+/demo /detailing 301
+/demo.html /detailing 301
+/samples/barber /barber 301
+/samples/detailing /detailing 301
+/samples/landscaping /landscaping 301
+/samples/venue /venue 301
+/samples/* /#work 302
