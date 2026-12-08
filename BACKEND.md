@@ -63,6 +63,14 @@ The access key is public by design, so it's safe in the HTML.
 - `404.html`: shown for missing pages (`not_found_handling` in `wrangler.jsonc`).
 - `sitemap.xml` and `robots.txt`: update `sitemap.xml` when a page is added or removed.
 
+## Previews (test before going live)
+
+- Push changes to the `preview` branch first. Cloudflare builds it automatically (about a minute) at https://preview-canyonwakewebdesign.canyonwakewebdesign.workers.dev
+- That address always shows the latest commit on `preview`. It is public but marked noindex; don't share it.
+- The contact form on the preview is the real Web3Forms form: test submissions go to the Gmail inbox and count toward the monthly limit.
+- When Derick approves the preview, merge `preview` into `main` to go live.
+- `wrangler.jsonc` must keep the empty `"previews": {}` block. Without it, preview builds fail.
+
 ## Deploying
 
-Send the new files to Claude. Claude checks them (links, form, phone layout, accessibility), commits and pushes to `main`. Cloudflare deploys in about a minute.
+Send the new files to Claude. Claude checks them (links, form, phone layout, accessibility), pushes to `preview` for Derick to try, then merges to `main` after his approval. Cloudflare deploys in about a minute.
