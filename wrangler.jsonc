@@ -1,6 +1,7 @@
 {
 	"name": "canyonwakewebdesign",
 	"compatibility_date": "2026-12-07",
+	"previews": {},
 	"assets": {
 		"directory": ".",
 		"html_handling": "auto-trailing-slash",
