@@ -88,7 +88,13 @@ document.addEventListener('click',e=>{
    show('LAKEGLASS / PACKAGE GUIDE',title,'<div class="apex-spec-sheet"><div class="detail-image">'+card.querySelector('.package-media img').outerHTML+'</div><div>'+text.innerHTML+'<button type="button" data-use-package="'+id+'">Use this package in my estimate</button></div></div>');
  }
  if(el.dataset.usePackage){setPlan(el.dataset.usePackage);modal.close();document.querySelector('#estimate-panel').scrollIntoView({block:'start'});selected('package').focus({preventScroll:true});}
- if('inquire' in el.dataset){if(modal.open)modal.close();document.querySelector('#inquiry input').focus({preventScroll:true});}
+ if('inquire' in el.dataset){
+  e.preventDefault();
+  if(modal.open)modal.close();
+  const firstField=document.querySelector('#inquiry input');
+  firstField.focus({preventScroll:true});
+  firstField.scrollIntoView({block:'center'});
+ }
  if('edit' in el.dataset){modal.close();selected('package').focus();}
 });
 update();

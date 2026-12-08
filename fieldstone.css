@@ -43,3 +43,5 @@ body.fieldstone-site #field-content .journal-spread img{height:100%}
 /* Accessibility: skip navigation, image sizing or footer tap targets. */
 .skip{position:absolute;top:8px;left:8px;transform:translateY(-130%);background:#fff;color:#111;padding:.7rem;z-index:11}.skip:focus{transform:none}
 .fieldstone-site footer.wrap a{display:inline-flex;align-items:center;min-height:24px;padding-block:2px;box-sizing:border-box}
+
+.fieldstone-site .notice>a{display:inline-flex;align-items:center;min-height:44px}

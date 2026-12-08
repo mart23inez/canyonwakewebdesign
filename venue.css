@@ -61,3 +61,10 @@
 
 /* Accessibility: skip navigation, image sizing or footer tap targets. */
 .juniper-site .venue-foot a{display:inline-flex;align-items:center;min-height:24px;padding-block:2px;box-sizing:border-box}
+
+.venue-notice .venue-wrap>a{display:inline-flex;align-items:center;min-height:44px}
+
+.seat-feedback{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
+.seat-feedback a:not([hidden]){display:inline-flex;align-items:center;min-height:44px;color:#ffd597;font-weight:750}
+.narrow-map-help{display:none}
+@media(max-width:640px){.narrow-map-help{display:inline}}

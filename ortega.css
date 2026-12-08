@@ -70,3 +70,5 @@ body.ortega-site .ortega-dialog[data-stage=booking]{width:min(975px,100vw);max-h
 /* Accessibility: skip navigation, image sizing or footer tap targets. */
 .shop img{height:auto}
 .ortega-site .bottom a{display:inline-flex;align-items:center;min-height:24px;padding-block:2px;box-sizing:border-box}
+
+.concept>.wrap>a{display:inline-flex;align-items:center;min-height:44px}

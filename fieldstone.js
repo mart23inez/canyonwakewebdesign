@@ -16,6 +16,13 @@ function letter(key){
  if(goal){goal.checked=true;document.querySelector('#letter-prompt').textContent=prompts[key];}
 }
 document.querySelectorAll('[name=garden-goal]').forEach(goal=>goal.addEventListener('change',()=>letter(goal.value)));
+function startVisit(key){
+ const choice=priority.querySelector('[value='+key+']');
+ choice.checked=true;
+ renderBrief(key);
+ choice.focus({preventScroll:true});
+ choice.scrollIntoView({block:'center'});
+}
 function renderBrief(key){
  if(!prep[key])return;
  letter(key);
@@ -28,8 +35,11 @@ document.querySelectorAll('[data-idea]').forEach(el=>el.addEventListener('click'
  const idea=ideas[el.dataset.idea];
  document.querySelector('#field-content').innerHTML='<div class="journal-spread"><figure><img src="img/'+idea.img+'.webp" alt="'+idea.alt+'"><figcaption>ILLUSTRATIVE STOCK PHOTO · NOT CLIENT WORK</figcaption></figure><div class="journal-sheet"><header class="journal-heading"><p class="label">LANDSCAPE CONCEPT / DESIGN NOTES</p><h2 tabindex="-1" id="field-title">'+idea.name+'</h2><p>'+idea.lede+'</p></header><div class="journal-brief"><b>'+idea.fit+'</b><p>'+idea.goal+'</p><ul>'+idea.palette.map(s=>'<li>'+s+'</li>').join('')+'</ul><p class="material-why"><b>Why these materials</b><br>'+idea.reason+'</p></div><div class="journal-notes">'+idea.blocks.map(([heading,body])=>'<article><h3>'+heading+'</h3><p>'+body+'</p></article>').join('')+'<article><h3>Intended result</h3><p>'+idea.result+'</p></article></div><div class="journal-foot"><a class="field-open field-primary" href="#visit" id="field-visit-link">Build a visit checklist for this idea</a><span>Fictional concept. No request is sent.</span></div></div></div>';
  panel.showModal();panel.scrollTop=0;document.querySelector('#field-title').focus();
- document.querySelector('#field-visit-link').addEventListener('click',()=>{
-  panel.close();const choice=priority.querySelector('[value='+idea.priority+']');choice.checked=true;renderBrief(idea.priority);document.querySelector('#visit details').open=true;choice.focus({preventScroll:true});
+ document.querySelector('#field-visit-link').addEventListener('click',e=>{
+  e.preventDefault();
+  panel.close();
+  document.querySelector('#visit details').open=true;
+  startVisit(idea.priority);
  });
 }));
 
@@ -58,8 +68,7 @@ document.querySelectorAll('[data-lens]').forEach(button=>button.addEventListener
  document.querySelector('.field-observation').dataset.noteView=choice;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)note.animate([{opacity:.45,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:330,easing:'ease-out'});
 }));
-document.querySelectorAll('[data-goal]').forEach(a=>a.addEventListener('click',()=>{
- const key=a.dataset.goal;
- const choice=priority.querySelector('[value='+key+']');
- choice.checked=true;renderBrief(key);
+document.querySelectorAll('[data-goal]').forEach(a=>a.addEventListener('click',e=>{
+ e.preventDefault();
+ startVisit(a.dataset.goal);
 }));

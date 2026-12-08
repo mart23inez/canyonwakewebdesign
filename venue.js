@@ -104,6 +104,7 @@ function renderOrder(focusRemove=false,listFocus=null){
  byId('seat-count').textContent=count;
  byId('order-base').textContent=money(subtotal());byId('order-fee').textContent=money(count*fee);byId('order-total').textContent=money(subtotal()+count*fee);
  byId('review-seats').disabled=count===0;
+ byId('review-selection').hidden=count===0;
  renderSeatList(listFocus);
  if(focusRemove)(list.querySelector('button')||byId('find-pair')).focus();
 }
@@ -188,6 +189,12 @@ function renderTicket(done, record){
  if(!dialog.open)dialog.showModal();
  h.focus();
 }
+byId('review-selection').addEventListener('click',event=>{
+ event.preventDefault();
+ const orderTitle=byId('order-title');
+ orderTitle.focus({preventScroll:true});
+ orderTitle.scrollIntoView({block:'center'});
+});
 byId('review-seats').addEventListener('click',()=>{
  if(!show.cart.size)return;
  renderTicket(false,{name:show.name,info:info(),seats:selectedSeats().map(s=>s.id),base:subtotal(),fees:show.cart.size*fee});
