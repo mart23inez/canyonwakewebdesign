@@ -1,5 +1,6 @@
 'use strict';
 const estimate=document.querySelector('#estimate');
+const announcement=document.querySelector('#estimate-announcement');
 const modal=document.querySelector('#apex-panel'), content=document.querySelector('#apex-content');
 const selected=group=>document.querySelector('[name="'+group+'"]:checked');
 const money=n=>'$'+n;
@@ -46,6 +47,7 @@ function update(){
  document.querySelector('#recommendation').textContent='Suggested: '+rec.dataset.label+'. '+services[goal.value].why;
  document.querySelector('#use-recommendation').hidden=goal.value===plan.value;
  estimate.value=money(total);
+ if(old!==estimate.value)announcement.textContent='Estimated starting price: '+estimate.value;
  if(old!==estimate.value&&!matchMedia('(prefers-reduced-motion: reduce)').matches)estimate.animate([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
  document.querySelector('#dash-vehicle').textContent=vehicle.dataset.label;
  document.querySelector('#dash-package').textContent=plan.dataset.label;
@@ -99,18 +101,6 @@ document.addEventListener('click',e=>{
 });
 update();
 
-const rail=document.querySelector('#mobile-quote');
-const estimateSection=document.querySelector('#estimate-panel');
-const summaryPane=document.querySelector('#quote-price');
-const narrow=matchMedia('(max-width: 900px)');
-let scheduled=false;
-function renderRail(){
- scheduled=false;
- const e=estimateSection.getBoundingClientRect(), p=summaryPane.getBoundingClientRect();
- rail.hidden=!(narrow.matches && e.top<=innerHeight*.55 && e.bottom>innerHeight*.48 && p.top>innerHeight*.70 && !modal.open);
-}
-function queueRail(){if(!scheduled){scheduled=true;requestAnimationFrame(renderRail);}}
-for(const type of ['scroll','resize'])window.addEventListener(type,queueRail,{passive:true});
-narrow.addEventListener('change',queueRail);
-rail.querySelector('a').addEventListener('click',()=>{summaryPane.focus({preventScroll:true});});
-queueRail();
+document.querySelector('#mobile-quote a').addEventListener('click',()=>{
+ document.querySelector('#quote-price').focus({preventScroll:true});
+});

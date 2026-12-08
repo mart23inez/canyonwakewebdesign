@@ -17,7 +17,7 @@ html:has(.apex-dialog[open]){overflow:hidden}.apex-dialog{width:min(590px,calc(1
 /* Service console: choices, total and next step share a clear reading order. */
 .service-strip{display:grid;grid-template-columns:1fr 1.8fr 1fr;align-items:center;gap:12px;padding-block:15px}.service-strip>p{line-height:1.4}.service-strip>p>strong{display:block}.service-strip>p:last-child{text-align:right}.package-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.package-shortcuts a{display:block;min-height:44px;text-align:center;padding:5px;background:#1e3244;border:1px solid #506c83;border-radius:5px;font-size:.89rem;text-decoration:none}.package-shortcuts a strong{display:block;color:#baeaff}.package-shortcuts a:hover{background:#294862;text-decoration:underline}.package-card{scroll-margin-top:18px}
 .visit-run{padding-block:clamp(25px,4.5vw,60px)}.visit-run>header,.estimate-suite>header,.apex-faq>header{max-width:64ch;margin-bottom:20px}.visit-run>header>p:not(.tag),.estimate-suite>header>p:not(.tag),.apex-faq>header>p:not(.tag){color:#c1d4e4;margin:.65rem 0 0}.run-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:stretch}.run-layout figure{margin:0;display:grid;grid-template-rows:1fr auto}.run-layout img{width:100%;height:100%;object-fit:cover;min-height:225px}.run-stages{margin:0;list-style:none;padding:0;display:grid;gap:9px;counter-reset:run}.run-stages li{counter-increment:run;position:relative;border:1px solid #4f697d;background:#172b3b;border-radius:5px;padding:12px 12px 12px 57px}.run-stages li::before{content:counter(run,decimal-leading-zero);position:absolute;left:11px;top:13px;border-right:1px solid #6189a2;padding-right:9px;color:#afe6ff;font:750 .95rem ui-monospace,monospace}.run-stages p{margin:3px 0 0;color:#cadbe9}.visit-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:16px}
-.estimate-suite,.apex-faq{padding-block:clamp(25px,4.4vw,62px);scroll-margin-top:10px}.estimate-board{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);border:1px solid #56788f;border-radius:12px;background:#182838;overflow:hidden}.estimate-choices,.estimator-total{padding:clamp(14px,2.7vw,34px)}.estimate-choices fieldset{padding:0;border:0;min-width:0;margin:0}.estimate-choices fieldset+fieldset{margin-top:18px}.estimate-choices legend{padding:0;margin-bottom:6px;font-weight:800}.estimate-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.estimate-picks label{position:relative;cursor:pointer;display:flex;min-width:0}.estimate-picks input{position:absolute;opacity:0;width:1px;height:1px}.estimate-picks label span{display:flex;flex-direction:column;gap:.3rem;justify-content:center;width:100%;padding:8px 9px;background:#13202d;border:1px solid #5c768b;border-radius:5px;line-height:1.26}.estimate-picks small{font-size:.82rem;color:#b6d0e2}.estimate-picks input:checked+span{background:#23485f;border-color:#b5ebff;box-shadow:inset 0 0 0 1px #b5ebff}.estimate-picks input:focus-visible+span{outline:3px solid #aee8ff;outline-offset:3px}.estimate-picks label:hover span{border-color:#aee8ff}
+.estimate-suite,.apex-faq{padding-block:clamp(25px,4.4vw,62px);scroll-margin-top:10px}.estimate-board{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);border:1px solid #56788f;border-radius:12px;background:#182838;overflow:hidden}.estimate-choices,.estimator-total{padding:clamp(14px,2.7vw,34px)}.estimate-choices fieldset{padding:0;border:0;min-width:0;margin:0}.estimate-choices fieldset+fieldset{margin-top:18px}.estimate-choices legend{padding:0;margin-bottom:6px;font-weight:800}.estimate-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.estimate-picks label{position:relative;cursor:pointer;display:flex;min-width:0}.estimate-picks input{position:absolute;opacity:0;width:1px;height:1px}.estimate-picks label>span{display:flex;flex-direction:column;gap:.3rem;justify-content:center;width:100%;padding:8px 9px;background:#13202d;border:1px solid #5c768b;border-radius:5px;line-height:1.26}.estimate-picks small{font-size:.82rem;color:#b6d0e2}.estimate-picks input:checked+span{background:#23485f;border-color:#b5ebff;box-shadow:inset 0 0 0 1px #b5ebff}.estimate-picks input:focus-visible+span{outline:3px solid #aee8ff;outline-offset:3px}.estimate-picks label:hover>span{border-color:#aee8ff}
 .estimator-total{background:radial-gradient(ellipse at 100% 0%,#2b4c64,#102332 80%);border-left:1px solid #56788f}.estimator-total output{display:block;color:#b5ebff;font:800 clamp(3.2rem,5.8vw,5.5rem)/.88 "Apex Condensed",system-ui;letter-spacing:.02em}.estimator-total dl{margin:14px 0}.estimator-total dl div{border-top:1px solid #4c6b7e;display:flex;gap:8px;justify-content:space-between;padding:6px 0}.estimator-total dt small{display:block;color:#c5d9e5}.estimator-total dd{margin:0;font-weight:800}.estimator-total button{display:block;width:100%;padding:.65rem .82rem;min-height:44px;border:0;background:#aee8ff;color:#112533;font:800 .95rem system-ui;border-radius:5px;cursor:pointer}.estimator-total button:hover{background:#d8f5ff}.estimate-note,.sample-note{color:#c1d5e2;font-size:.87rem;margin:.55rem 0}.sample-note{text-align:center;margin-bottom:0}
 .apex-faq{padding-top:0}.apex-faq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.apex-faq-grid>section{padding:12px;background:#172735;border:1px solid #3f596e;border-radius:7px;min-width:0}.apex-faq-grid h3{color:#b0e5fb;font:800 1.5rem "Apex Condensed",system-ui;margin:0 0 5px}.apex-faq-grid details{border-top:1px solid #496172;margin:0;padding:.5rem 0}.apex-faq-grid summary{cursor:pointer;min-height:40px;align-content:center;font-weight:720;font-size:.94rem}.apex-faq-grid details p{font-size:.93rem;color:#c8d9e7;margin:.35rem 0 .5rem}
 .apex-inquiry .pit-header{text-align:center;margin-inline:auto}.apex-inquiry .demo-inquiry{box-shadow:0 13px 25px #0b131d55}.balanced-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.balanced-fields fieldset{margin:0;padding:10px 12px 12px;border:1px solid #527086;border-radius:5px;min-width:0}.balanced-fields legend{padding:0 6px;color:#aee8ff;font-weight:800}.balanced-fields :is(.pit-package,.intake-notes){grid-column:1/-1}.balanced-fields label{display:block;font-size:.93rem;font-weight:700}.balanced-fields fieldset>label+label{margin-top:7px}.balanced-fields :is(input:not([type=radio]),textarea){display:block;width:100%;min-height:44px;margin-top:3px;padding:.55rem;background:#101d29;color:#edf7fd;border:1px solid #5a7890;border-radius:4px;font:400 1rem system-ui}.balanced-fields textarea{resize:vertical}.apex-inquiry .inquiry-submit{justify-content:center}
@@ -48,14 +48,87 @@ body.apex-site .apex-dialog[data-view=package]{position:fixed;inset:clamp(12px,7
 
 .estimate-change{color:#d5eef9!important;font-size:.9rem;margin:.65rem 0 0;min-height:1.5em}
 #quote-price{scroll-margin-top:14px}
-.mobile-quote{display:none}
+.mobile-quote,.vehicle-compact{display:none}
+.estimate-announcement{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.apex-site .top{align-items:center}
+.apex-site .apex-mast .nav>.apex-action,.apex-site .lead .lead-link{display:inline-flex;align-items:center;min-height:44px}
+.apex-site .lead .lead-link{color:#111e2b;white-space:normal}
+.package-content .package-price{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 .5rem}
+.package-content .package-actions :is(button,a){min-height:44px}
+.package-content .package-actions a{
+ align-self:stretch;display:inline-flex;align-items:center;justify-content:center;margin-top:0;
+ padding:5px 8px;border-radius:5px;background:#b0e8ff;color:#111e2b;text-decoration:none;text-align:center;
+}
+.package-content .package-actions a:hover{background:#e5f8ff}
+.package-actions :focus-visible{outline-offset:2px}
+.estimate-picks label>span{position:relative;min-height:44px;padding-inline-end:29px}
+.estimate-picks input:checked+span::after{
+ content:"";position:absolute;inset:9px 10px auto auto;width:6px;height:11px;
+ border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.addon-picks input:disabled{opacity:.6}
+.addon-picks :disabled+span{opacity:1}
+.apex-site :is(.apex-mast,.estimate-board,.package-card,.apex-inquiry){overflow-wrap:anywhere}
+.apex-site .apex-action{white-space:normal}
 @media(max-width:900px){
- .mobile-quote:not([hidden]){position:fixed;z-index:16;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:6px 10px;background:#122737;color:#e7f5fc;border-top:2px solid #aee8ff;padding:8px max(13px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(13px,env(safe-area-inset-left));box-shadow:0 -8px 25px #09101875}
- .mobile-quote div{min-width:0}.mobile-quote p{font-size:.66rem;font-weight:780;letter-spacing:.06em;margin:0}
- .mobile-quote strong{font:800 1.4rem/1.2 "Apex Condensed",system-ui;color:#aee8ff}
+ .mobile-quote{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;
+  margin:0 0 12px;padding:7px 9px;background:#122737;color:#e7f5fc;border:1px solid #59778d;border-top:2px solid #aee8ff;border-radius:5px;
+ }
+ .mobile-quote>div{flex:1 1 120px;min-width:0}
+ .mobile-quote p{font-size:.66rem;font-weight:780;letter-spacing:.06em;margin:0}
+ .mobile-quote strong{font:800 1.4rem/1.1 "Apex Condensed",system-ui;color:#aee8ff}
  .mobile-quote span{display:block;font-size:.78rem;color:#d7e9f3}
- .mobile-quote a{white-space:nowrap;background:#aee8ff;color:#142331;padding:.62rem .58rem;min-height:44px;border-radius:4px;font-size:.86rem;font-weight:800;text-decoration:none}
- .estimate-choices :is(input,button){scroll-margin-bottom:100px}
+ .mobile-quote a{
+  display:inline-flex;align-items:center;min-height:44px;background:#aee8ff;color:#142331;
+  padding:.32rem .58rem;border-radius:4px;font-size:.86rem;font-weight:800;text-decoration:none;
+ }
+}
+@media(max-width:790px){
+ .apex-site .top{padding:0 17px 6px;gap:0;display:grid}
+ .apex-site .apex-mast .nav{width:calc(100% - 34px);min-height:0;padding:5px 0 0;gap:0 8px}
+ .apex-site .apex-mast .nav .logo{line-height:.95;white-space:normal}
+ .apex-site .apex-mast .nav .logo small{display:block;margin-top:3px}
+ .apex-site .apex-mast .nav>.site-menu{gap:0 12px;flex-wrap:wrap}
+ .apex-site .apex-mast .site-menu summary{min-height:44px;padding-inline:0;white-space:normal}
+}
+@media(max-width:735px){
+ .package-media img{height:87px}
+ .package-content{padding:12px;line-height:1.3}
+ .package-content .tag{margin:0 0 .25rem}
+ .package-content .package-price{margin:.25rem 0}
+ .package-content > p:not(.tag,.package-price){margin:.3rem 0}
+ .package-content ul{margin:.25rem 0;padding-inline-start:1.1rem}
+ .package-content .not{padding-top:.35rem}
+ .package-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding-top:4px}
+}
+@media(max-width:700px){
+ .estimate-choices fieldset+fieldset{margin-top:12px}
+ .estimate-choices .goal-set{margin-bottom:10px}
+ .estimate-picks,.addon-picks{gap:5px}
+ .estimate-picks label>span{gap:0;padding-block:3px}
+ .estimate-picks input:checked+span::after{top:calc(50% - 7px)}
+ .vehicle-set .estimate-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .vehicle-set .estimate-picks label>span{padding-inline:5px 19px}
+ .vehicle-set .estimate-picks input:checked+span::after{right:6px}
+ .vehicle-detail{display:none}
+ .vehicle-compact{display:inline}
+ .recommend-item{padding:.22rem .5rem;font-size:.875rem}
+ .addon-picks label,.condition-flag{min-height:44px;padding:3px 7px;align-items:center;line-height:1.25}
+}
+@media(max-width:670px){
+ .apex-site .service-strip{grid-template-columns:minmax(0,1fr)}
+ .apex-site .service-strip .package-shortcuts{grid-column:auto;grid-row:auto}
+ .apex-site .service-strip .package-shortcuts a{text-align:left;padding-inline:7px}
+ .apex-site .lead .split{padding-top:20px}
+ .apex-site .lead h1{font-size:clamp(3.4rem,14vw,5.25rem)}
+ .apex-site .lead .split>div>p:not(.tag){margin:.7rem 0 0}
+ .apex-site .lead h1+ p+.lead-link{margin-top:13px}
+ .apex-site .lead figure img{min-height:220px;aspect-ratio:1.55}
+ .run-layout img{height:auto}
+}
+@media(forced-colors:active){
+ .estimate-picks input:checked+span::after{border-color:ButtonText}
 }
 
 .package-media .preview-photo{display:contents}
