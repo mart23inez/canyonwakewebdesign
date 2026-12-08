@@ -2,25 +2,47 @@
 const form=document.querySelector('#mockup-form');
 document.querySelectorAll('[data-plan]').forEach(link=>link.addEventListener('click',()=>{form.elements.plan.value=link.dataset.plan;}));
 
-const examples={
- barber:['ORTEGA STREET BARBERS','Good cuts.\nGood company.','Find your barber','Pick a barber, choose a service, then try the booking cart.','barber-work','barber'],
- apex:['LAKEGLASS MOBILE DETAILING','Skip the\ncar wash.','Build your detail','Choose a package and extras, then turn the estimate into a quote request.','apex-polish','detailing'],
- field:['FIELDSTONE OUTDOOR','A yard you’ll\nactually use.','Explore the garden','Read project journals or prepare a yard-visit brief.','fieldstone-path','landscaping'],
- venue:['JUNIPER HOUSE','Close enough\nto feel it.','Pick your seats','Try a 96-seat map, find a pair, and review a demo reservation.','juniper-stage','venue']
-};
-document.querySelectorAll('[data-bench]').forEach(button=>button.addEventListener('click',()=>{
- const key=button.dataset.bench, [name,title,action,feature,img,href]=examples[key];
- document.querySelectorAll('[data-bench]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
- const display=document.querySelector('.bench-display');
- display.dataset.market=key;
- for(const [id,value] of Object.entries({'bench-brand':name,'bench-title':title,'bench-action':action,'bench-feature':feature})){
-  document.getElementById(id).textContent=value;
- }
- document.querySelector('#bench-mobile').srcset='img/'+img+'-mobile.webp';
- document.querySelector('#bench-photo').src='img/'+img+'.webp';
- document.querySelector('#bench-action').href=href+'.html'+({barber:'#team',apex:'#estimate-panel',field:'#projects',venue:'#box-office'}[key]);
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)display.animate([{opacity:.68,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'});
-}));
+const switcher=document.querySelector('.bench-tabs');
+const previews=[...switcher.querySelectorAll('[data-bench]')];
+const photo=document.querySelector('#bench-photo');
+const business=document.querySelector('#bench-brand');
+const action=document.querySelector('#bench-action');
+const twoColumns=matchMedia('(max-width: 640px)');
+
+function showPreview(button){
+ if(button.getAttribute('aria-pressed')==='true')return;
+ for(const preview of previews)preview.setAttribute('aria-pressed',String(preview===button));
+ photo.removeAttribute('fetchpriority');
+ photo.src='img/demo-preview-'+button.dataset.bench+'.webp';
+ business.textContent=button.dataset.business;
+ action.textContent=button.dataset.action;
+ action.href=button.dataset.link;
+}
+
+switcher.addEventListener('click',event=>{
+ const button=event.target.closest('[data-bench]');
+ if(button)showPreview(button);
+});
+
+switcher.addEventListener('keydown',event=>{
+ const current=previews.indexOf(event.target);
+ if(current===-1||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+ const last=previews.length-1;
+ const vertical=twoColumns.matches?2:0;
+ const positions={
+  ArrowLeft:current-1,ArrowRight:current+1,
+  ArrowUp:vertical?current-vertical:null,ArrowDown:vertical?current+vertical:null,
+  Home:0,End:last
+ };
+ const next=positions[event.key];
+ if(next==null)return;
+ event.preventDefault();
+ const button=previews[(next+previews.length)%previews.length];
+ button.focus();
+ showPreview(button);
+});
+
+switcher.hidden=false;
 document.querySelectorAll('[data-studio-goal]').forEach(link=>link.addEventListener('click',()=>{
  const goal=document.querySelector('#mockup-form select[name=action]');
  goal.value=link.dataset.studioGoal;

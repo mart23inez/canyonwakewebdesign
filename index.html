@@ -12,15 +12,15 @@
 <meta property="og:image" content="https://canyonwakewebdesign.com/share-card.png">
 <meta property="og:image:alt" content="Canyon Wake Web Design, custom sites for local businesses in Lake Elsinore">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#142b24"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="studio.js"></script><script type="module" src="contact.mjs"></script>
-<link rel="stylesheet" href="motion.css"><script defer src="motion.js"></script><link rel="stylesheet" href="menu.css"><script defer src="menu.js"></script><link rel="stylesheet" href="workbench.css"><link rel="stylesheet" href="ambient.css">
+<meta name="theme-color" content="#142b24"><link rel="icon" href="mark.svg"><link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><script defer src="studio.js"></script><script type="module" src="contact.mjs"></script>
+<link rel="stylesheet" href="home.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Canyon Wake Web Design","url":"https://canyonwakewebdesign.com/","email":"hello@canyonwakewebdesign.com","image":"https://canyonwakewebdesign.com/share-card.png","address":{"@type":"PostalAddress","addressLocality":"Lake Elsinore","addressRegion":"CA"},"areaServed":["Lake Elsinore","Wildomar","Temecula","Menifee","Canyon Lake","Hemet","Corona"]}</script>
 </head>
 <body class="studio-site">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap nav">
 <a class="brand" href="./"><img src="mark.svg" alt="" width="40" height="40"><span>Canyon Wake<small>WEB DESIGN</small></span></a>
-<nav class="site-menu" aria-label="Main navigation"><details class="menu-group"><summary aria-controls="nav-panel-0">Examples<span aria-hidden="true"></span></summary><ul id="nav-panel-0" class="site-submenu"><li><a href="#work"><strong>All interactive examples</strong><small>Compare four interactive sites</small></a></li><li><a href="barber.html"><strong>Barbershop</strong><small>Booking, profiles and catalogue</small></a></li><li><a href="detailing.html"><strong>Detailing</strong><small>Live quote estimator</small></a></li><li><a href="landscaping.html"><strong>Landscaping</strong><small>Garden planner and project journals</small></a></li><li><a href="venue.html"><strong>Live music venue</strong><small>Seat map and ticket checkout</small></a></li></ul></details><details class="menu-group"><summary aria-controls="nav-panel-1">Pricing<span aria-hidden="true"></span></summary><ul id="nav-panel-1" class="site-submenu"><li><a href="#pricing"><strong>Compare plans</strong><small>Starter, Full site and Care</small></a></li><li><a href="#how-it-works"><strong>How it works</strong><small>From mockup to launch</small></a></li><li><a href="#contact"><strong>Request a free mockup</strong><small>Describe your business</small></a></li></ul></details><details class="menu-group"><summary aria-controls="nav-panel-2">FAQ<span aria-hidden="true"></span></summary><ul id="nav-panel-2" class="site-submenu"><li><a href="#faq"><strong>Common questions</strong><small>Scope, revisions and ownership</small></a></li><li><a href="#contact"><strong>Ask a question</strong><small>Get in touch with Canyon Wake</small></a></li></ul></details></nav>
+<nav class="home-nav" aria-label="Main navigation"><a href="#work">Examples</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
 <a class="button nav-button" href="#contact">Free mockup</a>
 </div></header>
 <main id="main">
@@ -34,11 +34,17 @@
 </div>
 <div class="studio-workbench" aria-label="Interactive sample website previews">
 <div class="bench-bar"><span>TRY A SAMPLE SITE</span><span>FICTIONAL BUSINESSES</span></div>
-<div class="bench-tabs" role="group" aria-label="Choose a business example"><button type="button" data-bench="barber" aria-pressed="true">Barbershop</button><button type="button" data-bench="apex" aria-pressed="false" aria-label="Detailing: Lakeglass Mobile Detailing">Detailing</button><button type="button" data-bench="field" aria-pressed="false">Landscaping</button><button type="button" data-bench="venue" aria-pressed="false">Live events</button></div>
-<div class="bench-display" data-market="barber">
-<picture class="hero-picture"><source id="bench-mobile" media="(max-width: 640px)" srcset="img/barber-work-mobile.webp"><img id="bench-photo" src="img/barber-work.webp" alt="" fetchpriority="high" width="933" height="1400"></picture>
-<div><p id="bench-brand">ORTEGA STREET BARBERS</p><strong id="bench-title">Good cuts.<br>Good company.</strong><a id="bench-action" href="barber.html#team">Find your barber</a></div></div>
-<div class="bench-bottom" aria-live="polite"><p id="bench-feature">Pick a barber, choose a service, then try the booking cart.</p></div>
+<div class="bench-tabs" role="group" aria-label="Choose a business example" hidden>
+<button type="button" data-bench="barber" data-business="Ortega Street Barbers" data-action="Find your barber" data-link="barber.html#team" aria-controls="bench-display" aria-pressed="true">Barbershop</button>
+<button type="button" data-bench="detailing" data-business="Lakeglass Mobile Detailing" data-action="Build your detail" data-link="detailing.html#estimate-panel" aria-controls="bench-display" aria-pressed="false">Detailing</button>
+<button type="button" data-bench="landscaping" data-business="Fieldstone Outdoor" data-action="Explore the garden" data-link="landscaping.html#projects" aria-controls="bench-display" aria-pressed="false">Landscaping</button>
+<button type="button" data-bench="venue" data-business="Juniper House" data-action="Pick your seats" data-link="venue.html#box-office" aria-controls="bench-display" aria-pressed="false">Live events</button>
+</div>
+<div class="bench-display" id="bench-display">
+<img id="bench-photo" src="img/demo-preview-barber.webp" alt="" fetchpriority="high" width="1120" height="472">
+<p id="bench-brand" aria-live="polite">Ortega Street Barbers</p>
+<a class="button preview-action" id="bench-action" href="barber.html#team">Find your barber</a>
+</div>
 </div>
 </div></section>
 <div class="studio-proof"><div class="wrap proof-in"><span><b>DESIGN</b> Built around your business</span><span><b>MOBILE</b> Easy to use on a phone</span><span><b>OWNERSHIP</b> Your domain stays yours</span></div></div>
@@ -48,17 +54,16 @@
 <aside class="demo-scope"><strong>What the examples show</strong><p>These are fictional sites you can try. The booking, ticketing and estimate tools are simulations, not included package features. Full Site can link to your existing booking or ordering service. <a href="#pricing">See what’s included</a>.</p></aside>
 <div class="work-grid">
 <article class="project">
-<a class="project-hit" href="barber.html"><div class="sample tile-barber"><span class="preview-hover" aria-hidden="true">Try booking a chair</span><div aria-hidden="true"><span>ORTEGA STREET</span><strong>Good cuts.<br>Good company.</strong><small>VIEW SERVICES</small></div><picture class="preview-photo"><source media="(max-width: 640px)" srcset="img/barber-work-mobile.webp"><img src="img/barber-work.webp" alt="" width="933" height="1400" loading="lazy"></picture></div>
+<a class="project-hit" href="barber.html"><img class="project-photo" src="img/barber-work-mobile.webp" alt="" width="740" height="583" loading="lazy">
 <div class="project-body"><p class="type">BARBERSHOP · APPOINTMENTS</p><h3 id="ortega-demo-name">Ortega Street Barbers</h3><p>A cut catalogue, barber-first booking calendar and a way to ask the front desk.</p><span class="project-link" id="barber-demo-action">Explore the cut catalogue and booking</span></div></a></article>
 <article class="project">
-<a class="project-hit" href="detailing.html"><div class="sample tile-auto"><span class="preview-hover" aria-hidden="true">Build an estimate</span><div aria-hidden="true"><span>LAKEGLASS / MOBILE DETAILING</span><strong>SKIP THE<br>CAR WASH.</strong></div><picture class="preview-photo"><source media="(max-width: 640px)" srcset="img/apex-polish-mobile.webp"><img src="img/apex-polish.webp" alt="" width="1400" height="650" loading="lazy"></picture><small aria-hidden="true">QUICK ESTIMATE <b>FROM $65</b></small></div>
+<a class="project-hit" href="detailing.html"><img class="project-photo" src="img/apex-polish-mobile.webp" alt="" width="740" height="512" loading="lazy">
 <div class="project-body"><p class="type">MOBILE DETAILING · QUOTES</p><h3 id="lakeglass-demo-name">Lakeglass Mobile Detailing</h3><p>Configure a detail with extras, then carry the complete estimate into a quote request.</p><span class="project-link" id="apex-demo-action">Try the quote estimator</span></div></a></article>
 <article class="project">
-<a class="project-hit" href="landscaping.html"><div class="sample tile-field"><span class="preview-hover" aria-hidden="true">Open a design journal</span><span aria-hidden="true">FIELDSTONE OUTDOOR</span><strong aria-hidden="true">A yard you’ll<br><em>actually use.</em></strong><picture class="preview-photo"><source media="(max-width: 640px)" srcset="img/fieldstone-path-mobile.webp"><img src="img/fieldstone-path.webp" alt="" width="1500" height="1000" loading="lazy"></picture></div>
+<a class="project-hit" href="landscaping.html"><img class="project-photo" src="img/fieldstone-path-mobile.webp" alt="" width="740" height="464" loading="lazy">
 <div class="project-body"><p class="type">LANDSCAPING · PROJECT INQUIRIES</p><h3 id="fieldstone-demo-name">Fieldstone Outdoor</h3><p>Explore the design journals, build a yard-visit checklist and start a garden inquiry.</p><span class="project-link" id="field-demo-action">Explore the garden studio</span></div></a></article>
-<article class="project project-juniper">
-<a class="project-hit" href="venue.html"><div class="sample tile-venue">
-<picture class="preview-photo"><source media="(max-width: 640px)" srcset="img/juniper-stage-mobile.webp"><img src="img/juniper-stage.webp" alt="" width="1550" height="2325" loading="lazy"></picture><div><span>JUNIPER HOUSE · THE LISTENING ROOM</span><strong>Close enough<br>to <em>feel it.</em></strong></div><span class="preview-hover" aria-hidden="true">Try the box office</span></div>
+<article class="project">
+<a class="project-hit" href="venue.html"><img class="project-photo" src="img/juniper-stage-mobile.webp" alt="" width="740" height="578" loading="lazy">
 <div class="project-body"><p class="type">LIVE EVENTS · RESERVED SEATING</p><h3 id="juniper-demo-name">Juniper House</h3><p>Pick a show, explore the 96-seat room, find seats together, and try an itemized ticket checkout.</p><span class="project-link" id="venue-demo-action">Open the interactive box office</span></div></a></article>
 </div>
 <p class="credit-note">Example imagery is stock photography. <a href="credits.html">Photo credits</a>.</p>
@@ -66,7 +71,7 @@
 
 <section class="studio-intake"><div class="wrap intake-grid"><div><p class="eyebrow"><span class="dash"></span> BUILT AROUND YOUR NEXT CUSTOMER</p><h2>What do you want them to do?</h2><p>Pick a goal. I’ll carry it into your mockup request so the first design has a job to do.</p></div><div class="goal-links"><a href="#contact" data-studio-goal="Call the business"><b>Call the business</b><span>Put your hours, service area and phone number where nobody has to hunt.</span></a><a href="#contact" data-studio-goal="Book an appointment"><b>Book an appointment</b><span>Make it easy to find the right service and take the next step.</span></a><a href="#contact" data-studio-goal="Ask for a quote"><b>Ask for a quote</b><span>Get enough detail up front to give a useful answer.</span></a></div></div></section>
 <section id="how-it-works" class="process studio-process"><div class="wrap section process-board">
-<header class="process-lead"><div><p class="eyebrow"><span class="dash"></span> FROM IDEA TO GOING LIVE</p><h2>See it first.<br>Decide after.</h2></div><div><p class="process-intro"><strong>I’m Derick, a web designer in Lake Elsinore.</strong> You’ll work directly with me from the first sketch to launch. We’ll start with what your customers actually need to find or do.</p><a class="process-anchor" href="#contact">Start with a free mockup</a></div></header>
+<header class="process-lead"><div><p class="eyebrow"><span class="dash"></span> FROM IDEA TO GOING LIVE</p><h2>See it first. Decide after.</h2></div><div><p class="process-intro"><strong>I’m Derick, a web designer in Lake Elsinore.</strong> You’ll work directly with me from the first sketch to launch. We’ll start with what your customers actually need to find or do.</p><a class="process-anchor" href="#contact">Start with a free mockup</a></div></header>
 <ol class="process-route">
 <li><div class="route-node" aria-hidden="true">01</div><article class="route-card"><p class="type">EXPLORE THE DESIGN</p><h3>See your homepage.</h3><p>Tell me what you do and what customers should do next. I’ll turn that into a homepage concept you can react to.</p><p class="route-outcome"><b>What you get</b><span>A free mockup. No commitment.</span></p></article></li>
 <li><div class="route-node" aria-hidden="true">02</div><article class="route-card"><p class="type">MAKE IT YOURS</p><h3>Review the details.</h3><p>Approve the direction, pay the first half, and use two rounds of revisions to get the details right.</p><p class="route-outcome"><b>What you get</b><span>A design ready for launch.</span></p></article></li>
@@ -77,7 +82,7 @@
 <div class="section-head"><div><p class="eyebrow"><span class="dash"></span> PRICING</p><h2>Pick the size that fits.</h2></div><p>From a single page that covers the basics to a fuller site that shows what makes your business different.</p></div>
 <div class="grid pricing-grid">
 <article class="plan"><p class="type">ONE-PAGE WEBSITE</p><h3>Starter</h3><p class="price">$350 <small>one time</small></p><p>Give customers one place to see what you do and get in touch.</p><ul><li>One mobile-friendly page</li><li>Services or menu, hours and location</li><li>Tap-to-call, map and directions</li></ul><a class="button plan-button" href="#contact" data-plan="Starter">Request a Starter mockup</a></article>
-<article class="plan featured"><p class="type">UP TO FIVE PAGES</p><h3>Full site</h3><p class="price">$750 <small>one time</small></p><p>Show more of your work and make the next step easy for customers.</p><ul><li>Everything in Starter, up to 5 pages</li><li>Photo gallery and a contact or quote form</li><li>Link to your existing booking or ordering service</li><li>A page for your approved privacy notice</li><li>Basic Google setup</li></ul><a class="button plan-button" href="#contact" data-plan="Full site">Request a Full site mockup</a></article>
+<article class="plan"><p class="type">UP TO FIVE PAGES</p><h3>Full site</h3><p class="price">$750 <small>one time</small></p><p>Show more of your work and make the next step easy for customers.</p><ul><li>Everything in Starter, up to 5 pages</li><li>Photo gallery and a contact or quote form</li><li>Link to your existing booking or ordering service</li><li>A page for your approved privacy notice</li><li>Basic Google setup</li></ul><a class="button plan-button" href="#contact" data-plan="Full site">Request a Full site mockup</a></article>
 <article class="plan care"><p class="type">OPTIONAL AFTER LAUNCH</p><h3>Care plan</h3><p class="price">$40 <small>per month</small></p><p>Keep prices, hours and other small details up to date without logging in yourself.</p><ul><li>Hosting, uptime checks and security certificate upkeep</li><li>Site-file backups and restores</li><li>Small updates, like prices or holiday hours</li><li>No cancellation fee</li></ul><a class="button plan-button" href="#contact" data-plan="Care plan">Ask about ongoing care</a></article>
 </div>
 <div class="pricing-notes"><div><b>No charge for the mockup.</b><span>Pay nothing to see the first design.</span></div><div><b>Two payments on website builds.</b><span>Half after mockup approval. The balance is invoiced after final approval and paid before launch.</span></div><div><b>Your domain stays yours.</b><span>Domain registration is a separate cost.</span></div></div>
@@ -111,5 +116,5 @@
 </div></section>
 
 </main>
-<footer class="wrap footer"><a class="brand" href="./"><img src="mark.svg" alt="" width="36" height="36"><span>Canyon Wake<small>WEB DESIGN</small></span></a><p>Lake Elsinore, California<br><a href="mailto:hello@canyonwakewebdesign.com">hello@canyonwakewebdesign.com</a></p><nav class="studio-footer-links" aria-label="Footer"><a href="/privacy">Privacy policy</a><a href="credits.html">Photo credits</a><a href="#main">Back to top</a></nav></footer>
+<div class="home-footer"><footer class="wrap footer"><a class="brand" href="./"><img src="mark.svg" alt="" width="36" height="36"><span>Canyon Wake<small>WEB DESIGN</small></span></a><p>Lake Elsinore, California<br><a href="mailto:hello@canyonwakewebdesign.com">hello@canyonwakewebdesign.com</a></p><nav class="studio-footer-links" aria-label="Footer"><a href="/privacy">Privacy policy</a><a href="credits.html">Photo credits</a><a href="#main">Back to top</a></nav></footer></div>
 </body></html>
