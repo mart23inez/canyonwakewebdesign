@@ -31,3 +31,6 @@
 .tile-barber{background:#dce7ed;color:#913e38}.tile-barber strong{color:#253641}.tile-barber small{background:#a7433d;color:#fff7f4}.faux{background:#a7433d;color:#fff7f4}
 
 .preview-photo{display:contents}
+
+/* Accessibility: skip navigation, image sizing or footer tap targets. */
+.footer a:not(.brand){display:inline-flex;align-items:center;min-height:24px;padding-block:2px;box-sizing:border-box}

@@ -39,3 +39,7 @@
 body.fieldstone-site .field-dialog[open]{width:100vw;max-width:none}
 body.fieldstone-site #field-content .journal-spread img{height:100%}
 .case-beats{display:grid;margin:.15rem 0 .85rem;width:100%}.case-beats>div{padding:.45rem 0;border-top:1px solid #bcc5ad}.case-beats dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:#3e6245;font-weight:800}.case-beats dd{margin:.12rem 0 0}.journal-brief .material-why{margin-top:.65rem}
+
+/* Accessibility: skip navigation, image sizing or footer tap targets. */
+.skip{position:absolute;top:8px;left:8px;transform:translateY(-130%);background:#fff;color:#111;padding:.7rem;z-index:11}.skip:focus{transform:none}
+.fieldstone-site footer.wrap a{display:inline-flex;align-items:center;min-height:24px;padding-block:2px;box-sizing:border-box}

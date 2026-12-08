@@ -66,3 +66,7 @@ body.ortega-site .ortega-dialog[data-stage=booking]{width:min(975px,100vw);max-h
 .profile-panel .barber-monogram{border-radius:8px;min-height:110px}
 .service-barber .barber-monogram,.cart-line .barber-monogram{width:56px;height:56px;border-radius:8px;font-size:1.45rem}
 .ortega-site .shop-location span{color:#ffc1ad}
+
+/* Accessibility: skip navigation, image sizing or footer tap targets. */
+.shop img{height:auto}
+.ortega-site .bottom a{display:inline-flex;align-items:center;min-height:24px;padding-block:2px;box-sizing:border-box}

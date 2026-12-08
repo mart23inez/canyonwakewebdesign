@@ -32,6 +32,7 @@ panel.addEventListener('close',()=>{content.innerHTML='';});
 function turn(d,animate=true){
  index=(index+d+shown.length)%shown.length;
  const cut=shown[index], img=$('#cut-image');
+ if(cut.img==='cut-fade'){img.setAttribute('width','1000');img.setAttribute('height','667');}else{img.removeAttribute('width');img.removeAttribute('height');}
  img.src='img/'+cut.img+'.webp'; img.alt=cut.alt;
  if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{opacity:.62,transform:'translateX('+((d||1)*12)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:330,easing:'ease-out'});
  $('#cut-category').textContent=cut.group; $('#cut-name').textContent=cut.name; $('#cut-note').textContent=cut.copy;
@@ -52,7 +53,7 @@ frame.addEventListener('pointerdown',e=>{swipe=e.pointerType==='touch'||e.pointe
 frame.addEventListener('pointercancel',()=>swipe=null);
 frame.addEventListener('pointerup',e=>{if(!swipe)return;const dx=e.clientX-swipe[0],dy=e.clientY-swipe[1];swipe=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.3*Math.abs(dy))turn(dx<0?1:-1);});
 $('#cut-open').addEventListener('click',()=>{
- const c=shown[index];open('STYLE CARD / '+c.group,title(c.name)+'<img class="panel-image" src="img/'+c.img+'.webp" alt="'+c.alt+'"><p>'+c.copy+'</p><p><b>What to ask for:</b> '+c.ask+'</p><button class="btn" type="button" data-style="'+c.service+'">Find a barber for this style</button>');
+ const c=shown[index];open('STYLE CARD / '+c.group,title(c.name)+'<img class="panel-image" src="img/'+c.img+'.webp"'+(c.img==='cut-fade'?' width="1000" height="667"':'')+' alt="'+c.alt+'"><p>'+c.copy+'</p><p><b>What to ask for:</b> '+c.ask+'</p><button class="btn" type="button" data-style="'+c.service+'">Find a barber for this style</button>');
 });
 const first = key => barbers[key].name.split(' ')[0];
 const barberMark=key=>'<span class="barber-monogram monogram-'+key+'" aria-hidden="true">'+barbers[key].initials+'</span>';
@@ -61,7 +62,7 @@ function profile(key, social){
  const pic=barberMark(key);
  let inside='';
  if(social){
-   inside='<p>This is a sample '+social+' feed, not a live account. The images illustrate styles, not this barber’s client work.</p><div class="mini-feed">'+b.posts.map(i=>'<figure><img src="img/'+cuts[i].img+'.webp" alt="'+cuts[i].alt+'"><figcaption>'+cuts[i].name+'</figcaption></figure>').join('')+'</div><button class="quiet-button" type="button" data-profile="'+key+'">Back to '+first(key)+'’s profile</button>';
+   inside='<p>This is a sample '+social+' feed, not a live account. The images illustrate styles, not this barber’s client work.</p><div class="mini-feed">'+b.posts.map(i=>'<figure><img src="img/'+cuts[i].img+'.webp"'+(cuts[i].img==='cut-fade'?' width="1000" height="667"':'')+' alt="'+cuts[i].alt+'"><figcaption>'+cuts[i].name+'</figcaption></figure>').join('')+'</div><button class="quiet-button" type="button" data-profile="'+key+'">Back to '+first(key)+'’s profile</button>';
  }else{
    inside='<div class="profile-panel">'+pic+'<div><p><b>'+b.tag+'</b></p><p>'+b.bio+'</p><p><b>Usual days:</b> '+b.hours+'</p></div></div><div class="socials"><button type="button" data-social="Instagram" data-who="'+key+'">Instagram preview</button><button type="button" data-social="TikTok" data-who="'+key+'">TikTok preview</button></div><button class="btn" type="button" data-book="'+key+'">See '+first(key)+'’s services</button>';
  }
@@ -98,7 +99,7 @@ function nextOpening(key,id){
 function openingCard(key){
  const id=barbers[key].services[0][0], next=nextOpening(key,id);
  if(!next)return '<p>No sample openings for '+menu[id][0]+' right now.</p>';
- return '<p><strong>Next demo opening</strong><span>'+menu[id][0]+' · '+shortDay.format(parseISO(next.date))+' · '+next.slot+' PT</span></p><button type="button" class="quiet-button" data-next-opening="'+key+'" data-next-date="'+next.date+'" data-next-slot="'+next.slot+'" aria-label="Review next '+menu[id][0].toLowerCase()+' with '+barbers[key].name+' at '+next.slot+' Pacific">Use this time</button>';
+ return '<p><strong>Next demo opening</strong><span>'+menu[id][0]+' · '+shortDay.format(parseISO(next.date))+' · '+next.slot+' PT</span></p><button type="button" class="quiet-button" data-next-opening="'+key+'" data-next-date="'+next.date+'" data-next-slot="'+next.slot+'" aria-label="Use this time: '+menu[id][0].toLowerCase()+' with '+barbers[key].name+' at '+next.slot+' Pacific">Use this time</button>';
 }
 const minutes=t=>{const m=t.match(/(\d+):(\d+) (AM|PM)/);return (Number(m[1])%12+(m[3]==='PM'?12:0))*60+Number(m[2]);};
 function openings(key,id,date){

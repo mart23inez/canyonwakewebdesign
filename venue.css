@@ -58,3 +58,6 @@
 #seat-list-items{list-style:none;padding:0;margin:6px 0 12px;display:grid;gap:5px}
 .list-seat{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(78px,max-content);gap:6px 11px;align-items:center;border:1px solid #725b6d;border-radius:6px;padding:5px 8px;background:#2c2231}
 .list-seat small{display:block;color:#ead5e0;line-height:1.27}.list-seat [aria-pressed=true]{color:#16332b;background:#a9e7bc;border-color:#a9e7bc}
+
+/* Accessibility: skip navigation, image sizing or footer tap targets. */
+.juniper-site .venue-foot a{display:inline-flex;align-items:center;min-height:24px;padding-block:2px;box-sizing:border-box}
