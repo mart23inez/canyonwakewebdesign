@@ -14,6 +14,7 @@ function showPreview(button){
  for(const preview of previews)preview.setAttribute('aria-pressed',String(preview===button));
  photo.removeAttribute('fetchpriority');
  photo.src='img/demo-preview-'+button.dataset.bench+'.webp';
+ photo.alt=button.dataset.business+' website homepage';
  business.textContent=button.dataset.business;
  action.textContent=button.dataset.action;
  action.href=button.dataset.link;
