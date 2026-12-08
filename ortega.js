@@ -34,7 +34,7 @@ function turn(d,animate=true){
  const cut=shown[index], img=$('#cut-image');
  img.width=cut.width; img.height=cut.height;
  img.src='img/'+cut.img+'.webp'; img.alt=cut.alt;
- if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{opacity:.62,transform:'translateX('+((d||1)*12)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:330,easing:'ease-out'});
+ if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{opacity:.72},{opacity:1}],{duration:180,easing:'ease-out'});
  $('#cut-category').textContent=cut.group; $('#cut-name').textContent=cut.name; $('#cut-note').textContent=cut.copy;
  $('#cut-page').textContent=(index+1)+' of '+shown.length;
  $('#cut-prev').disabled=$('#cut-next').disabled=shown.length<2;
@@ -127,7 +127,7 @@ function setCart(item){
  cart=item;
  const trigger=$('[data-cart]');
  $('#cart-count').textContent=item?'1':'0';
- trigger.setAttribute('aria-label','Booking cart: '+(item?'1 appointment':'0 appointments'));
+ trigger.setAttribute('aria-label',item?'Cart, 1 item':'Cart, 0 items');
 }
 function showCart(){
  if(!cart){open('BOOKING DEMO / CART',title('Your booking cart')+'<div class="cart-empty"><h3>Your cart is empty.</h3><p>Choose a barber, service and time to add one appointment.</p><button class="btn" type="button" data-book>Choose a barber</button></div>');return;}
