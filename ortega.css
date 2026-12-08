@@ -209,3 +209,6 @@ body.ortega-site .ortega-dialog[data-stage=booking]{width:min(975px,100vw);max-h
 @media (max-width: 640px) {
   .catalogue-media .cut-frame { block-size: clamp(195px, 59vw, 230px); min-block-size: 0; }
 }
+
+.next-opening p .opening-time{display:inline;white-space:nowrap}
+#cut-category{text-transform:uppercase}

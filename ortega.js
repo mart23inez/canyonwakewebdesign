@@ -102,7 +102,7 @@ function nextOpening(key,id){
 function openingCard(key){
  const id=barbers[key].services[0][0], next=nextOpening(key,id);
  if(!next)return '<p>No sample openings for '+menu[id][0]+' right now.</p>';
- return '<p><strong>Next demo opening</strong><span>'+menu[id][0]+' · '+shortDay.format(parseISO(next.date))+' · '+next.slot+' PT</span></p><button type="button" class="quiet-button" data-next-opening="'+key+'" data-next-date="'+next.date+'" data-next-slot="'+next.slot+'" aria-label="Use this time: '+menu[id][0].toLowerCase()+' with '+barbers[key].name+' at '+next.slot+' Pacific">Use this time</button>';
+ return '<p><strong>Next demo opening</strong><span>'+menu[id][0]+' · '+shortDay.format(parseISO(next.date))+' · <span class="opening-time">'+next.slot+' PT</span></span></p><button type="button" class="quiet-button" data-next-opening="'+key+'" data-next-date="'+next.date+'" data-next-slot="'+next.slot+'" aria-label="Use this time: '+menu[id][0].toLowerCase()+' with '+barbers[key].name+' at '+next.slot+' Pacific">Use this time</button>';
 }
 const minutes=t=>{const m=t.match(/(\d+):(\d+) (AM|PM)/);return (Number(m[1])%12+(m[3]==='PM'?12:0))*60+Number(m[2]);};
 function openings(key,id,date){
