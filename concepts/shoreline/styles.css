@@ -2242,3 +2242,40 @@ main { overflow-x: clip; }
 .site-header.is-dark::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 11'%3E%3Cpath fill='%232E1F17' d='M0 0H28A14 11 0 0 1 0 0Z'/%3E%3C/svg%3E") repeat-x 0 2px / 32px 13px, linear-gradient(#2E1F17, #2E1F17) 0 0 / 100% 3px no-repeat !important; filter: drop-shadow(0 1px 0 #00000059) drop-shadow(0 7px 10px #00000066); }
 .site-header.is-dark.is-scrolled { box-shadow: 0 20px 28px -22px #000000a6; }
 @media (max-width: 860px) { .site-header::after { height: 12px; background-size: 24px 10px, 100% 3px !important; background-position: 0 2px, 0 0 !important; } .site-header::before { bottom: 5px; } }
+
+/* ---------- 11. Finish pass ---------- */
+/* Home About tile: the title and link lead; the history is one quiet line */
+.t-about .fact { font: 600 1.0625rem/1.4 var(--text); color: var(--roast); letter-spacing: .005em; margin-top: .35rem; }
+.t-about h3 + .fact { margin-top: .25rem; }
+/* Order receipt: the "print" entrance used a clip that swept down the ticket; on a scroll it read as the dark
+   background cutting across the receipt. It now simply feeds down into place, with no clip. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on [data-rv="print"]:not(.is-in) { opacity: 0; transform: translateY(-22px); clip-path: none; }
+  .reveal-on [data-rv="print"].rv-run { clip-path: none; transition: opacity .8s var(--reveal-ease), transform 1.1s cubic-bezier(.3, .7, .2, 1) !important; }
+}
+/* Photos as one set: the same gentle warm grade on every sample photo (a touch less saturation, a hint of
+   sepia, a little lift), so stock shots from different photographers read as one café's camera. */
+:root { --photo-grade: saturate(.9) sepia(.08) contrast(1.03) brightness(1.01); }
+.hero-photo img, .bleed-photo img, .photo img, .plate img, .board-rail img, .film img, .tile img, .room img, .seeyou img { filter: var(--photo-grade); }
+/* Footer credits: three quiet columns grouped by source; the long photographer list folds into a disclosure */
+.credits { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s3) clamp(1.5rem, 3vw, 3rem); font-size: .78rem !important; line-height: 1.55; color: var(--on-dark-2); }
+.credits p { margin: 0; }
+.credits p + p { margin-top: .4rem; }
+.cred-h { font-weight: 700; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark); margin-bottom: .35rem !important; }
+.cred-note { opacity: .85; }
+.cred-more { margin-top: .5rem; }
+.cred-more summary { cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; color: var(--on-dark); font-weight: 600; padding: .2rem 0; border-radius: 4px; }
+.cred-more summary span { font-weight: 400; color: var(--on-dark-2); }
+.cred-more summary::marker { color: var(--crema); }
+.cred-more summary:focus-visible { outline: 2px solid var(--crema); outline-offset: 3px; }
+.cred-list { list-style: none; padding: 0; margin: .6rem 0 0; columns: 2 11rem; column-gap: 1.5rem; }
+.cred-list li { break-inside: avoid; padding: .1rem 0; }
+@media (max-width: 860px) { .credits { grid-template-columns: 1fr; } }
+/* keyboard focus stays visible on the dark header */
+.site-header.is-dark :focus-visible { outline-color: var(--crema); }
+/* the address in the header is also the directions link (no extra button) */
+.mast-link { color: inherit; text-decoration: none; display: grid; grid-template-columns: auto auto; column-gap: .55rem; align-items: baseline; }
+.mast-link .mast-dir { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); padding: .18rem .5rem; border: 1px solid currentColor; border-radius: 999px; opacity: .85; transition: opacity .3s var(--ease), background-color .3s var(--ease), color .3s var(--ease); }
+.mast-link:hover .mast-dir, .mast-link:focus-visible .mast-dir { opacity: 1; background: var(--blue); color: #fff; }
+.is-dark .mast-link .mast-dir { color: var(--crema); }
+.is-dark .mast-link:hover .mast-dir, .is-dark .mast-link:focus-visible .mast-dir { background: var(--crema); color: var(--espresso); }

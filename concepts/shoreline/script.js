@@ -36,7 +36,7 @@
   }
 
   /* Reveal (round 5: slower, staggered, later). Content waits at low opacity (never fully hidden) and
-     plays once its top is about 18% up the viewport. Elements that arrive together play one after another,
+     plays as soon as its top is a little way into the viewport (finish pass: was 18%, which read as late). Elements that arrive together play one after another,
      110ms apart (max 5 steps). The long transition only runs during the reveal (.rv-run), so hover lifts
      afterwards keep their own quick timing. Reduced motion or no IntersectionObserver: everything shows at once. */
   var rv = $$('.rv, [data-rv]');
@@ -56,7 +56,7 @@
         requestAnimationFrame(function () { el.classList.add('is-in'); });
         setTimeout(function () { el.classList.remove('rv-run'); el.style.transitionDelay = ''; }, delay + REVEAL_MS + 120);
       });
-    }, { rootMargin: '0px 0px -18% 0px', threshold: 0 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
     rv.forEach(function (el) { if (!el.classList.contains('is-in')) io.observe(el); });
   } else { rv.forEach(function (el) { el.classList.add('is-in'); }); }
 
