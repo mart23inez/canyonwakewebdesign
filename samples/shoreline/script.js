@@ -1,0 +1,515 @@
+/* Shoreline Coffee House concept: small vanilla enhancements shared by all five pages.
+   Every page still reads and works without it. */
+(function () {
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* Header: hairline after scroll, turns dark over dark bands. Util bar hides over the order form. */
+  var header = $('[data-header]');
+  var darks = $$('[data-dark]');
+  var util = $('.util');
+  var orderSec = document.getElementById('order');
+  /* Round 8: the receipt sticks beside the long order board. When it is taller than the window,
+     it sticks by its bottom instead (negative sticky top), so "Send" is never stuck below the fold. */
+  var receiptEl = $('.receipt');
+  var wideOrder = window.matchMedia('(min-width: 981px)');
+  function fitReceipt() {
+    if (!receiptEl) return;
+    if (!wideOrder.matches) { receiptEl.style.top = ''; return; }
+    var head = header ? header.offsetHeight + 20 : 96;
+    var room = window.innerHeight - head - 16;
+    receiptEl.style.top = receiptEl.offsetHeight > room ? (window.innerHeight - receiptEl.offsetHeight - 16) + 'px' : '';
+  }
+  function onScroll() {
+    drawRoute(); spy(); fitReceipt();
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+    var probe = header.getBoundingClientRect().bottom - 2;
+    header.classList.toggle('is-dark', darks.some(function (el) { var r = el.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; }));
+    if (util && orderSec) {
+      var r = orderSec.getBoundingClientRect();
+      util.classList.toggle('is-hidden', r.top < window.innerHeight * .7 && r.bottom > 0);
+    }
+  }
+
+  /* Reveal (round 5: slower, staggered, later). Content waits at low opacity (never fully hidden) and
+     plays once its top is about 18% up the viewport. Elements that arrive together play one after another,
+     110ms apart (max 5 steps). The long transition only runs during the reveal (.rv-run), so hover lifts
+     afterwards keep their own quick timing. Reduced motion or no IntersectionObserver: everything shows at once. */
+  var rv = $$('.rv, [data-rv]');
+  var REVEAL_MS = 1400, STAGGER_MS = 110;
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    /* whatever is already on screen at load shows at full strength (no fade-in flash between pages) */
+    rv.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight * .82) el.classList.add('is-in'); });
+    doc.classList.add('reveal-on');
+    var io = new IntersectionObserver(function (es) {
+      var batch = es.filter(function (e) { return e.isIntersecting && !e.target.classList.contains('is-in'); }).map(function (e) { return e.target; });
+      batch.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+      batch.forEach(function (el, i) {
+        io.unobserve(el);
+        var delay = Math.min(i, 5) * STAGGER_MS;
+        el.style.transitionDelay = delay + 'ms';
+        el.classList.add('rv-run');
+        requestAnimationFrame(function () { el.classList.add('is-in'); });
+        setTimeout(function () { el.classList.remove('rv-run'); el.style.transitionDelay = ''; }, delay + REVEAL_MS + 120);
+      });
+    }, { rootMargin: '0px 0px -18% 0px', threshold: 0 });
+    rv.forEach(function (el) { if (!el.classList.contains('is-in')) io.observe(el); });
+  } else { rv.forEach(function (el) { el.classList.add('is-in'); }); }
+
+  /* Close the mobile page menu after a pick or an outside tap */
+  var mnav = $('.mnav');
+  if (mnav) document.addEventListener('click', function (e) { if (mnav.open && !mnav.contains(e.target)) mnav.open = false; });
+
+  /* Filmstrip ("Mornings at the counter"), round 3.
+     - Glides left to right on its own and KEEPS gliding when the mouse is over it (Derick's ask).
+     - Press and hold (mouse, pen or touch) on a photo and drag to scrub the strip; on release it glides on from there.
+     - Arrow keys scrub too when the strip has keyboard focus; keyboard focus pauses the glide.
+     - The Pause button stops it for good (WCAG 2.2.2). Reduced motion: no clones and no glide, just a scrollable row you can drag.
+     - Without JS it is a plain horizontally scrollable row. */
+  var film = $('[data-film]');
+  var toggle = $('[data-film-toggle]');
+  if (film && $('.film-track', film)) {
+    var track = $('.film-track', film);
+    $$('img', track).forEach(function (i) { i.loading = 'eager'; i.draggable = false; });
+    var moving = !reduce.matches;
+    var x = 0, half = 0, speed = 0, last = 0, userPaused = false, focusPaused = false, dragging = false, visible = true;
+    var startX = 0, startOff = 0, startScroll = 0, moved = 0;
+    if (moving) {
+      $$('.frame', track).forEach(function (f) { var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('img', c).forEach(function (i) { i.alt = ''; i.draggable = false; }); track.appendChild(c); });
+      film.classList.add('is-moving');
+    } else if (toggle) { toggle.hidden = true; }
+    function measure() { half = track.scrollWidth / 2; speed = half / 90; if (x <= -half || x > 0) x = -half / 2; }
+    function wrapX(v) { if (!half) return v; while (v > 0) v -= half; while (v <= -half) v += half; return v; }
+    function paint() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+    function tick(t) {
+      if (!last) last = t;
+      var dt = Math.min(64, t - last); last = t;
+      if (!userPaused && !focusPaused && !dragging && visible && !document.hidden) { x = wrapX(x + speed * dt / 1000); paint(); }
+      requestAnimationFrame(tick);
+    }
+    if (moving) {
+      measure(); x = -half / 2; paint();
+      window.addEventListener('resize', function () { var p = half ? x / half : -.5; measure(); x = wrapX(p * half); paint(); });
+      window.addEventListener('load', function () { var p = half ? x / half : -.5; measure(); x = wrapX(p * half); paint(); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(film);
+      requestAnimationFrame(tick);
+    }
+    film.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      dragging = true; moved = 0; startX = e.clientX; startOff = x; startScroll = film.scrollLeft;
+      film.classList.add('is-dragging');
+      try { film.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    film.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX; moved = Math.max(moved, Math.abs(dx));
+      if (moving) { x = wrapX(startOff + dx); paint(); } else { film.scrollLeft = startScroll - dx; }
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false; last = 0; film.classList.remove('is-dragging');
+      try { film.releasePointerCapture(e.pointerId); } catch (err) {}
+    }
+    film.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    film.addEventListener('pointerup', endDrag);
+    film.addEventListener('pointercancel', endDrag);
+    film.addEventListener('lostpointercapture', function () { dragging = false; film.classList.remove('is-dragging'); });
+    film.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var step = (e.key === 'ArrowRight' ? -1 : 1) * 160;
+      if (moving) { x = wrapX(x + step); paint(); } else { film.scrollLeft -= step; }
+    });
+    film.addEventListener('focus', function () { if (film.matches(':focus-visible')) focusPaused = true; });
+    film.addEventListener('blur', function () { focusPaused = false; last = 0; });
+    if (toggle) toggle.addEventListener('click', function () {
+      userPaused = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+      film.classList.toggle('is-paused', userPaused);
+      $('[data-film-label]', toggle).textContent = userPaused ? 'Play the photos' : 'Pause the photos';
+      last = 0;
+    });
+  }
+
+  /* Walk map: the route draws as the section scrolls through; steps light single legs */
+  var walk = document.getElementById('walk');
+  var route = $('.m-route');
+  function drawRoute() {
+    if (!walk || !route) return;
+    if (reduce.matches) { route.style.setProperty('--route-off', 0); return; }
+    var r = walk.getBoundingClientRect(), vh = window.innerHeight;
+    var p = Math.max(0, Math.min(1, (vh * .85 - r.top) / (r.height * .6)));
+    route.style.setProperty('--route-off', String(1000 - p * 1000));
+  }
+  var stepBtns = $$('.step-btn'), legs = $$('.m-leg'), wstatus = $('[data-walk-status]');
+  /* Hovering (mouse or pen) or focusing a step shows it on the map; click and tap still toggle.
+     A click only switches a step off if a click (not a hover) switched it on. */
+  var stepClicked = null;
+  function showStep(b, on, quiet) {
+    var n = b ? b.getAttribute('data-leg') : null;
+    stepBtns.forEach(function (o) { o.setAttribute('aria-pressed', 'false'); o.parentNode.classList.remove('is-on'); });
+    legs.forEach(function (l) { l.classList.remove('is-on'); });
+    if (on && b) {
+      b.setAttribute('aria-pressed', 'true'); b.parentNode.classList.add('is-on');
+      var leg = $('.m-leg[data-leg="' + n + '"]'); if (leg) leg.classList.add('is-on');
+      if (wstatus && !quiet) wstatus.textContent = 'Showing step ' + n + ' on the map: ' + $('.step-t', b).textContent + '.';
+    } else if (wstatus && !quiet) wstatus.textContent = 'Showing the whole walk.';
+  }
+  stepBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var off = b.getAttribute('aria-pressed') === 'true' && stepClicked === b;
+      stepClicked = off ? null : b;
+      showStep(b, !off);
+    });
+    b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' || e.pointerType === 'pen') showStep(b, true, true); });
+    b.addEventListener('focus', function () { if (b.getAttribute('aria-pressed') !== 'true') showStep(b, true); });
+  });
+  var stepList = stepBtns.length ? stepBtns[0].closest('ol, ul') : null;
+  if (stepList) stepList.addEventListener('pointerleave', function (e) {
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    if (stepClicked) showStep(stepClicked, true, true); else showStep(null, false, true);
+  });
+
+  /* Menu: sticky category nav follows the section you're reading */
+  var cats = $$('.board[id]');
+  var catLinks = $$('.cat-nav a');
+  var catCur = $('[data-cat-current]');
+  var jump = $('.cat-jump');
+  function spy() {
+    if (!cats.length) return;
+    var line = (header ? header.offsetHeight : 70) + 150, cur = cats[0];
+    cats.forEach(function (c) { if (c.getBoundingClientRect().top <= line) cur = c; });
+    catLinks.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + cur.id;
+      a.classList.toggle('is-on', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+    var h = $('h2', cur); if (catCur && h) catCur.textContent = h.getAttribute('data-label') || h.textContent;
+  }
+  if (jump) $$('a', jump).forEach(function (a) { a.addEventListener('click', function () { jump.open = false; }); });
+
+  /* Menu on phones: each board folds to its heading (item count + price range), one open at a time.
+     Desktop, no JS: every board stays open. Every item, description and price stays in the page. */
+  var phoneMenu = window.matchMedia('(max-width: 760px)');
+  var folded = false;
+  function openBoard(bd, scroll) {
+    cats.forEach(function (o) {
+      var on = o === bd;
+      o.classList.toggle('is-shut', !on);
+      var t = $('.board-toggle', o); if (t) t.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    if (scroll) bd.scrollIntoView({ block: 'start' });
+    spy();
+  }
+  function foldMenu(on) {
+    if (on === folded || !cats.length) return;
+    folded = on;
+    cats.forEach(function (bd, i) {
+      var h2 = $('.board-head h2', bd), body = $('.board-body', bd) || $('.items', bd), foot = $('.board-foot', bd);
+      if (on) {
+        body.id = body.id || bd.id + '-body';
+        if (foot) foot.id = foot.id || bd.id + '-foot';
+        var prices = $$('.price', bd).map(function (p) { return parseFloat(p.textContent.replace(/[^0-9.]/g, '')); }).filter(function (n) { return n > 0; });
+        var n = $$('.item', bd).length;
+        var range = prices.length ? ', $' + Math.min.apply(null, prices).toFixed(2) + ' to $' + Math.max.apply(null, prices).toFixed(2) : '';
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'board-toggle';
+        btn.setAttribute('aria-controls', body.id + (foot ? ' ' + foot.id : ''));
+        btn.innerHTML = '<span class="bt-name"></span> <span class="bt-meta">' + n + ' items' + range + '</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg>';
+        $('.bt-name', btn).textContent = h2.textContent;
+        h2.setAttribute('data-label', h2.textContent);
+        h2.textContent = ''; h2.appendChild(btn);
+        btn.addEventListener('click', function () {
+          if (btn.getAttribute('aria-expanded') === 'true') { bd.classList.add('is-shut'); btn.setAttribute('aria-expanded', 'false'); }
+          else openBoard(bd, true);
+        });
+      } else {
+        h2.textContent = h2.getAttribute('data-label') || h2.textContent;
+        bd.classList.remove('is-shut');
+      }
+    });
+    doc.classList.toggle('menu-folded', on);
+    if (on) {
+      var start = location.hash && document.getElementById(location.hash.slice(1));
+      openBoard(cats.indexOf(start) > -1 ? start : cats[0], cats.indexOf(start) > -1);
+    }
+  }
+  if (cats.length) {
+    foldMenu(phoneMenu.matches);
+    if (phoneMenu.addEventListener) phoneMenu.addEventListener('change', function (e) { foldMenu(e.matches); });
+    $$('a[href^="#"]').forEach(function (a) {
+      var t = document.getElementById(a.getAttribute('href').slice(1));
+      if (cats.indexOf(t) > -1) a.addEventListener('click', function (e) { if (folded) { e.preventDefault(); if (jump) jump.open = false; openBoard(t, true); history.replaceState(null, '', '#' + t.id); } });
+    });
+  }
+
+  /* Stay & work: seating zones, one open at a time, mirrored on the drawn plan */
+  var zoneBtns = $$('.zone-btn'), zstatus = $('[data-zone-status]');
+  function openZone(n, announce) {
+    zoneBtns.forEach(function (b) {
+      var on = b.getAttribute('data-zone') === n;
+      b.setAttribute('aria-expanded', on ? 'true' : 'false');
+      var panel = document.getElementById(b.getAttribute('aria-controls')); if (panel) panel.hidden = !on;
+    });
+    $$('[data-zone-svg]').forEach(function (g) { var z = $('.zone', g); if (z) z.classList.toggle('is-on', g.getAttribute('data-zone-svg') === n); });
+    if (announce && zstatus) { var b = $('.zone-btn[data-zone="' + n + '"]'); zstatus.textContent = 'Showing zone ' + n + ' on the plan: ' + b.children[1].textContent + '.'; }
+  }
+  if (zoneBtns.length) {
+    zoneBtns.forEach(function (b) { b.addEventListener('click', function () { openZone(b.getAttribute('data-zone'), true); }); });
+    $$('[data-zone-svg]').forEach(function (g) { g.style.cursor = 'pointer'; g.addEventListener('click', function () { openZone(g.getAttribute('data-zone-svg'), true); }); });
+    openZone('1', false);
+    $$('[data-zone-link]').forEach(function (a) { a.addEventListener('click', function () { openZone(a.getAttribute('data-zone-link'), true); }); });
+  }
+
+  /* Visit: the order ticket (round 5).
+     The board lists every item on the menu (written into visit.html from menu.html by build-order-menu.js).
+     - Sections fold (one open at a time); the chips jump to a section; the search filters every item.
+     - Each + / - changes a real ticket line (qty, item, amount). Items with no single price (burrito bowl,
+       extras) print with a dash and are counted as "priced at the counter", never guessed.
+     - visit.html?add=Name#order (every menu item and the home tile links) adds Name as a line, qty 1,
+       opens its section, scrolls it into view and flashes the new line. The note is never touched.
+     - The ticket survives moving between pages in this tab (sessionStorage), so menu -> visit -> menu -> visit adds up.
+     - One submit sends a request, never a payment. */
+  var form = $('[data-order]');
+  if (form && $('[data-submit]', form) && $('[data-rc-lines]', form)) {
+    var lines = $('[data-rc-lines]', form), empty = $('[data-rc-empty]', form), totalEl = $('[data-rc-total]', form);
+    var summary = $('[data-summary]', form), submit = $('[data-submit]', form), fstatus = $('[data-status]', form);
+    var lane = 'pickup';
+    var countEl = $('[data-rc-count]', form), dateEl = $('[data-rc-date]', form);
+    var openRow = $('[data-rc-open]', form), openN = $('[data-rc-open-n]', form);
+    var itemsErr = document.getElementById('o-items-err');
+    var picks = $$('.pick', form), secs = $$('[data-om-sec]', form);
+    var STORE = 'shoreline-ticket-v1';
+    if (dateEl) { var d = new Date(); dateEl.textContent = (d.getMonth() + 1) + '/' + d.getDate() + '/' + d.getFullYear(); }
+    submit.disabled = false;
+    function money(n) { return '$' + n.toFixed(2); }
+    function qtyOf(p) { return +$('output', p).value; }
+    function setQty(p, v) {
+      v = Math.max(0, Math.min(20, v));
+      $('output', p).value = v;
+      $('[data-step="-1"]', p).disabled = v === 0;
+      return v;
+    }
+    function save() {
+      var o = {};
+      picks.forEach(function (p) { var q = qtyOf(p); if (q) o[p.getAttribute('data-item')] = q; });
+      try { sessionStorage.setItem(STORE, JSON.stringify(o)); } catch (e) {}
+    }
+    var lineFor = {};
+    function render(changed) {
+      var total = 0, parts = [], count = 0, open = 0, bySec = {};
+      /* update the ticket in place: rows are reused, so a qty change only ticks the number (transform + opacity) */
+      var prev = lineFor, next = {}, order = [];
+      lineFor = {};
+      picks.forEach(function (p) {
+        var q = qtyOf(p), raw = p.getAttribute('data-price'), name = p.getAttribute('data-item');
+        p.classList.toggle('is-picked', q > 0);
+        if (!q) return;
+        count += q;
+        var sec = p.getAttribute('data-sec'); bySec[sec] = (bySec[sec] || 0) + q;
+        var amt;
+        if (raw) { total += q * +raw; amt = (q * +raw).toFixed(2); parts.push(q + ' x ' + name); }
+        else { open += q; amt = '—'; parts.push(q + ' x ' + name + ' (priced at the counter)'); }
+        var row = prev[name], fresh = !row;
+        if (fresh) {
+          row = document.createElement('p');
+          row.className = 'rc-line' + (raw ? '' : ' is-open');
+          row.innerHTML = '<span class="rc-q"></span><span></span><span class="rc-a"></span>';
+          row.children[1].textContent = name;
+          if (!raw) row.children[2].title = 'Priced at the counter';
+        }
+        var qTxt = q + ' ×', qEl = row.children[0], aEl = row.children[2];
+        var changedQty = !fresh && qEl.textContent !== qTxt;
+        qEl.textContent = qTxt; aEl.textContent = amt;
+        if (fresh && p === changed) { row.classList.remove('is-in'); void row.offsetWidth; row.classList.add('is-in'); }
+        if (changedQty) { [qEl, aEl].forEach(function (el) { el.classList.remove('is-tick'); void el.offsetWidth; el.classList.add('is-tick'); }); }
+        next[name] = row; order.push(row); lineFor[name] = row;
+      });
+      Object.keys(prev).forEach(function (k) { if (!next[k]) prev[k].remove(); });
+      var cur = $$('.rc-line', lines);
+      if (cur.length !== order.length || order.some(function (r, i) { return cur[i] !== r; })) order.forEach(function (r) { lines.appendChild(r); });
+      empty.hidden = parts.length > 0;
+      totalEl.textContent = money(total);
+      if (countEl) countEl.textContent = String(count);
+      if (openRow) { openRow.hidden = !open; openN.textContent = open + (open === 1 ? ' item' : ' items'); }
+      summary.value = parts.length ? parts.join('; ') + ' (estimate ' + money(total) + ' before tax at sample prices' + (open ? ', plus ' + open + ' priced at the counter' : '') + ')' : '';
+      secs.forEach(function (s) {
+        var n = bySec[s.id] || 0, b = $('[data-om-badge]', s);
+        if (b) { b.hidden = !n; b.textContent = n + ' on ticket'; }
+      });
+      save();
+      return parts.length;
+    }
+    function checkItems() {
+      if (!itemsErr) return true;
+      var ok = lane === 'group' || count() > 0;
+      itemsErr.hidden = ok; itemsErr.textContent = ok ? '' : 'Add at least one item from the board with +.';
+      return ok;
+    }
+    function count() { return picks.reduce(function (n, p) { return n + qtyOf(p); }, 0); }
+    picks.forEach(function (p) {
+      $$('[data-step]', p).forEach(function (b) {
+        b.addEventListener('click', function () {
+          setQty(p, qtyOf(p) + +b.getAttribute('data-step'));
+          render(p);
+          if (itemsErr && !itemsErr.hidden) checkItems();
+        });
+      });
+    });
+
+    /* sections: one open at a time (unless a search is showing matches in several) */
+    var searching = false;
+    function openSec(s, scroll) {
+      secs.forEach(function (o) { o.open = o === s; });
+      if (scroll) s.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+    secs.forEach(function (s) {
+      s.addEventListener('toggle', function () {
+        if (searching || !s.open) return;
+        secs.forEach(function (o) { if (o !== s && o.open) o.open = false; });
+      });
+    });
+
+    /* search: every word must match the item's name, section, description or diet mark */
+    var q = $('[data-om-q]', form), found = $('[data-om-found]', form), none = $('[data-om-none]', form), clearBtn = $('[data-om-clear]', form);
+    var foundDefault = found ? found.textContent : '', savedOpen = null;
+    function fold(s) { return s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() : s.toLowerCase(); }
+    function search() {
+      var t = fold(q.value.trim());
+      if (clearBtn) clearBtn.hidden = !t;
+      if (!t) {
+        searching = false;
+        picks.forEach(function (p) { p.hidden = false; });
+        secs.forEach(function (s) { s.hidden = false; });
+        if (savedOpen) { secs.forEach(function (s, i) { s.open = savedOpen[i]; }); savedOpen = null; }
+        if (found) found.textContent = foundDefault;
+        if (none) none.hidden = true;
+        return;
+      }
+      if (!savedOpen) savedOpen = secs.map(function (s) { return s.open; });
+      searching = true;
+      var words = t.split(/\s+/), n = 0;
+      picks.forEach(function (p) {
+        var hay = p.getAttribute('data-search');
+        var hit = words.every(function (w) { return hay.indexOf(w) > -1; });
+        p.hidden = !hit; if (hit) n++;
+      });
+      secs.forEach(function (s) { var any = $$('.pick', s).some(function (p) { return !p.hidden; }); s.hidden = !any; s.open = any; });
+      if (found) found.textContent = n ? n + (n === 1 ? ' item matches ' : ' items match ') + '\u201c' + q.value.trim() + '\u201d.' : 'No items match \u201c' + q.value.trim() + '\u201d.';
+      if (none) none.hidden = n > 0;
+    }
+    if (q) {
+      q.addEventListener('input', search);
+      q.addEventListener('search', search);
+      q.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); var first = picks.filter(function (p) { return !p.hidden; })[0]; if (first && q.value.trim()) $('[data-step="1"]', first).focus(); }
+        if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; search(); }
+      });
+    }
+    if (clearBtn) clearBtn.addEventListener('click', function () { q.value = ''; search(); q.focus(); });
+
+    var kindLabel = $('[data-rc-kind]', form), noteLabel = $('[data-note-label]', form), noteOpt = $('[data-note-opt]', form);
+    $$('[data-lane]', form).forEach(function (r) {
+      r.addEventListener('change', function () {
+        lane = r.getAttribute('data-lane');
+        $$('[data-lane-panel]', form).forEach(function (p) { p.hidden = p.getAttribute('data-lane-panel') !== lane; });
+        var g = lane === 'group';
+        kindLabel.textContent = g ? 'Group request' : 'Pickup ticket';
+        lines.hidden = g; $('[data-rc-totals]', form).hidden = g;
+        $$('[data-pickup-only]', form).forEach(function (f) { f.hidden = g; });
+        noteLabel.textContent = g ? 'What do you need?' : 'Note for the counter';
+        noteOpt.hidden = g;
+        submit.textContent = g ? 'Send my group request' : 'Send my order request';
+        fstatus.textContent = '';
+        checks.forEach(function (c) { clear(c); });
+        if (itemsErr) { itemsErr.hidden = true; itemsErr.textContent = ''; }
+      });
+    });
+
+    var checks = [
+      { id: 'o-name', err: 'o-name-err', test: function (v) { return v ? '' : 'Please add your name so the counter can call it out.'; } },
+      { id: 'o-contact', err: 'o-contact-err', test: function (v) {
+          if (!v) return 'Please add a phone number or an email address.';
+          if (v.indexOf('@') > -1) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'That email looks incomplete. Try name@example.com.';
+          return (v.replace(/\D/g, '').length >= 7) ? '' : 'Add a phone number with at least 7 digits, or an email address.';
+        } },
+      { id: 'o-note', err: 'o-note-err', test: function (v) {
+          if (lane === 'group') return v ? '' : 'Please say what the group needs, for example coffee for 12 at 8 a.m.';
+          return '';
+        } }
+    ];
+    function clear(c) { var el = document.getElementById(c.id), er = document.getElementById(c.err); el.removeAttribute('aria-invalid'); er.hidden = true; er.textContent = ''; }
+    function check(c) {
+      var el = document.getElementById(c.id), er = document.getElementById(c.err);
+      var msg = c.test(el.value.trim());
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      er.hidden = !msg; er.textContent = msg;
+      return !msg;
+    }
+    checks.forEach(function (c) {
+      var el = document.getElementById(c.id);
+      el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(c); });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var firstBad = null;
+      if (!checkItems()) firstBad = q || $('[data-step="1"]', form);
+      checks.forEach(function (c) { if (!check(c) && !firstBad) firstBad = document.getElementById(c.id); });
+      if (firstBad) { fstatus.textContent = 'A couple of details are missing. Check the marked fields.'; firstBad.focus(); return; }
+      render();
+      if (form.getAttribute('action') === 'FORM_ENDPOINT') {
+        fstatus.textContent = (lane === 'group' ? 'Request written up. ' : 'Ticket written up. ') + 'The café would confirm by phone or email. (Concept page: nothing was sent or charged.)';
+        return;
+      }
+      form.submit();
+    });
+
+    /* the ticket from earlier in this tab */
+    var kept = null;
+    try { kept = JSON.parse(sessionStorage.getItem(STORE) || 'null'); } catch (e) {}
+    if (kept) picks.forEach(function (p) { var n = kept[p.getAttribute('data-item')]; if (n) setQty(p, n); });
+    render();
+    var withPicks = picks.filter(function (p) { return qtyOf(p) > 0; })[0];
+
+    /* Coming from a menu item: visit.html?add=Name#order */
+    var add = null;
+    try { add = new URLSearchParams(location.search).get('add'); } catch (e) {}
+    if (add) {
+      add = add.slice(0, 80).trim();
+      var key = fold(add);
+      var hit = picks.filter(function (p) { return fold(p.getAttribute('data-item')) === key; })[0];
+      try { history.replaceState(null, '', location.pathname + '#order'); } catch (e) {}
+      if (hit) {
+        setQty(hit, qtyOf(hit) + 1);
+        render(hit);
+        var sec = hit.closest('[data-om-sec]');
+        if (sec) openSec(sec, false);
+        var name = hit.getAttribute('data-item'), line = lineFor[name];
+        fstatus.textContent = 'Added 1 ' + name + ' to your ticket from the menu. It now has ' + count() + (count() === 1 ? ' item.' : ' items.');
+        hit.classList.add('is-flash'); if (line) line.classList.add('is-flash');
+        setTimeout(function () { hit.classList.remove('is-flash'); if (lineFor[name]) lineFor[name].classList.remove('is-flash'); }, 2800);
+        var narrow = window.matchMedia('(max-width: 980px)').matches;
+        var go = function () {
+          var target = narrow && line ? line : hit;
+          target.scrollIntoView({ block: 'center', behavior: 'auto' });
+        };
+        /* once now, and again after load in case the browser's own jump to #order lands later */
+        setTimeout(go, 30);
+        if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(go, 60); });
+      } else if (q) {
+        q.value = add; search();
+        fstatus.textContent = 'Couldn\u2019t find \u201c' + add + '\u201d on the board; the closest matches are shown.';
+      }
+    } else if (withPicks) {
+      var ws = withPicks.closest('[data-om-sec]'); if (ws) openSec(ws, false);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
