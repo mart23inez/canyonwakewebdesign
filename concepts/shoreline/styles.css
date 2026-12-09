@@ -2279,3 +2279,241 @@ main { overflow-x: clip; }
 .mast-link:hover .mast-dir, .mast-link:focus-visible .mast-dir { opacity: 1; background: var(--blue); color: #fff; }
 .is-dark .mast-link .mast-dir { color: var(--crema); }
 .is-dark .mast-link:hover .mast-dir, .is-dark .mast-link:focus-visible .mast-dir { background: var(--crema); color: var(--espresso); }
+
+/* ======================================================================
+   12. Phone pass (round 12). Everything below is phone-only (760px and
+   down, a few rules at 860 for the menu chips); the desktop look is untouched.
+   ====================================================================== */
+
+/* bottom bar: Directions / Menu / Order (with a count from this tab's ticket) */
+.util-n { display: inline-grid; place-items: center; min-width: 1.3rem; height: 1.3rem; padding: 0 .3rem; margin-left: .35rem; border-radius: 999px; background: var(--crema); color: var(--espresso); font-size: .75rem; font-weight: 700; vertical-align: 1px; }
+.util-n[hidden] { display: none; }
+@media (max-width: 760px) {
+  .util a { display: grid; place-items: center; grid-auto-flow: column; justify-content: center; }
+  .util a[aria-current="page"] { color: var(--crema); }
+  body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)); }
+  .util { bottom: calc(.75rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---- Menu: sticky chip row instead of the "Jump to" dropdown ---- */
+@media (max-width: 860px) {
+  .cat-nav ul.cat-list { display: flex; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; gap: .4rem; padding: .5rem 1rem; margin: 0 -1rem; -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
+  .cat-nav ul.cat-list::-webkit-scrollbar { display: none; }
+  .cat-nav ul.cat-list li { flex: none; scroll-snap-align: start; }
+  .cat-nav ul.cat-list a { min-height: 44px; display: grid; place-items: center; padding: 0 1rem; white-space: nowrap; border-color: var(--line-2); background: #FBF5EC; }
+  .cat-nav ul.cat-list a.is-on { border-color: var(--espresso); background: var(--espresso); }
+  .cat-jump { display: none !important; }
+  .cat-nav ul { padding-top: .5rem; }
+}
+@media (max-width: 760px) {
+  /* menu hero: the board note keeps the essentials */
+  body[data-page="menu"] .phero .lede { font-size: 1rem; }
+  /* compact item rows */
+  .board .item { padding-block: .7rem; }
+  .board .item-top { gap: .4rem; }
+  .board .item-name { font-size: 1rem; }
+  .board .item-desc { font-size: .875rem; line-height: 1.45; margin-top: .2rem; }
+  .board .board-body { padding-top: .75rem; }
+  /* the photo rail: three small prints in one row */
+  .board-rail ul { gap: .6rem; }
+  .board-rail figure { width: clamp(76px, 22vw, 92px) !important; }
+  .board-rail figcaption { font-size: .72rem; }
+  .board-toggle { min-height: 56px; }
+}
+
+/* ---- Order: compact rows, the ticket as a bottom sheet ---- */
+@media (max-width: 760px) {
+  body[data-page="order"] .util { display: none; }
+  body[data-page="order"] .order-head .lede { display: none; }
+  body[data-page="order"] .oh-steps li p, body[data-page="order"] .oh-steps li small { font-size: .875rem; }
+  .letterboard .pick { grid-template-columns: minmax(0, 1fr) auto !important; grid-template-rows: auto auto; column-gap: .75rem; row-gap: .4rem; padding: .7rem .25rem; }
+  .letterboard .pick::before { display: none; }
+  .letterboard .pick-name { grid-column: 1; grid-row: 1 / span 2; font-size: .9375rem; letter-spacing: .06em; }
+  .letterboard .pick-name small { font-size: .84rem; line-height: 1.4; }
+  .letterboard .pick-price { grid-column: 2 !important; grid-row: 1; justify-self: end; font-size: 1rem; }
+  .letterboard .om .pick .qty, .letterboard .pick .qty { grid-column: 2 !important; grid-row: 2; justify-self: end; }
+  .letterboard .pick .qty button { width: 44px; height: 44px; }
+
+  /* the bar */
+  .tk-bar { position: fixed; left: .6rem; right: .6rem; bottom: calc(.6rem + env(safe-area-inset-bottom, 0px)); z-index: 62; }
+  .tk-bar[hidden] { display: none; }
+  .tk-open { width: 100%; min-height: 60px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem; padding: .55rem .6rem .55rem .75rem; border: 1px solid #E9C99A66; border-radius: 18px; background: #2A1B14f5; color: var(--on-dark); text-align: left; box-shadow: 0 14px 30px -12px #000c; cursor: pointer; font: inherit; }
+  .tk-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--crema); }
+  .tk-ico svg { width: 22px; height: 22px; fill: none; stroke: var(--espresso); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+  .tk-txt b { display: block; font-weight: 700; font-size: 1rem; }
+  .tk-txt span { display: block; font-size: .8125rem; color: var(--on-dark-2); }
+  .tk-go { font-weight: 700; font-size: .875rem; color: var(--espresso); background: var(--crema); border-radius: 999px; padding: .55rem .95rem; }
+  .tk-open:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; }
+  body[data-page="order"] { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
+
+  /* the sheet */
+  .receipt.rc-sheet { position: fixed !important; left: 0; right: 0; bottom: 0; top: auto !important; z-index: 70; max-height: 88vh; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding-top: 0; transform: translateY(105%) !important; opacity: 1 !important; clip-path: none !important; visibility: hidden; transition: transform .45s cubic-bezier(.3, .7, .2, 1), visibility 0s linear .45s; filter: drop-shadow(0 -10px 30px #00000080) !important; }
+  .receipt.rc-sheet.is-open { transform: none !important; visibility: visible; transition: transform .45s cubic-bezier(.3, .7, .2, 1), visibility 0s; }
+  .receipt.rc-sheet .rc-paper { border-radius: 18px 18px 0 0; }
+  .tk-sheet-top { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem; padding: 1.1rem 1rem .6rem 1.25rem; background: #fffdf7; border-radius: 18px 18px 0 0; border-bottom: 1px dashed #2A1B1433; }
+  .tk-grip { position: absolute; left: 50%; top: .45rem; width: 44px; height: 5px; margin-left: -22px; border-radius: 3px; background: #2A1B1433; }
+  .tk-title { font: 400 1.35rem/1.1 var(--display); color: var(--espresso); margin: 0; }
+  .tk-title:focus { outline: none; }
+  .tk-title:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .tk-close { min-height: 44px; min-width: 44px; padding: 0 1rem; border-radius: 999px; border: 1.5px solid var(--espresso); background: transparent; color: var(--espresso); font: 600 .9375rem var(--text); cursor: pointer; }
+  .tk-scrim { position: fixed; inset: 0; z-index: 69; background: #140c08a6; backdrop-filter: blur(2px); }
+  .tk-scrim[hidden] { display: none; }
+  html.tk-lock, html.tk-lock body { overflow: hidden; }
+  html.tk-lock section.order { z-index: 95; }
+  html.tk-lock .tk-bar { visibility: hidden; }
+  .receipt.rc-sheet .rc-stamp { display: none; }
+}
+
+/* ---- Home ---- */
+@media (max-width: 760px) {
+  .t-order .mini-receipt { display: none; }
+  .t-order .t-tags { display: none; }
+  /* filmstrip: a swipe row */
+  .js .film.is-swipe { overflow-x: auto; touch-action: auto; cursor: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; -webkit-mask: none; mask: none; scrollbar-width: none; }
+  .film.is-swipe::-webkit-scrollbar { display: none; }
+  .film.is-swipe .frame { scroll-snap-align: start; }
+  .film.is-swipe .film-track { transform: none !important; animation: none !important; }
+  .film-sec .film-toggle { display: none; }
+  /* the footer's "Getting here" repeats the bottom bar and the page links on a phone */
+  .foot-grid > div:nth-child(3) { display: none; }
+  .foot-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Stay & work ---- */
+@media (max-width: 760px) {
+  .phero .mini-facts { display: none; }
+  .seat-chips a, .seat-chips button { min-height: 44px; }
+  /* the house-notes pad: same paper, tighter lines */
+  .notepad, .notes-grid .notepad, .notes-sec .notepad { --np-line: 1.75rem; font-size: 1rem; }
+  .np-list li + li { margin-top: calc(var(--np-line) * .35); }
+  .notepad .np-list li { padding-bottom: .6rem; }
+  /* noise: five compact rows (time and level on one line, the meter under, one short line of text) */
+  .noise-strip .noise-row { grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem; row-gap: .45rem; padding-block: .8rem; }
+  .noise-strip .noise-row > div { display: contents; }
+  .noise-strip .noise-row .t { grid-column: 1; grid-row: 1; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .65rem; }
+  .noise-strip .noise-row .t .clk { width: 2.2rem; height: 2.2rem; }
+  .noise-strip .noise-row .tn { font-size: 1.3rem; }
+  .noise-strip .noise-row .lvl { grid-column: 2; grid-row: 1; align-self: center; margin-top: 0; }
+  .noise-strip .noise-row .meter { grid-column: 1 / -1; grid-row: 2; height: 12px; }
+  .noise-strip .noise-row > p:last-child { grid-column: 1 / -1; grid-row: 3; font-size: .875rem; line-height: 1.45; }
+  .zone-btn { min-height: 56px; }
+}
+
+/* ---- About ---- */
+.recipe-row { display: contents; }
+@media (max-width: 760px) {
+  /* crew cards: a small drawn portrait beside the name, the text under it full width */
+  .team .member { display: block !important; }
+  .team .member .portrait { float: left; aspect-ratio: 1 !important; min-height: 0 !important; width: 76px; height: 76px; margin: 1rem .85rem .35rem 1rem; border-radius: 14px; overflow: hidden; }
+  .team .member .portrait .portrait-tag, .team .member .portrait .portrait-mono { display: none; }
+  .team .member .m-in { display: block !important; padding: 1rem 1.1rem 1.1rem !important; }
+  .team .member .m-in > h3 { padding-top: .2rem; }
+  .team .member .m-in > .role { margin-bottom: .9rem; }
+  .team .member .m-in > p:not(.role), .team .member .o-cols, .team .member .sample-note { clear: left; }
+  .team .member::after { content: ""; display: block; clear: both; }
+  .team .member.owner .o-cols { display: block; }
+  .team .member.owner .m-facts { margin-top: .8rem; }
+  .team .member h3 { font-size: 1.35rem; }
+  .values .v-how { display: none; }
+  .next-card .nc-list { display: none; }
+  /* bar recipe cards: a swipe row; the beans card stays full width under it */
+  .recipes { display: block !important; }
+  .recipe-row { display: flex; align-items: stretch; overflow-x: auto; scroll-snap-type: x mandatory; gap: .85rem; margin-inline: -1rem; padding: .25rem 1rem 1rem; scrollbar-width: none; }
+  .recipe-row::-webkit-scrollbar { display: none; }
+  .recipe-row > .recipe { flex: 0 0 86%; scroll-snap-align: center; }
+  .recipes > .source-card { margin-top: 1.25rem; }
+}
+
+/* ---- Footer credits on a phone: smaller, tighter ---- */
+@media (max-width: 760px) {
+  .credits { gap: .9rem !important; font-size: .75rem !important; }
+  .cred-more summary { min-height: 44px; }
+  .footer .foot-word { margin-top: var(--s4); }
+}
+@media (max-width: 760px) {
+  /* the lake moment: still full-bleed, half the scroll */
+  .bleed-photo { height: clamp(340px, 56vh, 480px); }
+  .bleed .wrap { margin-top: -8.5rem; }
+  .bleed h2 { font-size: clamp(2.3rem, 1rem + 6vw, 2.8rem); }
+}
+/* tap targets: 44px or more for every link and control on a phone */
+@media (max-width: 760px) {
+  a.text-link { display: inline-flex; align-items: center; min-height: 44px; }
+  p a.text-link, li a.text-link, dd a.text-link { display: inline; min-height: 0; padding-block: .8rem; }
+  .foot-nav { display: flex !important; flex-wrap: wrap; gap: 0 1.4rem !important; }
+  .foot-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .leaders .lead-go { min-height: 44px; align-items: center; }
+  .site-header .wordmark { min-height: 44px; }
+  figcaption a, .credits a { padding-block: .7rem; }
+}
+@media (max-width: 760px) {
+  .recipes > .source-card .photo { aspect-ratio: 16 / 9; }
+  .recipes > .source-card .photo img { height: 100%; }
+}
+/* narrow phones: the name and note get the full row, the stepper sits under them on the right */
+@media (max-width: 420px) {
+  .letterboard .pick { row-gap: .25rem; }
+  .letterboard .pick-name { grid-column: 1 / -1 !important; grid-row: 1 !important; padding-right: 4.2rem; }
+  .letterboard .pick-price { grid-column: 2 !important; grid-row: 1 !important; align-self: start; }
+  .letterboard .om .pick .qty, .letterboard .pick .qty { grid-column: 1 / -1 !important; grid-row: 2 !important; justify-self: end; }
+}
+@media (max-width: 760px) { .om-tools .om-search { flex: 1 1 100%; min-width: 0; } }
+
+/* ======================================================================
+   13. Swipe rows with a mouse (round 13): drag-to-scroll and prev/next
+   arrows, phone widths only. Touch keeps native scrolling.
+   ====================================================================== */
+.sw-arrows { display: none; }
+@media (max-width: 860px) {
+  .sw-host-rel { position: relative; }
+  .sw-arrows { display: block; position: absolute; left: 0; right: 0; height: 0; z-index: 5; pointer-events: none; }
+  .sw-arrows[hidden] { display: none; }
+  .sw-arrows button { position: absolute; top: 0; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--espresso); background: #FBF5ECf2; color: var(--espresso); box-shadow: 0 6px 16px -8px #0009; cursor: pointer; pointer-events: auto; transition: opacity .2s var(--ease); }
+  .sw-arrows button:disabled { opacity: 0; pointer-events: none; }
+  .sw-arrows button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .sw-arrows svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .sw-prev { left: .35rem; }
+  .sw-next { right: .35rem; }
+  .cat-nav .sw-prev { left: 0; }
+  .cat-nav .sw-next { right: 0; }
+  .sw-drag { scroll-snap-type: none !important; scroll-behavior: auto !important; cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
+  .sw-drag a, .sw-drag img { pointer-events: none; }
+}
+@media (max-width: 860px) and (pointer: fine) {
+  .cat-nav ul.cat-list, .film.is-swipe, .recipe-row { cursor: grab; }
+}
+@media (max-width: 860px) {
+  /* room for the arrows at both ends of the chip row */
+  .cat-nav.sw-host ul.cat-list { padding-inline: 3.1rem; scroll-padding-inline: 3.1rem; -webkit-mask: none; mask: none; }
+  .cat-nav .sw-arrows button { background: #FBF5EC; }
+}
+
+/* ======================================================================
+   14. Phone review fixes (round 14). Phone widths only.
+   ====================================================================== */
+/* walking map: plain flow on phones (map, then steps), nothing pinned */
+@media (max-width: 640px) {
+  .walk .map-frame, .map-frame { position: relative !important; top: auto !important; z-index: auto; }
+  .walk .steps { z-index: auto; }
+}
+/* "Pages" menu: the scalloped header edge (::after) came later in paint order than the
+   absolutely placed list, so the scallops drew over its top edge. The menu now has its own
+   layer above the edge, and opens with a short fade from its top-right corner. */
+.mnav { z-index: 3; }
+@media (max-width: 860px) {
+  .mnav[open] ul { transform-origin: 100% 0; animation: mnav-in .18s var(--ease) both; }
+}
+@keyframes mnav-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mnav[open] ul { animation: none; } }
+/* phone spacing: one moderate section rhythm, no empty bands */
+@media (max-width: 760px) {
+  :root { --band: 3rem; }
+  .footer, body[data-page="work"] .footer, body[data-page="order"] .footer { padding-top: 3rem; }
+  /* the bottom bar's clearance goes inside the footer (same dark colour), not as a paper band under it */
+  body, body[data-page="order"] { padding-bottom: 0 !important; }
+  .footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+  .seeyou { padding-top: 3rem !important; }
+  .walk-after { margin-top: 2rem; }
+  .walk-after > .getting-here { padding-top: 1.5rem; }
+  main > .hero, .menu-hero, main > .phero { padding-bottom: 2.5rem !important; }
+}

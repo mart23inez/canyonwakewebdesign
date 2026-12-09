@@ -1268,3 +1268,269 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; user-select:
 .svc-d { color: #2c3329; }
 .svc:not(.is-on) h3 { color: #303b2e; }
 .svc-n b { padding: 3px 7px 2px; border-radius: 6px; background: rgba(250, 245, 232, .88); box-shadow: inset 0 0 0 1px rgba(92, 70, 40, .14); }
+
+/* =================================================================
+   ROUND 12: earthy CTA, hero sentence without swatches, curated palette, full phone pass
+   ================================================================= */
+
+/* ---------- CTA: deep terracotta from the page's own rust family (white text 6.9:1) ---------- */
+:root { --accent: #9a3d1c; --accent-d: #7b2f14; }
+.btn { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 1px rgba(60, 24, 10, .3), 0 8px 20px -6px rgba(122, 48, 20, .55); }
+.btn:hover { background: var(--accent-d); }
+.btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 12px; }
+.hero .btn { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 0 0 1px rgba(255, 214, 170, .18), 0 10px 24px -8px rgba(0, 0, 0, .55); }
+
+/* ---------- palette: the curated first set and its "show all" control ---------- */
+.ptag.is-more { display: none; }
+.more-li { grid-column: 1 / -1; display: flex; justify-content: center; padding-top: 4px; }
+.more-li[hidden] { display: none; }
+.more-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px 0 8px; border: 1px solid rgba(233, 234, 223, .28); border-radius: 999px; background: rgba(233, 234, 223, .06); color: var(--on-dark); font: 600 16px/1 var(--f-body); cursor: pointer; transition: background-color .35s var(--ease), border-color .35s var(--ease); }
+.more-btn:hover { background: rgba(233, 234, 223, .12); border-color: rgba(226, 167, 79, .6); }
+.more-btn b { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; background: var(--sun); color: #1b231c; font: 700 13px/1 var(--f-sc); letter-spacing: .06em; }
+.more-btn[aria-expanded="true"] { padding-left: 20px; }
+
+/* ---------- palette: the quote path sits right under the plan ---------- */
+.pal-send-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 12px 2px 2px; }
+.pal-send { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--rust); font: 600 17px/1.2 var(--f-body); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.pal-send svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease); }
+.pal-send:hover svg { transform: translateX(4px); }
+.pal-send[aria-disabled="true"] { opacity: .55; }
+.pal-send-note { font-size: 13.5px; color: var(--muted); }
+.sh-foot { justify-content: flex-start; }
+
+/* ---------- header quote link: phones only (hero CTA and nav cover it on wider screens) ---------- */
+.hdr-quote { display: none; }
+
+/* ================= PHONE PASS ================= */
+@media (max-width: 900px) {
+  /* contact: one column (a round 7 rule had put two columns back on phones) */
+  .close-grid { grid-template-columns: minmax(0, 1fr); }
+
+  /* towns: town chips, then the card, then the map */
+  .towns-panel { grid-template-columns: minmax(0, 1fr); }
+  .towns-panel .town-list { grid-column: 1; grid-row: 1; display: flex; grid-template-columns: none; gap: 8px; padding: 12px var(--gutter); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; border: 0; border-bottom: 1px solid var(--line); }
+  .towns-panel .town-list::-webkit-scrollbar { display: none; }
+  .towns-panel .town-list li, .towns-panel .town-list li + li { flex: 0 0 auto; border: 0; scroll-snap-align: start; }
+  .towns-panel .town-btn { min-height: 48px; padding: 6px 16px 7px; border-radius: 999px; background: rgba(255, 252, 242, .55); box-shadow: inset 0 0 0 1px rgba(92, 70, 40, .2); }
+  .towns-panel .town-btn::before { display: none; }
+  .towns-panel .town-btn[aria-pressed="true"] { margin: 0; box-shadow: inset 0 0 0 2px var(--tc); }
+  .towns-panel .town { font-size: 18px; }
+  .towns-panel .town-meta { font-size: 12.5px; margin-top: 1px; }
+  .towns-panel .town-card { grid-column: 1; grid-row: 2; }
+  .towns-panel .map-card, .towns-stage .towns-panel .map-card { grid-column: 1; grid-row: 3; min-height: 300px; }
+}
+
+@media (max-width: 640px) {
+  /* header: logo, a quote link and the call button; the nav row hints that it scrolls */
+  .hdr-quote { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; padding: 0 4px; color: #f4f2e8; font: 600 15.5px/1 var(--f-body); text-decoration: none; background: linear-gradient(var(--sun), var(--sun)) 4px calc(100% - 10px) / calc(100% - 8px) 2px no-repeat; }
+  .hdr-quote + .call { margin-left: 6px; }
+  .nav { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
+  .nav a { min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* services: compact rows, the include list runs full width under each row */
+  .svc { grid-template-columns: 64px minmax(0, 1fr); gap: 2px 12px; padding: 14px 12px 14px; }
+  .svc-thumb { width: 64px; height: 56px; grid-row: span 2; }
+  .svc h3 { font-size: 20px; }
+  .svc-d { font-size: 15px; line-height: 1.5; }
+  .svc-inc { grid-column: 1 / -1; gap: 5px; margin-top: 8px; }
+  .svc-body { display: contents; }
+  .svc-inc li { font-size: 12.5px; padding: 3px 8px 4px; }
+
+  /* palette: filters, the swipe row, then the plan straight after; how-it-works moves below */
+  .sheet { order: 3; }
+  .sheet-lede { order: 4; margin-top: 4px; }
+  .fc { min-height: 44px; padding: 0 10px; }
+  .ptag-btn { min-height: 44px; }
+  .rack .tags { grid-auto-columns: minmax(150px, 46vw); gap: 10px; padding-bottom: 12px; }
+  .more-li { padding: 0; }
+  .more-btn { flex-direction: column; justify-content: center; width: 100%; height: 100%; min-height: 200px; padding: 16px; border-radius: 14px; text-align: center; line-height: 1.3; white-space: normal; }
+  .more-btn[aria-expanded="true"] { padding: 16px; }
+  .more-btn b { min-width: 44px; height: 44px; font-size: 15px; }
+  .pal-send-row { margin-top: 10px; }
+
+  /* seasons: a swipe row of cards with the month ruler under it */
+  .seasons { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 2px var(--gutter) 12px; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .seasons::-webkit-scrollbar { display: none; }
+  .season { flex: 0 0 82%; scroll-snap-align: start; }
+  .s-photo img { aspect-ratio: 16 / 9; height: auto; }
+
+  /* FAQ: topics as a chip row */
+  .q-filter { display: flex; grid-template-columns: none; gap: 8px; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: 2px var(--gutter) 10px; scrollbar-width: none; }
+  .q-filter::-webkit-scrollbar { display: none; }
+  .q-chip { flex: 0 0 auto; grid-template-columns: 22px auto auto; min-height: 44px; padding: 6px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(27, 35, 28, .16); }
+}
+
+@media (max-width: 360px) {
+  .plate, .site-header.is-compact .plate { padding-right: 30px; }
+  .rive-logo, .site-header.is-compact .rive-logo { width: 132px; }
+  .hdr-quote { font-size: 14.5px; }
+}
+@media (max-width: 640px) {
+  .faq-grid > *, .faq-side { min-width: 0; }
+  .sheet { position: relative; top: 0; order: 3; }
+  .sheet-lede { order: 1; margin: 0 0 4px; font-size: 16px; }
+  .rack { order: 2; }
+}
+@media (max-width: 1100px) {
+  .rack .more-li { grid-column: auto; grid-row: auto; padding: 0; }
+  .rack .more-btn { flex-direction: column; justify-content: center; width: 100%; height: 100%; min-height: 200px; padding: 16px; border-radius: 14px; text-align: center; line-height: 1.3; white-space: normal; }
+  .rack .more-btn b { min-width: 44px; height: 44px; font-size: 15px; }
+}
+
+/* =================================================================
+   ROUND 13: phone review. Nothing here applies above 1100px, so desktop is unchanged.
+   No row scrolls sideways below 1101px any more: short rows wrap or stack instead,
+   so a narrowed desktop browser (mouse, no swipe) can reach everything.
+   ================================================================= */
+
+@media (max-width: 1100px) {
+  /* plants (700-1100px): a wrapping grid instead of a swipe row */
+  .rack .tags { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-columns: auto; overflow: visible; scroll-snap-type: none; padding: 0; }
+  .rack .more-li { grid-column: 1 / -1; }
+  .rack .more-btn { flex-direction: row; width: auto; height: auto; min-height: 46px; padding: 0 20px 0 8px; border-radius: 999px; text-align: left; }
+  .rack .more-btn[aria-expanded="true"] { padding: 0 20px; }
+  .rack .more-btn b { min-width: 32px; height: 32px; font-size: 13px; }
+}
+
+@media (max-width: 900px) {
+  /* town chips wrap onto two lines instead of scrolling */
+  .towns-panel .town-list { flex-wrap: wrap; overflow: visible; scroll-snap-type: none; }
+}
+
+@media (max-width: 699px) {
+  /* ---------- 1. no plant palette on phones, and nothing points to it ---------- */
+  #plants, li:has(> a[href="#plants"]), .hero-actions a[href="#plants"], .pal-note { display: none; }
+
+  /* header nav: the four remaining links fit the width, no sideways scroll */
+  .nav { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+  .nav ul { width: auto; justify-content: space-between; gap: 8px; }
+  .nav a { font-size: 15px; letter-spacing: .04em; }
+
+  /* ---------- 2. towns: wrapped chips, one compact card, no big map, one line per drive ---------- */
+  .towns-head .town-lede, .towns-head p.lede { font-size: 15.5px; }
+  .towns-panel .town-list { padding: 10px var(--gutter) 12px; gap: 6px; }
+  .towns-panel .town-btn { flex-direction: row; align-items: baseline; gap: 6px; min-height: 44px; padding: 8px 13px; }
+  .towns-panel .town { font-size: 16.5px; }
+  .towns-panel .town-meta { margin: 0; font-size: 12px; }
+  .towns-panel .map-card, .towns-stage .towns-panel .map-card { display: none; }
+  .towns-panel .town-card { padding: 16px 18px 14px; }
+  .towns-panel .town-card::after { inset: 8px; }
+  .town-card .tc-top { min-height: 0; padding: 0 74px 10px 0; }
+  .town-card .tc-mini { width: 62px; top: 14px; right: 14px; }
+  .town-card .tc-name { font-size: 30px; }
+  .town-card .tc-drive, .town-card .tc-big, .town-card .tc-label { display: none; }
+  .town-card .tc-notes { margin-top: 6px; }
+  .town-card .tc-notes > div:nth-child(n+3) { display: none; }
+  .town-card .tc-notes dd { font-size: 14.5px; }
+  .town-card .tc-fine { margin-top: 8px; font-size: 12.5px; }
+  .drives { margin-top: 26px; }
+  .drives-top h3 { font-size: 22px; }
+  .drives-note { font-size: 14px; }
+  .drive-line li, .drive-line li:nth-child(odd) { grid-template-columns: 112px minmax(0, 1fr) 52px; gap: 0 10px; padding: 7px 8px; align-items: center; }
+  .drive-line li .dl-n { grid-row: 1; grid-column: 1; font-size: 17px; }
+  .drive-line li .dl-bar { grid-row: 1; grid-column: 2; height: 14px; }
+  .drive-line li .dl-t { grid-row: 1; grid-column: 3; font-size: 12.5px; }
+  .drive-line li .dl-m, .drive-line li:nth-child(odd) .dl-m { display: none; }
+
+  /* ---------- 3. seasons: four compact stacked cards, no month strip ---------- */
+  .ruler { display: none; }
+  .seasons { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; overflow: visible; margin-inline: 0; padding: 0; scroll-snap-type: none; }
+  .season { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: start; flex: none; }
+  .season .s-photo { height: 100%; min-height: 92px; }
+  .season .s-photo img, .s-photo img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+  .season .s-in { display: none; }
+  .season .s-body { padding: 10px 14px 12px; }
+  .season h3 { font-size: 22px; }
+  .season .s-tag { font-size: 14.5px; }
+  .season .s-more p { font-size: 14px; line-height: 1.45; margin-top: 4px; }
+
+  /* ---------- 4. FAQ topics wrap instead of scrolling ---------- */
+  .q-filter { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 2px 0 8px; gap: 6px; }
+  .q-chip { min-height: 44px; padding: 6px 12px 6px 10px; }
+}
+@media (max-width: 699px) {
+  /* the big map stays rendered (invisible, no size) so the mini map in the card can still be drawn from it */
+  .towns-panel .map-card, .towns-stage .towns-panel .map-card { display: block; position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+  .towns-panel { position: relative; }
+  .towns-panel .town-meta { display: none; }
+  .towns-panel .town-btn { padding: 8px 14px; }
+  .q-filter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .q-chip { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 7px; padding: 6px 8px 6px 10px; border-radius: 12px; font-size: 14.5px; line-height: 1.2; }
+}
+@media (max-width: 699px) {
+  .drive-line li, .drive-line li:nth-child(odd) { grid-template-columns: 128px minmax(0, 1fr) 50px; }
+  .drive-line li .dl-n { font-size: 16.5px; white-space: nowrap; }
+}
+
+/* =================================================================
+   ROUND 14: phone spacing pass (under 700px only; desktop unchanged)
+   ================================================================= */
+@media (max-width: 699px) {
+  /* one phone section rhythm */
+  :root { --sec: 44px; --head-gap: 20px; }
+  .services, .yards, .towns, #questions, .faq, #contact, .close { padding-top: var(--sec); padding-bottom: var(--sec); }
+  .hero { padding-bottom: 72px; }
+  .site-footer { padding-top: var(--sec); }
+  /* even heading-to-content gaps */
+  .head, .towns-head { margin-bottom: var(--head-gap); }
+  .head + *, .towns-head + * { margin-top: 0; }
+  .head .lede, .towns-head .lede { margin-top: 10px; }
+
+  /* yards: both photos side by side with their captions on them, then the comparison card */
+  .pairs { width: auto; margin-left: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+  .pside-a { grid-column: 1; grid-row: 1; order: 0; }
+  .pside-b { grid-column: 2; grid-row: 1; order: 0; margin-top: 0; }
+  .compare { grid-column: 1 / -1; grid-row: 2; margin-top: 2px; padding: 16px 16px 12px; }
+  .pside-a .pframe, .pside-b .pframe { min-height: 0; height: auto; aspect-ratio: 4 / 4.4; border-radius: 12px; }
+  .pchip, .pside-a .pchip, .pside-b .pchip { left: 6px; right: 6px; bottom: 6px; gap: 5px; padding: 6px 8px; font-size: 13px; line-height: 1.15; border-radius: 7px; }
+  .pchip svg { width: 18px; height: 18px; flex: none; }
+  .cmp-intro { margin: 6px 0 2px; font-size: 14.5px; }
+  .cmp-cols { margin: 10px 0 2px; }
+  .cmp > div { padding: 7px 0; }
+  .cmp dd { font-size: 14px; line-height: 1.4; }
+  .pair-ctl { margin-top: 8px; }
+  .yards .fine { margin-top: 10px; }
+
+  /* towns: the card fits its own town on a phone (a tap may change height; no empty band) */
+  .towns-panel .town-card { min-height: 0 !important; }
+  .drives { margin-top: 28px; padding-top: 24px; }
+}
+@media (max-width: 699px) { .pairs .compare { margin-inline: 0; } }
+
+/* =================================================================
+   ROUND 15: phone review (under 700px only; desktop unchanged)
+   ================================================================= */
+.cmp-more, .tc-route { display: none; }
+
+@media (max-width: 699px) {
+  /* ---------- 1. side by side: the four most telling rows, the rest on request ---------- */
+  .compare:not(.cmp-all) .cmp > div:nth-child(1), .compare:not(.cmp-all) .cmp > div:nth-child(4),
+  .compare:not(.cmp-all) .cmp > div:nth-child(6), .compare:not(.cmp-all) .cmp > div:nth-child(8) { display: none; }
+  .cmp > div { padding: 6px 0; }
+  .cmp dt { margin-bottom: 2px; }
+  .cmp dd { line-height: 1.32; }
+  .cmp-more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin: 8px 0 0; border: 1px dashed rgba(27, 35, 28, .28); border-radius: 10px; background: transparent; color: var(--ink); font: 600 15px/1 var(--f-body); cursor: pointer; }
+  .cmp-more span { display: grid; place-items: center; min-width: 28px; height: 24px; padding: 0 6px; border-radius: 999px; background: rgba(108, 125, 92, .16); font: 700 12.5px/1 var(--f-sc); }
+  .cmp-more[aria-expanded="true"] span { display: none; }
+
+  /* ---------- 2. town chips: Wildomar (home base) across the top, the other four in an even 2 x 2 grid ---------- */
+  .towns-panel .town-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 12px var(--gutter) 14px; }
+  .towns-panel .town-list li, .towns-panel .town-list li + li { display: block; min-width: 0; }
+  .towns-panel .town-list li:first-child { grid-column: 1 / -1; }
+  .towns-panel .town-btn { width: 100%; justify-content: center; align-items: center; text-align: center; min-height: 46px; padding: 8px 10px; border-radius: 12px; }
+  .towns-panel .town { font-size: 17px; white-space: nowrap; }
+
+  /* ---------- 3. drive times folded into the card; the separate list goes ---------- */
+  .drives { margin-top: 10px; padding-top: 0; border-top: 0; }
+  .drives > :not(.map-credit) { display: none; }
+  .drives .map-credit { margin-top: 0; font-size: 12px; }
+  .tc-route { display: block; margin: 0 0 8px; padding: 10px 12px 10px; border-radius: 10px; background: color-mix(in srgb, var(--tc) 9%, rgba(255, 255, 255, .55)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 24%, transparent); }
+  .tr-h { font-size: 15.5px; color: var(--ink); }
+  .tr-h b { font: 400 22px/1 var(--f-display); color: var(--tc); margin-right: 2px; }
+  .tr-m { margin-top: 2px; font-size: 13.5px; color: var(--ink-2, #3d463b); }
+  .tr-k { margin-top: 8px; font: 700 11.5px/1 var(--f-sc); letter-spacing: .12em; color: var(--tc); }
+  .tr-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 14px; margin-top: 6px; }
+  .tr-list li { display: flex; justify-content: space-between; gap: 6px; font-size: 14px; color: var(--ink); border-bottom: 1px dashed color-mix(in srgb, var(--tc) 24%, transparent); padding-bottom: 3px; }
+  .tr-list b { font: 700 12.5px/1.5 var(--f-sc); letter-spacing: .06em; color: var(--tc); white-space: nowrap; }
+}
+@media (max-width: 699px) { .town-card .tc-k { display: none; } }

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://images.pexels.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Alegreya+Sans+SC:wght@500;700&amp;display=swap">
 <link rel="preload" href="fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=r11">
+<link rel="stylesheet" href="styles.css?v=r15b">
 <!-- No LocalBusiness schema: this is a fictional concept page. -->
 </head>
 <body>
@@ -43,6 +43,7 @@
       </ul>
     </nav>
     <a class="season-now" href="#seasons" id="season-now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10"/><path d="M12 15c-4-1-6-4-6-8 4 0 6 3 6 8Z"/><path d="M12 12c3-1 5-3 5-6-3 0-5 2-5 6Z"/></svg><span><b id="sn-season">Planting calendar</b><i id="sn-line">When to plant here</i></span></a>
+    <a class="hdr-quote" href="#contact">Quote</a>
     <a class="call" href="tel:PHONE_PLACEHOLDER" aria-label="Call Tierra Verde (number added at launch)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>
       <span>Call the crew</span>
@@ -58,11 +59,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 id="hero-title">Desert&#8209;friendly yards in&nbsp;Wildomar</h1>
-        <p class="hero-lede">A family crew that trades thirsty lawn for
-          <span class="sw"><img src="https://images.unsplash.com/photo-1632198560516-2334651400d9?auto=format&amp;fit=crop&amp;w=96&amp;h=96&amp;q=60" width="48" height="48" alt="">gravel</span>,
-          <span class="sw"><img src="https://images.unsplash.com/photo-1588310313141-4ba7669de845?auto=format&amp;fit=crop&amp;w=96&amp;h=96&amp;q=60&amp;crop=bottom" width="48" height="48" alt="">boulders</span> and
-          <span class="sw"><img src="https://images.unsplash.com/photo-1769881271035-518ca09997ce?auto=format&amp;fit=crop&amp;w=96&amp;h=96&amp;q=60" width="48" height="48" alt="">plants</span>
-          that take Inland Empire heat, then comes back to keep it looking right.</p>
+        <p class="hero-lede">A family crew that trades thirsty lawn for gravel, boulders and plants that take Inland Empire heat, then comes back to keep it looking right.</p>
         <div class="hero-actions">
           <a class="btn" href="#contact">Get a yard quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           <a class="tlink tlink-light" href="#plants">Pick plants first</a>
@@ -186,7 +183,8 @@
           <p class="cmp-h">Side by side</p>
           <p class="cmp-intro">Same kind of house, same sun. What changes is where the water lands and what your weekends look like.</p>
           <p class="cmp-cols" aria-hidden="true"><span class="ca">Turf on spray</span><span class="cb">Drip under gravel</span></p>
-          <dl class="cmp"><div><dt>Where the water goes</dt><dd class="a"><span class="vh">Spray on turf: </span>Sprayed over leaves and paving; some drifts or runs off</dd><dd class="b"><span class="vh">Drip: </span>Dripped at each plant's roots</dd></div><div><dt>How it’s watered</dt><dd class="a"><span class="vh">Spray on turf: </span>Spray heads on a timer wet the whole lawn</dd><dd class="b"><span class="vh">Drip: </span>Emitters on a controller, only where plants grow</dd></div><div><dt>The look</dt><dd class="a"><span class="vh">Spray on turf: </span>Even green while it gets water; brown patches when it doesn’t</dd><dd class="b"><span class="vh">Drip: </span>Shrubs, grasses and boulders on gravel; colour comes and goes with the seasons</dd></div><div><dt>Underfoot</dt><dd class="a"><span class="vh">Spray on turf: </span>Soft lawn to walk and play on</dd><dd class="b"><span class="vh">Drip: </span>Gravel, DG or paver paths, laid where you walk</dd></div><div><dt>Mowing</dt><dd class="a"><span class="vh">Spray on turf: </span>Every week or two in season</dd><dd class="b"><span class="vh">Drip: </span>None</dd></div><div><dt>In August</dt><dd class="a"><span class="vh">Spray on turf: </span>Needs steady water to stay green</dd><dd class="b"><span class="vh">Drip: </span>Settled plants hold on with deep, less frequent water</dd></div><div><dt>Water bill</dt><dd class="a"><span class="vh">Spray on turf: </span>Lawn is often the yard’s biggest outdoor water use</dd><dd class="b"><span class="vh">Drip: </span>Usually lower once plants settle; no number promised before the walk</dd></div><div><dt>Regular upkeep</dt><dd class="a"><span class="vh">Spray on turf: </span>Mow, edge, feed, fix heads</dd><dd class="b"><span class="vh">Drip: </span>Trim, weed, check emitters</dd></div></dl>
+          <dl class="cmp" id="cmp-list"><div><dt>Where the water goes</dt><dd class="a"><span class="vh">Spray on turf: </span>Sprayed over leaves and paving; some drifts or runs off</dd><dd class="b"><span class="vh">Drip: </span>Dripped at each plant's roots</dd></div><div><dt>How it’s watered</dt><dd class="a"><span class="vh">Spray on turf: </span>Spray heads on a timer wet the whole lawn</dd><dd class="b"><span class="vh">Drip: </span>Emitters on a controller, only where plants grow</dd></div><div><dt>The look</dt><dd class="a"><span class="vh">Spray on turf: </span>Even green while it gets water; brown patches when it doesn’t</dd><dd class="b"><span class="vh">Drip: </span>Shrubs, grasses and boulders on gravel; colour comes and goes with the seasons</dd></div><div><dt>Underfoot</dt><dd class="a"><span class="vh">Spray on turf: </span>Soft lawn to walk and play on</dd><dd class="b"><span class="vh">Drip: </span>Gravel, DG or paver paths, laid where you walk</dd></div><div><dt>Mowing</dt><dd class="a"><span class="vh">Spray on turf: </span>Every week or two in season</dd><dd class="b"><span class="vh">Drip: </span>None</dd></div><div><dt>In August</dt><dd class="a"><span class="vh">Spray on turf: </span>Needs steady water to stay green</dd><dd class="b"><span class="vh">Drip: </span>Settled plants hold on with deep, less frequent water</dd></div><div><dt>Water bill</dt><dd class="a"><span class="vh">Spray on turf: </span>Lawn is often the yard’s biggest outdoor water use</dd><dd class="b"><span class="vh">Drip: </span>Usually lower once plants settle; no number promised before the walk</dd></div><div><dt>Regular upkeep</dt><dd class="a"><span class="vh">Spray on turf: </span>Mow, edge, feed, fix heads</dd><dd class="b"><span class="vh">Drip: </span>Trim, weed, check emitters</dd></div></dl>
+          <button type="button" class="cmp-more" aria-expanded="false" aria-controls="cmp-list">More differences <span aria-hidden="true">+4</span></button>
           <div class="pair-ctl">
             <button type="button" class="pc-play" id="pr-play" aria-label="Pause the yard pairs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 5l12 7-12 7Z"/></svg></button>
             <div class="pc-dots" role="group" aria-label="Choose a pair">
@@ -244,6 +242,7 @@
               <p class="plan-drop" id="pal-drop"><span>Drop it on the plan</span></p>
               <p class="plan-empty" id="plan-empty">Tag a plant, or drag one here</p>
             </div>
+            <p class="pal-send-row"><a class="pal-send" href="#contact" id="tray-send">Send this palette with my quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a><span class="pal-send-note">It goes into the message box, nothing is sent yet.</span></p>
             <div class="sh-legend" aria-hidden="true" id="legend"></div>
             <div class="sh-sched">
               <table class="sched" id="sched">
@@ -264,7 +263,6 @@
                 <div><dt>Drawn</dt><dd id="pal-date">Today</dd></div>
                 <div><dt>Status</dt><dd>Sketch only, not for install</dd></div>
               </dl>
-              <a class="tlink pal-send" href="#contact" id="tray-send">Add my palette to the message</a>
             </div>
             <p class="vh" role="status" id="tag-status"></p>
           </div>
@@ -506,7 +504,7 @@
           <li><span>3</span>You get a sketch and a written quote.</li>
         </ol>
         <div class="close-more">
-          <p><b>Tagged plants come along.</b> If you built a palette above, add it to the message and the crew sees your picks before the walk.</p>
+          <p class="pal-note"><b>Tagged plants come along.</b> If you built a palette above, add it to the message and the crew sees your picks before the walk.</p>
           <p><b>No price on the page.</b> Every yard is different, so the written quote comes after the walk.</p>
         </div>
         <dl class="close-facts">
@@ -594,7 +592,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=r11"></script>
-<script src="logo/logo.js?v=r11" defer></script>
+<script src="script.js?v=r15b"></script>
+<script src="logo/logo.js?v=r15b" defer></script>
 </body>
 </html>

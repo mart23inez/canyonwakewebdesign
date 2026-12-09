@@ -75,7 +75,10 @@
   if (film && $('.film-track', film)) {
     var track = $('.film-track', film);
     $$('img', track).forEach(function (i) { i.loading = 'eager'; i.draggable = false; });
-    var moving = !reduce.matches;
+    /* Round 12: on phones the strip is a plain swipe row (native scroll, snap), not a moving belt */
+    var phoneFilm = window.matchMedia('(max-width: 760px)').matches;
+    var moving = !reduce.matches && !phoneFilm;
+    if (phoneFilm) { film.classList.add('is-swipe'); var hint = $('[data-film-hint]'); if (hint) hint.textContent = 'Swipe or drag the strip for more.'; }
     var x = 0, half = 0, speed = 0, last = 0, userPaused = false, focusPaused = false, dragging = false, visible = true;
     var startX = 0, startOff = 0, startScroll = 0, moved = 0;
     if (moving) {
@@ -99,7 +102,7 @@
       requestAnimationFrame(tick);
     }
     film.addEventListener('pointerdown', function (e) {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || (!moving && phoneFilm)) return; /* phones: the swipe-row helper below handles it */
       dragging = true; moved = 0; startX = e.clientX; startOff = x; startScroll = film.scrollLeft;
       film.classList.add('is-dragging');
       try { film.setPointerCapture(e.pointerId); } catch (err) {}
@@ -179,8 +182,19 @@
   var catLinks = $$('.cat-nav a');
   var catCur = $('[data-cat-current]');
   var jump = $('.cat-jump');
+  /* Round 14: on phones (chip row) there is no scroll-spy. The chip changes only when tapped,
+     and the row never scrolls itself while the page scrolls. */
+  var chipPhone = window.matchMedia('(max-width: 860px)'), chipSet = false;
+  function markChip(a) {
+    catLinks.forEach(function (o) { var on = o === a; o.classList.toggle('is-on', on); if (on) o.setAttribute('aria-current', 'location'); else o.removeAttribute('aria-current'); });
+  }
+  catLinks.forEach(function (a) { a.addEventListener('click', function () { if (chipPhone.matches) markChip(a); }); });
   function spy() {
     if (!cats.length) return;
+    if (chipPhone.matches) {
+      if (!chipSet) { chipSet = true; var hashed = catLinks.filter(function (a) { return a.getAttribute('href') === location.hash; })[0]; markChip(hashed || catLinks[0]); }
+      return;
+    }
     var line = (header ? header.offsetHeight : 70) + 150, cur = cats[0];
     cats.forEach(function (c) { if (c.getBoundingClientRect().top <= line) cur = c; });
     catLinks.forEach(function (a) {
@@ -508,6 +522,145 @@
       var ws = withPicks.closest('[data-om-sec]'); if (ws) openSec(ws, false);
     }
   }
+
+  /* Round 12: the phone bar's "Order" shows how many things are on the ticket from earlier in this tab */
+  function ticketCount() {
+    var o = null, n = 0;
+    try { o = JSON.parse(sessionStorage.getItem('shoreline-ticket-v1') || 'null'); } catch (e) {}
+    if (o) Object.keys(o).forEach(function (k) { n += +o[k] || 0; });
+    return n;
+  }
+  var utilCount = $('[data-util-count]');
+  if (utilCount) { var tc = ticketCount(); if (tc) { utilCount.textContent = tc; utilCount.hidden = false; var ul = utilCount.closest('a'); if (ul) ul.setAttribute('aria-label', 'Order ahead, ' + tc + ' on your ticket'); } }
+
+  /* Round 12: on phones the receipt is a bottom sheet. A sticky bar shows the ticket count and estimate;
+     tapping it opens the ticket (lines, your details, Send). Escape, the close button or the backdrop close it.
+     No JS, or wider than 760px: the receipt stays where it is. */
+  var rcEl = $('.receipt'), oForm = $('form[data-order]');
+  var phoneOrder = window.matchMedia('(max-width: 760px)');
+  if (rcEl && oForm) {
+    var bar = document.createElement('div');
+    bar.className = 'tk-bar'; bar.hidden = true;
+    bar.innerHTML = '<button type="button" class="tk-open" aria-haspopup="dialog" aria-controls="ticket-sheet"><span class="tk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="tk-txt"><b data-tk-label>View your ticket</b><span data-tk-meta>Nothing on it yet</span></span><span class="tk-go" aria-hidden="true">Open</span></button>';
+    var scrim = document.createElement('div'); scrim.className = 'tk-scrim'; scrim.hidden = true;
+    var shut = document.createElement('div'); shut.className = 'tk-sheet-top';
+    shut.innerHTML = '<span class="tk-grip" aria-hidden="true"></span><p class="tk-title" id="ticket-sheet-title" tabindex="-1">Your pickup ticket</p><button type="button" class="tk-close">Close<span class="sr-only"> the ticket</span></button>';
+    /* the scrim lives in the order section (it is isolated), so the sheet can sit above it */
+    var oSec = rcEl.closest('section') || document.body;
+    oSec.insertBefore(scrim, oSec.firstChild); document.body.appendChild(bar);
+    var openBtn = $('.tk-open', bar), closeBtn = $('.tk-close', shut);
+    var meta = $('[data-tk-meta]', bar), lab = $('[data-tk-label]', bar);
+    var cnt = $('[data-rc-count]', rcEl), tot = $('[data-rc-total]', rcEl);
+    function paintBar() {
+      var n = cnt ? +cnt.textContent || 0 : 0;
+      lab.textContent = n ? 'View your ticket (' + n + ')' : 'View your ticket';
+      meta.textContent = n ? (tot ? tot.textContent + ' estimate' : '') + ', pay at pickup' : 'Nothing on it yet';
+    }
+    if (cnt) new MutationObserver(paintBar).observe(cnt, { childList: true, characterData: true, subtree: true });
+    if (tot) new MutationObserver(paintBar).observe(tot, { childList: true, characterData: true, subtree: true });
+    function setSheet(open, focus) {
+      rcEl.classList.toggle('is-open', open);
+      scrim.hidden = !open; doc.classList.toggle('tk-lock', open);
+      openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { $('#ticket-sheet-title').focus({ preventScroll: true }); }
+      else if (focus !== false) openBtn.focus({ preventScroll: true });
+    }
+    function sheetMode(on) {
+      rcEl.classList.toggle('rc-sheet', on);
+      bar.hidden = !on;
+      if (on) {
+        rcEl.id = 'ticket-sheet'; rcEl.setAttribute('role', 'dialog'); rcEl.setAttribute('aria-labelledby', 'ticket-sheet-title');
+        if (!shut.parentNode) rcEl.insertBefore(shut, rcEl.firstChild);
+        paintBar(); setSheet(false, false);
+      } else {
+        rcEl.removeAttribute('role'); rcEl.removeAttribute('aria-labelledby');
+        if (shut.parentNode) shut.parentNode.removeChild(shut);
+        rcEl.classList.remove('is-open'); scrim.hidden = true; doc.classList.remove('tk-lock');
+      }
+    }
+    openBtn.addEventListener('click', function () { setSheet(true); });
+    closeBtn.addEventListener('click', function () { setSheet(false); });
+    scrim.addEventListener('click', function () { setSheet(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && rcEl.classList.contains('is-open')) setSheet(false); });
+    /* a failed Send (missing name etc.) keeps the sheet open so the marked fields are in view */
+    oForm.addEventListener('submit', function () { if (rcEl.classList.contains('rc-sheet') && !rcEl.classList.contains('is-open')) setSheet(true); }, true);
+    /* links that point at the ticket (#order-ticket, "Start my ticket") stay on the board on phones */
+    sheetMode(phoneOrder.matches);
+    if (phoneOrder.addEventListener) phoneOrder.addEventListener('change', function (e) { sheetMode(e.matches); });
+  }
+
+  /* Round 13: swipe rows at phone widths also work with a mouse (a narrowed desktop browser).
+     Mouse/pen drag scrolls the row with a little momentum; touch keeps native scrolling.
+     A drag never counts as a click. Rows with several items off-screen get prev/next arrows. */
+  function swipeRow(row, mq, arrows) {
+    if (!row) return;
+    var down = false, sx = 0, sl = 0, lastX = 0, lastT = 0, vel = 0, moved = 0, raf = 0, eatClick = false;
+    function stopGlide() { if (raf) cancelAnimationFrame(raf); raf = 0; row.classList.remove('sw-drag'); }
+    row.addEventListener('pointerdown', function (e) {
+      if (!mq.matches || e.pointerType === 'touch' || e.button !== 0) return;
+      if (row.scrollWidth <= row.clientWidth + 2) return;
+      stopGlide(); down = true; moved = 0; vel = 0; sx = lastX = e.clientX; sl = row.scrollLeft; lastT = performance.now();
+    });
+    row.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) < 5) return;
+      if (!moved) { row.classList.add('sw-drag'); try { row.setPointerCapture(e.pointerId); } catch (err) {} }
+      moved = Math.max(moved, Math.abs(dx));
+      var now = performance.now(), dt = Math.max(1, now - lastT);
+      vel = .8 * ((lastX - e.clientX) / dt) + .2 * vel; lastX = e.clientX; lastT = now;
+      row.scrollLeft = sl - dx; e.preventDefault();
+    });
+    function up(e) {
+      if (!down) return; down = false;
+      try { row.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (moved < 5) { row.classList.remove('sw-drag'); return; }
+      eatClick = true; setTimeout(function () { eatClick = false; }, 0);
+      var v = reduce.matches ? 0 : vel * 16, prev = performance.now();
+      (function glide(t) {
+        var k = Math.min(3, (t - prev) / 16); prev = t;
+        if (Math.abs(v) < .4) { stopGlide(); return; }
+        row.scrollLeft += v * k; v *= Math.pow(.92, k);
+        raf = requestAnimationFrame(glide);
+      })(prev);
+    }
+    row.addEventListener('pointerup', up); row.addEventListener('pointercancel', up);
+    row.addEventListener('click', function (e) { if (eatClick) { e.preventDefault(); e.stopPropagation(); eatClick = false; } }, true);
+    row.addEventListener('dragstart', function (e) { if (mq.matches) e.preventDefault(); });
+    row.addEventListener('wheel', stopGlide, { passive: true });
+    if (!arrows) return;
+    var host = row.parentElement, track = row.querySelector('.film-track'), items = (track || row).children;
+    if (getComputedStyle(host).position === 'static') host.classList.add('sw-host-rel');
+    var nav = document.createElement('div'); nav.className = 'sw-arrows';
+    nav.innerHTML = '<button type="button" class="sw-prev" aria-label="Scroll back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-next" aria-label="Scroll on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
+    host.classList.add('sw-host'); host.insertBefore(nav, row.nextSibling);
+    var prevB = nav.firstChild, nextB = nav.lastChild;
+    function step(dir) {
+      stopGlide();
+      var w = items[0] ? items[0].getBoundingClientRect().width : 200;
+      row.scrollBy({ left: dir * Math.max(w, row.clientWidth * .7), behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+    prevB.addEventListener('click', function () { step(-1); });
+    nextB.addEventListener('click', function () { step(1); });
+    function paint() {
+      var w = items[0] ? items[0].getBoundingClientRect().width : 1, off = (row.scrollWidth - row.clientWidth) / Math.max(1, w);
+      var on = mq.matches && off > 2.5;
+      nav.hidden = !on; if (!on) return;
+      nav.style.top = (row.offsetTop + row.offsetHeight / 2) + 'px';
+      prevB.disabled = row.scrollLeft < 4;
+      nextB.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
+    }
+    row.addEventListener('scroll', paint, { passive: true });
+    window.addEventListener('resize', paint);
+    window.addEventListener('load', paint);
+    if (mq.addEventListener) mq.addEventListener('change', paint);
+    paint();
+  }
+  var phone760 = window.matchMedia('(max-width: 760px)'), phone860 = window.matchMedia('(max-width: 860px)');
+  swipeRow($('.cat-nav ul.cat-list'), phone860, false);
+  var swipeFilm = $('.film.is-swipe');
+  if (swipeFilm) swipeRow(swipeFilm, phone760, true);
+  swipeRow($('.recipe-row'), phone760, true);
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);

@@ -545,6 +545,7 @@
         <div class="scale-track">
           <input id="bleed-x" type="range" min="0" max="1000" value="500" step="1" aria-valuetext="Half and half" aria-describedby="bleed-how">
           <div class="scale-ticks" aria-hidden="true"><span>Dull, spotted</span><span>Half and half</span><span>Gloss, beading</span></div>
+          <div class="cmp-taps" role="group" aria-label="Jump to a view"><button type="button" data-cmp="40">Uncoated</button><button type="button" data-cmp="500">Half and half</button><button type="button" data-cmp="960">Coated</button></div>
         </div>
         <p id="bleed-how">Drag the handle on the photo, glide across it, or use this scale (arrow keys work too). Two real stock photos, not Ridgeline's work: the left is an uncoated hood where water dried into spots (shown in greyscale so the two match), the right is coated paint, as taken.</p>
       </div>
@@ -566,6 +567,7 @@
           </div>
         </div>
         <div class="drops" aria-hidden="true">
+          <div class="drop-row">
           <figure class="drop-fig drop-unc">
             <svg viewBox="0 0 280 150" focusable="false">
               <defs>
@@ -598,6 +600,7 @@
             </svg>
             <figcaption><b>Coated</b> Water stands up in a bead with little contact, so it rolls off.</figcaption>
           </figure>
+          </div>
           <ul class="drop-key" aria-hidden="true"><li><i class="k-clear"></i>Clear coat</li><li><i class="k-base"></i>Colour coat</li><li><i class="k-primer"></i>Primer</li><li><i class="k-coat"></i>Coating</li></ul>
         </div>
       </div>
@@ -680,6 +683,7 @@
         <div class="town-note" id="town-note" tabindex="-1">
           <p class="tn-kick">Selected town</p>
           <h3 data-tn="name">Murrieta</h3>
+          <p class="tn-stats" data-tn="stats" aria-hidden="true"></p>
           <div class="tn-meter" aria-hidden="true"><span class="tn-meter-bar"><b class="tn-lane"></b><i data-tn-bar></i></span><span class="tn-meter-l"><span>Menifee</span><span data-tn="miles">12.4 mi</span></span></div>
           <dl class="tn-facts">
             <div><dt>From Menifee</dt><dd data-tn="drive">About 12.4 miles, roughly 19 minutes with no traffic</dd></div>
@@ -710,18 +714,18 @@
         </div>
         <p class="lede">Twelve straight answers to what people ask before a driveway detail. Prices, payment and rain days are Ridgeline's call, so those answers say so plainly, and the details go up at launch.</p>
       </div>
-      <div class="answers">
+      <div class="answers" id="answers">
         <details class="ans" open><summary><h3>Do I need to leave out a hose or an outlet?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>No. The rig carries its own water tank and its own power, so nothing runs from your house or your office.</p></details>
-        <details class="ans" open><summary><h3>Can it be done at my office?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
+        <details class="ans ans-x" open><summary><h3>Can it be done at my office?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>Yes, in your work lot while you're at your desk. Check that the property allows washing on site, and say which lot and space.</p></details>
-        <details class="ans" open><summary><h3>Do you do company trucks?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
+        <details class="ans ans-x" open><summary><h3>Do you do company trucks?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>Yes. Several vehicles can be done in one visit at your yard. List them in the message box, with a contact on site who has the keys.</p></details>
         <details class="ans" open><summary><h3>How do I book?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>Fill in the work order at the bottom of this page, or call or text. Ridgeline replies to confirm the service and a time window; nothing is booked until it does.</p></details>
         <details class="ans" open><summary><h3>Do I need to be home?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>No, as long as the detailer can reach the car and the keys. Say how in the form; Ridgeline confirms the handover when it books your time.</p></details>
-        <details class="ans" open><summary><h3>How and when do I pay?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
+        <details class="ans ans-x" open><summary><h3>How and when do I pay?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>Ridgeline confirms how it takes payment, and when, at the time it books you. The accepted methods are listed here at launch.</p></details>
         <details class="ans" open><summary><h3>How long does it take?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>Roughly 1 to 2 hours for a wash, 2 to 4 for an interior, and a full day for paint correction and coating. Typical ranges only; you get a firm time window when the booking is confirmed.</p></details>
@@ -729,13 +733,14 @@
           <p>Each car is quoted on its size and condition, after Ridgeline knows what it's walking up to. The price list goes here once it's published.</p></details>
         <details class="ans" open><summary><h3>What if it rains?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>Rain on the day can mean moving the visit, since a wash or a coating needs dry paint at the end. Ridgeline confirms with you before the day if the forecast changes the plan.</p></details>
-        <details class="ans" open><summary><h3>My driveway gets no shade. Is that a problem?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
+        <details class="ans ans-x" open><summary><h3>My driveway gets no shade. Is that a problem?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>Say so in the form. Water dries fast on hot paint in full sun, which can leave spots, so the time of day matters. Ridgeline confirms a time window that suits the spot, and tells you if a coating needs shade or a garage to cure.</p></details>
-        <details class="ans" open><summary><h3>Can you get pet hair out?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
+        <details class="ans ans-x" open><summary><h3>Can you get pet hair out?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>Pet hair is part of the interior deep clean: brushed out of the carpet and seats, not just vacuumed. A lot of it takes longer, so stamp "pet hair" on the service tag and Ridgeline confirms the time.</p></details>
-        <details class="ans" open><summary><h3>Where does the wash water go?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
+        <details class="ans ans-x" open><summary><h3>Where does the wash water go?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>Ask when you book; Ridgeline confirms how it handles runoff at your spot. Many cities and associations have rules about wash water reaching storm drains, which is one reason it asks where the car will be parked.</p></details>
       </div>
+      <button class="faq-more" type="button" aria-expanded="false" aria-controls="answers" hidden>More questions <span>(6)</span></button>
     </div>
   </section>
 
@@ -869,8 +874,9 @@
         <div class="arrive-head">
         <h3 id="arrive-title" class="arrive-h">Before the rig arrives</h3>
         <p class="arrive-sub">Worth a minute once your time is confirmed. Water and power: already handled.</p>
+        <button class="arrive-toggle" type="button" aria-expanded="false" aria-controls="arrive-list" hidden>Show the six checks</button>
         </div>
-        <ul class="arrive-list" role="list">
+        <ul class="arrive-list" id="arrive-list" role="list">
           <li><b>Room to open every door.</b> A driveway or one parking space, with walking room all the way around.</li>
           <li><b>Personal things out.</b> Phones, papers, gym bags, and anything in the trunk you don't want moved.</li>
           <li><b>Child seats out</b> for interior jobs, so the rails and the fabric under them get cleaned too.</li>

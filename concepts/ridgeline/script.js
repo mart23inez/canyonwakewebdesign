@@ -466,6 +466,7 @@
     });
     tn.name.textContent = name; tn.drive.textContent = d.drive; tn.route.textContent = d.route; tn['drive-note'].textContent = d.dw; tn['lot-note'].textContent = d.lot;
     tn.miles.textContent = d.mi ? d.mi + ' mi' : 'Start'; tn.go.textContent = name;
+    if (tn.stats) { var mins = /roughly (\d+) minutes/.exec(d.drive); tn.stats.textContent = d.mi ? (mins ? 'About ' + mins[1] + ' min' : '') + ' · ' + d.mi + ' mi from Menifee' : 'The starting point'; }
     tnBar.style.setProperty('--m', Math.max(d.mi / 15.9, .03).toFixed(3));
     tnGo.setAttribute('data-fill-town', name);
     if (user) {
@@ -633,4 +634,175 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(function (es) { es.forEach(function (e) { measure(e.target); }); }); hs.forEach(function (h) { ro.observe(h); }); }
   else window.addEventListener('resize', all);
+})();
+
+/* =========================================================
+   Round 11: shorter page, phone pass.
+   - FAQ: six answers show; "More questions" reveals the other six (with JS off all twelve show).
+   - Comparison: three tap targets (Uncoated / Half and half / Coated) glide the real range input, so the photo,
+     the handle and the screen-reader value all follow the one control.
+   - Before the rig arrives: on phones the six checks fold behind one button; the success note's link opens them.
+   ========================================================= */
+(function () {
+  var faq = document.querySelector('.faq'), more = document.querySelector('.faq-more');
+  if (faq && more) {
+    more.hidden = false;
+    more.addEventListener('click', function () {
+      var open = !faq.classList.contains('is-all');
+      faq.classList.toggle('is-all', open);
+      more.setAttribute('aria-expanded', String(open));
+      more.firstChild.nodeValue = open ? 'Fewer questions ' : 'More questions ';
+      more.querySelector('span').hidden = open;
+      if (open) { var first = faq.querySelector('.ans-x summary'); if (first) first.focus({ preventScroll: true }); }
+    });
+  }
+
+  var r = document.getElementById('bleed-x');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  [].forEach.call(document.querySelectorAll('.cmp-taps button'), function (b) {
+    b.addEventListener('click', function () {
+      if (!r) return;
+      var to = +b.dataset.cmp, from = +r.value, t0 = null, dur = reduce.matches ? 0 : 420;
+      var set = function (v) { r.value = Math.round(v); r.dispatchEvent(new Event('input', { bubbles: true })); };
+      if (!dur) { set(to); return; }
+      requestAnimationFrame(function step(ts) {
+        if (t0 === null) t0 = ts;
+        var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        set(from + (to - from) * e);
+        if (k < 1) requestAnimationFrame(step);
+      });
+    });
+  });
+
+  var arrive = document.getElementById('before'), tg = document.querySelector('.arrive-toggle');
+  if (arrive && tg) {
+    tg.hidden = false;
+    var openArrive = function (open) {
+      arrive.classList.toggle('is-open', open);
+      tg.setAttribute('aria-expanded', String(open));
+      tg.textContent = open ? 'Hide the six checks' : 'Show the six checks';
+    };
+    tg.addEventListener('click', function () { openArrive(!arrive.classList.contains('is-open')); });
+    [].forEach.call(document.querySelectorAll('a[href="#before"]'), function (a) { a.addEventListener('click', function () { openArrive(true); }); });
+  }
+})();
+
+/* Round 11: on phones the service tabs are a swipe row; keep the active tab in view as the slideshow moves
+   (scrolls the row only, never the page). */
+(function () {
+  var row = document.querySelector('.sr-tabs');
+  if (!row || !('MutationObserver' in window)) return;
+  var mq = window.matchMedia('(max-width: 699px)');
+  new MutationObserver(function () {
+    if (!mq.matches || row.scrollWidth <= row.clientWidth || Date.now() - (row._touched || 0) < 6000) return;
+    var on = row.querySelector('.sr-tab.is-on');
+    if (!on) return;
+    var li = on.closest('li') || on, pad = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+    row.scrollTo({ left: row.scrollLeft + li.getBoundingClientRect().left - row.getBoundingClientRect().left - pad, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }).observe(row, { subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
+
+/* =========================================================
+   Round 12 (phone only, under 700px): swipe rows that also work with a mouse.
+   - drag(row): mouse/pen drag-to-scroll with momentum (touch keeps the browser's own scrolling and momentum);
+     a drag never fires the click underneath it.
+   - glide(row): the gallery drifts slowly on its own as a seamless loop (the tiles are cloned once, the clones
+     are inert and hidden from screen readers). It pauses on hover, touch and keyboard focus, and only runs while
+     on screen. Under reduced motion it never moves on its own.
+   ========================================================= */
+(function () {
+  var phone = window.matchMedia('(max-width: 699px)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function drag(row) {
+    var down = false, moved = false, x0 = 0, s0 = 0, lastX = 0, lastT = 0, v = 0, raf = 0;
+    row.addEventListener('dragstart', function (e) { if (phone.matches) e.preventDefault(); });
+    row.addEventListener('pointerdown', function (e) {
+      if (!phone.matches || e.pointerType === 'touch' || e.button !== 0) return;
+      cancelAnimationFrame(raf);
+      down = true; moved = false; x0 = lastX = e.clientX; s0 = row.scrollLeft; lastT = e.timeStamp; v = 0;
+      row._touched = Date.now();
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 5) { moved = true; row.classList.add('is-dragging'); }
+      if (!moved) return;
+      e.preventDefault();
+      row.scrollLeft = s0 - dx;
+      if (row._sync) row._sync();
+      var dt = Math.max(1, e.timeStamp - lastT);
+      v = Math.max(-2.5, Math.min(2.5, 0.8 * ((lastX - e.clientX) / dt) + 0.2 * v));
+      lastX = e.clientX; lastT = e.timeStamp;
+      row._touched = Date.now();
+    }, { passive: false });
+    function up() {
+      if (!down) return;
+      down = false;
+      if (!moved) return;
+      var t = performance.now();
+      (function coast(now) {
+        var dt = Math.min(32, now - t); t = now;
+        v *= Math.pow(0.94, dt / 16);
+        if (Math.abs(v) < 0.02 || reduce.matches) { row.classList.remove('is-dragging'); return; }
+        row.scrollLeft += v * dt;
+        if (row._sync) row._sync();
+        row._touched = Date.now();
+        raf = requestAnimationFrame(coast);
+      })(t);
+    }
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  }
+
+  function glide(row, speed) {
+    var items = [].slice.call(row.children);
+    if (!items.length) return;
+    items.forEach(function (li) {
+      var c = li.cloneNode(true);
+      c.classList.add('is-clone');
+      c.setAttribute('aria-hidden', 'true');
+      c.setAttribute('inert', '');
+      [].forEach.call(c.querySelectorAll('[data-rv]'), function (r) { r.removeAttribute('data-rv'); });
+      [].forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+      row.appendChild(c);
+    });
+    var first = items[0], firstClone = row.children[items.length];
+    var pos = 0, paused = 0, onScreen = false, last = 0, hover = false, focus = false;
+    function loopW() { return firstClone.offsetLeft - first.offsetLeft; }
+    row._sync = function () {
+      var w = loopW();
+      if (w > 0) {
+        if (row.scrollLeft >= w) row.scrollLeft -= w;
+        else if (row.scrollLeft <= 0 && row._touched) row.scrollLeft += w;
+      }
+      pos = row.scrollLeft;
+    };
+    row.addEventListener('scroll', function () { if (Math.abs(row.scrollLeft - pos) > 2) row._sync(); }, { passive: true });
+    row.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    row.addEventListener('pointerleave', function () { hover = false; });
+    row.addEventListener('touchstart', function () { row._touched = Date.now(); }, { passive: true });
+    row.addEventListener('focusin', function () { focus = true; });
+    row.addEventListener('focusout', function () { focus = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }, { threshold: 0.2 }).observe(row);
+    else onScreen = true;
+    function tick(now) {
+      var dt = last ? Math.min(50, now - last) : 0; last = now;
+      var idle = !hover && !focus && !row.classList.contains('is-dragging') && Date.now() - (row._touched || 0) > 2500;
+      if (phone.matches && !reduce.matches && onScreen && idle && !document.hidden) {
+        pos += speed * dt / 1000;
+        var w = loopW();
+        if (w > 0 && pos >= w) pos -= w;
+        row.scrollLeft = pos;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  var sr = document.querySelector('.sr-tabs');
+  if (sr) drag(sr);
+  var kit = document.querySelector('.kit-rail');
+  if (kit) { glide(kit, 16); drag(kit); }
 })();

@@ -122,6 +122,14 @@
   /* =================================================================
      SERVICES: hover, focus and scroll set the active row (unchanged behaviour)
      ================================================================= */
+  // round 15: phones show the four most telling comparison rows; the rest open on request
+  var cmpMore = $('.cmp-more');
+  if (cmpMore) cmpMore.addEventListener('click', function () {
+    var open = cmpMore.getAttribute('aria-expanded') !== 'true';
+    cmpMore.setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('.compare').classList.toggle('cmp-all', open);
+    cmpMore.innerHTML = open ? 'Fewer differences' : 'More differences <span aria-hidden="true">+4</span>';
+  });
   var svcs = $$('.svc');
   var pimgs = $$('.preview-frame img');
   var labels = ['Aloe, boulders and gravel', 'Drip line in a planted bed', 'Pruning, by hand', 'Brick pavers in low sun'];
@@ -600,16 +608,28 @@
 
   /* ---------- filters ---------- */
   var fState = { wl: 'any', sz: 'any', fl: 'any' };
+  // round 12: a curated first set of 8; "Show all" (or any filter) brings in the rest
+  var FIRST = 8, showAll = false;
+  var moreLi = el('li', 'more-li'), moreBtn = el('button', 'more-btn');
+  moreBtn.type = 'button'; moreLi.appendChild(moreBtn); list.appendChild(moreLi);
+  moreBtn.addEventListener('click', function () {
+    showAll = !showAll; applyFilters();
+    if (showAll) { var nx = tagEl(plants[FIRST].id); var b = nx && $('button', nx); if (b) b.focus({ preventScroll: true }); }
+  });
   function applyFilters() {
-    var shown = 0;
-    plants.forEach(function (p) {
+    var shown = 0, filtered = fState.wl !== 'any' || fState.sz !== 'any' || fState.fl !== 'any', limited = !showAll && !filtered;
+    plants.forEach(function (p, i) {
       var ok = (fState.wl === 'any' || String(p.wl) === fState.wl) && (fState.sz === 'any' || p.sz === fState.sz) && (fState.fl === 'any' || String(p.fl) === fState.fl);
-      tagEl(p.id).classList.toggle('is-out', !ok); if (ok) shown++;
+      var more = ok && limited && i >= FIRST;
+      tagEl(p.id).classList.toggle('is-out', !ok); tagEl(p.id).classList.toggle('is-more', more); if (ok && !more) shown++;
     });
     var none = $('.no-results', list);
-    if (!shown && !none) { none = el('li', 'no-results', 'No plant matches all three. Loosen one of the filters.'); list.appendChild(none); }
+    if (!shown && !none) { none = el('li', 'no-results', 'No plant matches all three. Loosen one of the filters.'); list.insertBefore(none, moreLi); }
     if (shown && none) none.remove();
-    $('#pf-status').textContent = shown + ' of ' + plants.length + ' plants';
+    moreLi.hidden = filtered;
+    moreBtn.innerHTML = showAll ? 'Show the first ' + FIRST + ' again' : '<b>+' + (plants.length - FIRST) + '</b> Show all ' + plants.length + ' plants';
+    moreBtn.setAttribute('aria-expanded', showAll ? 'true' : 'false');
+    $('#pf-status').textContent = limited ? FIRST + ' favourites of ' + plants.length + ' plants' : shown + ' of ' + plants.length + ' plants';
   }
   $$('.fc').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -756,6 +776,20 @@
     var mins = { wildomar: 0, elsinore: 9, murrieta: 13, temecula: 14, canyonlake: 21 }[id];
     $('#tc-big').innerHTML = mins ? '<b>' + mins + '</b><span>minutes from home base, by routing estimate</span>' : '<b>Home</b><span>base, where the crew starts most days</span>';
     drawMini(id);
+    // round 15: on phones the drive-times list is folded into the card. The text comes from that list
+    // (its minutes and its miles line), so nothing new is stated here.
+    var route = $('#tc-route');
+    if (!route) { route = el('div', 'tc-route'); route.id = 'tc-route'; $('.tc-top', card).insertAdjacentElement('afterend', route); }
+    var drv = function (t) { var li = $('#drive-line li[data-town="' + t + '"]'); return li ? { n: $('.dl-n', li).textContent, t: $('.dl-t', li).textContent, m: $('.dl-m', li).textContent } : null; };
+    if (id === 'wildomar') {
+      var others = $$('#drive-line li').map(function (li) { return li.dataset.town; }).filter(function (t) { return t !== 'wildomar'; })
+        .map(drv).filter(Boolean).sort(function (a, b) { return parseInt(a.t, 10) - parseInt(b.t, 10); });
+      route.innerHTML = '<p class="tr-h"><b>Home base</b> &middot; 0 min</p><p class="tr-k">From Wildomar</p><ul class="tr-list" role="list">' +
+        others.map(function (o) { return '<li><span>' + esc(o.n) + '</span><b>' + esc(o.t) + '</b></li>'; }).join('') + '</ul>';
+    } else {
+      var d = drv(id);
+      route.innerHTML = d ? '<p class="tr-h"><b>' + esc(d.t) + '</b> from Wildomar</p><p class="tr-m">' + esc(d.m) + '</p>' : '';
+    }
     $('#tc-notes').innerHTML = t.notes.map(function (n) { return '<div><span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + (ICO[n[0]] || ICO['Good to know']) + '</svg></span><dt>' + esc(n[0]) + '</dt><dd>' + esc(n[1]) + '</dd></div>'; }).join('');
   }
   // round 9: the card keeps the height of its tallest town, so the panel never grows or shrinks on a swap
