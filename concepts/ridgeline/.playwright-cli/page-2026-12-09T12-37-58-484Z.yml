@@ -1,0 +1,681 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - paragraph [ref=e4]: Concept mockup by Canyon Wake Web Design. Ridgeline Mobile Detail is a fictional business and the photos are illustrative stock.
+  - banner [ref=e5]:
+    - generic [ref=e6]:
+      - link "Ridgeline Mobile Detail, back to top" [ref=e7] [cursor=pointer]:
+        - /url: "#top"
+        - generic [ref=e10]:
+          - text: Ridgeline
+          - generic [ref=e11]: Mobile Detail
+      - navigation "Main" [ref=e12]:
+        - list [ref=e13]:
+          - listitem [ref=e14]:
+            - link "Services" [ref=e15] [cursor=pointer]:
+              - /url: "#services"
+          - listitem [ref=e16]:
+            - link "How it goes" [ref=e17] [cursor=pointer]:
+              - /url: "#process"
+          - listitem [ref=e18]:
+            - link "Service tag" [ref=e19] [cursor=pointer]:
+              - /url: "#tag"
+          - listitem [ref=e20]:
+            - link "Towns" [ref=e21] [cursor=pointer]:
+              - /url: "#towns"
+          - listitem [ref=e22]:
+            - link "Questions" [ref=e23] [cursor=pointer]:
+              - /url: "#questions"
+          - listitem [ref=e24]:
+            - link "Request" [ref=e25] [cursor=pointer]:
+              - /url: "#request"
+      - link "Call or text" [ref=e26] [cursor=pointer]:
+        - /url: tel:PHONE_PLACEHOLDER
+  - main [ref=e30]:
+    - region "Mobile detailing, Menifee to Temecula." [ref=e31]:
+      - img "A sedan covered nose to tail in white wash foam, parked on a home driveway beside a house, with the hose still lying on the wet ground." [ref=e33]
+      - generic [ref=e35]:
+        - heading "Mobile detailing, Menifee to Temecula." [level=1] [ref=e36]:
+          - generic [ref=e37]: Mobile detailing,
+          - generic [ref=e38]: Menifee to Temecula.
+        - paragraph [aria-hidden]: Menifee to Temecula.
+        - paragraph [ref=e39]: Ridgeline brings its own water and power to your driveway or office lot. One detailer does the whole car, start to finish, while you get on with your day.
+        - generic [ref=e40]:
+          - link "Request my detail" [ref=e41] [cursor=pointer]:
+            - /url: "#request"
+          - link "Not sure what it needs? Build a service tag" [ref=e44] [cursor=pointer]:
+            - /url: "#tag"
+        - list [ref=e45]:
+          - listitem [ref=e46]: Water and power on board
+          - listitem [ref=e47]: Your driveway or office lot
+          - listitem [ref=e48]: Six towns, Lake Elsinore to Temecula
+      - paragraph [ref=e49]: "Illustrative photo: foam pre-wash on a home driveway"
+    - region "From a quick wash to a coated finish" [ref=e50]:
+      - generic [ref=e51]:
+        - heading "From a quick wash to a coated finish" [level=2] [ref=e53]
+        - generic "Ridgeline's four services" [ref=e54]:
+          - generic [ref=e55]:
+            - figure [aria-hidden] [ref=e56]:
+              - paragraph [ref=e58]:
+                - generic [ref=e59]: "01"
+                - generic [ref=e60]: / 04
+              - generic [ref=e66]: "Illustrative photo: hand wash after the foam"
+            - paragraph [ref=e67]:
+              - generic [ref=e68]: Pricing
+              - text: Each car is quoted on its size and condition. Ridgeline's price list goes here at launch.
+          - generic [ref=e69]:
+            - generic [ref=e70]:
+              - paragraph [ref=e71]: Four services, all done where the car already sits. Each one lists what's included, who it suits, a typical time on site and what you'll need to do before the rig arrives.
+              - list [ref=e72]:
+                - listitem [ref=e73]:
+                  - 'link "01 Maintenance wash Foam, hand wash, wheels and glass Time on site: 1–2 hrs" [ref=e74] [cursor=pointer]':
+                    - /url: "#svc-wash"
+                    - generic [ref=e75]: "01"
+                    - generic [ref=e76]:
+                      - generic [ref=e77]: Maintenance wash
+                      - generic [ref=e78]: Foam, hand wash, wheels and glass
+                    - generic [ref=e79]:
+                      - generic [ref=e80]: "Time on site:"
+                      - text: 1–2 hrs
+                - listitem [ref=e82]:
+                  - 'link "02 Interior deep clean Vacuum, extraction, vents and seams Time on site: 2–4 hrs" [ref=e83] [cursor=pointer]':
+                    - /url: "#svc-interior"
+                    - generic [ref=e84]: "02"
+                    - generic [ref=e85]:
+                      - generic [ref=e86]: Interior deep clean
+                      - generic [ref=e87]: Vacuum, extraction, vents and seams
+                    - generic [ref=e88]:
+                      - generic [ref=e89]: "Time on site:"
+                      - text: 2–4 hrs
+                - listitem [ref=e91]:
+                  - 'link "03 Paint correction + coating Polished in stages, then coated Time on site: Full day" [ref=e92] [cursor=pointer]':
+                    - /url: "#svc-paint"
+                    - generic [ref=e93]: "03"
+                    - generic [ref=e94]:
+                      - generic [ref=e95]: Paint correction + coating
+                      - generic [ref=e96]: Polished in stages, then coated
+                    - generic [ref=e97]:
+                      - generic [ref=e98]: "Time on site:"
+                      - text: Full day
+                - listitem [ref=e100]:
+                  - 'link "04 Fleet and work trucks Several vehicles in one visit Time on site: By count" [ref=e101] [cursor=pointer]':
+                    - /url: "#svc-fleet"
+                    - generic [ref=e102]: "04"
+                    - generic [ref=e103]:
+                      - generic [ref=e104]: Fleet and work trucks
+                      - generic [ref=e105]: Several vehicles in one visit
+                    - generic [ref=e106]:
+                      - generic [ref=e107]: "Time on site:"
+                      - text: By count
+              - button "Pause slideshow" [ref=e109] [cursor=pointer]
+            - article [ref=e113]:
+              - heading "Maintenance wash" [level=3] [ref=e114]
+              - paragraph [ref=e115]: For the dust that settles on a car parked outside all week, washed by hand right where it sits.
+              - generic [ref=e116]:
+                - generic [ref=e117]:
+                  - term [ref=e118]: What's included
+                  - definition [ref=e119]:
+                    - list [ref=e120]:
+                      - listitem [ref=e121]: Foam pre-wash and a hand wash
+                      - listitem [ref=e122]: Wheels, tyres and wheel wells
+                      - listitem [ref=e123]: Glass, inside and out
+                      - listitem [ref=e124]: A wipe-down and vacuum inside
+                - generic [ref=e125]:
+                  - term [ref=e126]: Who it's for
+                  - definition [ref=e127]: Daily drivers and family cars that get dusty, but aren't stained or swirled.
+                - generic [ref=e128]:
+                  - term [ref=e129]: Time on site
+                  - definition [ref=e130]:
+                    - strong [ref=e131]: About 1 to 2 hours
+                    - generic [ref=e132]: Typical range; confirmed when you book
+                - generic [ref=e133]:
+                  - term [ref=e134]: What you do
+                  - definition [ref=e135]: Park it with room to walk around it, and leave the keys handy or the car unlocked.
+              - link "Start a service tag for a wash" [ref=e136] [cursor=pointer]:
+                - /url: "#tag"
+    - region "How a driveway detail goes" [ref=e137]:
+      - generic [ref=e138]:
+        - generic [ref=e139]:
+          - generic [ref=e140]:
+            - paragraph [ref=e141]: Five steps, message to keys
+            - heading "How a driveway detail goes" [level=2] [ref=e142]
+          - paragraph [ref=e143]: Nothing to hook up and nothing to move. You keep working while the car gets done where it's parked.
+        - list [ref=e144]:
+          - listitem [ref=e145]:
+            - generic [ref=e148]:
+              - paragraph [ref=e149]: Detail request
+              - paragraph [ref=e150]:
+                - generic [ref=e151]: Car
+                - emphasis [ref=e152]: 2018 SUV, grey
+              - paragraph [ref=e153]:
+                - generic [ref=e154]: Where
+                - emphasis [ref=e155]: Driveway, Murrieta
+              - paragraph [ref=e156]:
+                - generic [ref=e157]: Needs
+                - emphasis [ref=e158]: Dog hair in the back seat, swirls on the hood
+              - paragraph [ref=e159]: Example only
+            - generic [ref=e160]:
+              - paragraph [ref=e161]: Step 1
+              - heading "You send the car and the address" [level=3] [ref=e165]
+              - paragraph [ref=e166]: Year, make and model, where it will be parked, and what's bugging you about it. A service tag can fill most of that in.
+              - paragraph [ref=e167]:
+                - strong [ref=e168]: "You:"
+                - text: one message, by form, call or text
+          - listitem [ref=e169]:
+            - generic [aria-hidden] [ref=e171]:
+              - generic [ref=e172]: Hi, can you do the SUV in Murrieta this week?
+              - generic [ref=e173]: Yes. Here are two time windows. Which works?
+              - paragraph [ref=e174]: Example only
+            - generic [ref=e175]:
+              - paragraph [ref=e176]: Step 2
+              - heading "Ridgeline confirms a time" [level=3] [ref=e179]
+              - paragraph [ref=e180]: By call or text, with a time window for the day you picked and the service it'll be. Questions about the car get asked here, not on the day.
+              - paragraph [ref=e181]:
+                - strong [ref=e182]: "You:"
+                - text: pick a window, mention gate codes or lot rules
+          - listitem [ref=e183]:
+            - img [ref=e186]:
+              - generic [ref=e201]: Water tank
+              - generic [ref=e202]: Power
+              - generic [ref=e203]: Supplies
+              - generic [ref=e204]: Illustration
+            - generic [ref=e205]:
+              - paragraph [ref=e206]: Step 3
+              - heading "The rig pulls up" [level=3] [ref=e211]
+              - paragraph [ref=e212]: Water tank and power on board. No hose, no outlet, no extension cord running out of your garage.
+              - paragraph [ref=e213]:
+                - strong [ref=e214]: "You:"
+                - text: nothing; carry on with your day
+          - listitem [ref=e215]:
+            - img "A hand works a soapy sponge over a car's headlight and grille." [ref=e217]
+            - generic [ref=e218]:
+              - paragraph [ref=e219]: Step 4
+              - heading "The work, where it's parked" [level=3] [ref=e223]
+              - paragraph [ref=e224]: "One detailer does the whole car, start to finish, in the order the service calls for: wheels, paint, glass, cabin."
+              - paragraph [ref=e225]:
+                - strong [ref=e226]: "You:"
+                - text: stay at your desk; the detailer texts if anything comes up
+          - listitem [ref=e227]:
+            - img "Water beading into tight droplets on dark, freshly sealed paint." [ref=e229]
+            - generic [ref=e230]:
+              - paragraph [ref=e231]: Step 5
+              - heading "Keys back, car done" [level=3] [ref=e235]
+              - paragraph [ref=e236]: You look it over with the detailer before anything gets packed away, so anything you'd like touched up gets done then.
+              - paragraph [ref=e237]:
+                - strong [ref=e238]: "You:"
+                - text: a walk-around, then drive off
+    - region "A service tag for your car" [ref=e242]:
+      - generic [ref=e243]:
+        - generic [ref=e244]:
+          - heading "A service tag for your car" [level=2] [ref=e245]
+          - paragraph [ref=e246]: "The same kind of tag a shop hangs on your mirror: five quick questions, a rubber stamp for each problem, and the filled-in tag clips onto your work order so Ridgeline knows what it's walking up to."
+        - generic [ref=e247]:
+          - generic [ref=e248]:
+            - group "1 What are you driving?" [ref=e249]:
+              - generic [ref=e250]:
+                - generic [ref=e251]: "1"
+                - text: What are you driving?
+              - generic [ref=e252]:
+                - generic [ref=e253] [cursor=pointer]:
+                  - radio "Daily car" [checked] [ref=e254]
+                  - generic [ref=e255]: Daily car
+                - generic [ref=e260] [cursor=pointer]:
+                  - radio "Family SUV or minivan" [ref=e261]
+                  - generic [ref=e262]: Family SUV or minivan
+                - generic [ref=e267] [cursor=pointer]:
+                  - radio "Pickup or work van" [ref=e268]
+                  - generic [ref=e269]: Pickup or work van
+                - generic [ref=e274] [cursor=pointer]:
+                  - radio "Weekend car" [ref=e275]
+                  - generic [ref=e276]: Weekend car
+            - group "2 Which parts need the most work? Tap the car or the list" [ref=e281]:
+              - generic [ref=e282]:
+                - generic [ref=e283]: "2"
+                - text: Which parts need the most work?
+                - generic [ref=e284]: Tap the car or the list
+              - generic [ref=e285]:
+                - group "Car photo with four tappable zones" [ref=e286]:
+                  - checkbox "Paint and body (on the car photo)" [ref=e287] [cursor=pointer]
+                  - checkbox "Glass (on the car photo)" [ref=e293] [cursor=pointer]
+                  - checkbox "Interior (on the car photo)" [ref=e299] [cursor=pointer]
+                  - checkbox "Wheels and tyres (on the car photo)" [ref=e309] [cursor=pointer]
+                - generic [ref=e316]:
+                  - generic [ref=e317] [cursor=pointer]:
+                    - checkbox "Paint and body" [ref=e318]
+                    - generic [ref=e319]: Paint and body
+                  - generic [ref=e320] [cursor=pointer]:
+                    - checkbox "Interior" [ref=e321]
+                    - generic [ref=e322]: Interior
+                  - generic [ref=e323] [cursor=pointer]:
+                    - checkbox "Wheels and tyres" [ref=e324]
+                    - generic [ref=e325]: Wheels and tyres
+                  - generic [ref=e326] [cursor=pointer]:
+                    - checkbox "Glass" [ref=e327]
+                    - generic [ref=e328]: Glass
+            - group "3 What's it been through? Pick any; each one stamps the tag" [ref=e329]:
+              - generic [ref=e330]:
+                - generic [ref=e331]: "3"
+                - text: What's it been through?
+                - generic [ref=e332]: Pick any; each one stamps the tag
+              - generic [ref=e333]:
+                - generic [ref=e334] [cursor=pointer]:
+                  - checkbox "Dust and pollen" [ref=e335]
+                  - generic [ref=e336]: Dust and pollen
+                - generic [ref=e337] [cursor=pointer]:
+                  - checkbox "Crumbs and spills" [ref=e338]
+                  - generic [ref=e339]: Crumbs and spills
+                - generic [ref=e340] [cursor=pointer]:
+                  - checkbox "Pet hair" [ref=e341]
+                  - generic [ref=e342]: Pet hair
+                - generic [ref=e343] [cursor=pointer]:
+                  - checkbox "Swirls or dull paint" [ref=e344]
+                  - generic [ref=e345]: Swirls or dull paint
+                - generic [ref=e346] [cursor=pointer]:
+                  - checkbox "Hard-water spots" [ref=e347]
+                  - generic [ref=e348]: Hard-water spots
+                - generic [ref=e349] [cursor=pointer]:
+                  - checkbox "Jobsite mud" [ref=e350]
+                  - generic [ref=e351]: Jobsite mud
+            - group "4 When did it last get a proper clean?" [ref=e352]:
+              - generic [ref=e353]:
+                - generic [ref=e354]: "4"
+                - text: When did it last get a proper clean?
+              - generic [ref=e364]:
+                - generic [ref=e365]: Time since the last proper clean
+                - slider "Time since the last proper clean" [ref=e366] [cursor=pointer]: "1"
+                - list [aria-hidden] [ref=e367]:
+                  - listitem [ref=e368]: This month
+                  - listitem [ref=e369]: A few months
+                  - listitem [ref=e370]: Six months +
+                  - listitem [ref=e371]: Can't remember
+                - paragraph [aria-hidden] [ref=e372]: A few months ago
+            - group "5 Where will it be parked?" [ref=e373]:
+              - generic [ref=e374]:
+                - generic [ref=e375]: "5"
+                - text: Where will it be parked?
+              - generic [ref=e376]:
+                - generic [ref=e377] [cursor=pointer]:
+                  - radio "Home driveway" [checked] [ref=e378]
+                  - generic [ref=e379]: Home driveway
+                - generic [ref=e380] [cursor=pointer]:
+                  - radio "Office or work lot" [ref=e381]
+                  - generic [ref=e382]: Office or work lot
+                - generic [ref=e383] [cursor=pointer]:
+                  - radio "Apartment or condo lot" [ref=e384]
+                  - generic [ref=e385]: Apartment or condo lot
+                - generic [ref=e386] [cursor=pointer]:
+                  - radio "Company yard" [ref=e387]
+                  - generic [ref=e388]: Company yard
+            - paragraph [ref=e389]: A starting point, not a quote. Ridgeline confirms the service after seeing the car.
+          - generic [ref=e390]:
+            - generic [ref=e394]:
+              - generic [ref=e396]:
+                - paragraph [ref=e397]: Ridgeline Mobile Detail
+                - paragraph [ref=e400]: Service tag
+                - generic [ref=e401]:
+                  - generic [ref=e402]: Tag no.
+                  - generic [aria-hidden] [ref=e404]: Draft
+              - generic [ref=e405]:
+                - generic [ref=e406]:
+                  - term [ref=e407]: Vehicle
+                  - definition [ref=e408]: Daily car
+                - generic [ref=e409]:
+                  - term [ref=e410]: Parked at
+                  - definition [ref=e411]: Home driveway
+                - generic [ref=e412]:
+                  - term [ref=e413]: Last clean
+                  - definition [ref=e414]:
+                    - generic [aria-hidden] [ref=e415]:
+                      - generic [ref=e416]: Month
+                      - generic [ref=e417]: Months
+                      - generic [ref=e418]: 6 mo +
+                      - generic [ref=e419]: Unsure
+                    - generic [ref=e420]: A few months ago
+                - generic [ref=e421]:
+                  - term [ref=e422]: Work on
+                  - definition [ref=e423]:
+                    - generic [ref=e435]: Nothing picked yet
+              - generic [ref=e436]:
+                - paragraph [ref=e437]: Condition noted
+                - generic [aria-hidden] [ref=e438]: Each problem you pick gets a stamp here
+              - generic [ref=e439]:
+                - paragraph [ref=e440]: Best fit
+                - paragraph [ref=e441]: Maintenance wash
+                - paragraph [ref=e442]: About 1 to 2 hours on site
+                - paragraph [ref=e443]: Pick the parts and what it's been through, and the tag will suggest a service.
+              - generic [ref=e444]:
+                - paragraph [ref=e445]:
+                  - generic [ref=e446]: Claim check
+                  - generic [ref=e447]: Keep with the keys
+                - paragraph [ref=e448]: Driveway or curb both work. You don't need to leave a hose or an outlet out.
+                - paragraph [ref=e449]: A starting point, not a quote
+            - status [ref=e450]
+            - link "Clip this tag to my request" [ref=e451] [cursor=pointer]:
+              - /url: "#request"
+    - region "What a coated finish does with water" [ref=e454]:
+      - generic [ref=e455]:
+        - img "Close-up of a metallic grey hood covered in tight, round water beads, split by a panel crease." [ref=e456]
+        - paragraph [aria-hidden]:
+          - generic: Uncoated
+          - text: water flattens and dries into spots
+        - paragraph [aria-hidden]:
+          - generic: Coated
+          - text: water pulls into beads and rolls off
+        - paragraph [ref=e458]: "Left: a real hood with dried water spots, shown in greyscale. Right: beading on coated paint."
+      - generic [ref=e460]:
+        - generic [ref=e461]: Slide from uncoated to coated
+        - generic [ref=e462]:
+          - slider "Slide from uncoated to coated" [ref=e463] [cursor=pointer]: "500"
+          - generic [aria-hidden] [ref=e464]:
+            - generic [ref=e465]: Dull, spotted
+            - generic [ref=e466]: Half and half
+            - generic [ref=e467]: Gloss, beading
+        - paragraph [ref=e468]: "Drag the handle on the photo, glide across it, or use this scale (arrow keys work too). Two real stock photos, not Ridgeline's work: the left is an uncoated hood where water dried into spots (shown in greyscale so the two match), the right is coated paint, as taken."
+      - generic [ref=e470]:
+        - generic [ref=e471]:
+          - paragraph [ref=e472]: Under the loupe
+          - heading "What a coated finish does with water" [level=2] [ref=e473]
+          - paragraph [ref=e474]: "On sealed paint, sprinkler overspray pulls into tight beads and rolls off instead of drying into hard-water spots. That's the point of the coating: less sticks, and the next driveway wash takes less work."
+        - generic [aria-hidden] [ref=e475]:
+          - figure [ref=e476]:
+            - img [ref=e477]:
+              - generic [ref=e491]: Wide, flat contact
+            - generic [ref=e492]:
+              - generic [ref=e493]: Uncoated
+              - text: Water spreads flat and sits. As it dries, the minerals stay behind as a ring.
+          - figure [ref=e494]:
+            - img [ref=e495]:
+              - generic [ref=e510]: Small contact, tall bead
+              - generic [ref=e511]: coating
+            - generic [ref=e512]:
+              - generic [ref=e513]: Coated
+              - text: Water stands up in a bead with little contact, so it rolls off.
+          - list [aria-hidden] [ref=e514]:
+            - listitem [ref=e515]: Clear coat
+            - listitem [ref=e517]: Colour coat
+            - listitem [ref=e519]: Primer
+            - listitem [ref=e521]: Coating
+    - region "Where the rig goes" [ref=e523]:
+      - generic [ref=e524]:
+        - generic [ref=e525]:
+          - heading "Where the rig goes" [level=2] [ref=e526]
+          - paragraph [ref=e527]: Pick a town to see the drive from Menifee and what to know about parking there. Just outside all six? Put your street in the work order and ask.
+        - generic [ref=e528]:
+          - generic [ref=e529]:
+            - list [ref=e530]:
+              - listitem [ref=e531]:
+                - link "Menifee Start" [ref=e532] [cursor=pointer]:
+                  - /url: "#town-note"
+                  - generic [ref=e533]: Menifee
+                  - generic [ref=e534]: Start
+              - listitem [ref=e535]:
+                - link "Canyon Lake 8.5 mi" [ref=e536] [cursor=pointer]:
+                  - /url: "#town-note"
+                  - generic [ref=e537]: Canyon Lake
+                  - generic [ref=e538]: 8.5 mi
+              - listitem [ref=e539]:
+                - link "Lake Elsinore 10.3 mi" [ref=e540] [cursor=pointer]:
+                  - /url: "#town-note"
+                  - generic [ref=e541]: Lake Elsinore
+                  - generic [ref=e542]: 10.3 mi
+              - listitem [ref=e543]:
+                - link "Wildomar 11.7 mi" [ref=e544] [cursor=pointer]:
+                  - /url: "#town-note"
+                  - generic [ref=e545]: Wildomar
+                  - generic [ref=e546]: 11.7 mi
+              - listitem [ref=e547]:
+                - link "Murrieta 12.4 mi" [ref=e548] [cursor=pointer]:
+                  - /url: "#town-note"
+                  - generic [ref=e549]: Murrieta
+                  - generic [ref=e550]: 12.4 mi
+              - listitem [ref=e551]:
+                - link "Temecula 15.9 mi" [ref=e552] [cursor=pointer]:
+                  - /url: "#town-note"
+                  - generic [ref=e553]: Temecula
+                  - generic [ref=e554]: 15.9 mi
+            - generic [ref=e555]:
+              - paragraph [ref=e556]: Not in the list?
+              - paragraph [ref=e557]: Ask anyway. Put your town in the work order and Ridgeline will say whether it can make the drive. Distances above are by road from central Menifee.
+              - link "Put my town in the work order" [ref=e558] [cursor=pointer]:
+                - /url: "#f-town"
+          - figure "Drawn from coordinates, north up. Roads and lakes from OpenStreetMap; routes and miles from an OpenStreetMap routing service, measured from central Menifee." [ref=e559]:
+            - img "Map of the six towns Ridgeline serves, with road routes from Menifee Drawn from real coordinates, north up. Lake Elsinore's lake sits in the west and Canyon Lake's reservoir in the north. I-215 runs south from Menifee and joins I-15 in Murrieta; I-15 runs from Lake Elsinore down to Temecula." [ref=e560]:
+              - generic [ref=e565]: Lake Elsinore
+              - generic [aria-hidden] [ref=e571]:
+                - generic [ref=e572]: "15"
+                - generic [ref=e575]: "215"
+                - generic [ref=e578]: "15"
+              - generic [ref=e587]:
+                - generic [ref=e588] [cursor=pointer]: Menifee
+                - generic [ref=e591] [cursor=pointer]: Canyon Lake
+                - generic [ref=e594] [cursor=pointer]: Lake Elsinore
+                - generic [ref=e597] [cursor=pointer]: Wildomar
+                - generic [ref=e600] [cursor=pointer]: Murrieta
+                - generic [ref=e603] [cursor=pointer]: Temecula
+              - generic [aria-hidden] [ref=e606]:
+                - generic [ref=e608]: "0"
+                - generic [ref=e609]: 5 mi
+              - generic [ref=e612]: "N"
+          - generic [ref=e614]:
+            - paragraph [ref=e615]: Selected town
+            - heading "Temecula" [level=3] [ref=e616]
+            - generic [ref=e620]:
+              - generic [ref=e621]: Menifee
+              - generic [ref=e622]: 15.9 mi
+            - generic [ref=e623]:
+              - generic [ref=e624]:
+                - term [ref=e625]: From Menifee
+                - definition [ref=e626]: About 15.9 miles, roughly 22 minutes with no traffic.
+              - generic [ref=e627]:
+                - term [ref=e628]: The way there
+                - definition [ref=e629]: I-215 south from Newport Road until it joins I-15, then off at Rancho California Road.
+              - generic [ref=e630]:
+                - term [ref=e631]: "Parking there: driveway"
+                - definition [ref=e632]: Driveway or curb both work.
+              - generic [ref=e633]:
+                - term [ref=e634]: "Parking there: office or lot"
+                - definition [ref=e635]: Street parking in Old Town isn't a workable spot for a detail. A driveway or a private lot is.
+            - link "Request a detail in Temecula" [ref=e636] [cursor=pointer]:
+              - /url: "#f-town"
+            - status [ref=e637]
+    - region "What people ask about a mobile detail" [ref=e638]:
+      - generic [ref=e639]:
+        - generic [ref=e640]:
+          - generic [ref=e641]:
+            - paragraph [ref=e642]: Before you book
+            - heading "What people ask about a mobile detail" [level=2] [ref=e643]
+          - paragraph [ref=e644]: Twelve straight answers to what people ask before a driveway detail. Prices, payment and rain days are Ridgeline's call, so those answers say so plainly, and the details go up at launch.
+        - generic [ref=e645]:
+          - group [ref=e646]:
+            - heading "Do I need to leave out a hose or an outlet?" [level=3] [ref=e648]
+            - paragraph [ref=e649]: No. The rig carries its own water tank and its own power, so nothing runs from your house or your office.
+          - group [ref=e650]:
+            - heading "Can it be done at my office?" [level=3] [ref=e652]
+            - paragraph [ref=e653]: Yes, in your work lot while you're at your desk. Check that the property allows washing on site, and say which lot and space.
+          - group [ref=e654]:
+            - heading "Do you do company trucks?" [level=3] [ref=e656]
+            - paragraph [ref=e657]: Yes. Several vehicles can be done in one visit at your yard. List them in the message box, with a contact on site who has the keys.
+          - group [ref=e658]:
+            - heading "How do I book?" [level=3] [ref=e660]
+            - paragraph [ref=e661]: Fill in the work order at the bottom of this page, or call or text. Ridgeline replies to confirm the service and a time window; nothing is booked until it does.
+          - group [ref=e662]:
+            - heading "Do I need to be home?" [level=3] [ref=e664]
+            - paragraph [ref=e665]: No, as long as the detailer can reach the car and the keys. Say how in the form; Ridgeline confirms the handover when it books your time.
+          - group [ref=e666]:
+            - heading "How and when do I pay?" [level=3] [ref=e668]
+            - paragraph [ref=e669]: Ridgeline confirms how it takes payment, and when, at the time it books you. The accepted methods are listed here at launch.
+          - group [ref=e670]:
+            - heading "How long does it take?" [level=3] [ref=e672]
+            - paragraph [ref=e673]: Roughly 1 to 2 hours for a wash, 2 to 4 for an interior, and a full day for paint correction and coating. Typical ranges only; you get a firm time window when the booking is confirmed.
+          - group [ref=e674]:
+            - heading "What does it cost?" [level=3] [ref=e676]
+            - paragraph [ref=e677]: Each car is quoted on its size and condition, after Ridgeline knows what it's walking up to. The price list goes here once it's published.
+          - group [ref=e678]:
+            - heading "What if it rains?" [level=3] [ref=e680]
+            - paragraph [ref=e681]: Rain on the day can mean moving the visit, since a wash or a coating needs dry paint at the end. Ridgeline confirms with you before the day if the forecast changes the plan.
+          - group [ref=e682]:
+            - heading "My driveway gets no shade. Is that a problem?" [level=3] [ref=e684]
+            - paragraph [ref=e685]: Say so in the form. Water dries fast on hot paint in full sun, which can leave spots, so the time of day matters. Ridgeline confirms a time window that suits the spot, and tells you if a coating needs shade or a garage to cure.
+          - group [ref=e686]:
+            - heading "Can you get pet hair out?" [level=3] [ref=e688]
+            - paragraph [ref=e689]: "Pet hair is part of the interior deep clean: brushed out of the carpet and seats, not just vacuumed. A lot of it takes longer, so stamp \"pet hair\" on the service tag and Ridgeline confirms the time."
+          - group [ref=e690]:
+            - heading "Where does the wash water go?" [level=3] [ref=e692]
+            - paragraph [ref=e693]: Ask when you book; Ridgeline confirms how it handles runoff at your spot. Many cities and associations have rules about wash water reaching storm drains, which is one reason it asks where the car will be parked.
+    - region "Tell Ridgeline about your car." [ref=e697]:
+      - generic [ref=e698]:
+        - generic [ref=e699]:
+          - heading "Tell Ridgeline about your car." [level=2] [ref=e700]
+          - paragraph [ref=e701]: Fill in the work order the way you'd say it in the driveway. Clip a service tag first and Ridgeline sees what it's walking up to.
+          - generic [ref=e702]:
+            - generic [ref=e703]:
+              - term [ref=e704]: Area
+              - definition [ref=e705]: Menifee, Canyon Lake, Lake Elsinore, Wildomar, Murrieta and Temecula
+            - generic [ref=e706]:
+              - term [ref=e707]: Phone
+              - definition [ref=e708]: Added at launch
+            - generic [ref=e709]:
+              - term [ref=e710]: Hours
+              - definition [ref=e711]: Added at launch
+        - generic [ref=e712]:
+          - generic [ref=e715]:
+            - paragraph [ref=e717]: No tag clipped yet
+            - paragraph [ref=e718]: Answer five quick questions and the tag fills in the job for you.
+            - link "Build a service tag" [ref=e719] [cursor=pointer]:
+              - /url: "#tag"
+          - generic [ref=e721]:
+            - text: Shop copy
+            - generic [ref=e723]:
+              - generic [ref=e724]:
+                - paragraph [ref=e725]: Ridgeline Mobile Detail
+                - paragraph [aria-hidden] [ref=e728]: Work order
+              - paragraph [aria-hidden] [ref=e729]: Form RMD-14 · Rev. 12/26
+              - generic [ref=e730]:
+                - generic [ref=e731]:
+                  - term [ref=e732]: Shop
+                  - definition [ref=e733]: Ridgeline Mobile DetailMenifee to Temecula
+                - generic [ref=e734]:
+                  - term [ref=e735]: Ticket no.
+                  - definition [ref=e736]:
+                    - generic [ref=e737]: On reply
+                    - generic [ref=e738]: Assigned when Ridgeline replies
+                - generic [ref=e739]:
+                  - term [ref=e740]: Copy
+                  - definition [ref=e741]: Customer request
+            - group "A Customer required" [ref=e742]:
+              - generic [ref=e743]:
+                - generic [ref=e744]: A
+                - text: Customer
+                - generic [ref=e745]: "* required"
+              - generic [ref=e746]:
+                - generic [ref=e747]:
+                  - generic [ref=e748]: Name *
+                  - textbox "Name" [ref=e749]
+                - generic [ref=e750]:
+                  - generic [ref=e751]: Email *
+                  - textbox "Email" [ref=e752]
+                - generic [ref=e753]:
+                  - generic [ref=e754]: Phone (optional)
+                  - textbox "Phone (optional)" [ref=e755]
+            - group "B Where" [ref=e756]:
+              - generic [ref=e757]:
+                - generic [ref=e758]: B
+                - text: Where
+              - generic [ref=e760]:
+                - generic [ref=e761]: Town *
+                - textbox "Town" [ref=e762]
+                - paragraph [ref=e763]: Outside the six towns? Put it anyway; Ridgeline will say if it can make the drive.
+            - group "C The job" [ref=e764]:
+              - generic [ref=e765]:
+                - generic [ref=e766]: C
+                - text: The job
+              - generic [ref=e768]:
+                - paragraph [ref=e772]:
+                  - text: Service tag None clipped.
+                  - link "Build one" [ref=e773] [cursor=pointer]:
+                    - /url: "#tag"
+                  - text: and it attaches here.
+                - generic [ref=e774]: What does it need? *
+                - textbox "What does it need?" [ref=e775]
+                - generic [ref=e776]:
+                  - paragraph [ref=e777]: "In your own words: the car, anything you'd like done, where it'll be parked (gated? say so), and days that suit you."
+                  - paragraph [ref=e778]: 0 / 1000
+            - generic [ref=e779]:
+              - button "Request my detail" [ref=e780] [cursor=pointer]
+              - status [ref=e783]
+            - paragraph [aria-hidden] [ref=e784]:
+              - generic [ref=e785]: "2-part carbonless · White: customer · Yellow: shop"
+              - generic [ref=e786]: Form RMD-14 · Shop print run 12/26
+        - complementary "Before the rig arrives" [ref=e787]:
+          - generic [ref=e788]:
+            - heading "Before the rig arrives" [level=3] [ref=e789]
+            - paragraph [ref=e790]: "Worth a minute once your time is confirmed. Water and power: already handled."
+          - list [ref=e791]:
+            - listitem [ref=e792]: Room to open every door. A driveway or one parking space, with walking room all the way around.
+            - listitem [ref=e793]: Personal things out. Phones, papers, gym bags, and anything in the trunk you don't want moved.
+            - listitem [ref=e794]: Child seats out for interior jobs, so the rails and the fabric under them get cleaned too.
+            - listitem [ref=e795]: Gate pass or lot OK. Gated community or managed lot? Send the pass, code or manager's OK.
+            - listitem [ref=e796]: Keys sorted. Hand them over, or say you'll leave the car unlocked.
+            - listitem [ref=e797]: Shade noted, if the spot has it. Water dries fast in full midday sun.
+    - region "Reviews" [ref=e798]:
+      - generic [ref=e799]:
+        - heading "Reviews" [level=2] [ref=e800]
+        - paragraph [ref=e801]: Google reviews show here once they're in. None are shown until real customers have left them.
+  - contentinfo [ref=e803]:
+    - generic [ref=e804]:
+      - paragraph [aria-hidden] [ref=e805]:
+        - generic [ref=e806]: Ridgeline
+        - generic [ref=e807]: Ridgeline
+      - generic [ref=e808]:
+        - generic [ref=e809]:
+          - paragraph [ref=e810]: Ridgeline Mobile Detail
+          - paragraph [ref=e811]: Driveway and office-lot detailing, Menifee to Temecula, with water and power on the rig.Phone, email and hours are added at launch.
+        - navigation "Footer" [ref=e812]:
+          - list [ref=e813]:
+            - listitem [ref=e814]:
+              - link "Services" [ref=e815] [cursor=pointer]:
+                - /url: "#services"
+            - listitem [ref=e816]:
+              - link "How it goes" [ref=e817] [cursor=pointer]:
+                - /url: "#process"
+            - listitem [ref=e818]:
+              - link "Service tag" [ref=e819] [cursor=pointer]:
+                - /url: "#tag"
+            - listitem [ref=e820]:
+              - link "Towns" [ref=e821] [cursor=pointer]:
+                - /url: "#towns"
+            - listitem [ref=e822]:
+              - link "Questions" [ref=e823] [cursor=pointer]:
+                - /url: "#questions"
+            - listitem [ref=e824]:
+              - link "Request a detail" [ref=e825] [cursor=pointer]:
+                - /url: "#request"
+        - paragraph [ref=e826]:
+          - text: "Illustrative photography, to be replaced with Ridgeline's own: Unsplash ("
+          - link "Luay Barani" [ref=e827] [cursor=pointer]:
+            - /url: https://unsplash.com/@luaybarani
+          - text: ","
+          - link "Nik" [ref=e828] [cursor=pointer]:
+            - /url: https://unsplash.com/photos/phP5Qa0CauQ
+          - text: ","
+          - link "Dan Williams" [ref=e829] [cursor=pointer]:
+            - /url: https://unsplash.com/photos/BdJXhC-a1XA
+          - text: ","
+          - link "Christian Lue" [ref=e830] [cursor=pointer]:
+            - /url: https://unsplash.com/photos/GqSVfquxyoo
+          - text: ","
+          - link "Vitalii Abakumov" [ref=e831] [cursor=pointer]:
+            - /url: https://unsplash.com/photos/tbHzrVqZzbA
+          - text: ) and Pexels (
+          - link "Erik Mclean" [ref=e832] [cursor=pointer]:
+            - /url: https://www.pexels.com/photo/4876654/
+          - text: ","
+          - link "Karola G" [ref=e833] [cursor=pointer]:
+            - /url: https://www.pexels.com/photo/4870702/
+          - text: ","
+          - link "Khunkorn Laowisit" [ref=e834] [cursor=pointer]:
+            - /url: https://www.pexels.com/photo/5233285/
+          - text: ). Map data ©
+          - link "OpenStreetMap contributors" [ref=e835] [cursor=pointer]:
+            - /url: https://www.openstreetmap.org/copyright
+          - text: . Concept by Canyon Wake Web Design. Ridgeline Mobile Detail is fictional.

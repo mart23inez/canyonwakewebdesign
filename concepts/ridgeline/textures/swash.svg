@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 40" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9A72C"/><stop offset=".55" stop-color="#F3BC45"/><stop offset="1" stop-color="#F6C85C"/>
+    </linearGradient>
+  </defs>
+  <!-- the main stroke: loaded at the start, thinning and lifting to the right -->
+  <path fill="url(#g)" d="M4 22C40 10 120 6 230 5C340 4 450 4 548 3C572 3 590 3 598 4C598 12 586 20 560 23C470 28 360 31 250 34C160 36 80 38 20 39C8 39 1 32 4 22Z"/>
+  <!-- dry-brush tail: three hairline strands breaking off -->
+  <path fill="none" stroke="#F3BC45" stroke-width="2.2" stroke-linecap="round" d="M470 27C520 25 560 23 594 20"/>
+  <path fill="none" stroke="#F3BC45" stroke-width="1.4" stroke-linecap="round" opacity=".8" d="M500 31C540 29 566 28 588 27"/>
+  <!-- bristle streaks inside the stroke -->
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#B97A14" stroke-opacity=".45" stroke-width="1.1" d="M18 28C120 20 260 16 420 13C480 12 530 11 570 9"/>
+    <path stroke="#B97A14" stroke-opacity=".3" stroke-width="1" d="M30 34C150 29 300 26 460 22"/>
+    <path stroke="#FFE29A" stroke-opacity=".7" stroke-width="1.2" d="M40 17C160 11 300 9 440 8C500 7 540 7 580 6"/>
+    <path stroke="#FFE29A" stroke-opacity=".45" stroke-width=".9" d="M60 24C200 19 330 17 500 15"/>
+  </g>
+</svg>

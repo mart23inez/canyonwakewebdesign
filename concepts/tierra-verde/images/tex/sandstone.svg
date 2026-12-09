@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <!-- sandstone/caliche: soft horizontal strata plus a fine sand grain (drawn for Tierra Verde, no external source) -->
+  <defs>
+    <filter id="strata" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".0028 .024" numOctaves="4" seed="11" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 .55  0 0 0 0 .4  0 0 0 0 .22  1.5 0 0 0 -.55"/>
+    </filter>
+    <filter id="sand" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 .42  0 0 0 0 .32  0 0 0 0 .18  0 0 0 .7 -.2"/>
+    </filter>
+  </defs>
+  <rect width="480" height="480" filter="url(#strata)" opacity=".42"/>
+  <rect width="480" height="480" filter="url(#sand)"/>
+</svg>
