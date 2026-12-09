@@ -806,3 +806,55 @@
   var kit = document.querySelector('.kit-rail');
   if (kit) { glide(kit, 16); drag(kit); }
 })();
+
+/* =========================================================
+   Round 14 (phones, under 700px): swipe the services slide itself. A horizontal swipe or mouse drag on the
+   photo or the service panel moves to the next / previous service by clicking the matching tab, so the tabs,
+   the timer and the panel all stay in sync. Vertical moves are left to the page (touch-action: pan-y in CSS),
+   so it never traps scrolling.
+   ========================================================= */
+(function () {
+  var room = document.getElementById('showroom');
+  if (!room) return;
+  var phone = window.matchMedia('(max-width: 699px)');
+  var tabs = [].slice.call(room.querySelectorAll('.sr-tab'));
+  var parts = [room.querySelector('.sr-frame'), room.querySelector('.sr-panels')].filter(Boolean);
+  if (tabs.length < 2 || !parts.length) return;
+  var st = null, swallow = false;
+  function curIdx() { for (var i = 0; i < tabs.length; i++) if (tabs[i].classList.contains('is-on')) return i; return 0; }
+  function setX(x, anim) { parts.forEach(function (p) { p.style.transition = anim ? 'transform .25s ease-out' : 'none'; p.style.transform = x ? 'translateX(' + x + 'px)' : ''; }); }
+  parts.forEach(function (el) {
+    el.addEventListener('pointerdown', function (e) {
+      if (!phone.matches || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      st = { x: e.clientX, y: e.clientY, id: e.pointerId, on: false, dead: false, mouse: e.pointerType !== 'touch' };
+    });
+    el.addEventListener('dragstart', function (e) { if (phone.matches) e.preventDefault(); });
+    el.addEventListener('click', function (e) { if (swallow) { e.preventDefault(); e.stopPropagation(); swallow = false; } }, true);
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!st || e.pointerId !== st.id || st.dead) return;
+    var dx = e.clientX - st.x, dy = e.clientY - st.y;
+    if (!st.on) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { st.dead = true; return; }
+      if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2) { st.on = true; room.classList.add('is-swiping'); }
+      else return;
+    }
+    if (st.mouse) e.preventDefault();
+    setX(dx * 0.35, false);
+  }, { passive: false });
+  function end(e) {
+    if (!st || (e && e.pointerId !== st.id)) return;
+    var s = st; st = null;
+    room.classList.remove('is-swiping');
+    if (!s.on) return;
+    swallow = true; setTimeout(function () { swallow = false; }, 400);
+    var dx = (e ? e.clientX : s.x) - s.x;
+    setX(0, true);
+    if (Math.abs(dx) > 48) {
+      var n = (curIdx() + (dx < 0 ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[n].click();
+    }
+  }
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', function (e) { if (st && e.pointerId === st.id) { st = null; room.classList.remove('is-swiping'); setX(0, true); } });
+})();

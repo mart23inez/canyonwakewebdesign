@@ -662,6 +662,46 @@
   if (swipeFilm) swipeRow(swipeFilm, phone760, true);
   swipeRow($('.recipe-row'), phone760, true);
 
+  /* Round 15: on a phone home page the lake photo, the walk, parking and access fold into one
+     compact card, so the menu and ordering come first. Nothing is removed: the card opens it all
+     in place, and any link to #walk (or a spot inside it) opens it too. Wider than 760px or no JS:
+     unchanged. */
+  var walkSec = $('section.walk#walk'), bleedSec = $('section.bleed');
+  var phoneHome = window.matchMedia('(max-width: 760px)');
+  if (walkSec && phoneHome.matches) {
+    var lakeImg = bleedSec ? $('img', bleedSec) : null;
+    var card = document.createElement('section');
+    card.className = 'visit-fold'; card.setAttribute('aria-labelledby', 'vf-title');
+    card.innerHTML = '<div class="wrap"><div class="vf-card">' +
+      (lakeImg ? '<img class="vf-pic" alt="" loading="lazy" src="' + (lakeImg.currentSrc || lakeImg.src).replace('w=2000', 'w=400').replace('h=1000', 'h=400') + '">' : '') +
+      '<div class="vf-txt"><p class="vf-kick">Getting here</p><h2 id="vf-title">From the lake, about 15 minutes on foot</h2>' +
+      '<p>A 1.2 km walk up from Lakepoint Park. Street parking on Main, step-free and access notes.</p></div>' +
+      '<button type="button" class="vf-open" aria-expanded="false" aria-controls="walk">Show the walk, parking and access<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+      '</div></div>';
+    (bleedSec || walkSec).parentNode.insertBefore(card, bleedSec || walkSec);
+    var vfBtn = $('.vf-open', card);
+    function foldVisit(open, scroll) {
+      doc.classList.toggle('visit-folded', !open);
+      vfBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      card.hidden = open;
+      if (open) {
+        window.dispatchEvent(new Event('resize'));
+        if (scroll) (scroll === true ? (bleedSec || walkSec) : scroll).scrollIntoView({ block: 'start' });
+      }
+    }
+    vfBtn.addEventListener('click', function () { foldVisit(true, true); });
+    function hashInside(h) { if (!h || h === '#') return null; var t = null; try { t = document.querySelector(h); } catch (e) {} return t && (walkSec.contains(t) || t === walkSec) ? t : null; }
+    var startT = hashInside(location.hash);
+    foldVisit(!!startT, false);
+    if (startT) setTimeout(function () { startT.scrollIntoView({ block: 'start' }); }, 0);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      var t = hashInside(a.getAttribute('href'));
+      if (t && doc.classList.contains('visit-folded')) { e.preventDefault(); foldVisit(true, t); history.pushState(null, '', a.getAttribute('href')); }
+    });
+    window.addEventListener('hashchange', function () { var t = hashInside(location.hash); if (t && doc.classList.contains('visit-folded')) foldVisit(true, t); });
+  }
+
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();

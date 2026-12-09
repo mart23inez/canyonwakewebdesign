@@ -2517,3 +2517,37 @@ main { overflow-x: clip; }
   .walk-after > .getting-here { padding-top: 1.5rem; }
   main > .hero, .menu-hero, main > .phero { padding-bottom: 2.5rem !important; }
 }
+
+/* ======================================================================
+   15. Phone home order (round 15): menu and ordering first, the walk /
+   parking / access folded into one card that opens in place.
+   ====================================================================== */
+.visit-fold { display: none; }
+@media (max-width: 760px) {
+  .tease-grid > .t-menu { order: 1; }
+  .tease-grid > .t-order { order: 2; }
+  .tease-grid > .t-stay { order: 3; }
+  .tease-grid > .t-about { order: 4; }
+  html.visit-folded section.bleed, html.visit-folded section.walk { display: none; }
+  .visit-fold { display: block; padding: 0 0 3rem; background: var(--paper) var(--grain); }
+  .visit-fold[hidden] { display: none; }
+  .vf-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: .9rem 1rem; align-items: start; padding: 1.1rem; border-radius: var(--r-s, 14px); background: #2E1F17 var(--grain-lt, none); color: var(--on-dark); box-shadow: var(--elev-2, 0 14px 30px -18px #0008); border: 1px solid #E9C99A33; }
+  .vf-pic { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; filter: var(--photo-grade); }
+  .vf-kick { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--crema); }
+  .vf-txt h2 { font: 400 1.3rem/1.15 var(--display); margin-top: .25rem; color: #FBF5EC; letter-spacing: -.01em; }
+  .vf-txt p:last-child { margin-top: .45rem; font-size: .9rem; line-height: 1.45; color: var(--on-dark-2); }
+  .vf-open { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 48px; padding: 0 1.1rem; border-radius: 999px; border: 1.5px solid #E9C99A80; background: transparent; color: var(--crema); font: 600 .9375rem var(--text); cursor: pointer; text-align: left; }
+  .vf-open svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .vf-open:hover { background: #E9C99A14; }
+  .vf-open:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; }
+}
+@media (max-width: 760px) {
+  /* menu tile: the plate goes small beside the heading, so the prices show sooner */
+  .t-menu { position: relative; }
+  .t-menu .plate { position: absolute; top: 1.1rem; right: 1.1rem; width: 84px; box-shadow: 0 0 0 5px #3b2a20, 0 0 0 6px #E9C99A40, 0 14px 24px -12px #000; }
+  .t-menu .t-copy > h3 { min-height: 84px; display: flex; align-items: center; padding-right: 100px; }
+  .teasers .sec-head > p { display: none; }
+  /* folded home: the paper card runs straight into the paper "See you" band, no dark wave */
+  html.visit-folded .seeyou.edge-top::before { display: none; }
+  html.visit-folded .seeyou { padding-top: 1rem !important; }
+}

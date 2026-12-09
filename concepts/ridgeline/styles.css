@@ -1671,3 +1671,25 @@ body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
   .process { padding-bottom: var(--pad-m); }
   .tag-peek { margin-bottom: 0; }
 }
+
+/* =====================================================================
+   ROUND 14
+   ===================================================================== */
+/* work order: plain, quieter section labels (the A / B / C badges are gone from the markup) */
+.wo-sec legend { font: 700 .75rem/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--stock-ink); margin-bottom: 8px; }
+.wo-sec legend .wo-reqkey { letter-spacing: normal; text-transform: none; }
+
+/* seam fix: the divider's lower band is painted the same dark as its ridge, so the anti-aliased bottom edge of
+   the path can't let the light band show through as a thin line at fractional scroll positions */
+.ridge-edge { background-image: linear-gradient(transparent 80%, var(--char) 80%); }
+
+/* quiet request link after the FAQ: phones only */
+.faq-next { display: none; }
+
+@media (max-width: 699px) {
+  /* swipeable services slide: horizontal gestures go to the slideshow, vertical ones stay with the page */
+  .sr-frame, .sr-panels { touch-action: pan-y; }
+  .is-swiping .sr-frame, .is-swiping .sr-panels { user-select: none; cursor: grabbing; }
+  .ridge-edge { margin-bottom: -2px; }
+  .faq-next { display: block; margin: 14px 0 0; text-align: center; font-weight: 700; }
+}
