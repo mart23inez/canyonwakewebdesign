@@ -134,12 +134,16 @@
   $$('.lede, .svc-lead, .pts li, .ways li, .town-list li, .check-list li, .seq li, .area-list li, .tex-guide li, .deep, .faq-list, .est-sheet, .trust li').forEach(function (el, i) {
     if (!el.hasAttribute('data-fade')) { el.setAttribute('data-fade', ''); }
   });
-  var revealAll = function () { $$('[data-rise], [data-fade]').forEach(function (el) { el.classList.add('is-in'); }); };
+  $$('.svc-ph, .seq figure, .ex').forEach(function (el) { el.setAttribute('data-wipe', ''); });
+  ['.rv-cards', '.wo-list', '.ways', '.tex-guide', '.area-list', '.town-list', '.pts'].forEach(function (sel) {
+    $$(sel).forEach(function (list) { [].forEach.call(list.children, function (li, i) { if (!li.style.getPropertyValue('--d')) li.style.setProperty('--d', (i * 0.06).toFixed(2) + 's'); }); });
+  });
+  var revealAll = function () { $$('[data-rise], [data-fade], [data-wipe]').forEach(function (el) { el.classList.add('is-in'); }); };
   if ('IntersectionObserver' in window && !reduceQ.matches) {
     var rio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } });
     }, { threshold: .12, rootMargin: '0px 0px -4% 0px' });
-    $$('[data-rise], [data-fade]').forEach(function (el) { rio.observe(el); });
+    $$('[data-rise], [data-fade], [data-wipe]').forEach(function (el) { rio.observe(el); });
     setTimeout(revealAll, 4000);
   } else revealAll();
 

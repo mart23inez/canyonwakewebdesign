@@ -1,0 +1,6 @@
+Self-hosted Google Fonts, latin subset, copied from Canyon Wake's local font folders (downloaded 2026-12-09; nothing new downloaded for this round).
+- Alfa Slab One (JM Sole), SIL Open Font License 1.1: https://fonts.google.com/specimen/Alfa+Slab+One/license
+  (copied from iteration-9/mexican-restaurant/outputs/fonts)
+- Alegreya Sans and Alegreya Sans SC (Juan Pablo del Peral, Huerta Tipografica), SIL Open Font License 1.1:
+  https://fonts.google.com/specimen/Alegreya+Sans/license and https://fonts.google.com/specimen/Alegreya+Sans+SC/license
+  (copied from canyon-wake-site-redesign/fonts)

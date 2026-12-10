@@ -2347,3 +2347,70 @@ body .table-scene .table-top { background: linear-gradient(180deg, hsl(30 60% 80
   #main .visit-tall.fr > img { aspect-ratio: 4 / 4.9; }
 }
 @media (max-width: 760px) { #main .visit-tall, #main .visit-tall.fr { height: auto; min-height: 0; display: block; } #main .visit-tall.fr > img { height: auto; aspect-ratio: 4 / 3.4; } }
+
+/* ===================== AI-TELLS ROUND (2026-12-10): see outputs/DESIGN.md ===================== */
+/* 1. no beige base: every wall is a lime-wash pigment from a Mexican street, cream lives only on paper and menus */
+:root { --canvas: #D39373; --ease: cubic-bezier(.23, 1, .32, 1);
+  --w-terracota: #D39373; --w-ocre: #D6A450; --w-anil: #98AFCF; --w-jade: #97B596; --w-rosa: #D9A0A0; }
+body { background-color: var(--canvas); }
+#main .wall--rosa { --wall: var(--w-terracota); }
+#main .wall--ocre { --wall: var(--w-ocre); }
+#main .wall--azul { --wall: var(--w-anil); }
+#main .wall--verde { --wall: var(--w-jade); }
+#main .menu-wall.wall--cal { --wall: var(--w-rosa); }
+#main .order-sec.wall--cal { --wall: var(--w-jade); }
+#main .wall { background-color: var(--wall); --ink-2: #33291F; color: #241F18; }
+/* the old cream glow at the top-left of each wall made every colour drift back to beige: now a plain daylight lift */
+#main .wall { background-image: var(--r5-relief), radial-gradient(130% 90% at 50% 40%, transparent 55%, hsl(25 40% 18% / .18)), var(--cracks), var(--grain), radial-gradient(1400px 700px at 15% 0, hsl(0 0% 100% / .12), transparent 70%), radial-gradient(1000px 600px at 100% 100%, hsl(20 45% 25% / .14), transparent 70%); }
+/* 2. no italic emphasis in headings: the English gloss beside a Spanish category name is set upright, small and tracked */
+#main .mcat-head h2 .en, #main .mcat-head h2 small { font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: clamp(13px, 1vw, 15px); color: #5A4630; vertical-align: middle; }
+/* the welcome word gets a colour, not a slant */
+#main .hero-where .bienv { font-style: normal; color: #8B3527; }
+/* 3. no frosted glass anywhere */
+body .cat-nav ul { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* 4. motion: ease-out, short; hover changes colour and shadow only; reveals differ by section */
+@media (hover: hover) {
+  body .btn:hover, body .btn:hover svg, body .order-pill:hover, body .pick label:hover, #main .pick label:hover,
+  body .fr:not(.fr--still):hover, body a:hover > .fr, body .lift:hover > .fr, body .lift:hover .fr, body .mcat .mcat-pic.fr:hover, #main .mcat .mcat-pic.mount:hover,
+  body .expect article:hover, #main .expect article.niche:hover, #main .expect article.niche:nth-child(even):hover, #main .expect article.niche:hover .niche-arch img,
+  body .tiles li:hover, body .faq-q:hover, #main .faq-q:hover, body .gal-link:hover .gal-card, body .dish.lift:hover figcaption, body .heat-btn:hover, #main .heat-btn:hover,
+  body .way:hover .way-pic img, body .way:hover .way-lid, body .dish:hover .dish-pic img { transform: none; }
+  #main .mcat:nth-of-type(odd) .mcat-pic.mount:hover { transform: rotate(1deg); }
+  #main .mcat:nth-of-type(even) .mcat-pic.mount:hover { transform: rotate(-1deg); }
+}
+body .btn, body .fr, body .expect article, body .faq-q, body .pick label, body .order-pill, body .heat-btn, body .gal-card, body .dish figcaption, body .tiles li {
+  transition-property: background-color, border-color, box-shadow, color; transition-duration: .2s; transition-timing-function: var(--ease); }
+body .toast.is-on { transition: transform .26s var(--ease); }
+body .faq-q::details-content { transition-duration: .3s; }
+/* reveals: the hung dishes settle down onto their hooks; the arched niches rise out of the wall */
+.reveal-on #main .dish.rv { opacity: 0; transform: translateY(-10px); }
+.reveal-on #main .dish.rv.is-in { opacity: 1; transform: none; }
+.reveal-on #main .dish.rv.rv-run { transition: opacity .42s var(--ease), transform .48s var(--ease); }
+.reveal-on #main .niche.rv { opacity: 0; transform: translateY(16px); }
+.reveal-on #main .niche.rv.is-in { opacity: 1; transform: none; }
+.reveal-on #main .niche.rv.rv-run { transition: opacity .5s var(--ease), transform .56s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .reveal-on #main .rv { opacity: 1 !important; transform: none !important; } body * { transition-duration: .01ms !important; } }
+/* the concept notice: a strip of the same deep green as the header, not a beige band */
+body .notice { background: #2A3A30; color: #E9DEC4; border-bottom: 1px solid hsl(150 20% 8% / .6); }
+
+/* ---------- no hard seams between wall colours ---------- */
+/* every wall-to-wall join is a lime-plaster chair rail: a rounded bead with its own highlight and shadow,
+   then the rail's shadow falls onto the wall below and the wall above darkens slightly into the rail */
+#main > :is(section, div.wall) + :is(section, div.wall) { border-top: 18px solid transparent;
+  border-image: linear-gradient(180deg, hsl(25 35% 12% / .55) 0, #CDBE9E 8%, #F3EAD6 30%, #E4D6B8 46%, #B6A27C 62%, #EADFC6 74%, #9C8866 90%, hsl(25 35% 12% / .6) 100%) 1; }
+#main .wall { background-image: linear-gradient(180deg, hsl(25 40% 10% / .32), hsl(25 40% 10% / .1) 14px, transparent 46px), linear-gradient(0deg, hsl(25 40% 10% / .2), transparent 34px), var(--r5-relief), radial-gradient(130% 90% at 50% 40%, transparent 55%, hsl(25 40% 18% / .18)), var(--cracks), var(--grain), radial-gradient(1400px 700px at 15% 0, hsl(0 0% 100% / .12), transparent 70%), radial-gradient(1000px 600px at 100% 100%, hsl(20 45% 25% / .14), transparent 70%);
+  background-size: auto, auto, 760px 760px, auto, 900px 700px, 220px 220px, auto, auto; background-blend-mode: normal, normal, soft-light, normal, normal, normal, normal, normal; }
+/* the kept torn edge into the story band stays as it is */
+#main > section.expect-sec + section.story { border-top: 0; }
+
+/* phone menu chips: the end of the walnut rail fades into walnut, with a brass arrow */
+@media (max-width: 1080px) {
+  #main .cat-nav::after { border-radius: 0 4px 4px 0; background: linear-gradient(90deg, hsl(25 45% 14% / 0), #3A2616 60%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 4l6 6-6 6' fill='none' stroke='%23E2C27A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 10px center / 18px 18px no-repeat; }
+}
+/* the chair rail is painted as the wall's own top band (a top-only border-image can only show one row of a gradient) */
+#main > :is(section, div.wall) + :is(section, div.wall) { border-top: 0; }
+#main > :is(section, div) + .wall { --rail: linear-gradient(180deg, hsl(25 35% 12% / .6) 0, #B9A986 1px, #E9DEC6 3px, #F6EEDC 6px, #E2D4B4 9px, #B19C76 12px, #E7DBC0 14px, #A38D69 17px, hsl(25 35% 12% / .7) 18px);
+  background-image: var(--rail), linear-gradient(180deg, hsl(25 40% 10% / .34) 18px, hsl(25 40% 10% / .1) 30px, transparent 62px), linear-gradient(0deg, hsl(25 40% 10% / .2), transparent 34px), var(--r5-relief), radial-gradient(130% 90% at 50% 40%, transparent 55%, hsl(25 40% 18% / .18)), var(--cracks), var(--grain), radial-gradient(1400px 700px at 15% 0, hsl(0 0% 100% / .12), transparent 70%), radial-gradient(1000px 600px at 100% 100%, hsl(20 45% 25% / .14), transparent 70%);
+  background-size: 100% 18px, auto, auto, 760px 760px, auto, 900px 700px, 220px 220px, auto, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat, repeat, no-repeat, no-repeat;
+  background-blend-mode: normal, normal, normal, soft-light, normal, normal, normal, normal, normal; }

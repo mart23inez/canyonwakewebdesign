@@ -264,7 +264,7 @@
       var s = document.createElement('span'); s.textContent = d;
       lab.appendChild(inp); lab.appendChild(s); grid.appendChild(lab);
     }
-    if (dir && !reduce.matches) { grid.classList.remove('slide-l', 'slide-r'); void grid.offsetWidth; grid.classList.add(dir > 0 ? 'slide-l' : 'slide-r'); }
+    // AI-tells round: the month changes instantly. The calendar is used constantly, so it does not slide.
   }
   function shiftMonth(dir) {
     var n = new Date(viewM.getFullYear(), viewM.getMonth() + dir, 1);
