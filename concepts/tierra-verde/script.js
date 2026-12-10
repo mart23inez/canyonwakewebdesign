@@ -766,7 +766,21 @@
     if (!tPanel) return;
     tPanel.style.setProperty('--tc', ACCENT[id]); tPanel.style.setProperty('--tc-paper', PAPER[id]); tPanel.dataset.town = id;
     $$('.tc-motif path').forEach(function (p) { p.classList.toggle('is-on', p.getAttribute('data-m') === id); });
+    paintVista(id);
   }
+  // round 18: each town card carries a credited, freely licensed photo of that area (Wikimedia Commons),
+  // tinted to the town's colour. Only the shown town's photo is requested; the rest load after the page settles.
+  function vistas() { return {"wildomar": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Bundy_Canyon%2C_Wildomar%2C_California_2.jpg/1280px-Bundy_Canyon%2C_Wildomar%2C_California_2.jpg", "pos": "50% 40%", "cap": "Bundy Canyon, Wildomar", "by": "Z3lvs", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Bundy_Canyon,_Wildomar,_California_2.jpg"}, "murrieta": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Oaks_and_deergrass_%2816183374197%29.jpg/1280px-Oaks_and_deergrass_%2816183374197%29.jpg", "pos": "50% 45%", "cap": "Oaks and deergrass, Santa Rosa Plateau", "by": "Laura Camp", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Oaks_and_deergrass_(16183374197).jpg"}, "temecula": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Temecula_California_vineyard.jpg/1280px-Temecula_California_vineyard.jpg", "pos": "50% 55%", "cap": "A Temecula vineyard", "by": "michael c", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Temecula_California_vineyard.jpg"}, "elsinore": {"src": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Lake_elsinore_view.jpg", "pos": "50% 42%", "cap": "Lake Elsinore from Highway 74 (Ortega Highway)", "by": "miheco", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Lake_elsinore_view.jpg"}, "canyonlake": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Canyon_Lake_Aerial.jpg/1280px-Canyon_Lake_Aerial.jpg", "pos": "50% 50%", "cap": "Canyon Lake from the air", "by": "Canyonlakepoa", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Canyon_Lake_Aerial.jpg"}}; }
+  function loadVista(t) { var VISTA = vistas(); var i = $('.tc-vista i[data-town="' + t + '"]'); if (i && !i.style.backgroundImage) { i.style.backgroundImage = 'url("' + VISTA[t].src + '")'; i.style.backgroundPosition = VISTA[t].pos; } }
+  function paintVista(id) {
+    var VISTA = vistas();
+    if (!VISTA[id]) return;
+    loadVista(id);
+    $$('.tc-vista i').forEach(function (i) { i.classList.toggle('is-on', i.dataset.town === id); });
+    var cap = $('#tc-photo'), v = VISTA[id];
+    if (cap) cap.innerHTML = 'Photo: ' + esc(v.cap) + '. <a href="' + v.page + '" target="_blank" rel="noopener">' + esc(v.by) + ', ' + esc(v.lic) + '</a>, via Wikimedia Commons. Shown for the area, not a Tierra Verde job.';
+  }
+  window.addEventListener('load', function () { setTimeout(function () { Object.keys(vistas()).forEach(loadVista); }, 1200); });
   function drawMini(id) {
     var mini = $('#tc-mini'), shape = $('.map-svg .town-shape[data-town="' + id + '"]'); if (!mini || !shape) return;
     var b = shape.getBBox(), pad = Math.max(b.width, b.height) * 0.1, side = Math.max(b.width, b.height) + pad * 2;
@@ -947,16 +961,22 @@
   var reduceQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   var header = document.querySelector('.site-header');
   var raf = 0, stopUser = null;
-  function offset() { return (header ? header.getBoundingClientRect().height : 0) + 16; }
+  // the phone nav row hangs below the header (absolutely positioned), so the offset is the lowest of the two
+  function offset() {
+    if (!header) return 16;
+    var nav = header.querySelector('.nav'), h = header.offsetHeight;
+    if (nav && nav.offsetHeight && getComputedStyle(nav).position === 'absolute') h += nav.offsetHeight;
+    return h + 16;
+  }
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function cancel() { if (raf) cancelAnimationFrame(raf); raf = 0; if (stopUser) { ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, stopUser); }); stopUser = null; } }
-  function glideTo(y, done) {
+  function glideTo(y, done, fixedDur) {
     cancel();
     var max = document.documentElement.scrollHeight - innerHeight;
     y = Math.max(0, Math.min(max, Math.round(y)));
     var from = window.scrollY, dist = y - from;
     if (Math.abs(dist) < 2 || reduceQ.matches) { window.scrollTo(0, y); if (done) done(); return; }
-    var dur = Math.max(700, Math.min(1000, 600 + Math.abs(dist) * 0.08)), t0 = performance.now();
+    var dur = fixedDur || Math.max(700, Math.min(1000, 600 + Math.abs(dist) * 0.08)), t0 = performance.now();
     stopUser = function () { cancel(); };
     ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stopUser, { passive: true }); });
     var step = function (now) {
@@ -987,18 +1007,25 @@
     glideTo(top, function () { focusEl(id === 'top' ? document.querySelector('.plate') : target); });
   });
 
-  // collapses: recentre on the section when it has gone above the screen
-  function recentre(btn, sectionSel) {
+  // round 18b: "Fewer" glides first, then collapses. If the heading is in view, it just collapses where it is.
+  // Otherwise the page eases up (about 700 ms) until the heading sits under the header, and only then do the
+  // extra items close; they are below the screen by then, so nothing on screen shifts.
+  function glideThenCollapse(btn, headSel, anchorSel) {
     if (!btn) return;
-    btn.addEventListener('click', function () {
-      if (btn.getAttribute('aria-expanded') === 'true') return; // it just opened
-      requestAnimationFrame(function () {
-        var sec = document.querySelector(sectionSel); if (!sec) return;
-        var r = sec.getBoundingClientRect();
-        if (r.top < offset() || r.top > innerHeight * .6) glideTo(r.top + window.scrollY - offset(), function () { btn.focus({ preventScroll: true }); });
-      });
-    });
+    var passing = false;
+    document.addEventListener('click', function (e) {
+      if (passing || !btn.contains(e.target) || btn.getAttribute('aria-expanded') !== 'true') return;
+      // judged by the heading's natural spot (a sticky heading always looks "in view")
+      var anchor = document.querySelector(anchorSel), top = anchor.getBoundingClientRect().top;
+      if (top >= offset() - 1 && top < innerHeight - 60) return; // heading in view: collapse in place
+      e.stopPropagation(); e.preventDefault();
+      glideTo(anchor.getBoundingClientRect().top + window.scrollY - offset(), function () {
+        passing = true; btn.click(); passing = false;
+        btn.focus({ preventScroll: true });
+      }, 700);
+    }, true);
   }
-  recentre(document.querySelector('.q-more-btn'), '#questions .faq-grid');
-  recentre(document.querySelector('.cmp-more'), '.compare');
+  // the FAQ side column is sticky on desktop, so its natural top (the grid's top) is the target
+  glideThenCollapse(document.querySelector('.q-more-btn'), '#questions .faq-side-h', '#questions .faq-grid');
+  glideThenCollapse(document.querySelector('.cmp-more'), '.compare .cmp-h', '.compare .cmp-h');
 })();

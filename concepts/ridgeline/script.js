@@ -641,6 +641,25 @@
     var w = 0;
     Object.keys(lines).forEach(function (y) { w = Math.max(w, lines[y].b - box.left); });
     if (w > 0) h.style.setProperty('--sw', Math.round(w) + 'px');
+    clearDescenders(h, rects, box);
+  }
+  /* Round 16: the swash must sit fully under the text, descenders included. The text's rects are the font's
+     content box (its full descent); the real glyph descent for g, j, p, q, y comes from canvas measureText. The
+     lowest glyph bottom on any line + a small gap + the stroke height becomes the heading's bottom padding, and the
+     stroke (bottom: 0) then always starts below it. */
+  var cv = document.createElement('canvas').getContext('2d');
+  function clearDescenders(h, rects, box) {
+    var cs = getComputedStyle(h), fs = parseFloat(cs.fontSize);
+    cv.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var m = cv.measureText('gjpqy,'), fDesc = m.fontBoundingBoxDescent, gDesc = m.actualBoundingBoxDescent;
+    var lift = (fDesc && gDesc != null) ? Math.max(0, fDesc - gDesc) : 0;
+    var bottom = -Infinity;
+    rects.forEach(function (c) { if (c.width) bottom = Math.max(bottom, c.bottom - lift); });
+    if (!isFinite(bottom)) return;
+    var stroke = parseFloat(getComputedStyle(h, '::after').height) || 18;
+    var padNow = parseFloat(cs.paddingBottom) || 0, contentBottom = box.bottom - padNow;
+    var pad = Math.ceil(Math.max(0, bottom - contentBottom) + fs * .08 + stroke);
+    if (Math.abs(pad - padNow) > 0.5) h.style.paddingBottom = pad + 'px';
   }
   function all() { hs.forEach(measure); }
   all();
@@ -660,14 +679,36 @@
   var faq = document.querySelector('.faq'), more = document.querySelector('.faq-more');
   if (faq && more) {
     more.hidden = false;
+    var busy = false;
     more.addEventListener('click', function () {
+      if (busy) return;
       var open = !faq.classList.contains('is-all');
-      faq.classList.toggle('is-all', open);
-      more.setAttribute('aria-expanded', String(open));
-      more.firstChild.nodeValue = open ? 'Fewer questions ' : 'More questions ';
-      more.querySelector('span').hidden = open;
-      if (open) { var first = faq.querySelector('.ans-x summary'); if (first) first.focus({ preventScroll: true }); }
-      else if (window.RG) { var h = document.getElementById('faq-title'); window.RG.glideTo(window.RG.yFor(h)); }
+      var setUi = function () {
+        more.setAttribute('aria-expanded', String(open));
+        more.firstChild.nodeValue = open ? 'Fewer questions ' : 'More questions ';
+        more.querySelector('span').hidden = open;
+      };
+      if (open) {
+        faq.classList.add('is-all'); setUi();
+        var first = faq.querySelector('.ans-x summary'); if (first) first.focus({ preventScroll: true });
+        return;
+      }
+      /* Round 17: collapse in one smooth movement. First one eased glide (700 ms) up to the FAQ heading, just under
+         the header; only then are the extra answers removed. By then they sit below the heading's screen position,
+         so the scroll never jumps. If the reader interrupts the glide, it collapses where they are and keeps the
+         heading's screen position (the round 16 method). */
+      var fh = document.getElementById('faq-title');
+      var collapse = function () {
+        var before = fh.getBoundingClientRect().top;
+        faq.classList.remove('is-all'); setUi();
+        var diff = fh.getBoundingClientRect().top - before;
+        if (Math.abs(diff) > .5) window.scrollTo(0, window.scrollY + diff);
+        more.focus({ preventScroll: true });
+        busy = false;
+      };
+      if (!window.RG) { collapse(); return; }
+      busy = true;
+      window.RG.glideTo(window.RG.yFor(fh), collapse, 700, collapse);
     });
   }
 
@@ -917,26 +958,28 @@
    ========================================================= */
 (function () {
   var reduceQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var raf = 0;
-  function cancel() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  var raf = 0, onCancel = null;
+  function cancel() { if (raf) { cancelAnimationFrame(raf); raf = 0; var f = onCancel; onCancel = null; if (f) f(); } }
   ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, cancel, { passive: true }); });
   function headerOffset() {
     var h = document.querySelector('.site-header');
     return (h ? h.getBoundingClientRect().height : 0) + 12;
   }
-  function glideTo(y, done) {
+  /* glideTo(y, done, dur, cancelled): dur overrides the distance-based time; cancelled runs if the reader interrupts */
+  function glideTo(y, done, durOverride, cancelled) {
     cancel();
     var max = document.documentElement.scrollHeight - window.innerHeight;
     y = Math.max(0, Math.min(max, Math.round(y)));
     var from = window.scrollY, dist = y - from;
     if (reduceQ.matches || Math.abs(dist) < 2) { window.scrollTo(0, y); if (done) done(); return; }
-    var dur = Math.max(700, Math.min(1000, 600 + Math.abs(dist) * 0.08)), t0 = null;
+    var dur = durOverride || Math.max(700, Math.min(1000, 600 + Math.abs(dist) * 0.08)), t0 = null;
+    onCancel = cancelled || null;
     raf = requestAnimationFrame(function step(t) {
       if (t0 === null) t0 = t;
       var k = Math.min(1, (t - t0) / dur);
       var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       window.scrollTo(0, from + dist * e);
-      if (k < 1) raf = requestAnimationFrame(step); else { raf = 0; if (done) done(); }
+      if (k < 1) raf = requestAnimationFrame(step); else { raf = 0; onCancel = null; if (done) done(); }
     });
   }
   function yFor(el, mode) {

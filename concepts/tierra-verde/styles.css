@@ -1615,3 +1615,39 @@ html, html:focus-within { scroll-behavior: auto !important; }
 .pal-send-note b { color: #3e5a2c; font-weight: 700; }
 /* phone: one way to call, the bottom bar; the header keeps the logo only */
 @media (max-width: 699px) { .site-header .call { display: none; } }
+
+/* =================================================================
+   ROUND 18: town photos, an anchored services photo
+   ================================================================= */
+/* ---------- each town card sits on a credited photo of that area, tinted and washed for the text ---------- */
+.town-card > .tc-vista { position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: clamp(250px, 50%, 340px); pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 100%); mask-image: linear-gradient(180deg, #000 40%, transparent 100%); }
+.tc-vista i { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity .9s var(--ease-io); filter: saturate(.7) contrast(.9) brightness(1.05); }
+.tc-vista i.is-on { opacity: 1; }
+.tc-vista::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--tc); mix-blend-mode: color; opacity: .32; transition: background .8s var(--ease); }
+.tc-vista::after { content: ""; position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(90deg, var(--tc-paper) 0%, color-mix(in srgb, var(--tc-paper) 94%, transparent) 34%, color-mix(in srgb, var(--tc-paper) 62%, transparent) 62%, color-mix(in srgb, var(--tc-paper) 30%, transparent) 100%); }
+.towns-panel .tc-drive { max-width: 50ch; }
+.towns-panel .tc-big { background: color-mix(in srgb, var(--tc) 8%, color-mix(in srgb, var(--tc-paper) 70%, #fff)); }
+.tc-photo { margin-top: 6px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.tc-photo a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .tc-vista i { transition: none; } }
+@media (max-width: 699px) {
+  .town-card > .tc-vista { height: 210px; }
+  .tc-vista::after { background: linear-gradient(180deg, color-mix(in srgb, var(--tc-paper) 78%, transparent), color-mix(in srgb, var(--tc-paper) 90%, transparent)); }
+  .tc-route { background: color-mix(in srgb, var(--tc) 8%, color-mix(in srgb, var(--tc-paper) 70%, #fff)); }
+}
+
+/* ---------- services: the photo stays put beside the list and only crossfades ---------- */
+.preview { position: static; top: auto; align-self: start; }
+.preview-frame img, .preview-frame img.is-on { transform: none; transition: opacity .7s var(--ease-io); }
+/* round 18b: the photo reads clearly on the right; the text column on the left stays on paper */
+@media (min-width: 700px) {
+  .town-card > .tc-vista { height: clamp(250px, 46%, 300px); -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%); }
+  .tc-vista i { filter: saturate(.88) contrast(.96); }
+  .tc-vista::before { opacity: .2; }
+  .tc-vista::after { background: linear-gradient(90deg, var(--tc-paper) 0%, var(--tc-paper) 30%, color-mix(in srgb, var(--tc-paper) 90%, transparent) 42%, color-mix(in srgb, var(--tc-paper) 35%, transparent) 62%, color-mix(in srgb, var(--tc-paper) 6%, transparent) 100%); }
+  .towns-panel .tc-drive { max-width: 38ch; }
+  .towns-panel .tc-big { background: color-mix(in srgb, var(--tc) 7%, color-mix(in srgb, var(--tc-paper) 55%, #fff)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 24%, transparent), 0 6px 18px -12px rgba(28, 36, 24, .35); }
+}
+.town-card .tc-fine, .town-card .tc-photo, .towns-panel .tc-label { color: #434c40; }
