@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <defs>
-<linearGradient id="lp" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2A2E34"/><stop offset="1" stop-color="#0F1113"/></linearGradient>
+<linearGradient id="lp" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2E2A23"/><stop offset="1" stop-color="#0F0E0B"/></linearGradient>
 <linearGradient id="lr" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
 <stop offset="0" stop-color="#8C939B"/><stop offset=".22" stop-color="#F4F6F8"/><stop offset=".45" stop-color="#B7BDC4"/>
 <stop offset=".62" stop-color="#6E757D"/><stop offset=".85" stop-color="#D9DDE1"/><stop offset="1" stop-color="#7C838B"/></linearGradient><linearGradient id="lc" x1="21" y1="0" x2="43" y2="0" gradientUnits="userSpaceOnUse">
@@ -8,11 +8,11 @@
 <stop offset=".62" stop-color="#6E757D"/><stop offset=".85" stop-color="#D9DDE1"/><stop offset="1" stop-color="#7C838B"/></linearGradient><linearGradient id="lg" x1="25" y1="0" x2="39" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".26" stop-color="#fff" stop-opacity=".5"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
 <clipPath id="lclip"><rect x="25" y="15" width="14" height="33" rx="2"/></clipPath>
 </defs>
-<rect x="0" y="0" width="64" height="64" rx="15" fill="url(#lp)"/>
-<rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="url(#lr)" stroke-width="1.4"/>
+<rect x="0" y="0" width="64" height="64" fill="url(#lp)"/>
+<rect x="2.5" y="2.5" width="59" height="59" fill="none" stroke="url(#lr)" stroke-width="1.4"/>
 <g id="Glass" clip-path="url(#lclip)">
-<rect x="25" y="15" width="14" height="33" fill="#F1F2F4"/>
-<g id="Stripes"><path d="M25 -3L39 -10L39 -5.8L25 1.2Z" fill="#B5343B"/><path d="M25 5L39 -2L39 2.2L25 9.2Z" fill="#3E6296"/><path d="M25 13L39 6L39 10.2L25 17.2Z" fill="#B5343B"/><path d="M25 21L39 14L39 18.2L25 25.2Z" fill="#3E6296"/><path d="M25 29L39 22L39 26.2L25 33.2Z" fill="#B5343B"/><path d="M25 37L39 30L39 34.2L25 41.2Z" fill="#3E6296"/><path d="M25 45L39 38L39 42.2L25 49.2Z" fill="#B5343B"/><path d="M25 53L39 46L39 50.2L25 57.2Z" fill="#3E6296"/><path d="M25 61L39 54L39 58.2L25 65.2Z" fill="#B5343B"/><path d="M25 69L39 62L39 66.2L25 73.2Z" fill="#3E6296"/></g>
+<rect x="25" y="15" width="14" height="33" fill="#F4F2EE"/>
+<g id="Stripes"><path d="M25 -3L39 -10L39 -5.8L25 1.2Z" fill="#A8323A"/><path d="M25 5L39 -2L39 2.2L25 9.2Z" fill="#34506E"/><path d="M25 13L39 6L39 10.2L25 17.2Z" fill="#A8323A"/><path d="M25 21L39 14L39 18.2L25 25.2Z" fill="#34506E"/><path d="M25 29L39 22L39 26.2L25 33.2Z" fill="#A8323A"/><path d="M25 37L39 30L39 34.2L25 41.2Z" fill="#34506E"/><path d="M25 45L39 38L39 42.2L25 49.2Z" fill="#A8323A"/><path d="M25 53L39 46L39 50.2L25 57.2Z" fill="#34506E"/><path d="M25 61L39 54L39 58.2L25 65.2Z" fill="#A8323A"/><path d="M25 69L39 62L39 66.2L25 73.2Z" fill="#34506E"/></g>
 </g>
 <rect x="25" y="15" width="14" height="33" rx="2" fill="url(#lg)"/>
 <rect id="Glint" x="28" y="15" width="2" height="33" fill="#fff" opacity="0"/>

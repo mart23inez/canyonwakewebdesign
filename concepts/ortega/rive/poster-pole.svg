@@ -15,8 +15,8 @@
 <rect x="56" y="10" width="8" height="6" rx="2" fill="url(#pb)"/>
 <rect x="34" y="54" width="52" height="13" rx="4" fill="url(#pc)"/>
 <g id="Glass" clip-path="url(#pclip)">
-<rect x="40" y="66" width="40" height="172" fill="#F1F2F4"/>
-<g id="Stripes"><path d="M40 40L80 20L80 32L40 52Z" fill="#B5343B"/><path d="M40 64L80 44L80 56L40 76Z" fill="#3E6296"/><path d="M40 88L80 68L80 80L40 100Z" fill="#B5343B"/><path d="M40 112L80 92L80 104L40 124Z" fill="#3E6296"/><path d="M40 136L80 116L80 128L40 148Z" fill="#B5343B"/><path d="M40 160L80 140L80 152L40 172Z" fill="#3E6296"/><path d="M40 184L80 164L80 176L40 196Z" fill="#B5343B"/><path d="M40 208L80 188L80 200L40 220Z" fill="#3E6296"/><path d="M40 232L80 212L80 224L40 244Z" fill="#B5343B"/><path d="M40 256L80 236L80 248L40 268Z" fill="#3E6296"/><path d="M40 280L80 260L80 272L40 292Z" fill="#B5343B"/><path d="M40 304L80 284L80 296L40 316Z" fill="#3E6296"/></g>
+<rect x="40" y="66" width="40" height="172" fill="#F4F2EE"/>
+<g id="Stripes"><path d="M40 40L80 20L80 32L40 52Z" fill="#A8323A"/><path d="M40 64L80 44L80 56L40 76Z" fill="#34506E"/><path d="M40 88L80 68L80 80L40 100Z" fill="#A8323A"/><path d="M40 112L80 92L80 104L40 124Z" fill="#34506E"/><path d="M40 136L80 116L80 128L40 148Z" fill="#A8323A"/><path d="M40 160L80 140L80 152L40 172Z" fill="#34506E"/><path d="M40 184L80 164L80 176L40 196Z" fill="#A8323A"/><path d="M40 208L80 188L80 200L40 220Z" fill="#34506E"/><path d="M40 232L80 212L80 224L40 244Z" fill="#A8323A"/><path d="M40 256L80 236L80 248L40 268Z" fill="#34506E"/><path d="M40 280L80 260L80 272L40 292Z" fill="#A8323A"/><path d="M40 304L80 284L80 296L40 316Z" fill="#34506E"/></g>
 </g>
 <rect x="40" y="66" width="40" height="172" rx="3" fill="url(#ps)"/>
 <rect id="Glint" x="47" y="68" width="3" height="168" rx="1.5" fill="#fff" opacity=".35"/>

@@ -9,7 +9,7 @@
 <rect x="20" y="15" width="66" height="26" rx="12" fill="url(#cb)"/>
 <rect x="26" y="17" width="54" height="2" rx="1" fill="#fff" opacity=".22"/>
 <rect x="56" y="24" width="24" height="8" rx="4" fill="url(#cc)"/>
-<rect x="38" y="23" width="10" height="10" rx="2.5" fill="#B5343B"/>
+<rect x="38" y="23" width="10" height="10" rx="2.5" fill="#A8323A"/>
 <rect x="84" y="23" width="9" height="10" rx="3" fill="url(#cc)"/>
 <g id="Blade"><rect x="11" y="17" width="12" height="22" rx="2" fill="url(#cc)"/>
 <path d="M11 20h-3M11 24h-3M11 28h-3M11 32h-3M11 36h-3" stroke="#AEB5BC" stroke-width="1.4"/></g>

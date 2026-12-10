@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150">
+<defs>
+<linearGradient id="gb" x1="0" y1="0" x2="0" y2="12" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#8C939B"/><stop offset=".22" stop-color="#F4F6F8"/><stop offset=".45" stop-color="#B7BDC4"/>
+<stop offset=".62" stop-color="#6E757D"/><stop offset=".85" stop-color="#D9DDE1"/><stop offset="1" stop-color="#7C838B"/></linearGradient><linearGradient id="gc" x1="0" y1="0" x2="6" y2="0" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#8C939B"/><stop offset=".22" stop-color="#F4F6F8"/><stop offset=".45" stop-color="#B7BDC4"/>
+<stop offset=".62" stop-color="#6E757D"/><stop offset=".85" stop-color="#D9DDE1"/><stop offset="1" stop-color="#7C838B"/></linearGradient>
+<linearGradient id="ge" x1="0" y1="28" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#BC3A43"/><stop offset=".6" stop-color="#A8323A"/><stop offset="1" stop-color="#8E2830"/></linearGradient>
+<clipPath id="gclip"><rect x="-60" y="30" width="120" height="66"/></clipPath>
+</defs>
+<rect x="2" y="6" width="10" height="22" fill="url(#gc)"/>
+<rect x="2" y="10" width="148" height="7" fill="url(#gb)"/>
+<rect x="146" y="8" width="8" height="11" fill="url(#gc)"/>
+<g id="Sign" transform="translate(80 16)">
+<rect x="-42" y="0" width="3" height="31" fill="url(#gc)"/><rect x="39" y="0" width="3" height="31" fill="url(#gc)"/>
+<rect x="-60" y="36" width="120" height="66" fill="#4A1C1F"/>
+<rect x="-60" y="30" width="120" height="66" fill="url(#ge)"/>
+<rect x="-55" y="35" width="110" height="56" fill="none" stroke="#F4F2EE" stroke-width="1.6"/>
+<rect x="-49" y="46" width="20" height="6" fill="#F4F2EE"/><rect x="-49" y="70" width="20" height="6" fill="#F4F2EE"/><rect x="-49" y="46" width="6" height="30" fill="#F4F2EE"/><rect x="-35" y="46" width="6" height="30" fill="#F4F2EE"/><rect x="-23" y="46" width="6" height="30" fill="#F4F2EE"/><rect x="-23" y="46" width="20" height="6" fill="#F4F2EE"/><rect x="-23" y="59" width="20" height="6" fill="#F4F2EE"/><rect x="-9" y="46" width="6" height="19" fill="#F4F2EE"/><rect x="3" y="46" width="6" height="30" fill="#F4F2EE"/><rect x="3" y="46" width="20" height="6" fill="#F4F2EE"/><rect x="3" y="58" width="16" height="6" fill="#F4F2EE"/><rect x="3" y="70" width="20" height="6" fill="#F4F2EE"/><rect x="29" y="46" width="6" height="30" fill="#F4F2EE"/><rect x="43" y="46" width="6" height="30" fill="#F4F2EE"/><path d="M29 46L35 46L49 76L43 76Z" fill="#F4F2EE"/>
+<g clip-path="url(#gclip)"><g id="Sheen"><path d="M-96 30L-80 30L-100 96L-116 96Z" fill="#fff" opacity=".28"/></g></g>
+</g>
+</svg>

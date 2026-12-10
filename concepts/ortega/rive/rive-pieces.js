@@ -34,7 +34,7 @@
     return runtimeP;
   }
   function riv() {
-    if (!bufferP) bufferP = fetch('rive/ortega.riv?v=3').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); });
+    if (!bufferP) bufferP = fetch('rive/ortega.riv?v=5').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); });
     return bufferP;
   }
 

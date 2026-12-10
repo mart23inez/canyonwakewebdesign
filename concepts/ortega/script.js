@@ -10,6 +10,9 @@
 //   in the real site; this concept validates in place and shows a confirmation, sending nothing.
 // - FAQ "Four more questions", the logo back to the top, the shop-floor photo's reveal and parallax.
 // - Round 4: the phone bar hides while the hero is on screen; the barber cards on phones get prev / next and "1 of 4".
+// - Round 5: the reel runs faster (64 px/s); times sit in Morning / Midday / Afternoon tabs beside the calendar; changing
+//   the barber clears service, day and time (back to step 2 with a prompt), changing the service clears day and time.
+//   [data-service] on an opener ("Book a shave") preselects a service.
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -75,7 +78,7 @@
     var playBtn = $('#reel-play'), prevBtn = $('#reel-prev'), nextBtn = $('#reel-next'), workBook = $('#work-book');
     var filters = $$('.work-filter [data-filter]');
     var status = document.createElement('p'); status.className = 'visually-hidden'; status.setAttribute('aria-live', 'polite'); root.appendChild(status);
-    var SPEED = 42; // px per second
+    var SPEED = 64; // px per second (round 5: a little faster, was 42)
     var offset = 0, setW = 1, playing = !reduce.matches, hover = false, focus = false, inView = true, drag = null, tween = null, last = 0;
     root.classList.add('is-live');
 
@@ -130,7 +133,7 @@
       else { for (var j = lefts.length - 1; j >= 0; j--) if (lefts[j] < cur - 2) { to = lefts[j]; break; } }
       if (to === null) return;
       if (reduce.matches) { offset = to; norm(); paint(); return; }
-      tween = { from: cur, to: to, t0: performance.now(), dur: 480 };
+      tween = { from: cur, to: to, t0: performance.now(), dur: 380 };
     }
     prevBtn.addEventListener('click', function () { step(-1); });
     nextBtn.addEventListener('click', function () { step(1); });
@@ -300,29 +303,59 @@
   calView.addEventListener('pointercancel', swEnd);
   renderMonth(0);
 
-  // ---------- times: every 15 minutes, illustrative ----------
-  var slotsH = $('#slots-h'), groups = $('#slot-groups'), slots = $('#slots');
-  var PARTS = [['Morning', 9, 12], ['Midday', 12, 15], ['Afternoon', 15, 18]];
+  // ---------- times: every 15 minutes, illustrative; three tabs (Morning / Midday / Afternoon) of 12 times each,
+  // so the panel keeps one fixed height beside the calendar (round 5) ----------
+  var slotsH = $('#slots-h'), groups = $('#slot-groups'), slots = $('#slots'), tabs = $('#slot-tabs');
+  var PARTS = [['Morning', 9, 12, '9 to 11:45'], ['Midday', 12, 15, '12 to 2:45'], ['Afternoon', 15, 18, '3 to 5:45']];
+  var tabBtns = [], panels = [];
+  function showPart(i, focus) {
+    tabBtns.forEach(function (b, k) { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    if (focus) tabBtns[i].focus();
+  }
+  function markTabs() {
+    var t = val('time');
+    tabBtns.forEach(function (b, k) {
+      var on = t && panels[k].contains(t);
+      b.classList.toggle('has-pick', !!on);
+      $('small', b).textContent = on ? 'Picked ' + t.value : PARTS[k][3];
+    });
+  }
   function renderSlots(dayInput) {
-    var keep = val('time') ? val('time').value : null;
+    var keep = val('time') ? val('time').value : null, openPart = 0;
     slotsH.textContent = 'Times on ' + dayInput.dataset.label;
-    groups.innerHTML = '';
-    PARTS.forEach(function (p) {
-      var g = document.createElement('div'); g.className = 'slot-group';
-      var h = document.createElement('p'); h.className = 'slot-part'; h.textContent = p[0]; h.setAttribute('aria-hidden', 'true'); g.appendChild(h);
-      var row = document.createElement('div'); row.className = 'slot-row';
+    groups.innerHTML = ''; tabs.innerHTML = ''; tabBtns = []; panels = [];
+    PARTS.forEach(function (p, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'slot-tab-' + k; b.setAttribute('aria-controls', 'slot-panel-' + k);
+      b.innerHTML = p[0] + '<small>' + p[3] + '</small>';
+      b.addEventListener('click', function () { showPart(k, false); });
+      tabs.appendChild(b); tabBtns.push(b);
+      var g = document.createElement('div'); g.className = 'slot-group'; g.id = 'slot-panel-' + k; g.setAttribute('role', 'tabpanel'); g.setAttribute('aria-labelledby', b.id);
+      var row = document.createElement('div'); row.className = 'slot-row'; row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', p[0] + ' times on ' + dayInput.dataset.label);
       for (var hr = p[1]; hr < p[2]; hr++) for (var m = 0; m < 60; m += 15) {
         var h12 = hr > 12 ? hr - 12 : hr, ap = hr < 12 ? 'am' : 'pm', txt = h12 + ':' + String(m).padStart(2, '0');
         var lab = document.createElement('label'); lab.className = 'tslot';
         var inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'time'; inp.value = txt + ' ' + ap; inp.setAttribute('aria-label', txt + ' ' + ap);
-        if (keep === inp.value) inp.checked = true;
+        if (keep === inp.value) { inp.checked = true; openPart = k; }
         var s = document.createElement('span'); s.innerHTML = txt + '<small>' + ap + '</small>';
         lab.appendChild(inp); lab.appendChild(s); row.appendChild(lab);
       }
-      g.appendChild(row); groups.appendChild(g);
+      g.appendChild(row); groups.appendChild(g); panels.push(g);
     });
+    showPart(openPart, false); markTabs();
     slots.classList.add('is-ready');
   }
+  tabs.addEventListener('keydown', function (e) {
+    var i = tabBtns.indexOf(document.activeElement); if (i < 0) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); showPart((i + (e.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length, true); }
+  });
+  function clearWhen() {
+    picked = null; dayField.value = ''; dayField.dataset.label = '';
+    $$('input[name="day-pick"]', grid).forEach(function (i) { i.checked = false; });
+    groups.innerHTML = ''; tabs.innerHTML = ''; tabBtns = []; panels = [];
+    slots.classList.remove('is-ready'); slotsH.textContent = 'Pick a day to see times';
+  }
+  function relock(key) { var st = STEPS[key]; st.classList.add('is-locked'); st.classList.remove('is-open', 'is-done'); }
+  function prompt(el, text) { if (text) { el.textContent = text; el.hidden = false; } else { el.hidden = true; el.textContent = ''; } }
 
   // ---------- the summary, the rail and the reveal ----------
   function update() {
@@ -338,12 +371,48 @@
       li.classList.toggle('is-on', li.dataset.rail === firstOpen);
     });
   }
+  // Round 5 bug fix: picks are dependent. Changing the barber after later steps were picked clears the service,
+  // day and time and sends you back to step 2 with a prompt; changing the service clears the day and time
+  // and sends you back to step 3. Name, email and phone are kept (they don't depend on the barber).
+  var serviceRedo = $('#service-redo'), whenRedo = $('#when-redo'), lastBarber = null, lastService = null;
+  var first = function (v) { return v.split(' ')[0]; };
+  function scrollToStep(key) {
+    requestAnimationFrame(function () { body.scrollTo({ top: STEPS[key].offsetTop - body.offsetTop - 12, behavior: smooth() }); });
+  }
+  function barberChanged(newVal) {
+    var prev = lastBarber; lastBarber = newVal;
+    $('#barber-err').hidden = true;
+    var later = val('service') || val('day') || val('time');
+    if (prev && prev !== newVal && later) {
+      $$('input[name="service"]', form).forEach(function (i) { i.checked = false; });
+      lastService = null; clearWhen();
+      relock('when'); relock('reach');
+      prompt(whenRedo, '');
+      prompt(serviceRedo, 'You changed the barber to ' + (newVal === 'Any barber' ? 'any barber' : first(newVal)) + ', so your service, day and time were cleared. Choose a service, then pick a day and time again.');
+      unlock('service', false); scrollToStep('service');
+      return true;
+    }
+    unlock('service', true);
+    if (val('service')) unlock('when', false);
+    return false;
+  }
+  function serviceChanged(newVal) {
+    var prev = lastService; lastService = newVal;
+    $('#service-err').hidden = true; prompt(serviceRedo, '');
+    if (prev && prev !== newVal && (val('day') || val('time'))) {
+      clearWhen(); relock('reach');
+      prompt(whenRedo, 'You changed the service to ' + newVal.toLowerCase() + ', so the day and time were cleared. Pick them again.');
+      scrollToStep('when');
+      return;
+    }
+    unlock('when', true);
+  }
   form.addEventListener('change', function (e) {
     var n = e.target.name;
-    if (n === 'barber') { $('#barber-err').hidden = true; unlock('service', true); }
-    if (n === 'service') { $('#service-err').hidden = true; unlock('when', true); }
+    if (n === 'barber') barberChanged(e.target.value);
+    if (n === 'service') serviceChanged(e.target.value);
     if (n === 'day-pick') { picked = e.target.value; dayField.value = picked; dayField.dataset.label = e.target.dataset.label; renderSlots(e.target); requestAnimationFrame(function () { if (window.matchMedia('(max-width: 760px)').matches) slots.scrollIntoView({ behavior: smooth(), block: 'nearest' }); }); }
-    if (n === 'time') { $('#when-err').hidden = true; unlock('reach', true); }
+    if (n === 'time') { $('#when-err').hidden = true; prompt(whenRedo, ''); markTabs(); unlock('reach', true); }
     update();
   });
   form.addEventListener('input', function (e) {
@@ -352,17 +421,20 @@
   });
 
   function reset() {
-    form.reset(); picked = null; dayField.value = ''; dayField.dataset.label = ''; viewM = new Date(minM); renderMonth(0);
-    groups.innerHTML = ''; slots.classList.remove('is-ready'); slotsH.textContent = 'Pick a day to see times';
+    form.reset(); viewM = new Date(minM); renderMonth(0); clearWhen();
+    lastBarber = null; lastService = null; prompt(serviceRedo, ''); prompt(whenRedo, '');
     $$('.field', form).forEach(function (f) { f.classList.remove('is-bad'); });
     $$('.step > .err', form).forEach(function (p) { p.hidden = true; });
     lockAll(); update();
   }
-  function open(barber, from) {
+  // open(barber key, opener, service value): a barber card preselects its barber; "Book a shave" preselects the service.
+  // A preselected barber that differs from an earlier, half-finished pick goes through the same reset as a manual change.
+  function open(barber, from, service) {
     opener = from || document.activeElement;
     if (!done.hidden) reset();
     form.hidden = false; done.hidden = true;
-    if (barber) { var r = form.querySelector('input[name="barber"][data-key="' + barber + '"]'); if (r) { r.checked = true; unlock('service', false); } }
+    if (barber) { var r = form.querySelector('input[name="barber"][data-key="' + barber + '"]'); if (r && !r.checked) { r.checked = true; barberChanged(r.value); } }
+    if (service) { var sv = form.querySelector('input[name="service"][value="' + service + '"]'); if (sv && !sv.checked) { sv.checked = true; if (val('barber')) serviceChanged(sv.value); else lastService = sv.value; } }
     update();
     document.documentElement.classList.add('is-locked');
     dlg.showModal();
@@ -399,7 +471,7 @@
   });
 
   $$('[data-book]').forEach(function (b) {
-    b.addEventListener('click', function (e) { e.preventDefault(); open(b.dataset.book || null, b); });
+    b.addEventListener('click', function (e) { e.preventDefault(); open(b.dataset.book || null, b, b.dataset.service || null); });
   });
   if (location.hash === '#book') open(null, null);
   window.addEventListener('hashchange', function () { if (location.hash === '#book' && !dlg.open) open(null, null); });

@@ -17,7 +17,7 @@
 </g>
 <path d="M142 126 C142 122 146 121 150 121 L290 124 C304 125 314 129 314 135 C314 141 304 145 290 146 L150 149 C146 149 142 148 142 144 Z" fill="url(#rh)"/>
 <path d="M152 123.5 L290 126.4" fill="none" stroke="#5B6168" stroke-width="1" stroke-linecap="round" opacity=".9"/>
-<rect x="172" y="134.1" width="112" height="1.8" rx=".9" fill="#B5343B"/>
+<rect x="172" y="134.1" width="112" height="1.8" rx=".9" fill="#A8323A"/>
 <circle cx="150" cy="135" r="4" fill="url(#rp)"/>
 <circle cx="302" cy="135" r="3" fill="url(#rp)"/>
 </svg>
