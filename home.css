@@ -2081,25 +2081,31 @@ html { scroll-padding-top: 76px; }
 @media (max-width: 420px) { .cw .cw-browser-top .cw-dots { display: none; } .cw .cw-pause-hero { padding-inline: .75rem .85rem; } }
 @media (max-width: 420px) { .cw .cw-browser-top .cw-fict { flex: 1 1 auto; min-width: 0; white-space: normal; line-height: 1.25; } }
 
-/* Round r2 (Derick, 2026-12-10): the two extra demos get the lead demo's layout. Every specimen is
-   full width: a tight intro column on the left, the working demo on the right, its two halves side by
-   side. Nothing stretches to a neighbour's height, so there are no dead gaps between the intro lines. */
-.cw .cw-specimens-more { grid-template-columns: minmax(0, 1fr); gap: clamp(1.2rem, 2vw, 1.8rem); }
-.cw .cw-specimens > .cw-spec { justify-content: flex-start; }
-@media (min-width: 1101px) {
-  .cw .cw-specimens-more > .cw-spec { display: grid; grid-template-columns: minmax(240px, .62fr) minmax(0, 2fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(1.6rem, 3.4vw, 3.6rem); align-items: start; }
-  .cw .cw-specimens-more > .cw-spec > :not(.mm) { grid-column: 1; }
-  .cw .cw-specimens-more > .cw-spec > .mm { grid-column: 2; grid-row: 1 / span 4; }
-  .cw .cw-specimens-more > .cw-spec > .cw-slot { align-self: end; }
-  .cw .cw-specimens-more > .cw-spec > p:not(.cw-slot, .cw-try) { font-size: 1.02rem; }
-}
-@media (min-width: 761px) {
-  .cw .cw-specimens-more .mm-shore { flex-direction: row; align-items: flex-start; gap: clamp(14px, 2vw, 28px); }
-  .cw .cw-specimens-more .mm-shore .sh-board { flex: 1.25 1 0; min-width: 0; }
-  .cw .cw-specimens-more .mm-shore .sh-receipt { flex: 1 1 0; min-width: 0; }
-  .cw .cw-specimens-more .mm-tierra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: 12px clamp(14px, 2vw, 28px); }
-  .cw .cw-specimens-more .mm-tierra .tv-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cw .cw-specimens-more .mm-tierra .tv-credit { grid-column: 1 / -1; margin: 0; }
+/* Round r4 (Derick, 2026-12-10): the two extra demos are vertical again (intro on top, demo below),
+   two across on wide screens. Cards align to their top, so a shorter card never stretches its intro
+   into gaps. The café board is roomier: taller rows, bigger type, more padding. */
+.cw .cw-specimens-more { grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(1.2rem, 2vw, 1.8rem); }
+@media (min-width: 1101px) { .cw .cw-specimens-more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cw .cw-specimens-more > .cw-spec { display: flex; flex-direction: column; justify-content: flex-start; }
+.cw .cw-specimens-more > .cw-spec > p:not(.cw-slot, .cw-try) { min-height: 0; margin-bottom: .8rem; }
+.cw .cw-specimens-more > .cw-spec > .mm { flex: 0 0 auto; }
+.cw .cw-specimens-more .mm-shore { flex-direction: column; align-items: stretch; gap: 18px; }
+.cw .cw-specimens-more .mm-shore > .sh-board, .cw .cw-specimens-more .mm-shore > .sh-receipt { flex: 0 0 auto; min-width: 0; }
+.cw .cw-specimens-more .sh-board { padding: 13px; }
+.cw .cw-specimens-more .sh-felt { padding: 20px 20px 12px; }
+.cw .cw-specimens-more .sh-lb-head { margin-bottom: 14px; padding-bottom: 12px; font-size: .74rem; }
+.cw .cw-specimens-more .sh-tabs { gap: 6px; margin-bottom: 8px; }
+.cw .cw-specimens-more .sh-tabs button { min-height: 50px; font-size: 1.15rem; }
+.cw .cw-specimens-more .sh-picks li { gap: 6px 14px; padding: 17px 4px; }
+.cw .cw-specimens-more .sh-picks b { font-size: 1.08rem; color: #F3EADD; }
+.cw .cw-specimens-more .sh-picks li.is-on b { color: #E9C99A; }
+.cw .cw-specimens-more .sh-picks small { margin-top: 4px; font-size: .86rem; line-height: 1.45; }
+.cw .cw-specimens-more .sh-price { font-size: 1.02rem; }
+.cw .cw-specimens-more .mm-tierra { display: flex; flex-direction: column; gap: 14px; }
+@media (max-width: 560px) {
+  .cw .cw-specimens-more .sh-felt { padding: 14px 12px 8px; }
+  .cw .cw-specimens-more .sh-picks li { padding: 13px 2px; }
+  .cw .cw-specimens-more .sh-tabs button { font-size: 1rem; }
 }
 
 /* Round r3: drag a plant card onto the plan (touch and mouse). pan-y keeps vertical swipes scrolling the page. */
@@ -2108,7 +2114,18 @@ html { scroll-padding-top: 76px; }
 .tv-ptag .tv-btn { cursor: pointer; }
 .tv-ptag.is-lifted { opacity: .35; }
 .mm-tierra.is-dragging, .mm-tierra.is-dragging .tv-ptag { cursor: grabbing; }
-.tv-ghost { position: fixed; left: 0; top: 0; z-index: 1000; margin: 0; list-style: none; pointer-events: none; box-shadow: 0 26px 40px -16px #1b231c80, 0 0 0 2px #2f6b4a; border-radius: 8px; font-family: "Alegreya Sans", "Alegreya Fallback", Inter, sans-serif; color: #1b231c; will-change: transform; }
+.tv-ghost { position: fixed; left: 0; top: 0; z-index: 1000; margin: 0; list-style: none; pointer-events: none; box-shadow: 0 26px 40px -16px #1b231c80, 0 0 0 2px #2f6b4a; border-radius: 8px; font-family: "Alegreya Sans", "Alegreya Fallback", Inter, sans-serif; color: #1b231c; transition: none !important; animation: none !important; }
+.tv-ghost * { transition: none !important; animation: none !important; }
 .tv-sheet { transition: box-shadow .25s var(--ease); }
 .tv-sheet.is-target { box-shadow: 0 0 0 3px #2f6b4a, 0 20px 34px -20px #1b231c80; }
 .tv-ghost .tv-photo { aspect-ratio: 16 / 9; overflow: hidden; } .tv-ghost .tv-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Phone FAQ (r4): each group shows 3 questions, then a "More questions" button. Desktop shows all. */
+.cw-faq-more { display: none; }
+@media (max-width: 760px) {
+  .cw .question-group.is-collapsed details:nth-of-type(n+4) { display: none; }
+  .cw-faq-more { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; min-height: 48px; margin-top: .2rem; padding: .6rem 1rem; border: 1px dashed #9fb39a; border-radius: 14px; background: none; color: var(--ink); font: 700 .95rem/1.2 Inter, system-ui, sans-serif; cursor: pointer; }
+  .cw-faq-more::after { width: 8px; height: 8px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); content: ""; }
+  .cw-faq-more[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+  .cw-faq-more:hover { border-color: #2f6b4a; background: #fffef8; }
+}

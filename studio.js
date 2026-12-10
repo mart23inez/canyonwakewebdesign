@@ -278,11 +278,20 @@ function markTried(el) { el.closest('.cw-spec').classList.add('is-tried'); }
  const sheet = box.querySelector('.tv-sheet');
  const HOLD_MS = 350, START_PX = 8;
  let drag = null, justDragged = false;
- const overSheet = (x, y) => { const r = sheet.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
- function place(d, x, y) {
-  d.ghost.style.transform = 'translate(' + (x - d.dx) + 'px,' + (y - d.dy) + 'px) rotate(-3deg) scale(1.04)';
-  sheet.classList.toggle('is-target', overSheet(x, y));
+ // 1:1 tracking (r4): the sheet's rect is read once at lift (and again only if the page scrolls),
+ // pointermove only stores the position, and one requestAnimationFrame per frame writes a
+ // translate3d to the ghost, which has no transitions. will-change is set only while dragging.
+ let sheetRect = null, frame = 0;
+ const readSheet = () => { sheetRect = sheet.getBoundingClientRect(); };
+ const overSheet = (x, y) => { const r = sheetRect || sheet.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+ function paint() {
+  frame = 0;
+  const d = drag; if (!d || !d.active) return;
+  d.ghost.style.transform = 'translate3d(' + (d.x - d.dx) + 'px,' + (d.y - d.dy) + 'px,0) rotate(-3deg) scale(1.04)';
+  const over = overSheet(d.x, d.y);
+  if (over !== d.over) { d.over = over; sheet.classList.toggle('is-target', over); }
  }
+ const place = () => { if (!frame) frame = requestAnimationFrame(paint); };
  function lift(d) {
   d.active = true;
   clearTimeout(d.hold);
@@ -291,15 +300,19 @@ function markTried(el) { el.closest('.cw-spec').classList.add('is-tried'); }
   g.classList.add('tv-ghost'); g.removeAttribute('data-plant'); g.setAttribute('aria-hidden', 'true');
   g.querySelectorAll('button').forEach(b => { b.tabIndex = -1; });
   g.style.width = r.width + 'px';
-  d.dx = d.x0 - r.left; d.dy = d.y0 - r.top;
+  g.style.willChange = 'transform';
+  d.dx = d.x0 - r.left; d.dy = d.y0 - r.top; d.over = false;
   document.body.append(g); d.ghost = g; // body, not box: the .mm container would contain a fixed child
   d.card.classList.add('is-lifted');
   box.classList.add('is-dragging');
+  readSheet(); addEventListener('scroll', readSheet, { passive: true });
   try { d.card.setPointerCapture(d.id); } catch (err) {}
-  place(d, d.x, d.y);
+  paint();
  }
  function end(d, dropped) {
   clearTimeout(d.hold);
+  if (frame) { cancelAnimationFrame(frame); frame = 0; }
+  removeEventListener('scroll', readSheet);
   if (d.active) {
    d.ghost.remove();
    d.card.classList.remove('is-lifted');
@@ -329,9 +342,9 @@ function markTried(el) { el.closest('.cw-spec').classList.add('is-tried'); }
    // mouse: any direction; touch and pen: only a sideways or diagonal move (a vertical one is a page scroll)
    if (d.type === 'mouse' || mx >= my * .6) lift(d); else { end(d, false); return; }
   }
-  place(d, d.x, d.y);
+  place();
  });
- addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) end(drag, overSheet(e.clientX, e.clientY)); });
+ addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) end(drag, drag.active && overSheet(e.clientX, e.clientY)); });
  addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) end(drag, false); });
  box.querySelector('.tv-rack').addEventListener('touchmove', e => { if (drag && drag.active && e.cancelable) e.preventDefault(); }, { passive: false });
  box.querySelector('.tv-rack').addEventListener('click', e => { if (justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
@@ -641,3 +654,20 @@ dragRow(document.querySelector('.cw-specimens'));
  const more = document.querySelector('.cw-more-demos');
  if (more) more.addEventListener('toggle', () => { if (more.open) more.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-in')); });
 })();
+
+// Phone FAQ (r4): each group shows its first 3 questions, then a "More questions" button.
+// The CSS only hides questions below 760px, so desktop always shows every question.
+document.querySelectorAll('.cw-faq .question-group').forEach(g => {
+ const extra = g.querySelectorAll('details').length - 3;
+ if (extra < 1) return;
+ const b = document.createElement('button');
+ b.type = 'button'; b.className = 'cw-faq-more'; b.setAttribute('aria-expanded', 'false');
+ const label = open => open ? 'Fewer questions' : 'More questions (' + extra + ')';
+ b.textContent = label(false);
+ g.classList.add('is-collapsed'); g.append(b);
+ b.addEventListener('click', () => {
+  const open = g.classList.toggle('is-collapsed') === false;
+  b.setAttribute('aria-expanded', String(open)); b.textContent = label(open);
+  if (!open) g.scrollIntoView({ block: 'nearest' });
+ });
+});
