@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360" preserveAspectRatio="none">
+  <!-- Juniper House panel velvet: soft curtain folds of uneven width plus a fine pile grain. Tiles horizontally. -->
+  <defs>
+    <linearGradient id="fa" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".18"/>
+      <stop offset=".38" stop-color="#ffe6d0" stop-opacity=".03"/>
+      <stop offset=".55" stop-color="#ffe6d0" stop-opacity=".055"/>
+      <stop offset=".8" stop-color="#000" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".18"/>
+    </linearGradient>
+    <filter id="pile" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9 .22" numOctaves="2" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .85  0 0 0 .07 0"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="140" height="360" fill="url(#fa)"/>
+  <rect x="140" y="0" width="96" height="360" fill="url(#fa)"/>
+  <rect x="236" y="0" width="124" height="360" fill="url(#fa)"/>
+  <rect width="360" height="360" filter="url(#pile)"/>
+</svg>

@@ -138,17 +138,18 @@
       var tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: pin
-          ? { trigger: grid, start: function () { return 'center ' + Math.round(hdrH + (innerHeight - hdrH) / 2) + 'px'; }, end: '+=' + Math.round(innerHeight * 1.2), pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true }
-          : { trigger: svg, start: 'top 80%', end: 'bottom 35%', scrub: true, invalidateOnRefresh: true },
+          ? { trigger: grid, start: function () { return 'center ' + Math.round(hdrH + (innerHeight - hdrH) / 2) + 'px'; }, end: '+=' + Math.round(innerHeight * 1.2), pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true }
+          : { trigger: svg, start: 'top 80%', end: 'bottom 35%', scrub: 0.6, invalidateOnRefresh: true },
         onUpdate: function () { chapter(tl.time()); if (bar) bar.style.transform = 'scaleX(' + tl.progress().toFixed(4) + ')'; }
       });
       chapter(0);
       /* 1. the house lights go down, 2. the stage lamps come up, 3. step lights row by row to H, 4. the call */
-      tl.to(dim, { opacity: 0.66, duration: 1 }, 0)
-        .to(beams, { opacity: 1, duration: 0.8 }, 0.35)
-        .to(pool, { opacity: 1, duration: 0.8 }, 0.35);
+      /* round 9: eased, overlapping phases plus scrub smoothing, so every wheel tick reads as one continuous fade */
+      tl.to(dim, { opacity: 0.66, duration: 1.1, ease: 'sine.inOut' }, 0)
+        .to(beams, { opacity: 1, duration: 0.9, ease: 'sine.inOut' }, 0.3)
+        .to(pool, { opacity: 1, duration: 0.9, ease: 'sine.inOut' }, 0.3);
       steps.forEach(function (s, i) {
-        tl.to([s, letters[i]], { opacity: 1, duration: 0.3 }, 1.0 + i * 0.2);
+        tl.to([s, letters[i]], { opacity: 1, duration: 0.5, ease: 'sine.out' }, 0.95 + i * 0.2);
       });
       /* narrow screens: the drawing is wider than the phone, so the scene pans with the step lights to Row H */
       var view = svg.closest('.section-view');
@@ -163,7 +164,7 @@
       /* the lights come back up as the room leaves */
       var up = gsap.fromTo(dim, { opacity: 0.66 }, {
         opacity: 0, ease: 'none', immediateRender: false,
-        scrollTrigger: { start: function () { return tl.scrollTrigger.end; }, end: function () { return tl.scrollTrigger.end + innerHeight * 0.45; }, scrub: true, invalidateOnRefresh: true }
+        scrollTrigger: { start: function () { return tl.scrollTrigger.end; }, end: function () { return tl.scrollTrigger.end + innerHeight * 0.45; }, scrub: 0.6, invalidateOnRefresh: true }
       });
       return function () { room.classList.toggle('is-cine', false); room.classList.toggle('is-pinned', false); up.kill(); };
     });

@@ -322,14 +322,23 @@ reduceMotion.addEventListener('change', e => {
 
 // ---------------------------------------------------------------------------------------
 // Round 2: shared pause-button wiring
+// The button's visible label says what it will do ("Pause slideshow" / "Play slideshow"), so it
+// carries no aria-pressed (a pressed state plus a changing label reads twice to screen readers).
+// data-paused drives the icon. setPaused() lets a script change the state (the hero's idle start).
 function wirePause(button, onToggle) {
+ const noun = button.dataset.pauseFor === 'hero' ? 'slideshow' : 'carousel';
+ const set = paused => {
+  button.dataset.paused = String(paused);
+  button.querySelector('.cw-pause-label').textContent = (paused ? 'Play ' : 'Pause ') + noun;
+ };
  button.hidden = false;
+ set(button.dataset.paused === 'true');
  button.addEventListener('click', () => {
-  const paused = button.getAttribute('aria-pressed') !== 'true';
-  button.setAttribute('aria-pressed', String(paused));
-  button.querySelector('.cw-pause-label').textContent = paused ? 'Play' : 'Pause';
-  onToggle(paused);
+  const paused = button.dataset.paused !== 'true';
+  set(paused);
+  onToggle(paused, true);
  });
+ return set;
 }
 function onScreen(el, cb) {
  if (!('IntersectionObserver' in window)) { cb(true); return; }
@@ -352,7 +361,11 @@ function onScreen(el, cb) {
  const log = window.__cwSlideLog = [];
  const errors = [];
  if (reduceMotion.matches) return;
- let elapsed = 0, last = 0, raf = 0, userPaused = false, inView = true, lastTickAt = 0, why = '';
+ // Review 2026-12-10: the first sample stays still on arrival. The slideshow starts when the visitor
+ // presses Play, or by itself after IDLE_MS of the hero sitting on screen untouched. Picking a tab
+ // (the visitor is looking) cancels the idle start; Play still works.
+ const IDLE_MS = 15000;
+ let elapsed = 0, last = 0, raf = 0, userPaused = true, waiting = true, idle = 0, inView = true, lastTickAt = 0, why = '';
  function heldReason() {
   if (userPaused) return 'button';
   if (document.hidden) return 'tab-hidden';
@@ -399,14 +412,17 @@ function onScreen(el, cb) {
    stage.classList.toggle('is-looking', why === 'hover' || why === 'keyboard-focus');
   }
   if (!why) { elapsed += dt; if (elapsed >= SLIDE_MS) { elapsed = 0; advance(); } }
+  else if (waiting && why === 'button' && !heldBesidesButton()) { idle += dt; if (idle >= IDLE_MS) autoStart(); }
   paint();
  }
+ function heldBesidesButton() { const u = userPaused; userPaused = false; const r = heldReason(); userPaused = u; return r; }
+ function autoStart() { waiting = false; userPaused = false; elapsed = 0; setButton(false); }
  function start() { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }
  // a manual pick (click or arrow keys) restarts the clock for the new slide
- const restart = e => { if (e.target.closest('[data-bench]')) { elapsed = 0; paint(); } };
+ const restart = e => { if (e.target.closest('[data-bench]')) { waiting = false; elapsed = 0; paint(); } };
  switcher.addEventListener('click', restart);
  switcher.addEventListener('keydown', restart);
- wirePause(button, p => { userPaused = p; start(); });
+ const setButton = wirePause(button, p => { waiting = false; userPaused = p; start(); });
  onScreen(stage, v => { inView = v; if (v) start(); });
  document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
  addEventListener('pageshow', start);
@@ -420,9 +436,10 @@ function onScreen(el, cb) {
    cancelAnimationFrame(raf); raf = 0; start();
    why = heldReason();
    if (!why) { elapsed += 1000; if (elapsed >= SLIDE_MS) { elapsed = 0; advance(); } paint(); }
+   else if (waiting && why === 'button' && !heldBesidesButton()) { idle += 1000; if (idle >= IDLE_MS) autoStart(); }
   }
  }, 1000);
- window.__cwSlideState = () => ({ elapsed: Math.round(elapsed), raf: !!raf, held: why, inView, hidden: document.hidden, userPaused, sinceTick: Math.round(performance.now() - lastTickAt), slide: previews.find(b => b.getAttribute('aria-pressed') === 'true').dataset.bench, errors });
+ window.__cwSlideState = () => ({ elapsed: Math.round(elapsed), raf: !!raf, held: why, inView, hidden: document.hidden, userPaused, waiting, idle: Math.round(idle), sinceTick: Math.round(performance.now() - lastTickAt), slide: previews.find(b => b.getAttribute('aria-pressed') === 'true').dataset.bench, errors });
  layersReady.then(start);
  start();
 })();
@@ -499,46 +516,8 @@ document.querySelectorAll('.cw-faq details').forEach(d => {
  });
 });
 
-// FAQ topic switcher (Round 5): the two question groups become two topics. A topic card on the
-// left picks which five questions show on the right. Without JS both groups simply stack.
-(() => {
- const faq = document.querySelector('.cw-faq');
- const cols = faq && faq.querySelector('.question-columns');
- if (!cols) return;
- const groups = [...cols.querySelectorAll('.question-group')];
- const nav = document.createElement('div');
- nav.className = 'cw-faq-topics';
- const list = document.createElement('div');
- list.className = 'cw-topic-list';
- list.setAttribute('role', 'group');
- list.setAttribute('aria-label', 'Question topics');
- groups.forEach((g, i) => {
-  g.id = g.id || 'faq-topic-' + (i + 1);
-  const h = g.querySelector('header');
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'cw-topic';
-  b.setAttribute('aria-controls', g.id);
-  b.setAttribute('aria-pressed', String(i === 0));
-  b.innerHTML = (h.querySelector('.cw-faq-ico') ? h.querySelector('.cw-faq-ico').outerHTML : '') +
-   '<span class="cw-topic-t"><b>' + h.querySelector('h3').textContent + '</b><small>' + h.querySelector('p').textContent + '</small></span>' +
-   '<span class="cw-topic-n">' + g.querySelectorAll('details').length + ' questions</span>';
-  list.append(b);
- });
- nav.append(list);
- const tail = faq.querySelector('.question-tail');
- if (tail) nav.append(tail);
- cols.prepend(nav);
- faq.classList.add('has-topics');
- function show(i, focusFirst) {
-  groups.forEach((g, n) => { g.hidden = n !== i; g.classList.toggle('is-current', n === i); });
-  [...list.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
-  if (live()) replay(groups[i], 'is-entering');
-  if (focusFirst) groups[i].querySelector('summary').focus({ preventScroll: true });
- }
- pressGroup(list, b => show([...list.children].indexOf(b)));
- show(0);
-})();
+// FAQ (review 2026-12-10): the Round 5 topic switcher is retired. Both question groups,
+// "Getting started" and "After launch", show side by side so neither is hidden behind a tab.
 
 // Sticky header (Round 5): solid and compact once the page has scrolled a little.
 (() => {
@@ -589,103 +568,3 @@ function dragRow(row) {
 }
 dragRow(document.querySelector('.cw-demos'));
 dragRow(document.querySelector('.cw-specimens'));
-
-// Round 6: on phones the FAQ questions can also be swiped sideways to change topic.
-(() => {
- const cols = document.querySelector('.cw-faq.has-topics .question-columns');
- if (!cols) return;
- const btns = () => [...document.querySelectorAll('.cw-topic')];
- let x0 = null, y0 = 0;
- cols.addEventListener('touchstart', e => { if (e.target.closest('.question-group')) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
- cols.addEventListener('touchend', e => {
-  if (x0 == null) return;
-  const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-  const b = btns(), i = b.findIndex(x => x.getAttribute('aria-pressed') === 'true');
-  const n = Math.max(0, Math.min(b.length - 1, i + (dx < 0 ? 1 : -1)));
-  if (n !== i) b[n].click();
- }, { passive: true });
-})();
-
-// Round 6b (perf): decode the seven spotlight photos before the section arrives, so opening a card
-// never waits on an image decode mid-animation.
-(() => {
- const work = document.getElementById('work');
- if (!work || !('IntersectionObserver' in window)) return;
- const io = new IntersectionObserver(es => {
-  if (!es.some(e => e.isIntersecting)) return;
-  io.disconnect();
-  work.querySelectorAll('.cw-demo img').forEach(img => { img.loading = 'eager'; if (img.decode) img.decode().catch(() => {}); });
- }, { rootMargin: '900px 0px' });
- io.observe(work);
-})();
-
-// Round 6b (perf): while the page is scrolling, a transparent fixed shield takes the pointer, so cards,
-// plans and questions passing under a resting cursor do not each start a hover transition (that was
-// the biggest per-frame scroll cost). It is one element, so showing and hiding it costs almost nothing.
-// It goes away 160 ms after the last scroll event, and hover works normally again.
-(() => {
- const shield = document.createElement('div');
- shield.className = 'cw-scroll-shield';
- shield.setAttribute('aria-hidden', 'true');
- document.body.append(shield);
- let t = 0, on = false;
- addEventListener('scroll', () => {
-  if (!on) { on = true; shield.classList.add('is-on'); }
-  clearTimeout(t);
-  t = setTimeout(() => { on = false; shield.classList.remove('is-on'); }, 160);
- }, { passive: true });
-})();
-
-// Round 9: every "free mockup" link (and the goal links) glides straight to the form card, its top just
-// under the sticky header, and then puts the cursor in the first field without moving the page again.
-// The plan and goal links still prefill the form through their own listeners above.
-(() => {
- const sheet = document.querySelector('.cw-sheet') || form, bar = document.querySelector('.cw-bar');
- if (!form || !sheet) return;
- const first = form.elements.name;
- const stuckHeight = () => {
-  // The header is compact once the page has scrolled; measure that state in the same turn (no paint).
-  if (!bar) return 0;
-  // Transitions are switched off while measuring (otherwise the reading is the start of the height
-  // transition) and the original state is re-read before they come back, so nothing animates.
-  const was = bar.classList.contains('is-stuck');
-  bar.classList.add('cw-measure', 'is-stuck');
-  const h = bar.getBoundingClientRect().height;
-  if (!was) { bar.classList.remove('is-stuck'); bar.getBoundingClientRect(); }
-  bar.classList.remove('cw-measure');
-  return h;
- };
- const go = e => {
-  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  e.preventDefault();
-  const top = Math.max(0, sheet.getBoundingClientRect().top + scrollY - stuckHeight() - 12);
-  const smooth = live() && Math.abs(top - scrollY) > 4;
-  history.pushState(null, '', '#request-form');
-  const land = () => { if (first) first.focus({ preventScroll: true }); };
-  if (!smooth) { scrollTo({ top, behavior: 'auto' }); land(); return; }
-  let done = false, t = 0;
-  // Only the end of this glide counts: a scrollend left over from an earlier scroll is ignored.
-  const finish = force => { if (done || (force !== true && Math.abs(scrollY - top) > 3)) return; done = true; clearTimeout(t); removeEventListener('scrollend', finish); land(); };
-  addEventListener('scrollend', finish);
-  t = setTimeout(() => finish(true), 2500);
-  scrollTo({ top, behavior: 'smooth' });
- };
- document.querySelectorAll('a[href="#request-form"], a[href="#contact"], a[href="#mockup-form"]').forEach(a => a.addEventListener('click', go));
- // Opened straight at #request-form (a shared link): the browser's own glide aims at where the card was when
- // it started, and content above settles a little during it, so once that glide ends, ease the last few
- // pixels to the right spot (unless the visitor has scrolled by hand).
- if (location.hash === '#request-form') {
-  let touched = false; const mark = () => { touched = true; };
-  ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, mark, { once: true, passive: true }));
-  const target = () => Math.max(0, sheet.getBoundingClientRect().top + scrollY - stuckHeight() - 12);
-  const settle = () => {
-   if (touched) return;
-   const top = target();
-   if (Math.abs(top - scrollY) > 3) scrollTo({ top, behavior: live() ? 'smooth' : 'instant' });
-  };
-  let n = 0;
-  const onEnd = () => { settle(); if (++n >= 2) removeEventListener('scrollend', onEnd); };
-  addEventListener('scrollend', onEnd);
- }
-})();

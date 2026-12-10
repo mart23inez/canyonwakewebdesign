@@ -45,6 +45,7 @@
       var order = [];
       for (var i = 0; i < Math.max(top.length, bot.length); i++) { if (top[i]) order.push(top[i]); if (bot[i]) order.push(bot[i]); }
 
+      /* round 6, item 9: smoother scrub (0.6s catch-up), and the dishes only move and fade (no scale, so the drawn SVGs are never re-rasterised mid-scroll) */
       scene.classList.add('cine');
       var grid = section.querySelector('.teaser-grid');
       /* the guided tour: a chapter label at the bottom left and a thin progress line along the bottom of the pinned
@@ -77,7 +78,7 @@
       var tl = gsap.timeline({
         defaults: { ease: 'power2.out' },
         /* the grid is pinned, not the section, so the wall, its chair rail and its tile course stay in the page flow */
-        scrollTrigger: { trigger: grid, start: 'center 56%', end: '+=130%', pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true }
+        scrollTrigger: { trigger: grid, start: 'center 56%', end: '+=130%', pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true }
       });
       var chapter = function (i, at) {
         if (i === 0) return;
@@ -90,10 +91,10 @@
       tl.fromTo(cloth, { clipPath: 'inset(-140px 100% -140px -60px)' }, { clipPath: 'inset(-140px -60px -140px -60px)', duration: 1, ease: 'power1.inOut' }, 'mesa')
         .addLabel('platos', '>-0.1');
       chapter(1, 'platos');
-      tl.fromTo(order, { opacity: 0, y: -12, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, stagger: 0.06 }, 'platos')
+      tl.fromTo(order, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.06, force3D: true }, 'platos')
         .addLabel('comida', '>-0.05');
       chapter(2, 'comida');
-      tl.fromTo(dishes, { opacity: 0, y: -16, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.08 }, 'comida')
+      tl.fromTo(dishes, { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, force3D: true }, 'comida')
         .fromTo(decos, { opacity: 0 }, { opacity: 1, duration: 0.3 }, '<0.2')
         .addLabel('provecho'); /* no position = the end of the timeline, after the last dish has landed */
       chapter(3, 'provecho');
@@ -130,8 +131,8 @@
     cta.addEventListener('pointerleave', function () { gsap.to(cta, { x: 0, y: 0, duration: 0.35, ease: 'power3.out', overwrite: true }); });
   }
 
-  /* ---------- 4. hung picture frames lean a little towards the pointer (Home dishes wall), at most 2 degrees ---------- */
-  if (hasGsap && fine.matches && !reduce.matches) {
+  /* ---------- 4. (round 6, item 19: removed) the 3D lean re-rasterised the photo every frame, so the edges shimmered. Frames now change shadow only. ---------- */
+  if (false) {
     document.querySelectorAll('.dishes .dish .fr').forEach(function (fr) {
       gsap.set(fr, { transformPerspective: 900 });
       var rx = gsap.quickTo(fr, 'rotationX', { duration: 0.3, ease: 'power3.out' });

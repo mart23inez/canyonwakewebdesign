@@ -5,19 +5,17 @@
      60%  ink and warm charcoal (from Rosemont's heritage ink #181611) + porcelain-white tile bands
      30%  silver, graphite, and burgundy #4A1C1F as a deep band and the extruded side of the red button
      10%  barber red (the two solid buttons and small marks), barber blue and forest green #0B3027 (small marks only)
-   Fonts (AI-tells round, 2026-12-10): Alfa Slab One (display: a Clarendon-style wood-type slab, the face of
-          painted shop windows and barber price boards) + Alegreya Sans (body) with its small-caps cut, Alegreya Sans SC,
-          for labels and buttons, like an engraved business card. Fraunces and Inter are gone (both on the AI-default list).
-          The rules live in DESIGN.md. To swap a font, change --display, --body or --label below: one line each. */
+   Fonts (round 6, approved by Derick 2026-12-10): Ultra (display: a fat-face Clarendon, the letter of painted barbershop
+          windows and price boards; Apache 2.0) + Libre Franklin (body and labels: a Franklin Gothic revival, the American
+          shop-and-newspaper sans; OFL). Labels are Libre Franklin in tracked caps. Rules live in DESIGN.md.
+          To swap a font, change --display, --body or --label below: one line each. */
 
-/* Alfa Slab One ships one weight: the range maps every requested weight to it, so the browser never fakes a bold */
-@font-face { font-family: "Alfa Slab One"; src: url(fonts/alfa-slab-one-400-latin.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-normal-400-latin.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-normal-500-latin.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-normal-700-latin.woff2) format("woff2"); font-weight: 600 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Alegreya Sans SC"; src: url(fonts/alegreya-sans-sc-normal-700-latin.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Slab fallback"; src: local("Rockwell Extra Bold"), local("Rockwell"), local("Georgia"); size-adjust: 112%; }
-@font-face { font-family: "Alegreya fallback"; src: local("Trebuchet MS"), local("Arial"); size-adjust: 94%; }
+/* Ultra ships one weight: the range maps every requested weight to it, so the browser never fakes a bold.
+   woff2 first (converted by the coordinator, round 7), the approved TTF as the fallback. */
+@font-face { font-family: "Ultra"; src: url(fonts/ultra-regular.woff2) format("woff2"), url(fonts/ultra-regular.ttf) format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url(fonts/librefranklin-var.woff2) format("woff2"), url(fonts/librefranklin-var.ttf) format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Ultra fallback"; src: local("Rockwell Extra Bold"), local("Georgia Bold"), local("Georgia"); size-adjust: 118%; }
+@font-face { font-family: "Franklin fallback"; src: local("Franklin Gothic Book"), local("Arial"); size-adjust: 100%; }
 
 :root {
   /* role tokens: dark */
@@ -52,9 +50,9 @@
   --focus: #8DB2E8;
   --danger: #E3797F;
 
-  --display: "Alfa Slab One", "Slab fallback", Rockwell, Georgia, serif;
-  --body: "Alegreya Sans", "Alegreya fallback", "Trebuchet MS", Arial, sans-serif;
-  --label: "Alegreya Sans SC", "Alegreya Sans", "Alegreya fallback", Arial, sans-serif;
+  --display: "Ultra", "Ultra fallback", Rockwell, Georgia, serif;
+  --body: "Libre Franklin", "Franklin fallback", "Franklin Gothic Book", Arial, sans-serif;
+  --label: "Libre Franklin", "Franklin fallback", Arial, sans-serif;
   /* the sign-painter's drop shade: a hard offset, never a blurred glow */
   --shade: .045em .045em 0 var(--side);
   --shade-tile: .04em .04em 0 #C9C5BD;
@@ -82,7 +80,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: 
 /* reduced motion: no movement, but colour and opacity changes stay (short), so state changes still read */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-property: color, background-color, border-color, opacity, box-shadow, text-decoration-color !important; transition-duration: .15s !important; } }
 html.has-lenis { scroll-behavior: auto; }
-body { margin: 0; background: var(--canvas); color: var(--text); font: 400 1.125rem/1.58 var(--body); overflow-x: clip; padding-bottom: var(--dock-h); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--canvas); color: var(--text); font: 400 1.0625rem/1.62 var(--body); overflow-x: clip; padding-bottom: var(--dock-h); -webkit-font-smoothing: antialiased; }
 img, svg, canvas { display: block; max-width: 100%; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -664,23 +662,22 @@ html.is-locked { overflow: hidden; }
 .station .photo-note { position: relative; z-index: 1; }
 @media (max-width: 760px) { .station-tile { bottom: 104px; } }
 
-/* ================================================================ AI-TELLS ROUND (2026-12-10) ================================================================
-   Labels, buttons and the nav are set in Alegreya Sans SC: real small caps from the body family, like an engraved card,
-   instead of tracked-out uppercase sans (a template habit). Placeholder tags keep uppercase so they read as notes. */
-.btn, .tlink, .os-nav a, .os-book, .os-call b, .eyebrow, .hero-kicker, .sel, .see, .work-filter button, .proof-k, .dock a, .slot-tabs button, .bk-again {
-  font-family: var(--label); text-transform: none; letter-spacing: .05em; }
-.btn { font-size: 1.12rem; }
-.tlink, .os-book { font-size: 1.05rem; }
-.os-nav a { font-size: 1.02rem; }
-.eyebrow, .hero-kicker { font-size: .95rem; letter-spacing: .08em; }
-.foot-nav a { font-family: var(--label); text-transform: none; letter-spacing: .05em; font-size: 1rem; }
-/* Alegreya Sans has a smaller x-height than the old body face: small text steps up so it reads the same size */
-.concept-bar { font-size: .9rem; }
-.photo-note { font-size: .84rem; }
-.lede { font-size: clamp(1.12rem, 1.06rem + .3vw, 1.3rem); }
-.bio { font-size: clamp(1.02rem, .97rem + .2vw, 1.12rem); }
-.qa-a p { font-size: 1.08rem; }
-@media (max-width: 760px) { .bio { font-size: 1rem; } }
+/* ================================================================ LABELS (round 6) ================================================================
+   Labels, buttons and the nav: Libre Franklin 700 in tracked caps, like the lettering on a shop's printed price card.
+   Placeholder tags keep their own smaller caps so they read as notes. */
+.btn, .tlink, .os-nav a, .os-book, .os-call b, .eyebrow, .hero-kicker, .sel, .see, .work-filter button, .proof-k, .dock a, .slot-tabs button, .bk-again, .foot-nav a {
+  font-family: var(--label); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+.btn { font-size: .98rem; }
+.tlink, .os-book { font-size: .9rem; }
+.os-nav a { font-size: .86rem; }
+.eyebrow, .hero-kicker { font-size: .76rem; letter-spacing: .2em; }
+.foot-nav a { font-size: .84rem; }
+.concept-bar { font-size: .84rem; }
+.photo-note { font-size: .8rem; }
+.lede { font-size: clamp(1.04rem, 1rem + .3vw, 1.2rem); }
+.bio { font-size: clamp(.95rem, .9rem + .2vw, 1.04rem); }
+.qa-a p { font-size: 1rem; }
+@media (max-width: 760px) { .bio { font-size: .94rem; } }
 
 /* ================================================================ VIDEO-SKILLS ROUND (2026-12-10) ================================================================ */
 /* the compact header: a solid bar that slides down once the full header has gone (wide screens); transform only */
@@ -691,7 +688,7 @@ html.is-locked { overflow: hidden; }
   .os-mini-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 48px; font: 400 1.3rem/1 var(--display); color: var(--text); text-shadow: var(--shade); }
   .os-mini-brand img { width: 34px; height: 34px; }
   .os-mini-links { display: flex; justify-content: center; gap: 4px; }
-  .os-mini-links a, .os-mini-book { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font: 700 1rem/1 var(--label); letter-spacing: .05em; color: var(--text); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .45em; transition: text-decoration-color .2s; }
+  .os-mini-links a, .os-mini-book { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font: 700 .86rem/1 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--text); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .45em; transition: text-decoration-color .2s; }
   .os-mini-links a:hover, .os-mini-book { text-decoration-color: var(--red-text); }
   .os-mini-book:hover { text-decoration-color: var(--text); }
   .os-mini-stripe { position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; background: var(--pole); background-size: 45.25px 4px; }
@@ -721,7 +718,7 @@ html.is-locked { overflow: hidden; }
 .reel-pole { position: relative; flex: 1; height: 10px; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .5), 0 3px 0 var(--side); }
 .reel-pole i { position: absolute; inset: 0 -46px 0 0; background: var(--pole); background-size: 45.25px 10px; will-change: transform; }
 .reel-chair { flex: none; display: grid; gap: 6px; width: 15rem; }
-.reel-chair small { font: 700 .95rem/1 var(--label); letter-spacing: .08em; color: var(--red-text); }
+.reel-chair small { font: 700 .76rem/1 var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--red-text); }
 .reel-chair b { font: 400 clamp(2rem, 1.2rem + 1.6vw, 2.8rem)/1 var(--display); text-transform: uppercase; letter-spacing: .02em; color: var(--text); text-shadow: var(--shade); }
 .work.is-scrub .reel-rail { align-items: flex-end; gap: 28px; }
 .work.is-scrub .reel-pole { margin-bottom: 8px; }
@@ -734,3 +731,224 @@ html.is-locked { overflow: hidden; }
 .work.is-scrub .reel-ctl { display: none; }
 .work.is-scrub .reel-view { cursor: default; }
 img.is-broken { visibility: hidden; }
+
+/* ================================================================ SERVICES: THE PRICE BOARD (round 6) ================================================================
+   A brushed-steel board with screws, like the one on a shop wall. Every price is a "From $__" slot: an honest blank, styled
+   as a finished part (a recessed enamel slot), with one "Prices added at launch" tag. Never real numbers. */
+.board { position: relative; padding: clamp(56px, 7vw, 120px) 0; background: linear-gradient(180deg, #181611, #141310); }
+.board-in { display: grid; gap: clamp(28px, 4vw, 64px); }
+@media (min-width: 1000px) { .board-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; } }
+.board-head .tlink { margin-top: 20px; }
+.price-board { position: relative; padding: clamp(30px, 3.4vw, 52px) clamp(24px, 3.4vw, 56px); background: var(--brushed), linear-gradient(160deg, #3A362E 0%, #2A2721 45%, #201E19 100%); box-shadow: var(--bevel), 0 var(--ext) 0 var(--side), 0 calc(var(--ext) + 1px) 0 rgb(255 255 255 / .05), 0 40px 60px -26px rgb(0 0 0 / .9); }
+.price-board::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgb(255 255 255 / .07); pointer-events: none; }
+.pb-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-bottom: 16px; margin-bottom: 8px; border-bottom: 2px solid rgb(0 0 0 / .45); box-shadow: 0 1px 0 rgb(255 255 255 / .06); }
+.pb-title { font: 400 clamp(1.3rem, 1.1rem + .6vw, 1.7rem)/1 var(--display); color: var(--text); text-shadow: var(--shade); }
+.pb-list li { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 12px; padding: 16px 0; border-bottom: 1px solid rgb(255 255 255 / .06); }
+.pb-list li:last-child { border-bottom: 0; padding-bottom: 4px; }
+.pb-name { font: 400 clamp(1.1rem, 1rem + .5vw, 1.45rem)/1.1 var(--display); color: var(--text); }
+.pb-name small { display: block; margin-top: 6px; font: 400 .9rem/1.35 var(--body); color: var(--muted); }
+.pb-dots { align-self: end; margin-bottom: .45em; height: 2px; background: radial-gradient(circle, rgb(201 198 192 / .45) 1px, transparent 1.5px) 0 0 / 8px 2px repeat-x; }
+.pb-price { display: inline-flex; align-items: baseline; gap: 4px; font: 700 1.25rem/1 var(--body); color: var(--text); white-space: nowrap; }
+.pb-price small { margin-right: 4px; font: 700 .7rem/1 var(--label); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+/* the blank: a recessed enamel slot where the number goes at launch */
+.pb-price i, .chip-price i { display: inline-block; width: 2.4em; height: 1em; vertical-align: -.12em; background: #15130F; box-shadow: inset 1px 1px 0 rgb(0 0 0 / .7), inset -1px -1px 0 rgb(255 255 255 / .08); }
+@media (max-width: 520px) { .pb-list li { grid-template-columns: 1fr auto; } .pb-dots { display: none; } }
+/* the same slot on the booking chips */
+.pick-chips span { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
+.chip-price { display: inline-flex; align-items: center; gap: 2px; font: 600 .72rem/1 var(--body); letter-spacing: .04em; color: var(--muted); }
+.chip-price i { width: 2.2em; height: 1.1em; vertical-align: middle; margin-left: 2px; }
+/* Ultra is wider than the old slab: the H1, the wordmark and the phone nav are sized to it */
+.hero .chrome { font-size: min(6.5rem, 10.5cqi); }
+@media (max-width: 760px) {
+  .os-word b { font-size: 1.32rem; }
+  .os-nav a { padding: 14px 8px; font-size: .76rem; letter-spacing: .07em; }
+  .proof-v { font-size: 1rem; }
+}
+
+/* ================================================================ ROUND 7 (Derick's full review, 2026-12-10) ================================================================ */
+
+/* 1. nav: bigger links, and Book as the fifth item (its red underline always shows; it opens the booking pop-up) */
+.os-nav a { font-size: .98rem; padding-inline: 14px; }
+.os-nav a::after { left: 14px; right: 14px; }
+.os-nav-book::after { background-color: var(--red-text) !important; }
+@media (min-width: 961px) and (max-width: 1199px) { .os-nav a { font-size: .9rem; padding-inline: 10px; } .os-nav-n { display: none; } }
+@media (max-width: 760px) {
+  .os-nav { justify-content: space-between; padding-inline: calc(var(--gut) - 6px); }
+  .os-nav a { padding: 14px 6px; font-size: .74rem; letter-spacing: .05em; }
+}
+
+/* 2. hero photo: one barber's mirror, seated. An even steel frame, a dark rebate round the glass, four screws,
+      a small nameplate on the bottom edge, one floor shadow. No offset tile card, no pole stripe on the edge. */
+.station-tile, .station-rail { display: none; }
+.station-plate { padding: 22px; background: var(--brushed), linear-gradient(160deg, #4A453C 0%, #2E2B25 42%, #1A1814 100%);
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / .18), inset -1px -1px 0 rgb(0 0 0 / .55), 0 8px 0 var(--side), 0 9px 0 rgb(255 255 255 / .05), 0 60px 80px -34px rgb(0 0 0 / .95); }
+.station-plate::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgb(255 255 255 / .07); pointer-events: none; }
+.station-plate .screw { width: 9px; height: 9px; }
+.station-plate .s1 { left: 7px; top: 7px; } .station-plate .s2 { right: 7px; left: auto; top: 7px; } .station-plate .s3 { left: 7px; bottom: 7px; top: auto; } .station-plate .s4 { right: 7px; left: auto; bottom: 7px; top: auto; }
+.station-glass { box-shadow: 0 0 0 4px #0E0D0B, 0 0 0 5px rgb(255 255 255 / .1), inset 0 0 0 1px rgb(0 0 0 / .8); }
+.station-name { position: absolute; z-index: 3; left: 50%; bottom: -15px; transform: translateX(-50%); padding: 7px 18px 6px; white-space: nowrap;
+  background: linear-gradient(180deg, #F2F0EC, #C9C6C0); color: var(--on-tile); font: 400 .92rem/1 var(--display); letter-spacing: .02em;
+  box-shadow: var(--bevel-light), 0 3px 0 #8E8A82, 0 10px 16px -8px rgb(0 0 0 / .7); }
+.station .photo-note { margin-top: 34px; }
+@media (min-width: 761px) { .station-plate { padding: 24px; } }
+@media (max-width: 760px) { .station-plate { padding: 16px; } .station-name { font-size: .8rem; } }
+
+/* 3. hero headline: sign-painted depth. A dark keyline (stroke painted under the fill), a red block shade stepped
+      down-right like a painted window letter, a black base and a soft floor shadow. Text shadows only, no gradient text. */
+.hero .chrome-line { color: #F6F3EC; -webkit-text-stroke: .035em #14120F; paint-order: stroke fill;
+  text-shadow: .014em .014em 0 #14120F, .03em .03em 0 #B83A43, .045em .045em 0 #A8323A, .06em .06em 0 #8E2930, .075em .075em 0 #6B2026, .09em .09em 0 #4A1C1F, .105em .11em 0 #0B0A08, .12em .2em .22em rgb(0 0 0 / .6); }
+.hero .pole-u::after { bottom: -.1em; }
+
+/* 4. the proof slot is a labelled sample review now (no stars, no counts) */
+.proof { display: block; max-width: 31rem; margin-top: 28px; padding: 16px 18px 14px; }
+.proof-q { margin: 0; font: 500 1.02rem/1.5 var(--body); color: var(--text); }
+.proof-c { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; font-size: .84rem; }
+.proof-c b { font: 400 1.02rem/1 var(--display); color: var(--text); }
+.proof-c a { color: var(--text); font-weight: 600; text-decoration-color: var(--red-text); text-decoration-thickness: 2px; }
+.sample-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 7px; border: 1px dashed currentColor; font: 700 .6rem/1.25 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.sample-tag::before { content: ""; width: 6px; height: 6px; flex: none; background: var(--blue-text); }
+
+/* reviews: five paper appointment cards on the charcoal wall, each labelled as a fictional sample */
+.reviews { position: relative; padding: clamp(56px, 6vw, 104px) 0; background: linear-gradient(180deg, #141310, var(--canvas) 30%); }
+.rev-head { display: grid; margin-bottom: clamp(26px, 3vw, 44px); }
+@media (min-width: 1000px) { .rev-head { grid-template-columns: 1.15fr 1fr; column-gap: 48px; align-items: end; } .rev-head .eyebrow, .rev-head .sec-h { grid-column: 1; } .rev-head .lede { grid-column: 2; grid-row: 2; margin-top: 0; justify-self: end; } }
+.rev-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.rev { position: relative; display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 24px 22px 20px; background: linear-gradient(180deg, #FBFAF8, var(--tile-2)); color: var(--on-tile);
+  box-shadow: var(--bevel-light), inset 0 0 0 1px rgb(26 24 19 / .08), 0 5px 0 var(--tile-side), 0 26px 34px -20px rgb(0 0 0 / .8); }
+.rev::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--tag, var(--pole)); }
+.rev .sample-tag { align-self: flex-start; color: var(--on-tile-muted); }
+.rev .sample-tag::before { background: var(--red-on-tile); }
+.rev blockquote { margin: 0; flex: 1; font: 400 1rem/1.55 var(--body); color: var(--on-tile); }
+.rev figcaption { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid rgb(26 24 19 / .12); }
+.rev figcaption b { font: 400 1.2rem/1 var(--display); }
+.rev figcaption span { font-size: .84rem; color: var(--on-tile-muted); }
+.rev-mateo { --tag: var(--cta); } .rev-jordan { --tag: #4F7BA8; } .rev-alex { --tag: #A9A59D; } .rev-nico { --tag: #2F7A62; }
+@media (max-width: 760px) {
+  .rev-row { display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; margin-inline: calc(var(--gut) * -1); padding: 4px var(--gut) 18px; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+  .rev-row::-webkit-scrollbar { display: none; }
+  .rev { flex: 0 0 84%; scroll-snap-align: start; }
+}
+
+/* 5. barber cards: smaller, so all four read together. Photo on top, a dark plate under it; 4 across on desktop */
+.crew { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 1.6vw, 26px); }
+.barber { aspect-ratio: auto; display: flex; flex-direction: column; }
+.b-photo { position: relative; inset: auto; aspect-ratio: 5 / 4; flex: none; }
+.b-photo::after { background: linear-gradient(180deg, rgb(15 14 11 / .55) 0%, transparent 30%, transparent 72%, rgb(15 14 11 / .55) 100%); }
+.b-over { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; padding: 16px 18px 12px; background: var(--brushed), linear-gradient(180deg, #24211C, #151410); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); }
+.known { font-size: .64rem; letter-spacing: .16em; }
+.barber h3 { margin-top: 6px; font-size: clamp(1.35rem, 1rem + .7vw, 1.7rem); }
+.bio { margin-top: 8px; font-size: .88rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hair { gap: 5px; margin-top: 10px; }
+.hair li { padding: 4px 7px; font-size: .64rem; }
+.b-act { margin-top: auto; padding-top: 8px; gap: 0 16px; }
+.sel { font-size: .74rem; letter-spacing: .1em; }
+.see { font-size: .8rem; }
+.standin { left: 10px; top: 10px; max-width: calc(100% - 74px); padding: 4px 7px; font-size: .6rem; }
+.chair-no { right: 10px; top: 10px; min-width: 44px; padding: 5px 7px 4px; font-size: 1.15rem; }
+.chair-no span { font-size: .48rem; margin-bottom: 2px; }
+@media (min-width: 761px) and (max-width: 1099px) { .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); } .b-photo { aspect-ratio: 16 / 10; } }
+@media (max-width: 760px) {
+  .barber { flex: 0 0 86%; aspect-ratio: auto; }
+  .b-photo { aspect-ratio: 4 / 3; }
+  .b-over { padding: 14px 16px 10px; }
+  .hair { display: flex; }
+}
+
+/* 6. who's in: a compact centred card (not full width): the sign and heading on top, a small square grid, a key */
+.rota { max-width: 620px; margin: clamp(40px, 4vw, 64px) auto 0; padding: 24px clamp(16px, 3vw, 30px) 20px; text-align: center; }
+.rota-head { display: grid; justify-items: center; gap: 8px; margin-bottom: 14px; }
+.rota-sign { width: 92px; height: 86px; margin: -8px 0 -6px; }
+.rota-h { font-size: clamp(1.5rem, 1.2rem + .8vw, 2rem); }
+.rota-sub { margin-top: 0; font-size: .86rem; }
+.rota-t { width: 100%; min-width: 0; table-layout: fixed; border-spacing: 5px; margin-inline: auto; }
+.rota-t thead th:first-child { width: 92px; }
+.rota-t th { font-size: .7rem; letter-spacing: .12em; padding: 2px 0 4px; }
+.rota-t tbody th { text-align: right; font-size: 1rem; padding-right: 8px; }
+.rota-t tbody th b { display: none; }
+.rota-t td { height: 34px; font-size: .6rem; letter-spacing: .1em; }
+.rota-key { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 10px; font: 700 .66rem/1 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--on-tile-muted); }
+.rota-key span { width: 12px; height: 12px; display: inline-block; }
+.rota-key .k-in { background: var(--forest); box-shadow: 0 2px 0 #04140F; }
+.rota-key .k-off { margin-left: 10px; box-shadow: inset 0 0 0 1px rgb(26 24 19 / .25); }
+@media (max-width: 760px) { .rota-t thead th:first-child { width: 58px; } .rota-t tbody th { font-size: .82rem; padding-right: 2px; } .rota-t td { height: 30px; font-size: .5rem; letter-spacing: .02em; } .rota-t th { font-size: .6rem; } }
+
+/* 7. their work: a dark walnut wainscot wall (slats, fine grain, a shadowed top and foot) instead of flat black */
+.work { background:
+    linear-gradient(180deg, rgb(0 0 0 / .45), transparent 16%, transparent 84%, rgb(0 0 0 / .45)),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / .32) 0 2px, rgb(255 255 255 / .025) 2px 3px, transparent 3px 132px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .016) 0 1px, transparent 1px 6px, rgb(0 0 0 / .05) 6px 7px, transparent 7px 11px),
+    linear-gradient(180deg, #241B15, #1B1511 55%, #16110E); }
+.work::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: .07; pointer-events: none; }
+.work > * { position: relative; z-index: 1; }
+.reel::before { background: linear-gradient(90deg, #1B1511, transparent); }
+.reel::after { background: linear-gradient(-90deg, #1B1511, transparent); }
+
+/* 8. reduced motion: the reel is a plain scroll row; no play button */
+.reel.is-static .reel-view { overflow-x: auto; scroll-snap-type: x mandatory; cursor: auto; scrollbar-width: thin; }
+.reel.is-static .shot { scroll-snap-align: start; }
+.work:has(.reel.is-static) .rc-play { display: none; }
+
+/* 9. a marker on every photo for its barber: a chip with the chair, plus a colour bar along the top (same colours as the filters) */
+.shot { --tag: var(--silver); }
+.shot[data-by="mateo"] { --tag: var(--cta); } .shot[data-by="jordan"] { --tag: #4F7BA8; } .shot[data-by="alex"] { --tag: #A9A59D; } .shot[data-by="nico"] { --tag: #2F7A62; }
+.shot::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 4px; background: var(--tag); }
+.by { position: absolute; z-index: 2; left: 12px; top: 14px; display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px 5px 7px; background: rgb(15 14 11 / .84); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18); font: 700 .66rem/1 var(--label); letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+.by i { width: 10px; height: 10px; flex: none; background: var(--tag); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .25); }
+.work-filter [data-filter]:not([data-filter="all"])::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; vertical-align: 1px; background: var(--tag); }
+.work-filter [data-filter="mateo"] { --tag: var(--cta); } .work-filter [data-filter="jordan"] { --tag: #4F7BA8; } .work-filter [data-filter="alex"] { --tag: #A9A59D; } .work-filter [data-filter="nico"] { --tag: #2F7A62; }
+
+/* 10-11. visit: a shorter band that shows just the chairs, with the plate set into it beside the heading */
+.bleed { padding: clamp(56px, 6vw, 96px) 0 clamp(36px, 4vw, 60px); }
+.bleed-media { inset: -40px 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
+.bleed-img { object-position: 50% 64%; }
+.plate { margin-top: 28px; padding: 22px 24px 16px; }
+.plate-head { gap: 10px; }
+.plate-rv { width: 72px; height: 62px; margin: -8px -4px -8px -8px; }
+.plate-h { font-size: 1.45rem; }
+.plate-h small { margin-bottom: 6px; }
+.plate-cols { gap: 14px; margin-top: 14px; }
+.plate-col h4 { font-size: 1.1rem; gap: 10px; }
+.plate-col h4 svg { width: 30px; height: 30px; padding: 6px; }
+.plate-col p { margin-top: 6px; font-size: .9rem; line-height: 1.5; }
+.plate-note { margin-top: 14px; padding-top: 10px; font-size: .8rem; }
+@media (min-width: 1000px) {
+  .bleed-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 4vw, 72px); align-items: end; }
+  .bleed-copy { padding-bottom: 8px; }
+  .plate { display: block; margin-top: 0; padding: 24px 28px 16px; }
+  .plate-rv { width: 84px; height: 72px; margin: -10px -6px -10px -10px; }
+  .plate-h { font-size: 1.6rem; }
+  .plate-cols { grid-template-columns: 1fr 1fr; gap: 0; margin-top: 16px; }
+  .plate-col { padding: 0 20px 0 0; border-left: 0; box-shadow: none; }
+  .plate-col + .plate-col { padding: 0 0 0 20px; border-left: 1px solid rgb(255 255 255 / .09); box-shadow: -1px 0 0 rgb(0 0 0 / .35); }
+  .plate-note { margin-top: 14px; }
+  .bleed .photo-note { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) { .bleed { padding-top: 48px; } .plate { margin-top: 24px; } }
+
+/* 12-13. questions: the heading on the left, one compact list on the right; no uneven columns, no idle razor */
+.razor-plate { display: none; }
+.faq-head { gap: 14px; align-items: start; justify-items: start; margin-bottom: 26px; }
+.faq-head .tlink { margin-top: 4px; }
+.qa-cols { display: block; }
+.qa-list { gap: 8px; }
+.qa summary { grid-template-columns: 44px 1fr 32px; min-height: 52px; padding: 11px 14px 11px 16px; }
+.qa-n { font-size: 1.25rem; }
+.qa h3 { font-size: 1rem; }
+.qa-mark { width: 30px; height: 30px; }
+.qa-a p { padding: 0 54px 16px 60px; font-size: .96rem; }
+@media (min-width: 1000px) {
+  .faq > .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(40px, 5vw, 96px); align-items: start; }
+  .faq-head { position: sticky; top: 96px; margin-bottom: 0; grid-template-columns: 1fr; }
+  .faq-head .lede { max-width: 26rem; }
+}
+@media (max-width: 760px) { .qa-a p { padding: 0 14px 14px 52px; } }
+
+/* 16. the booking header's clippers: a drawn SVG that reads as hair clippers (body, switch, lever, blade and comb teeth) */
+.bk-clippers { width: 76px; height: auto; flex: none; filter: drop-shadow(0 3px 0 var(--side)); }
+@media (max-width: 760px) { .bk-clippers { width: 60px; } }
+/* r7 screenshot pass: nav labels never wrap; the FAQ link reads on porcelain; phones drop the nav Book (the dock carries Book) */
+.os-nav a { white-space: nowrap; }
+.faq .tlink { color: var(--on-tile); }
+@media (max-width: 760px) { .os-nav .os-nav-book { display: none; } }
+/* r7 fix: every card stacks "Book with" over "See styles", pinned to the card bottom */
+.b-act { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 0; }

@@ -1,7 +1,7 @@
 // Ortega Street Barbers (concept): motion layer, video-skills round (2026-12-10).
 // Uses the local GSAP 3.15.1 + ScrollTrigger and Lenis 1.3 in vendor/. Rules: DESIGN.md "Motion".
 // - Lenis smooth scroll (wheel only; touch stays native), wired to ScrollTrigger. Off under reduced motion.
-// - The cinematic moment: on wide screens the Work section pins for about 1.4 screens and the reel of cuts
+// - (Removed in round 7: the cinematic moment, where the Work section pinned for about 1.4 screens and the reel of cuts
 //   slides past with the scroll, Mateo's chair to Nico's, like walking along the four chairs. A barber-pole rail turns with the scroll
 //   and names the chair you're passing. The hero's pole rail also turns with the scroll (no endless loop).
 //   Phones, short screens and reduced motion keep the normal reel, which is already complete and readable.
@@ -138,59 +138,7 @@
     gsap.fromTo(stripe, { y: 0 }, { y: -181, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
   });
 
-  // ---------- the cinematic moment: walk past the four chairs ----------
-  mm.add('(min-width: 961px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', function () {
-    var work = $('#work'), reel = window.OrtegaReel, pole = $('.reel-pole i'), chairBox = $('.reel-chair'), chair = $('.reel-chair b'), chairNo = $('.reel-chair small'), bar = $('.reel-progress i');
-    if (!work || !reel) return;
-    var shots = $$('#reel-track .shot'), lastLabel = '';
-    // chapter labels: the four barbers, in chair order
-    var NAMES = { mateo: ['Chair 01', 'Mateo'], jordan: ['Chair 02', 'Jordan'], alex: ['Chair 03', 'Alex'], nico: ['Chair 04', 'Nico'] };
-    // the whole set passes: from Mateo's first cut at the left to Nico's last at the right
-    var travel = function () { return Math.max(0, reel.width() - window.innerWidth * 0.85); };
-    // while this layout is active the reel belongs to the scroll: no autoplay, no play button
-    work.classList.add('is-scrub');
-    reel.hold(true); reel.to(0);
-    function label() {
-      var mid = window.innerWidth / 2, best = null, bd = 1e9;
-      shots.forEach(function (li) {
-        if (li.hidden) return;
-        var r = li.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid);
-        if (d < bd) { bd = d; best = li; }
-      });
-      $$('#reel-track .shot.is-clone').forEach(function (li) {
-        var r = li.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid);
-        if (d < bd) { bd = d; best = li; }
-      });
-      var t = best ? NAMES[best.dataset.by] : null;
-      if (t && t[1] !== lastLabel && chair) {
-        chair.textContent = t[1]; chairNo.textContent = t[0]; lastLabel = t[1];
-        // the new chapter fades up into place (WAAPI: a newer change cancels the old one)
-        if (chairBox.animate) chairBox.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.23, 1, .32, 1)' });
-      }
-    }
-    var st = ST.create({
-      trigger: work,
-      start: 'center center',
-      end: function () { return '+=' + Math.round(window.innerHeight * 1.5); },
-      pin: true,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-      onToggle: function (self) {
-        pinnedNow = self.isActive;
-        setMini(headGone && !pinnedNow);
-      },
-      onUpdate: function (self) {
-        reel.to(self.progress * travel());
-        if (bar) bar.style.transform = 'scaleX(' + self.progress.toFixed(4) + ')';
-        if (pole) pole.style.transform = 'translate3d(' + (-(self.progress * 40 * 45.25) % 45.25).toFixed(2) + 'px,0,0)';
-        label();
-      }
-    });
-    // a new filter changes the reel's length: measure again
-    reel.onBuild = function () { reel.to(st ? st.progress * travel() : 0); ST.refresh(); };
-    label();
-    return function () { reel.onBuild = null; reel.hold(false); work.classList.remove('is-scrub'); st.kill(); };
-  });
+  // Round 7 (Derick): the pinned, scroll-driven reel is gone; Work is an auto-advancing slideshow again (script.js).
 
   // refresh once fonts and images have settled the page height
   window.addEventListener('load', function () { ST.refresh(); });

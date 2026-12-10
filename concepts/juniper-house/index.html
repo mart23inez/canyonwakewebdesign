@@ -13,13 +13,13 @@
 <link rel="preload" href="images/stage-tall.webp" as="image" media="(min-width: 700px)">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=59">
-<script src="script.js?v=59" defer></script>
+<link rel="stylesheet" href="styles.css?v=62">
+<script src="script.js?v=62" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="motion.js?v=59" defer></script>
-<script src="rive/rive-pieces.js?v=59" defer></script>
+<script src="motion.js?v=62" defer></script>
+<script src="rive/rive-pieces.js?v=62" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,8 +41,9 @@
       <ul role="list">
         <li><a href="#tonight" data-nav="tonight">Tonight</a></li>
         <li><a href="box-office.html#calendar" data-nav="calendar">Calendar</a></li>
-        <li><a href="#private" data-nav="private">Private events</a></li>
+        <li><a href="box-office.html#seat-map" data-nav="seats">Seats</a></li>
         <li><a href="#visit" data-nav="visit">Visit</a></li>
+        <li><a href="#private" data-nav="private">Private events</a></li>
       </ul>
     </nav>
     <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night · sample</small><b>See the calendar</b></span></a>
@@ -62,7 +63,7 @@
         <p class="hero-lede">A 96-seat listening room in Lake Elsinore for live jazz, acoustic sets and indie soul. Pick your night, then pick exactly where you sit.</p>
         <div class="hero-actions">
           <a class="btn" href="box-office.html" id="hero-cta">Choose seats <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <p class="hero-proof"><b>Reviews</b><span>added at launch</span><small>96 numbered seats · nothing charged online</small></p>
+          <figure class="hero-proof hero-quote"><blockquote>&ldquo;I could hear the brushes on the snare from row B.&rdquo;</blockquote><figcaption><b>Marisol</b><span>Sample review · fictional, for this concept</span></figcaption></figure>
         </div>
         <dl class="hero-facts">
           <div><dt class="vh">Seats</dt><dd><b>96</b>seats, 8 rows</dd></div>
@@ -331,6 +332,24 @@
     </div>
   </section>
 
+  <!-- ===================== SAMPLE REVIEWS ===================== -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap">
+      <div class="rev-head">
+        <p class="kicker">From the seats</p>
+        <h2 id="reviews-h">What a quiet room <span class="hl">sounds like.</span></h2>
+        <p class="rev-note">Sample reviews, written for this concept. Real ones from real guests replace them at launch.</p>
+      </div>
+      <ul class="rev-list" role="list">
+        <li><figure class="rev"><p class="rev-seat">Row B · Thursday Standards Trio</p><blockquote>&ldquo;Row B for the trio. I could hear the brushes on the snare, and nobody talked through a single song.&rdquo;</blockquote><figcaption><b>Marisol</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
+        <li><figure class="rev"><p class="rev-seat">Row E · a night out for two</p><blockquote>&ldquo;We picked our two seats on the map at lunch. They were exactly where the map said they would be.&rdquo;</blockquote><figcaption><b>Dev</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
+        <li><figure class="rev"><p class="rev-seat">Row H · wheelchair space</p><blockquote>&ldquo;Wheelchair space at the end of the back row, the companion seat right beside it. I did not have to ask twice.&rdquo;</blockquote><figcaption><b>Ren&eacute;e</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
+        <li><figure class="rev"><p class="rev-seat">Row C · Velvet Static</p><blockquote>&ldquo;Small enough that the singer thanked people between songs. I am coming back for the soul nights.&rdquo;</blockquote><figcaption><b>Tom&aacute;s</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
+        <li><figure class="rev"><p class="rev-seat">Row G · by the bar rail</p><blockquote>&ldquo;We sat near the back and still heard every word of the stories between songs.&rdquo;</blockquote><figcaption><b>Priya</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ===================== FAQ ===================== -->
   <section class="faq paper" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq-grid" id="visit">
@@ -339,40 +358,7 @@
         <h2 id="faq-h">Before you <span class="hl">come.</span></h2>
         <p>The ones people ask most are first. Anything else, ask the box office below.</p>
       </div>
-      <figure class="faq-piano"><svg viewBox="0 0 420 300" role="img" aria-label="Illustration: a grand piano with its lid up, under a warm stage light">
-<defs>
-<linearGradient id="pn-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c172" stop-opacity=".5"/><stop offset="1" stop-color="#f0b45c" stop-opacity="0"/></linearGradient>
-<radialGradient id="pn-pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f0b45c" stop-opacity=".45"/><stop offset="1" stop-color="#f0b45c" stop-opacity="0"/></radialGradient>
-<linearGradient id="pn-case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a34"/><stop offset=".5" stop-color="#1a1118"/><stop offset="1" stop-color="#0c080c"/></linearGradient>
-<linearGradient id="pn-lid" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a1c24"/><stop offset="1" stop-color="#4a3440"/></linearGradient>
-<linearGradient id="pn-plate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9b45e"/><stop offset="1" stop-color="#a8742e"/></linearGradient>
-</defs>
-<path d="M190 0 h40 l110 270 H80 Z" fill="url(#pn-beam)"/>
-<ellipse cx="210" cy="272" rx="170" ry="16" fill="url(#pn-pool)"/>
-<!-- lid, propped open on its stick -->
-<path d="M96 150 L330 62 Q352 58 356 74 L360 92 L120 150 Z" fill="url(#pn-lid)" stroke="#f0b45c" stroke-opacity=".55" stroke-width="1.2"/>
-<path d="M250 150 L268 86" stroke="#c9a46a" stroke-width="3"/>
-<!-- the golden frame and strings, seen under the open lid -->
-<path d="M110 150 L330 96 Q350 94 352 110 L354 150 Z" fill="url(#pn-plate)" opacity=".9"/>
-<g stroke="#5a3a1c" stroke-opacity=".55" stroke-width="1"><path d="M130 150 L340 108"/><path d="M130 146 L342 116"/><path d="M130 142 L344 124"/><path d="M130 138 L346 132"/></g>
-<!-- the case: long straight side, curved tail -->
-<path d="M70 148 H300 C352 148 372 150 372 166 C372 182 352 184 300 184 H70 Z" fill="url(#pn-case)" stroke="#f0b45c" stroke-opacity=".5" stroke-width="1.2"/>
-<path d="M76 152 H300 C340 152 362 154 366 162" fill="none" stroke="#fbe3b8" stroke-opacity=".45" stroke-width="1.5"/>
-<!-- keyboard and music stand -->
-<rect x="30" y="146" width="46" height="12" fill="#1a1118"/>
-<rect x="32" y="142" width="44" height="7" fill="#fbf3e4"/>
-<g fill="#120c12"><rect x="35" y="142" width="3" height="4"/><rect x="41" y="142" width="3" height="4"/><rect x="50" y="142" width="3" height="4"/><rect x="56" y="142" width="3" height="4"/><rect x="62" y="142" width="3" height="4"/><rect x="71" y="142" width="3" height="4"/></g>
-<path d="M80 146 L92 120 h4 L86 146 Z" fill="#2a1c24" stroke="#f0b45c" stroke-opacity=".45"/>
-<!-- legs, pedal lyre and casters -->
-<g fill="#140d12" stroke="#f0b45c" stroke-opacity=".35"><path d="M74 184 h14 l-2 78 h-10 z"/><path d="M318 184 h14 l-2 78 h-10 z"/><path d="M200 184 h12 l-2 74 h-8 z" opacity=".7"/></g>
-<path d="M128 184 v58 M140 184 v58" stroke="#140d12" stroke-width="4"/>
-<rect x="122" y="240" width="24" height="6" fill="#140d12" stroke="#f0b45c" stroke-opacity=".35"/>
-<g fill="#d9a24e"><rect x="126" y="246" width="5" height="3"/><rect x="133" y="246" width="5" height="3"/><rect x="140" y="246" width="5" height="3"/></g>
-<g fill="#c9a46a"><rect x="76" y="262" width="12" height="5"/><rect x="320" y="262" width="12" height="5"/><rect x="202" y="258" width="10" height="4"/></g>
-<!-- the bench -->
-<rect x="0" y="196" width="46" height="9" fill="#2a1c24" stroke="#f0b45c" stroke-opacity=".4"/>
-<path d="M6 205 v62 M40 205 v62" stroke="#2a1c24" stroke-width="4"/>
-</svg></figure>
+      <figure class="faq-piano is-photo"><img src="images/piano-grand.webp" width="1024" height="792" alt="A walnut grand piano with its lid up and a candle at each end of the music stand, in warm light on a dark floor." loading="lazy" decoding="async"><figcaption>Stand-in photo: a grand piano, not the venue's own.</figcaption></figure>
       <div class="q-list" id="q-list">
         <details class="qa"><summary>How do I get tickets?</summary><p class="a">Pick your seats on the seat map and send them as a hold request. The box office replies by email to confirm, and ticket prices are added at launch.</p></details>
         <details class="qa"><summary>Can I choose exactly where I sit?</summary><p class="a">Yes. Every seat on the map is a numbered seat in the room, and you can hold up to four at once.</p></details>
@@ -444,7 +430,7 @@
       <div><p class="foot-h">Pages</p><ul role="list"><li><a href="#shows">Shows</a></li><li><a href="box-office.html">Seat map</a></li><li><a href="#faq">Questions</a></li></ul></div>
       <div><p class="foot-h">Made by</p><ul role="list"><li>Canyon Wake Web Design</li><li><a href="credits.html">Photo &amp; font credits</a></li></ul></div>
     </div>
-    <p class="credits">Photos are illustrative stock, not the venue or its performers: stage by Priyanka Chechi (Unsplash); crowd by donterase (StockSnap, CC0); bar and microphone via rawpixel (CC0); saxophone by Image Catalog via Flickr (CC0). The room diagram and the FAQ piano are drawn for the concept. Full list on the <a href="credits.html">credits page</a>. Fonts: Bodoni Moda, Commissioner, Source Serif 4 and Just Another Hand (SIL Open Font License), self-hosted.</p>
+    <p class="credits">Photos are illustrative stock, not the venue or its performers: stage by Priyanka Chechi (Unsplash); crowd by donterase (StockSnap, CC0); bar and microphone via rawpixel (CC0); saxophone by Image Catalog via Flickr (CC0). The room diagram is drawn for the concept. Piano: &ldquo;Streicher 1869 Grand Piano&rdquo; by kkmarais on Flickr (CC BY 2.0), colour-graded. Full list on the <a href="credits.html">credits page</a>. Fonts: Bodoni Moda, Limelight, Commissioner, Source Serif 4 and Just Another Hand (SIL Open Font License), self-hosted.</p>
   </div>
 </footer>
 

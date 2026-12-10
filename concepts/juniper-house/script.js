@@ -50,7 +50,7 @@
   });
   SHOWS.sort(function (a, b) { return a.offset - b.offset; });
   SHOWS.forEach(function (s) { s.date = dateFor(s.offset); s.days = toFri + s.offset; s.rel = s.days === 0 ? 'Tonight' : s.days === 1 ? 'Tomorrow' : 'Next night'; });
-  window.JH = { shows: SHOWS, reduce: reduce };
+  window.JH = { shows: SHOWS, reduce: reduce, dateFor: dateFor, toFri: toFri };
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var ICO = {
@@ -231,7 +231,7 @@
   }
 
   /* ---------------- nav: mark the section in view ---------------- */
-  var navLinks = $$('.nav a[href^="#"]');
+  var navLinks = $$('.nav a[data-nav]');
   if (navLinks.length && 'IntersectionObserver' in window) {
     var secIO = new IntersectionObserver(function (es) {
       es.forEach(function (en) {
@@ -240,7 +240,7 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     // task links point inside sections: mark the section each belongs to, and nothing while the room or plan is in view
-    var NAV_SEC = { tonight: 'shows', private: 'ask', visit: 'faq' };
+    var NAV_SEC = document.getElementById('bo-stage') ? { calendar: 'bo-top', seats: 'bo-stage' } : { tonight: 'shows', private: 'ask', visit: 'faq' };
     $$('main > section[id]').forEach(function (s) { secIO.observe(s); });
   }
 
@@ -273,6 +273,12 @@
       };
       if (reduce.matches) render(); else { zBody.classList.add('is-out'); setTimeout(render, 180); }
     };
+    /* every zone, stacked unseen under the live one, so the card is always as tall as the longest zone */
+    var zHtml = function (z) { return '<p class="zb-rec">' + z.rec + '</p><dl class="zb-short">' + z.short.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl>' +
+      '<div class="zb-full"><h3>' + z.h + '</h3><p class="zb-rows">' + z.rows + '</p><p class="zb-intro">' + z.intro + '</p><dl>' + z.d.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl></div>'; };
+    var zStack = document.createElement('div'); zStack.className = 'zone-stack';
+    zBody.parentNode.insertBefore(zStack, zBody); zStack.appendChild(zBody);
+    Object.keys(ZONES).forEach(function (k) { var d = document.createElement('div'); d.className = 'zone-body zone-sizer'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = zHtml(ZONES[k]); zStack.appendChild(d); });
     zTabs.forEach(function (b) { b.addEventListener('click', function () { setZone(b.dataset.zone); }); });
     zShapes.forEach(function (g) {
       g.addEventListener('click', function () { setZone(g.dataset.zone); });

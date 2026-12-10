@@ -10,16 +10,16 @@
 <link rel="icon" href="data:,">
 <!-- Fictional concept mockup: no LocalBusiness schema on purpose (real businesses only). -->
 <link rel="preload" href="fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="styles.css?v=95">
-<script src="script.js?v=95" defer></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=95">
-<script src="vendor/gsap.min.js?v=95" defer></script>
-<script src="vendor/ScrollTrigger.min.js?v=95" defer></script>
-<script src="vendor/lenis.min.js?v=95" defer></script>
-<script src="motion.js?v=95" defer></script>
-<script src="rive/rive-pieces.js?v=95" defer></script>
+<link rel="stylesheet" href="styles.css?v=113">
+<script src="script.js?v=113" defer></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=113">
+<script src="vendor/gsap.min.js?v=113" defer></script>
+<script src="vendor/ScrollTrigger.min.js?v=113" defer></script>
+<script src="vendor/lenis.min.js?v=113" defer></script>
+<script src="motion.js?v=113" defer></script>
+<script src="rive/rive-pieces.js?v=113" defer></script>
 </head>
 <body class="page-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,7 +65,6 @@
     <p class="hero-cap"><span class="cap-l">Stand-in photo: texture sprayed on a ceiling. Not a Bluechalk job.</span><span class="cap-s">Stand-in photo, not a Bluechalk job</span></p>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <p class="kicker">Holes &middot; cracks &middot; texture &middot; ceilings</p>
         <h1 id="hero-title" class="hero-h"><span>Drywall repair</span> <span>that disappears<i class="dot" aria-hidden="true">.</i></span> <span class="hero-where">In Lake Elsinore &amp; nearby towns</span></h1>
         <p class="hero-lead">A door handle punched through. A wall that took a hit during the move. A ceiling stain after a leak. Bluechalk patches it, matches your texture so nobody can find the repair, and leaves the room clean.</p>
         <div class="hero-act">
@@ -89,10 +88,10 @@
   <!-- trust plate: lifted over the seam between the hero and the next band -->
   <div class="trust-wrap">
     <ul class="trust wrap" role="list" aria-label="Why homeowners call Bluechalk">
-      <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 15 16 6l11 9M8 13v13h16V13"/><path d="M13 26v-7h6v7"/></svg><span><b>Locally owned</b>Southwest Riverside County</span></li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 5h13l5 5v17H7z"/><path d="M11 15h10M11 19h10M11 23h6"/></svg><span><b>Free written estimates</b>From a visit or a few photos</span></li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="5" y="7" width="15" height="13"/><rect x="12" y="13" width="15" height="13"/><path d="M15 17h2M19 21h3"/></svg><span><b>Texture tested first</b>On scrap board, before your wall</span></li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 24h24M7 24V12l9-5 9 5v12"/><path d="M4 28h24" stroke-dasharray="2 3"/></svg><span><b>Floors covered, dust gone</b>Plastic down, vacuumed after</span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 15 16 6l11 9M8 13v13h16V13"/><path pathLength="1" d="M13 26v-7h6v7"/></svg><span><b>Locally owned</b>Southwest Riverside County</span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M7 5h13l5 5v17H7z"/><path pathLength="1" d="M11 15h10M11 19h10M11 23h6"/></svg><span><b>Free written estimates</b>From a visit or a few photos</span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect pathLength="1" x="5" y="7" width="15" height="13"/><rect pathLength="1" x="12" y="13" width="15" height="13"/><path pathLength="1" d="M15 17h2M19 21h3"/></svg><span><b>Texture tested first</b>On scrap board, before your wall</span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 24h24M7 24V12l9-5 9 5v12"/><path pathLength="1" d="M4 28h24" stroke-dasharray="2 3"/></svg><span><b>Floors covered, dust gone</b>Plastic down, vacuumed after</span></li>
     </ul>
   </div>
 
@@ -137,22 +136,22 @@
         <p class="lede">Most calls start with one bad spot: a hole behind a door, a crack over a window, a ring on the ceiling. The job is to make that spot match the rest of the wall, under the same light, then leave the room as if nobody was there.</p>
       </div>
       <ul class="cards" role="list">
-        <li class="card" data-rv-host data-rise>
-          <span class="rv rv-tool" data-rv="Knife" aria-hidden="true"><img class="rv-poster" src="rive/poster-knife.png" alt="" width="128" height="128" loading="lazy"><canvas></canvas></span>
+        <li class="card" data-rise>
+          <figure class="card-ph"><img src="images/fix-holes-720.webp" width="720" height="540" alt="A fist-sized hole punched through a painted drywall wall, with the gypsum core showing." loading="lazy"><figcaption>Stand-in photo, not a Bluechalk job</figcaption></figure>
           <h3>Holes, dents &amp; cracks</h3>
           <p>Door-handle holes, moving-day dings, nail pops and cracks over doors, patched flush and blended out.</p>
           <ul class="mini" role="list"><li>Cut back to solid board</li><li>Taped, thin coats, sanded flat</li><li>Primed and ready for paint</li></ul>
           <a class="card-link" href="services.html#holes">Hole &amp; crack repair<span class="sr"> details</span></a>
         </li>
-        <li class="card" data-rv-host data-rise style="--d:.08s">
-          <span class="rv rv-tool" data-rv="Hopper" aria-hidden="true"><img class="rv-poster" src="rive/poster-hopper.png" alt="" width="128" height="128" loading="lazy"><canvas></canvas></span>
+        <li class="card" data-rise style="--d:.08s">
+          <figure class="card-ph"><img src="images/fix-texture-720.webp" width="720" height="540" alt="Close-up of a knockdown texture: flattened islands of compound on a ceiling." loading="lazy"><figcaption>Stand-in photo, not a Bluechalk job</figcaption></figure>
           <h3>Texture matching</h3>
           <p>Orange peel, knockdown, skip trowel or smooth, tried on a test spot first so the patch reads as the same wall.</p>
           <ul class="mini" role="list"><li>Checked with a flashlight held flat</li><li>Tested on scrap board first</li><li>Feathered past the patch edge</li></ul>
           <a class="card-link" href="services.html#texture">Texture matching<span class="sr"> details</span></a>
         </li>
-        <li class="card" data-rv-host data-rise style="--d:.16s">
-          <span class="rv rv-tool" data-rv="Pole" aria-hidden="true"><img class="rv-poster" src="rive/poster-pole.png" alt="" width="128" height="128" loading="lazy"><canvas></canvas></span>
+        <li class="card" data-rise style="--d:.16s">
+          <figure class="card-ph"><img src="images/fix-ceiling-720.webp" width="720" height="540" alt="A ceiling with brown water stains and peeling paint after a leak." loading="lazy"><figcaption>Stand-in photo, not a Bluechalk job</figcaption></figure>
           <h3>Ceilings &amp; water damage</h3>
           <p>Stained or sagging board cut back and replaced once the leak is fixed, and popcorn ceilings removed after a test.</p>
           <ul class="mini" role="list"><li>Wet board never patched over</li><li>Stain-blocking primer before paint</li><li>Popcorn lab-tested first</li></ul>
@@ -251,15 +250,14 @@
     </div>
   </section>
 
-  <!-- 5. AROUND TOWN: the towns Bluechalk works in -->
-  <section class="town dark" id="around" aria-labelledby="com-title">
-    <div class="wrap town-grid">
-      <div class="town-tx">
-        <h2 id="com-title" class="sec-h on-dark" data-fade>Around town</h2>
-        <p class="lede on-dark">Bluechalk works in homes across six towns in southwest Riverside County, from the lake down the I-15 to Temecula. Just outside them? Ask anyway.</p>
-        <a class="text-link on-dark" href="services.html#areas">See the service area map</a>
-      </div>
-      <ul class="town-list" role="list" data-spot>
+
+  <!-- 5+6. AROUND TOWN + QUESTIONS: one centred section (r9: fused to shorten Home) -->
+  <section class="faq townfaq plaster-board" id="questions" aria-labelledby="faq-title">
+    <div class="wrap tf-grid">
+      <div class="tf-town" id="around">
+        <h2 id="com-title" class="sec-h" data-fade>Around town</h2>
+        <p class="lede">Six towns in southwest Riverside County, from the lake down the I-15 to Temecula. Just outside them? Ask anyway.</p>
+        <ul class="town-list" role="list" data-spot>
         <li><b>Lake Elsinore</b><span>East shore of the lake, off the I-15</span></li>
         <li><b>Canyon Lake</b><span>Just east of Lake Elsinore</span></li>
         <li><b>Menifee</b><span>North-east, along the I-215</span></li>
@@ -267,15 +265,19 @@
         <li><b>Murrieta</b><span>Where the I-15 and I-215 meet</span></li>
         <li><b>Temecula</b><span>The south end of the area</span></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- 6. FAQ -->
-  <section class="faq plaster-board" id="questions" aria-labelledby="faq-title">
-    <div class="wrap faq-grid">
+        <div class="tf-cover">
+          <a class="tf-map" href="services.html#areas" aria-label="Open the service area map"><svg class="map map-mini" viewBox="0 0 652 736" aria-hidden="true" focusable="false"><defs><linearGradient id="m-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#28323A"/><stop offset="1" stop-color="#1A2227"/></linearGradient><radialGradient id="m-glow" cx="55%" cy="45%" r="60%"><stop offset="0" stop-color="#8FB1F5" stop-opacity=".18"/><stop offset="1" stop-color="#8FB1F5" stop-opacity="0"/></radialGradient><pattern id="m-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#55616B" stroke-width="1.4"/></pattern><linearGradient id="m-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F6197"/><stop offset="1" stop-color="#2B4673"/></linearGradient><filter id="m-relief" x="0" y="0"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="11"/><feDiffuseLighting lighting-color="#fff" surfaceScale="6"><feDistantLight azimuth="225" elevation="40"/></feDiffuseLighting></filter></defs><rect width="652" height="736" fill="url(#m-land)"/><rect width="652" height="736" filter="url(#m-relief)" opacity=".09" style="mix-blend-mode:screen"/><g class="m-grat"><path d="M0 621.0 H652"/><text x="6" y="616.0">33.50&#176;N</text><path d="M0 506.0 H652"/><text x="6" y="501.0">33.55&#176;N</text><path d="M0 391.0 H652"/><text x="6" y="386.0">33.60&#176;N</text><path d="M0 276.0 H652"/><text x="6" y="271.0">33.65&#176;N</text><path d="M0 161.0 H652"/><text x="6" y="156.0">33.70&#176;N</text><path d="M0 46.0 H652"/><text x="6" y="41.0">33.75&#176;N</text><path d="M38.3 0 V736"/><path d="M134.1 0 V736"/><text x="134.1" y="728" text-anchor="middle">117.35&#176;W</text><path d="M229.9 0 V736"/><path d="M325.7 0 V736"/><text x="325.7" y="728" text-anchor="middle">117.25&#176;W</text><path d="M421.5 0 V736"/><path d="M517.2 0 V736"/><text x="517.2" y="728" text-anchor="middle">117.15&#176;W</text><path d="M613.0 0 V736"/></g><path class="m-ridge" d="M0.0 0.0 L34.5 0.0 L42.1 161.0 L53.6 253.0 L134.1 368.0 L229.9 483.0 L302.7 621.0 L352.5 736.0 L0.0 736.0 Z"/><text class="m-ridge-t" transform="translate(44 610) rotate(-68)">Santa Ana Mountains</text><path class="m-zone" d="M67.1 41.4 L392.7 23.0 L590.0 41.4 L613.0 161.0 L613.0 575.0 L578.5 708.4 L450.2 708.4 L302.7 529.0 L195.4 391.0 L92.0 299.0 L28.7 161.0 Z"/><rect width="652" height="736" fill="url(#m-glow)"/><ellipse class="m-water" cx="120.7" cy="253.0" rx="62" ry="25" transform="rotate(34 120.7 253.0)"/><text class="m-water-t" x="120.7" y="257.0" text-anchor="middle" transform="rotate(34 120.7 253.0)">Lake Elsinore</text><path class="m-water" d="M306.2 221.4 c8 -9 20 -6 22 3 s-6 10 -2 17 s-10 9 -17 2 s-12 -14 -3 -22z"/><path class="m-road-c" d="M-67.1 0.0 L19.2 80.5 L86.2 161.0 L162.8 225.4 L220.3 299.0 L302.7 391.0 L387.0 471.5 L486.6 568.1 L536.4 634.8 L597.7 736.0"/><path class="m-road" d="M-67.1 0.0 L19.2 80.5 L86.2 161.0 L162.8 225.4 L220.3 299.0 L302.7 391.0 L387.0 471.5 L486.6 568.1 L536.4 634.8 L597.7 736.0"/><path class="m-road-c" d="M486.6 568.1 L463.6 483.0 L444.4 391.0 L436.8 276.0 L440.6 161.0 L444.4 69.0 L448.3 0.0"/><path class="m-road" d="M486.6 568.1 L463.6 483.0 L444.4 391.0 L436.8 276.0 L440.6 161.0 L444.4 69.0 L448.3 0.0"/><g class="m-shield" transform="translate(274.5 345.0)"><rect x="0" y="-12" width="38" height="24"/><text x="19.0" y="5" text-anchor="middle">I-15</text></g><g class="m-shield" transform="translate(579.1 690.0)"><rect x="0" y="-12" width="38" height="24"/><text x="19.0" y="5" text-anchor="middle">I-15</text></g><g class="m-shield" transform="translate(448.8 299.0)"><rect x="0" y="-12" width="46" height="24"/><text x="23.0" y="5" text-anchor="middle">I-215</text></g><g class="m-town" data-town="lake-elsinore"><rect class="m-halo" x="165.2" y="221.6" width="26" height="26"/><rect class="m-pin" x="171.2" y="227.6" width="14" height="14"/><rect class="m-plate" x="12.3" y="181.6" width="151.9" height="30"/><text x="21.3" y="202.6">Lake Elsinore</text></g><g class="m-town" data-town="canyon-lake"><rect class="m-halo" x="268.6" y="182.5" width="26" height="26"/><rect class="m-pin" x="274.6" y="188.5" width="14" height="14"/><rect class="m-plate" x="295.6" y="162.5" width="131.3" height="30"/><text x="304.6" y="183.5">Canyon Lake</text></g><g class="m-town" data-town="menifee"><rect class="m-halo" x="511.9" y="83.6" width="26" height="26"/><rect class="m-pin" x="517.9" y="89.6" width="14" height="14"/><rect class="m-plate" x="420.8" y="61.6" width="90.1" height="30"/><text x="429.8" y="82.6">Menifee</text></g><g class="m-town" data-town="wildomar"><rect class="m-halo" x="255.2" y="380.3" width="26" height="26"/><rect class="m-pin" x="261.2" y="386.3" width="14" height="14"/><rect class="m-plate" x="151.8" y="378.3" width="100.4" height="30"/><text x="160.8" y="399.3">Wildomar</text></g><g class="m-town" data-town="murrieta"><rect class="m-halo" x="381.6" y="483.8" width="26" height="26"/><rect class="m-pin" x="387.6" y="489.8" width="14" height="14"/><rect class="m-plate" x="410.6" y="479.8" width="100.4" height="30"/><text x="419.6" y="500.8">Murrieta</text></g><g class="m-town" data-town="temecula"><rect class="m-halo" x="508.1" y="621.8" width="26" height="26"/><rect class="m-pin" x="514.1" y="627.8" width="14" height="14"/><rect class="m-plate" x="537.1" y="619.8" width="100.4" height="30"/><text x="546.1" y="640.8">Temecula</text></g><g class="m-north" transform="translate(612 52)"><path d="M0 -26 L11 10 L0 3 L-11 10Z"/><text y="30" text-anchor="middle">N</text></g><g class="m-scale" transform="translate(22 696)"><path d="M0 0 H166.7 M0 -7 V7 M166.7 -7 V7 M83.3 -4 V4"/><text x="0" y="-12">0</text><text x="166.7" y="-12" text-anchor="end">5 mi</text></g></svg></a>
+          <div class="tf-cover-tx">
+            <p class="tf-k">Not sure if you're covered?</p>
+            <p>The shaded area runs along the I-15 and the I-215. Just outside it? Ask in your estimate request.</p>
+            <a class="text-link" href="services.html#areas">See the full map</a>
+          </div>
+        </div>
+      </div>
+      <div class="tf-faq">
       <div class="faq-head">
         <h2 id="faq-title" class="sec-h" data-fade>Questions</h2>
-        <p class="lede">The ones people ask most, in short. Anything else, ask in your estimate request and you'll get a straight answer.</p>
+        <p class="lede">The ones people ask most, in short. Anything else, ask in your estimate request.</p>
       </div>
       <div class="faq-list" id="answers">
         <details class="ans"><summary>Is the estimate really free?</summary><p>Yes. Send a few photos or book a quick look, and you get a written price before any work starts.</p></details>
@@ -294,6 +296,7 @@
         <details class="ans ans-x"><summary>Do you do whole rooms and garage conversions?</summary><p>Yes: hanging, taping, finishing and texture for whole rooms, garage conversions and remodels, fitted around the other trades.</p></details>
         <button class="faq-more" type="button" aria-expanded="false" aria-controls="answers" hidden>More questions <span>(4)</span></button>
       </div>
+      </div>
     </div>
   </section>
 
@@ -303,6 +306,7 @@
       <div class="est-head">
         <h2 id="est-title" class="sec-h on-dark" data-fade>Get a free estimate</h2>
         <p class="lede on-dark">Tell Bluechalk what happened and where. Photos help most: one close up and one from across the room.</p>
+        <div class="rv-steps" data-rv-host><span class="rv" data-rv="Steps" data-rv-wait aria-hidden="true"><img class="rv-poster" src="rive/poster-steps.webp" alt="" width="840" height="224" loading="lazy"><canvas></canvas></span></div>
         <ol class="est-next" role="list">
           <li><span aria-hidden="true">1</span><p><b>A reply by email or text,</b> usually with a question or two about size and texture.</p></li>
           <li><span aria-hidden="true">2</span><p><b>A written price,</b> from your photos or a short visit.</p></li>
@@ -396,7 +400,7 @@
     </div>
     <div class="foot-col foot-wide">
       <p class="foot-k">Credits &amp; concept</p>
-      <p>Photos are stand-ins, replaced by Bluechalk's own work at launch (cropped; brand marks and a coloured tool handle cropped out or blurred): &ldquo;Drywall Repair Portland Oregon Cascade&rdquo; by Carl Nurmi, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; &ldquo;Drywall and tools&rdquo; by Timothyjosephwood, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; &ldquo;Taping gypsum board seams&hellip;&rdquo; by MTA Capital Construction Mega Projects, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Ceiling texture&rdquo; by Laurel F. (CC0) and &ldquo;Popcorn Ceiling&rdquo; by Doggo19292 (public domain), all via Wikimedia Commons. &ldquo;Free SpackleTexture&rdquo; by inspire*dream*create*, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Drywall repair&rdquo; by Daniel M. Hendricks, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> (two panels cropped from a collage); &ldquo;Patching a hole in the drywall - part i&rdquo; by Ken Dyck, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; all via Flickr. Plaster 001 by ambientCG (CC0). Texture photos desaturated and cropped. Type: Big Shoulders Display and Commissioner (SIL Open Font License). Motion: GSAP and ScrollTrigger (GSAP standard licence), Lenis (MIT), self-hosted. The map, the logo and the icons were made for this concept.</p>
+      <p>Photos are stand-ins, replaced by Bluechalk's own work at launch (cropped; brand marks and a coloured tool handle cropped out or blurred): &ldquo;Drywall Repair Portland Oregon Cascade&rdquo; by Carl Nurmi, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; &ldquo;Drywall and tools&rdquo; by Timothyjosephwood, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; &ldquo;Taping gypsum board seams&hellip;&rdquo; by MTA Capital Construction Mega Projects, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Ceiling texture&rdquo; by Laurel F. (CC0) and &ldquo;Popcorn Ceiling&rdquo; by Doggo19292 (public domain), all via Wikimedia Commons. &ldquo;Free SpackleTexture&rdquo; by inspire*dream*create*, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Drywall repair&rdquo; by Daniel M. Hendricks, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> (two panels cropped from a collage); &ldquo;Patching a hole in the drywall - part i&rdquo; by Ken Dyck, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; all via Flickr. Plaster 001 by ambientCG (CC0). &ldquo;Hole&rdquo; by Steve Snodgrass, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> (Flickr); &ldquo;Ceiling sheetrock damaged by water&rdquo; by Tomwsulcer (CC0, Wikimedia Commons); &ldquo;Drywall repair at hatchery quarters&rdquo; by USFWS Mountain-Prairie (public domain, Flickr). Texture photos desaturated and cropped. Type: Big Shoulders Display and Barlow (SIL Open Font License). Motion: GSAP and ScrollTrigger (GSAP standard licence), Lenis (MIT), self-hosted. The map, the logo and the icons were made for this concept.</p>
       <p>Bluechalk Drywall is fictional. Licence, insurance, contact details, reviews and prices are placeholders, added at launch.</p>
     </div>
   </div>

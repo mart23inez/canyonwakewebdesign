@@ -33,11 +33,10 @@
     var frame = cine.querySelector('.cine-frame');
     var CH = ['Cut', 'Tape', 'Mud', 'Texture', 'Paint', 'Gone'];
     cine.classList.add('cine-live');
-    /* chapter label (bottom left), progress line (bottom edge), and the cover the wall becomes */
+    /* chapter label (bottom left), progress line (bottom edge), */
     var chap = document.createElement('p'); chap.className = 'cine-chap'; chap.setAttribute('aria-hidden', 'true');
     var line = document.createElement('div'); line.className = 'cine-line'; line.setAttribute('aria-hidden', 'true'); line.innerHTML = '<span></span>';
-    var cover = document.createElement('div'); cover.className = 'cine-cover'; cover.setAttribute('aria-hidden', 'true');
-    cine.appendChild(chap); cine.appendChild(line); cine.appendChild(cover);
+    cine.appendChild(chap); cine.appendChild(line);
     var lineFill = line.firstChild, last = -1;
     function setChapter(i) {
       if (i === last) return; last = i;
@@ -45,34 +44,29 @@
       chap.innerHTML = '<span>' + (i < 9 ? '0' : '') + (i + 1) + '</span> ' + CH[i];
       gsap.fromTo(chap, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power2.out', overwrite: true });
     }
-    /* how far the frame must grow to fill the pinned scene (it is off-centre on desktop) */
-    function coverScale() {
-      var sr = cine.getBoundingClientRect(), fr = frame.getBoundingClientRect();
-      var cx = fr.left + fr.width / 2 - sr.left, cy = fr.top + fr.height / 2 - sr.top, vh = window.innerHeight;
-      return 1.04 * Math.max(2 * Math.max(cx, sr.width - cx) / fr.width, 2 * Math.max(cy, vh - cy) / fr.height);
-    }
     gsap.set(figs, { autoAlpha: 0 });
     gsap.set(figs[0], { autoAlpha: 1 });
-    /* six chapters, one unit each: Cut, Tape, Mud, Texture, Paint, Gone */
+    /* six chapters, one unit each. r9: something moves on every wheel tick (a slow continuous push-in under
+       overlapping crossfades), and the scene ends on the painted wall with no full-screen takeover, so the
+       reviews follow straight after the pin. */
     var tl = gsap.timeline({ defaults: { ease: 'none' } });
-    tl.fromTo(figs[1], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45 }, 0.4)            /* Cut: damage -> squared off */
-      .fromTo(figs[2], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 1.0)             /* Tape: backers in */
-      .fromTo(figs[3], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 1.5)             /*       new piece, taped */
-      .fromTo(figs[4], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 2.2)             /* Mud */
-      .fromTo([figs[4], figs[5]], { scale: 1 }, { scale: 1.08, duration: 0.9 }, 3.0)       /* Texture: a closer look */
-      .fromTo(figs[5], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, 4.1)             /* Paint */
-      .to(cine.querySelectorAll('.cine-tx, .cine-cap'), { autoAlpha: 0, duration: 0.3 }, 5.0) /* Gone: push into the wall */
-      .fromTo(frame, { scale: 1 }, { scale: coverScale, duration: 0.75, ease: 'power1.in' }, 5.05)
-      .fromTo(cover, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 5.65)
-      .to({}, { duration: 0.05 }, 5.95);
+    tl.fromTo(frame, { scale: 1 }, { scale: 1.08, duration: 5 }, 0)                       /* continuous push-in */
+      .fromTo(figs[1], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.85 }, 0.08)           /* Cut */
+      .fromTo(figs[2], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45 }, 1.05)           /* Tape: backers */
+      .fromTo(figs[3], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45 }, 1.5)            /*       new piece, taped */
+      .fromTo(figs[4], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9 }, 2.05)            /* Mud */
+      .fromTo(figs[4].querySelector('img'), { scale: 1 }, { scale: 1.1, duration: 2 }, 3)   /* Texture: a closer look */
+      .fromTo(figs[5], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9 }, 4.05)            /* Paint */
+      .to(cine.querySelectorAll('.cine-tx, .cine-cap'), { autoAlpha: 0.25, duration: 0.6 }, 5.05) /* Gone */
+      .to(frame, { scale: 1.16, duration: 0.95 }, 5.05);
     var mm = gsap.matchMedia();
     mm.add({ wide: '(min-width: 700px)', narrow: '(max-width: 699px)' }, function (ctx) {
       ScrollTrigger.create({
         trigger: cine,
         start: 'top top',
-        end: ctx.conditions.wide ? '+=150%' : '+=130%',
+        end: ctx.conditions.wide ? '+=160%' : '+=130%',
         pin: true,
-        scrub: 0.5,
+        scrub: 0.3,
         animation: tl,
         invalidateOnRefresh: true,
         onUpdate: function (self) {
@@ -130,4 +124,42 @@
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+})();
+
+/* ---------- r9: review carousel (About). A native scroll-snap row; buttons step one card; auto-advance every
+   6s that pauses on hover, on focus, off screen, in a background tab, or with the Pause button. Under
+   reduced motion there is no auto-advance and no smooth scrolling: it is a plain sideways scroll row. ---------- */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-carousel]').forEach(function (root) {
+    var track = root.querySelector('.rv-track'), list = track.querySelector('ul');
+    var prev = root.querySelector('.rv-prev'), next = root.querySelector('.rv-next');
+    var play = root.querySelector('.rv-play'), pos = root.querySelector('.rv-pos');
+    var cards = list.children, timer = 0, hover = false, focus = false, seen = false, paused = false;
+    function step() { var c = cards[0], g = parseFloat(getComputedStyle(list).columnGap) || 0; return c ? c.getBoundingClientRect().width + g : track.clientWidth; }
+    function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
+    function go(dir) {
+      var to = dir > 0 && atEnd() ? 0 : dir < 0 && track.scrollLeft < 4 ? track.scrollWidth : track.scrollLeft + dir * step();
+      track.scrollTo({ left: to, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function sync() { if (pos) pos.textContent = Math.min(cards.length, Math.round(track.scrollLeft / step()) + 1); }
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+    if (reduce) return;
+    function tick() { timer = 0; if (!hover && !focus && seen && !paused && !document.hidden) go(1); arm(); }
+    function arm() { if (!timer) timer = setTimeout(tick, 6000); }
+    root.addEventListener('pointerenter', function () { hover = true; });
+    root.addEventListener('pointerleave', function () { hover = false; });
+    root.addEventListener('focusin', function () { focus = true; });
+    root.addEventListener('focusout', function () { focus = root.contains(document.activeElement); });
+    if (play) {
+      play.hidden = false;
+      play.addEventListener('click', function () { paused = !paused; play.setAttribute('aria-pressed', paused ? 'true' : 'false'); play.textContent = paused ? 'Play' : 'Pause'; });
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: .4 }).observe(root);
+    else seen = true;
+    arm();
+  });
 })();

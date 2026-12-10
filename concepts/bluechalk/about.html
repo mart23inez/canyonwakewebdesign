@@ -9,16 +9,16 @@
 <meta name="theme-color" content="#161C20">
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="styles.css?v=95">
-<script src="script.js?v=95" defer></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=95">
-<script src="vendor/gsap.min.js?v=95" defer></script>
-<script src="vendor/ScrollTrigger.min.js?v=95" defer></script>
-<script src="vendor/lenis.min.js?v=95" defer></script>
-<script src="motion.js?v=95" defer></script>
-<script src="rive/rive-pieces.js?v=95" defer></script>
+<link rel="stylesheet" href="styles.css?v=113">
+<script src="script.js?v=113" defer></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=113">
+<script src="vendor/gsap.min.js?v=113" defer></script>
+<script src="vendor/ScrollTrigger.min.js?v=113" defer></script>
+<script src="vendor/lenis.min.js?v=113" defer></script>
+<script src="motion.js?v=113" defer></script>
+<script src="rive/rive-pieces.js?v=113" defer></script>
 </head>
 <body class="page-sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -54,9 +54,9 @@
 </header>
 
 <main id="main">
-  <section class="page-hero about-hero" aria-labelledby="ph-title">
-    <img class="page-hero-img" src="images/pro-taping-1600.webp" srcset="images/pro-taping-800.webp 800w, images/pro-taping-1600.webp 1600w" sizes="100vw" width="1600" height="600" alt="Two finishers taping and coating the seams of a new room.">
-    <p class="hero-cap"><span class="cap-l">Stand-in photo: finishers taping the seams of a new room. Not a Bluechalk job.</span><span class="cap-s">Stand-in photo, not a Bluechalk job</span></p>
+  <section class="page-hero about-hero about-warm" aria-labelledby="ph-title">
+    <picture><source media="(max-width: 699px)" srcset="images/about-hero-phone.webp" width="600" height="656"><img class="page-hero-img" src="images/about-hero-1600.webp" srcset="images/about-hero-800.webp 800w, images/about-hero-1600.webp 1600w" sizes="100vw" width="1600" height="875" alt="A man kneels on a dust sheet patching a sunlit yellow wall below a window, a bucket of compound on the chair beside him."></picture>
+    <p class="hero-cap"><span class="cap-l">Stand-in photo: patching a wall in a sunlit room. Not a Bluechalk job.</span><span class="cap-s">Stand-in photo, not a Bluechalk job</span></p>
     <div class="wrap page-hero-in">
       <p class="kicker">About Bluechalk</p>
       <h1 id="ph-title" class="page-h">The repair you <span>never notice again.</span></h1>
@@ -72,13 +72,21 @@
         <h2 id="story-title" class="sec-h" data-fade>The story</h2>
         <p class="lede">Bluechalk was set up for the jobs bigger crews pass on: one hole, one crack, one stained ceiling, done properly and cleaned up after.</p>
         <p class="story-p">Small repairs are easy to do badly. A patch can be flat and still show, because the texture is a little off or the paint catches the light differently. So Bluechalk works the way a careful homeowner would want: protect the room first, cut back to solid board, build the patch up in thin coats, test the texture before it touches the wall, and leave the space cleaner than it was found.</p>
+        <dl class="story-facts">
+          <div><dt>Who calls</dt><dd>Homeowners with one bad spot, landlords between tenants, and people getting a house ready to sell.</dd></div>
+          <div><dt>After other trades</dt><dd>Plumbers and electricians often have to open a wall or ceiling. Bluechalk closes it up so you can't tell.</dd></div>
+          <div><dt>Bigger jobs too</dt><dd>Whole rooms, garage conversions and remodels get the same care at every seam.</dd></div>
+        </dl>
       </div>
+      <div class="story-side">
+      <p class="ways-k">On every job</p>
       <ol class="ways" role="list">
         <li data-rise><b>Protect first</b><span>Plastic on the floor and over the furniture before anything is cut.</span></li>
         <li data-rise style="--d:.06s"><b>Cut back to solid</b><span>Damage is cut back to sound board, never patched over.</span></li>
         <li data-rise style="--d:.12s"><b>Test the texture</b><span>Spray and knockdown are tried on a scrap before they touch your wall.</span></li>
         <li data-rise style="--d:.18s"><b>Leave it clean</b><span>Dust vacuumed and plastic gone before Bluechalk leaves.</span></li>
       </ol>
+      </div>
     </div>
   </section>
 
@@ -156,38 +164,68 @@
         <h2 id="rev-title" class="sec-h on-dark" data-fade>Reviews</h2>
         <p class="lede on-dark" data-fade>These are <b>sample reviews written for this concept</b>, so you can see the layout. At launch they are replaced by Bluechalk's real Google reviews, word for word.</p>
       </div>
-      <ul class="rv-cards" role="list">
-        <li class="rv-card" data-fade style="--d:0.00s">
+      <div class="rv-carousel" data-carousel>
+        <div class="rv-track" tabindex="0" role="region" aria-label="Sample reviews (scroll sideways)">
+      <ul class="rv-cards rv-track-list" role="list">
+        <li class="rv-card">
           <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
           <blockquote><p>Our son's door handle went straight through the hallway wall. You honestly can't tell where the hole was now, even with the hall light on.</p></blockquote>
           <p class="rv-who"><span class="rv-in" aria-hidden="true">M</span><span><b>Maria</b>Lake Elsinore</span></p>
         </li>
-        <li class="rv-card" data-fade style="--d:0.06s">
+        <li class="rv-card">
           <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
           <blockquote><p>They matched our knockdown on the first try and covered everything in plastic. The only sign they'd been here was a clean floor.</p></blockquote>
           <p class="rv-who"><span class="rv-in" aria-hidden="true">D</span><span><b>Dave</b>Murrieta</span></p>
         </li>
-        <li class="rv-card" data-fade style="--d:0.12s">
+        <li class="rv-card">
           <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
           <blockquote><p>Water stain on the bedroom ceiling after a roof leak. They cut out the soft board, replaced it, and the texture blends right in.</p></blockquote>
           <p class="rv-who"><span class="rv-in" aria-hidden="true">P</span><span><b>Priya</b>Temecula</span></p>
         </li>
-        <li class="rv-card" data-fade style="--d:0.18s">
+        <li class="rv-card">
           <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
           <blockquote><p>We got a clear written estimate from two photos, and they explained why the crack over our slider kept coming back.</p></blockquote>
           <p class="rv-who"><span class="rv-in" aria-hidden="true">T</span><span><b>Tom</b>Wildomar</span></p>
         </li>
-        <li class="rv-card" data-fade style="--d:0.24s">
+        <li class="rv-card">
           <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
           <blockquote><p>Garage conversion: the seams are flat and the corners are straight. Our painter said it was the easiest prep he's had.</p></blockquote>
           <p class="rv-who"><span class="rv-in" aria-hidden="true">L</span><span><b>Lena</b>Menifee</span></p>
         </li>
-        <li class="rv-card" data-fade style="--d:0.30s">
+        <li class="rv-card">
           <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
           <blockquote><p>Three small patches in one room, all orange peel. After paint we couldn't find them ourselves.</p></blockquote>
           <p class="rv-who"><span class="rv-in" aria-hidden="true">C</span><span><b>Chris</b>Canyon Lake</span></p>
         </li>
+        <li class="rv-card">
+          <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
+          <blockquote><p>Nail pops all down the hallway after a dry summer. Each one was set back and filled, and the hall looks new again.</p></blockquote>
+          <p class="rv-who"><span class="rv-in" aria-hidden="true">A</span><span><b>Ana</b>Menifee</span></p>
+        </li>
+        <li class="rv-card">
+          <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
+          <blockquote><p>The plumber left a square hole in our ceiling. They patched it and matched the popcorn, and you can't spot it.</p></blockquote>
+          <p class="rv-who"><span class="rv-in" aria-hidden="true">G</span><span><b>Greg</b>Murrieta</span></p>
+        </li>
+        <li class="rv-card">
+          <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
+          <blockquote><p>They covered the couch and the floor before they started and vacuumed after. I've had painters leave more mess.</p></blockquote>
+          <p class="rv-who"><span class="rv-in" aria-hidden="true">S</span><span><b>Sam</b>Temecula</span></p>
+        </li>
+        <li class="rv-card">
+          <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
+          <blockquote><p>The crack over our bedroom door kept coming back. This time it was opened up and taped across, and it has stayed gone.</p></blockquote>
+          <p class="rv-who"><span class="rv-in" aria-hidden="true">R</span><span><b>Rosa</b>Canyon Lake</span></p>
+        </li>
       </ul>
+        </div>
+        <div class="rv-ctrl">
+          <button class="rv-btn rv-prev" type="button" aria-label="Previous reviews"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H5M9 5l-5 5 5 5"/></svg></button>
+          <button class="rv-btn rv-next" type="button" aria-label="Next reviews"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
+          <button class="rv-play" type="button" aria-pressed="false" hidden>Pause</button>
+          <p class="rv-count" aria-hidden="true"><span class="rv-pos">1</span>&thinsp;/&thinsp;10</p>
+        </div>
+      </div>
       <div class="rv-write" id="write"><p><b>Had work done by Bluechalk?</b> The link to leave a Google review goes here at launch.</p></div>
     </div>
   </section>
@@ -227,7 +265,7 @@
     </div>
     <div class="foot-col foot-wide">
       <p class="foot-k">Credits &amp; concept</p>
-      <p>Photos are stand-ins, replaced by Bluechalk's own work at launch (cropped; brand marks and a coloured tool handle cropped out or blurred): &ldquo;Drywall Repair Portland Oregon Cascade&rdquo; by Carl Nurmi, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; &ldquo;Drywall and tools&rdquo; by Timothyjosephwood, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; &ldquo;Taping gypsum board seams&hellip;&rdquo; by MTA Capital Construction Mega Projects, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Ceiling texture&rdquo; by Laurel F. (CC0) and &ldquo;Popcorn Ceiling&rdquo; by Doggo19292 (public domain), all via Wikimedia Commons. &ldquo;Free SpackleTexture&rdquo; by inspire*dream*create*, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Drywall repair&rdquo; by Daniel M. Hendricks, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> (two panels cropped from a collage); &ldquo;Patching a hole in the drywall - part i&rdquo; by Ken Dyck, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; all via Flickr. Plaster 001 by ambientCG (CC0). Texture photos desaturated and cropped. Type: Big Shoulders Display and Commissioner (SIL Open Font License). Motion: GSAP and ScrollTrigger (GSAP standard licence), Lenis (MIT), self-hosted. The map, the logo and the icons were made for this concept.</p>
+      <p>Photos are stand-ins, replaced by Bluechalk's own work at launch (cropped; brand marks and a coloured tool handle cropped out or blurred): &ldquo;Drywall Repair Portland Oregon Cascade&rdquo; by Carl Nurmi, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; &ldquo;Drywall and tools&rdquo; by Timothyjosephwood, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; &ldquo;Taping gypsum board seams&hellip;&rdquo; by MTA Capital Construction Mega Projects, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Ceiling texture&rdquo; by Laurel F. (CC0) and &ldquo;Popcorn Ceiling&rdquo; by Doggo19292 (public domain), all via Wikimedia Commons. &ldquo;Free SpackleTexture&rdquo; by inspire*dream*create*, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Drywall repair&rdquo; by Daniel M. Hendricks, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> (two panels cropped from a collage); &ldquo;Patching a hole in the drywall - part i&rdquo; by Ken Dyck, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; all via Flickr. Plaster 001 by ambientCG (CC0). &ldquo;Hole&rdquo; by Steve Snodgrass, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> (Flickr); &ldquo;Ceiling sheetrock damaged by water&rdquo; by Tomwsulcer (CC0, Wikimedia Commons); &ldquo;Drywall repair at hatchery quarters&rdquo; by USFWS Mountain-Prairie (public domain, Flickr). Texture photos desaturated and cropped. Type: Big Shoulders Display and Barlow (SIL Open Font License). Motion: GSAP and ScrollTrigger (GSAP standard licence), Lenis (MIT), self-hosted. The map, the logo and the icons were made for this concept.</p>
       <p>Bluechalk Drywall is fictional. Licence, insurance, contact details, reviews and prices are placeholders, added at launch.</p>
     </div>
   </div>

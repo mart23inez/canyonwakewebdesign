@@ -10,8 +10,8 @@
   /* =========================================================
      SERVICE AREA: a town tile and its pin light up together (hover, focus or tap)
      ========================================================= */
-  var map = $('.map');
-  if (map) {
+  var map = $('.map:not(.map-mini)');
+  if (map && $('.area-list')) {
     var list = $('.area-list'), tiles = $$('[data-town]', list);
     var hot = function (id) {
       tiles.forEach(function (t) { t.classList.toggle('is-hot', t.getAttribute('data-town') === id); });

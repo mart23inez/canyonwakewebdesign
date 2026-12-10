@@ -717,8 +717,8 @@ html:has(.cw) { scroll-behavior: smooth; }
 .cw-pause-icon { position: relative; width: 10px; height: 11px; flex: none; }
 .cw-pause-icon::before, .cw-pause-icon::after { position: absolute; top: 0; width: 3px; height: 11px; border-radius: 1px; background: currentColor; content: ""; }
 .cw-pause-icon::before { left: 1px; } .cw-pause-icon::after { right: 1px; }
-.cw-pause[aria-pressed="true"] .cw-pause-icon::before { left: 1px; width: 0; height: 0; border-radius: 0; background: none; border-style: solid; border-width: 5.5px 0 5.5px 9px; border-color: transparent transparent transparent currentColor; }
-.cw-pause[aria-pressed="true"] .cw-pause-icon::after { display: none; }
+.cw-pause[data-paused="true"] .cw-pause-icon::before { left: 1px; width: 0; height: 0; border-radius: 0; background: none; border-style: solid; border-width: 5.5px 0 5.5px 9px; border-color: transparent transparent transparent currentColor; }
+.cw-pause[data-paused="true"] .cw-pause-icon::after { display: none; }
 .cw .cw-pause-dark { border-color: #d9fa8855; background: #ffffff0d; color: var(--paper); }
 .cw .cw-pause-dark:hover { background: #ffffff1f; border-color: var(--lime); }
 
@@ -1972,3 +1972,118 @@ html { scroll-padding-top: 76px; }
 .cw-brand .rv-logo > canvas, .cw-brand .rv-logo > svg { border-radius: inherit; }
 .cw-footer .cw-brand img { border-radius: 20%; box-shadow: 0 0 0 1px #e8f99a26; }
 
+
+/* =====================================================================================
+   REVIEW 2026-12-10 (outside review, approved by Derick): demo-vs-package boundary,
+   one lead moneymaker with the others opt-in, assurances block, both FAQ groups shown,
+   a still hero that starts on Play (or after a long idle) with a clearer control.
+   ===================================================================================== */
+
+/* Hero: the slideshow control is a labelled forest pill, not a small grey chip */
+.cw .cw-pause-hero { min-height: 38px; padding: .4rem .95rem .4rem .8rem; border: 1px solid var(--forest); background: var(--forest); color: var(--lime); font-size: .8rem; letter-spacing: .01em; box-shadow: 0 8px 16px -10px #14281fa6; }
+.cw .cw-pause-hero:hover { background: #24453a; border-color: #24453a; }
+.cw .cw-pause-hero .cw-pause-icon { transform: scale(1.1); }
+.cw .cw-browser .cw-pause-hero:focus-visible { outline: 3px solid #2d5a43; outline-offset: 3px; }
+@media (max-width: 760px) { .cw .cw-pause-hero { min-height: 44px; } }
+@media (max-width: 420px) { .cw .cw-browser-top .cw-fict { font-size: .58rem; letter-spacing: .08em; } }
+
+/* Moneymaker: the definition, in the head copy */
+.cw .cw-money-def strong { color: var(--ink); font-weight: 700; }
+
+/* The demo-vs-package line, beside the demos */
+.cw-scope-note { display: flex; align-items: flex-start; gap: .8rem; max-width: 62rem; margin: 0 0 clamp(1.2rem, 2vw, 1.8rem); padding: .95rem 1.2rem; border: 1px solid #c9d3c0; border-left: 3px solid #2f6b4a; border-radius: 0 12px 12px 0; background: #fffef8c7; }
+.cw-scope-note svg { flex: none; width: 22px; height: 22px; margin-top: .1rem; fill: none; stroke: #2f6b4a; stroke-width: 1.9; stroke-linecap: round; }
+.cw-scope-note p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+.cw-scope-note b { color: var(--ink); }
+.cw-scope-note a { color: var(--ink); font-weight: 650; text-underline-offset: .2em; }
+
+/* One lead demo, full width: the story on the left, the working tag on the right */
+.cw .cw-specimens-lead { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1101px) {
+  .cw .cw-specimens-lead > .cw-spec { display: grid; grid-template-columns: minmax(240px, .62fr) minmax(0, 2fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(1.6rem, 3.4vw, 3.6rem); align-items: start; }
+  .cw .cw-specimens-lead > .cw-spec > :not(.mm) { grid-column: 1; }
+  .cw .cw-specimens-lead > .cw-spec > .mm { grid-column: 2; grid-row: 1 / span 4; }
+  .cw .cw-specimens-lead > .cw-spec > .cw-slot { align-self: end; }
+  .cw .cw-specimens-lead > .cw-spec > p:not(.cw-slot, .cw-try) { font-size: 1.02rem; }
+}
+
+/* The other demos are opt-in */
+.cw-more-demos { margin-top: clamp(1.2rem, 2vw, 1.8rem); }
+.cw-more-demos > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding: .95rem 1rem .95rem 1.4rem; border: 1px solid #c9d3c0; border-radius: 18px; background: #fffef8; color: var(--ink); cursor: pointer; list-style: none; box-shadow: 0 18px 30px -28px #14281f66; transition: border-color var(--slow) var(--ease), box-shadow var(--slow) var(--ease); }
+.cw-more-demos > summary::-webkit-details-marker { display: none; }
+.cw-more-demos > summary:hover { border-color: #2f6b4a; box-shadow: 0 22px 34px -26px #14281f80; }
+.cw-more-t b { display: block; font-size: 1.1rem; letter-spacing: -.01em; }
+.cw-more-t small { display: block; margin-top: .15rem; color: var(--muted); font-size: .9rem; }
+.cw-more-ico { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--lime); transition: transform var(--slow) var(--ease), background-color var(--slow) var(--ease); }
+.cw-more-ico::before, .cw-more-ico::after { position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; border-radius: 1px; background: var(--forest); content: ""; }
+.cw-more-ico::after { transform: rotate(90deg); }
+.cw-more-demos[open] > summary { margin-bottom: clamp(1rem, 2vw, 1.6rem); }
+.cw-more-demos[open] .cw-more-ico { transform: rotate(45deg); background: var(--sage); }
+.cw .cw-specimens-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1100px) {
+  /* no swipe rows any more: the lead stands alone and the extras stack */
+  .cw .cw-specimens-lead, .cw .cw-specimens-more { display: grid; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-auto-columns: auto; overflow: visible; margin-inline: 0; padding: 0; scroll-snap-type: none; height: auto !important; }
+}
+@media (max-width: 560px) {
+  .cw-more-demos > summary { padding: .8rem .8rem .8rem 1rem; }
+  .cw-more-t b { font-size: 1rem; }
+  .cw-more-t small { font-size: .85rem; }
+  .cw-scope-note { padding: .85rem .95rem; }
+}
+
+/* What you get from working with me: sits under "Who you'll work with" in the process column */
+.cw-assure { padding: clamp(1.2rem, 2vw, 1.7rem); border: 1px solid #d0d8c8; border-radius: 22px; background: #fffef8d9; box-shadow: 0 30px 50px -44px #14281f66; }
+.cw-assure h3 { margin: 0 0 1rem; font-size: clamp(1.25rem, 1.7vw, 1.45rem); letter-spacing: -.03em; }
+.cw-assure-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .95rem; margin: 0; padding: 0; list-style: none; }
+.cw-assure-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-content: start; gap: .15rem .85rem; }
+.cw-assure-list svg { grid-row: 1 / span 2; width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: var(--sage); fill: none; stroke: #2f6b4a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cw-assure-list b { font-size: 1rem; }
+.cw-assure-list span { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+@media (max-width: 1180px) { .cw-assure { grid-column: 1 / -1; } .cw-assure-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 2rem; } }
+@media (max-width: 640px) { .cw-assure-list { grid-template-columns: minmax(0, 1fr); } .cw-assure { border-radius: 18px; } }
+.cw-more-demos, .cw-more-demos:last-child { border: 0; }
+/* the lead tag: picker and tag side by side once there's room (the .mm is its own container,
+   so its row layout has to come from a media query, not @container) */
+@media (min-width: 761px) {
+  .cw .cw-specimens-lead .mm-ridge { flex-direction: row; align-items: stretch; gap: clamp(14px, 2vw, 28px); }
+  .cw .cw-specimens-lead .mm-ridge .rg-pick { flex: 1.45 1 0; min-width: 0; align-self: start; }
+  .cw .cw-specimens-lead .mm-ridge .rg-hang { flex: 1 1 0; min-width: 0; align-items: flex-start; }
+  .cw .cw-specimens-lead .mm-ridge .rg-hang .rg-tag { flex: 0 1 340px; }
+}
+
+/* Pricing scope (approved 2026-12-10): Care Plus line on the Care card, and the
+   "What's included, and what isn't" disclosure under the cards */
+.cw .cw-plan-plus { margin: .9rem 0 0; padding: .65rem .8rem; border-radius: 10px; background: #fffef8b3; box-shadow: inset 0 0 0 1px #c3cfba; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.cw .cw-plan-plus b { color: var(--ink); }
+.cw-scope-more, .cw-scope-more:last-child { margin-top: 1rem; border: 0; }
+.cw-scope-more > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding: .95rem 1rem .95rem 1.4rem; border: 1px solid #c9d3c0; border-radius: 14px; background: #fffef8; color: var(--ink); cursor: pointer; list-style: none; transition: border-color var(--slow) var(--ease); }
+.cw-scope-more > summary::-webkit-details-marker { display: none; }
+.cw-scope-more > summary:hover { border-color: #2f6b4a; }
+.cw-scope-more[open] .cw-more-ico { transform: rotate(45deg); background: var(--sage); }
+.cw-scope-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem clamp(1.2rem, 2.4vw, 2.4rem); margin-top: .8rem; padding: clamp(1.1rem, 2vw, 1.7rem); border: 1px solid #d0d8c8; border-radius: 14px; background: #fffef8d9; }
+.cw-scope-grid h4 { margin: 0 0 .7rem; font-size: 1.02rem; letter-spacing: -.01em; }
+.cw-scope-grid ul { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.cw-scope-grid li { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.cw-scope-grid li b { color: var(--ink); }
+@media (max-width: 1180px) { .cw-scope-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cw-scope-grid { grid-template-columns: minmax(0, 1fr); } .cw-scope-more > summary { padding: .8rem .8rem .8rem 1rem; } }
+
+/* Phone pass (review 2026-12-10) */
+@media (max-width: 760px) {
+  /* the assurances follow the three steps on phones, instead of splitting "Who you'll work with" from them */
+  .cw-process-side { display: contents; }
+  .cw .cw-process-grid > .cw-trail { order: 1; }
+  .cw-assure { order: 2; }
+  .cw-process-head { order: -1; }
+}
+@media (max-width: 560px) {
+  .cw .question-group summary { grid-template-columns: minmax(0, 1fr) auto; min-height: 54px; }
+  .cw .question-group summary .cw-qno { display: none; }
+  .cw-assure-list li { grid-template-columns: 34px minmax(0, 1fr); gap: .1rem .7rem; }
+  .cw-assure-list svg { width: 34px; height: 34px; padding: 7px; border-radius: 10px; }
+  .cw-assure-list span { font-size: .9rem; }
+  .sh-tabs button { min-width: 0; font-size: .95rem; }
+}
+.cw .cw-pause-hero { white-space: nowrap; flex: none; }
+@media (max-width: 420px) { .cw .cw-browser-top .cw-dots { display: none; } .cw .cw-pause-hero { padding-inline: .75rem .85rem; } }
+@media (max-width: 420px) { .cw .cw-browser-top .cw-fict { flex: 1 1 auto; min-width: 0; white-space: normal; line-height: 1.25; } }

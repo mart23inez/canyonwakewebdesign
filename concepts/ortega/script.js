@@ -13,6 +13,8 @@
 // - Round 5: the reel runs faster (64 px/s); times sit in Morning / Midday / Afternoon tabs beside the calendar; changing
 //   the barber clears service, day and time (back to step 2 with a prompt), changing the service clears day and time.
 //   [data-service] on an opener ("Book a shave") preselects a service.
+// - Round 7 (Derick): the reel is an auto-advancing slideshow again: it steps one photo every 3.2s, can be dragged, and
+//   pauses on hover, focus and drag. Under reduced motion it is a plain scroll row (native scrolling, no transforms).
 // - Video-skills round: page scrolls go through window.OrtegaScroll (Lenis, from motion.js) when it exists; the reel
 //   exposes window.OrtegaReel so motion.js can hold it and scrub it while the Work section is pinned.
 (function () {
@@ -86,14 +88,17 @@
     var playBtn = $('#reel-play'), prevBtn = $('#reel-prev'), nextBtn = $('#reel-next'), workBook = $('#work-book');
     var filters = $$('.work-filter [data-filter]');
     var status = document.createElement('p'); status.className = 'visually-hidden'; status.setAttribute('aria-live', 'polite'); root.appendChild(status);
-    var SPEED = 64; // px per second (round 5: a little faster, was 42)
+    var INTERVAL = 3.2; // seconds each photo holds before the next slides in (round 7)
+    var staticRow = reduce.matches; // reduced motion: a plain scroll row
+    var idle = 0;
     var offset = 0, setW = 1, playing = !reduce.matches, hover = false, focus = false, inView = true, drag = null, tween = null, last = 0, held = false;
-    root.classList.add('is-live');
+    root.classList.add(staticRow ? 'is-static' : 'is-live');
 
     function gapPx() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
     function visible() { return originals.filter(function (li) { return !li.hidden; }); }
     function build() {
       $$('.is-clone', track).forEach(function (c) { c.remove(); });
+      if (staticRow) { view.scrollLeft = 0; return; }
       var vis = visible(); if (!vis.length) return;
       var g = gapPx(), first = vis[0], lastEl = vis[vis.length - 1];
       setW = (lastEl.offsetLeft + lastEl.offsetWidth + g) - first.offsetLeft;
@@ -127,10 +132,11 @@
         offset = tween.from + (tween.to - tween.from) * e;
         if (k >= 1) { tween = null; norm(); }
         paint();
-      } else if (running()) { offset += SPEED * dt; norm(); paint(); }
+      } else if (running()) { idle += dt; if (idle >= INTERVAL) { idle = 0; step(1); } }
+      else idle = 0;
       requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+    if (!staticRow) requestAnimationFrame(frame);
 
     function setPlaying(v) {
       playing = v;
@@ -143,6 +149,7 @@
 
     // step to the next or previous photo's left edge
     function step(dir) {
+      if (staticRow) { var w = (originals[0].offsetWidth || 300) + gapPx(); view.scrollBy({ left: dir * w, behavior: 'auto' }); return; }
       var lefts = $$('.shot:not([hidden])', track).map(function (li) { return li.offsetLeft - track.firstElementChild.offsetLeft; });
       var cur = offset; if (dir < 0 && cur < 2) cur += setW;
       var to = null;
@@ -150,7 +157,7 @@
       else { for (var j = lefts.length - 1; j >= 0; j--) if (lefts[j] < cur - 2) { to = lefts[j]; break; } }
       if (to === null) return;
       if (reduce.matches) { offset = to; norm(); paint(); return; }
-      tween = { from: cur, to: to, t0: performance.now(), dur: 380 };
+      tween = { from: cur, to: to, t0: performance.now(), dur: 650 };
     }
     prevBtn.addEventListener('click', function () { step(-1); });
     nextBtn.addEventListener('click', function () { step(1); });
@@ -168,7 +175,7 @@
 
     // drag or swipe; a tap without a drag stops or restarts the reel
     view.addEventListener('pointerdown', function (e) {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || staticRow) return;
       drag = { x: e.clientX, y: e.clientY, o: offset, moved: false, id: e.pointerId, type: e.pointerType };
       tween = null;
     });

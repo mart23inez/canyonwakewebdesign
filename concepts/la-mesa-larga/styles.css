@@ -2455,3 +2455,226 @@ body .hoja::after, body .fr--tin, body .plaque { animation-iteration-count: 2; }
 .cine-s { display: block; margin-top: 16px; max-width: 30ch; font: italic 400 clamp(19px, 1.45vw, 24px)/1.4 var(--font-text); color: var(--ink-2, #33291F); }
 .cine-line { height: 3px; background: hsl(25 40% 15% / .18); border-radius: 2px; overflow: hidden; }
 .cine-line i { display: block; height: 100%; background: linear-gradient(90deg, #8A6428, #E2C27A); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* ===================== ROUND 6 (Derick's review, 2026-12-10) ===================== */
+/* item 13: Add turns into a quantity stepper once a dish is on the order (minus left, plus right) */
+.qstep { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: inline-flex; align-items: center; height: 44px; border-radius: 22px; background: var(--nopal); color: var(--paper); box-shadow: inset 0 1px 0 hsl(0 0% 100% / .18), 0 2px 4px hsl(150 30% 10% / .25); }
+.qstep[hidden] { display: none; }
+.qstep button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; display: grid; place-items: center; transition: background-color .2s var(--ease); }
+.qstep button:hover { background: hsl(0 0% 100% / .14); }
+.qstep button:disabled { opacity: .4; cursor: default; }
+.qstep button:focus-visible { outline: 3px solid #E2C27A; outline-offset: -3px; }
+.qstep svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.qstep output { min-width: 22px; text-align: center; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+.add[hidden] { display: none; }
+html:not(.js) .qstep { display: none; }
+/* item 20: the usual table is an optional suggestion with its own toggle, never added on top of menu picks */
+.suggest { display: grid; grid-template-columns: 1fr auto; gap: 14px 22px; align-items: center; margin: 4px 0 30px; padding: 18px 20px; border-radius: 10px;
+  background: linear-gradient(hsl(40 50% 96% / .92), hsl(40 45% 92% / .92)); border: 1px solid hsl(30 35% 40% / .25); box-shadow: 0 1px 0 hsl(0 0% 100% / .6) inset, 0 6px 14px -8px hsl(25 40% 15% / .35); }
+.suggest-t b { display: block; font: 400 21px/1.15 var(--display); color: #6E2C1F; margin-bottom: 4px; }
+.suggest-t span { display: block; font-size: 15px; line-height: 1.45; color: var(--ink-2, #33291F); max-width: 54ch; }
+.suggest-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border: 2px solid var(--nopal); border-radius: 22px; background: transparent; color: var(--nopal); font-weight: 700; font-size: 15px; cursor: pointer; white-space: nowrap; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.suggest-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.suggest-btn .i-minus, .suggest-btn[aria-pressed="true"] .i-plus { display: none; }
+.suggest-btn[aria-pressed="true"] .i-minus { display: inline; }
+.suggest-btn[aria-pressed="true"] { background: var(--nopal); color: var(--paper); }
+@media (hover: hover) { .suggest-btn:hover { background: hsl(150 25% 30% / .12); } .suggest-btn[aria-pressed="true"]:hover { background: #2F5A44; } }
+@media (max-width: 760px) { .suggest { grid-template-columns: 1fr; } .suggest-btn { justify-self: start; } }
+/* items 9, 21-26: every dish on the table is drawn as itself; the art carries its own soft shadow, so no CSS filter */
+body .ti--food { filter: none; }
+.ti--food svg { overflow: visible; }
+body .ti--food.ti--tub { width: 74px; height: 74px; }
+body .ti--food.ti--jug { width: 86px; height: 86px; }
+body .ti--food.ti--basket { width: 104px; height: 104px; }
+body .ti--food.ti--plate { width: 88px; height: 88px; }
+body .ti--food .lbl { bottom: -6px; }
+@media (min-width: 1280px) { body .ti--food.ti--tub { width: 84px; height: 84px; } body .ti--food.ti--plate { width: 100px; height: 100px; } body .ti--food.ti--basket { width: 118px; height: 118px; } }
+@media (max-width: 760px) { body .ti--food.ti--tub { width: 58px; height: 58px; } body .ti--food.ti--jug { width: 66px; height: 66px; } body .ti--food.ti--basket { width: 80px; height: 80px; } body .ti--food.ti--plate { width: 70px; height: 70px; } }
+/* items 9/25: the chiles and limes lie on the cloth, inside the table edge, not hanging off it */
+body .deco--chiles { right: 4.5%; bottom: 5%; transform: rotate(-6deg); width: clamp(64px, 5.6vw, 96px); filter: drop-shadow(0 3px 3px hsl(0 0% 0% / .3)); }
+@media (max-width: 760px) { body .deco--chiles { right: 5%; bottom: 4%; width: 56px; } }
+/* the drawn dishes are wide and low (a plate seen from the table), so they get more room in each pick card */
+#main .pick .sw, #main .pick .sw.sw--ill { width: 84px; height: 84px; }
+#main .pick .sw--ill svg { width: 122%; height: 122%; margin: -11%; }
+#main .pick label { grid-template-columns: 84px minmax(0, 1fr); }
+@media (max-width: 760px) { #main .pick .sw, #main .pick .sw.sw--ill { width: 72px; height: 72px; } #main .pick label { grid-template-columns: 72px minmax(0, 1fr); } }
+body .teaser .deco--chiles { right: 6.5%; bottom: 23%; z-index: 0; }
+body .table-side .deco--chiles { right: 9%; bottom: 15.5%; z-index: 0; }
+.runner-items { position: relative; z-index: 1; }
+@media (max-width: 760px) { body .teaser .deco--chiles, body .table-side .deco--chiles { right: 8%; bottom: 17%; } }
+/* item 10: each salsa is a real top-down photo in a basalt bowl rim (stand-ins, credited), its ingredient beside it */
+#main .salsa-art .s-photo { margin: 0; display: grid; justify-items: center; gap: 8px; }
+#main .s-bowl { position: relative; display: block; width: clamp(170px, 15vw, 220px); aspect-ratio: 1; border-radius: 50%; padding: 9px;
+  background: radial-gradient(circle at 36% 30%, #6E6862, #3A3632 55%, #1E1C1A); box-shadow: 0 14px 20px -8px hsl(25 40% 8% / .6), inset 0 2px 1px hsl(0 0% 100% / .2), inset 0 -3px 4px hsl(0 0% 0% / .5); }
+#main .s-bowl img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: inset 0 0 0 1px hsl(0 0% 0% / .3); }
+#main .s-bowl::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; box-shadow: inset 0 6px 10px hsl(0 0% 0% / .45), inset 0 -2px 4px hsl(0 0% 100% / .12); pointer-events: none; }
+#main .s-photo figcaption { font-size: 12px; font-style: italic; color: #6E5A44; }
+#main .salsa-art .s-ing { right: -22px; top: 40%; width: 46%; max-width: 100px; transform: none; filter: none; }
+#main .heat-dot { overflow: hidden; padding: 3px; background: radial-gradient(circle at 36% 30%, #6E6862, #2E2A26 70%); }
+#main .heat-dot img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+@media (max-width: 760px) { #main .s-bowl { width: 112px; padding: 6px; } #main .s-bowl::after { inset: 6px; } #main .salsa-art .s-photo { grid-row: span 2; } #main .salsa-art .s-ing { left: 84px; right: auto; top: 54px; width: 56px; } }
+/* item 10 bug: a row clicked while the pointer is still on it kept the wood behind dark ink. The selected row always gets its paper */
+#main .heat-btn[aria-pressed="true"], #main .heat-btn[aria-pressed="true"]:hover { background: var(--r5-paper); }
+#main .heat-btn:not([aria-pressed="true"]):hover .heat-name { color: #F6EBD2; }
+/* item 19: hover never moves or rotates a framed photo; one composited layer, crisp edges, shadow change only */
+/* a 1deg rotated photo re-samples its edges (the jaggies Derick saw); menu photos hang straight now, at rest and on hover */
+#main .mcat:nth-of-type(odd) .mcat-pic.mount, #main .mcat:nth-of-type(even) .mcat-pic.mount, #main .mcat:nth-of-type(odd) .mcat-pic.mount:hover, #main .mcat:nth-of-type(even) .mcat-pic.mount:hover { transform: none; }
+body .fr, #main .mcat-pic.mount { backface-visibility: hidden; outline: 1px solid transparent; }
+body .fr img { backface-visibility: hidden; }
+/* items 28 + 32: the dining photo and its plaque fit one screen, and sit level with the info card so "Phone number at launch" (#find) lands on a balanced view: card left, photo right, no empty wall */
+@media (min-width: 1081px) {
+  #main .visit-hero-grid { align-items: end; }
+  #main .visit-tall.fr { align-self: end; margin-bottom: 34px; }
+  #main .visit-tall.fr > img { aspect-ratio: 4 / 3; height: auto; max-height: min(460px, calc(100vh - var(--header-h) - 170px)); object-fit: cover; }
+  #main .visit-card.plaque, #main .visit-card { margin-bottom: 0; }
+  #main .page-hero:has(.visit-hero-grid) { padding-bottom: clamp(56px, 5vw, 80px); }
+  #find { scroll-margin-top: calc(var(--header-h) + 28px); }
+}
+/* item 31: the chips photo is smaller and less zoomed (landscape, whole platter), and the FAQ list centres against it */
+@media (min-width: 1081px) {
+  #main .faq-grid { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); align-items: center; }
+  #main .faq-pic { align-self: center; }
+  #main .faq-pic > img { aspect-ratio: 4 / 3.3; object-position: 50% 60%; }
+}
+/* item 18: the ornate moulding is polished silver gilt everywhere (Derick liked it as "silver" on the ochre wall; on the grey order wall it read flat yellow) */
+body .fr.fr--tin { border-image-source: url("tex/svg/r6-silver.svg"); }
+body .fr.fr--tin::after { box-shadow: inset 2px 3px 7px hsl(220 20% 8% / .55), inset 0 0 0 1px hsl(220 15% 10% / .45); }
+/* item 5: the three ways are one set: the same silver moulding on all three photos, and a paper label pinned under each
+   (two brass pins, a thin printed rule) instead of the tile strip that sat between photo and card */
+#main .ways3 .way-pics.fr { border: 26px solid transparent; border-image: url("tex/svg/r6-silver.svg") 44 round; }
+#main .ways3 .gal-card { margin: -18px 26px 0; padding: 28px 24px 20px; border-radius: 2px;
+  background: radial-gradient(circle at 16px 14px, #F3D58A 0 1.6px, #9A7424 2.4px 3.6px, transparent 4.2px), radial-gradient(circle at calc(100% - 16px) 14px, #F3D58A 0 1.6px, #9A7424 2.4px 3.6px, transparent 4.2px),
+    linear-gradient(180deg, hsl(40 50% 97% / .6), transparent 40%), var(--weave), var(--paper);
+  box-shadow: 0 1px 0 hsl(40 40% 99% / .6) inset, 0 0 0 1px hsl(30 30% 30% / .25), 0 3px 4px hsl(0 0% 0% / .25), 0 18px 30px -10px hsl(0 0% 0% / .6); }
+#main .ways3 .gal-card::before { left: 26px; right: 26px; top: 8px; height: 1px; border-radius: 0; background: hsl(10 40% 34% / .35); box-shadow: 0 3px 0 hsl(10 40% 34% / .18); filter: none; }
+#main .ways3 .gal-card h3 { min-height: 2.16em; display: flex; align-items: flex-end; }
+@media (max-width: 760px) { #main .ways3 .way-pics.fr { border-width: 16px; } #main .ways3 .gal-card { margin: -14px 14px 0; } #main .ways3 .gal-card h3 { min-height: 0; } }
+/* item 8: the dark-wood mouldings (walnut, mesquite, ebony, used on the dish wall, order, visit and FAQ photos) get the two details real frames have:
+   a gilt slip between wood and photo (with its own shadow line) and a thin gilt bead on the outer edge */
+body .fr.fr--wood::after, body .fr.fr--mesq::after, body .fr.fr--ebon::after {
+  box-shadow: inset 0 0 0 1px #3A240E, inset 0 0 0 3px #C9A253, inset 0 0 0 4px #7A5A22, inset 0 0 0 5px hsl(25 50% 6% / .55), inset 3px 5px 9px hsl(25 50% 6% / .5); }
+body .fr.fr--wood, body .fr.fr--mesq, body .fr.fr--ebon { box-shadow: 0 0 0 1px #1A0E06, 0 0 0 2.5px hsl(40 55% 58% / .75), 0 0 0 3.5px #2A180A, var(--r5-drop); }
+/* item 3: the hero sign is a three-plank painted board: two seams, worn paint at the edges, a sign-painter's double rule with corner diamonds, six screws */
+#main .hero h1.sign--board { padding: .62em .9em .66em;
+  background: linear-gradient(180deg, transparent 32.9%, hsl(25 45% 18% / .34) 33.1% 33.6%, hsl(40 50% 96% / .45) 33.8%, transparent 34.3%, transparent 66.1%, hsl(25 45% 18% / .34) 66.3% 66.8%, hsl(40 50% 96% / .45) 67%, transparent 67.5%),
+    repeating-linear-gradient(178.6deg, transparent 0 7px, hsl(30 30% 40% / .05) 7px 8px, transparent 8px 19px),
+    radial-gradient(150% 130% at 50% 45%, hsl(42 45% 91% / .96) 52%, hsl(40 40% 84% / .88) 80%, hsl(34 34% 66% / .6) 100%), var(--r5-pine) 0 0 / 480px 240px; }
+#main .hero h1.sign--board::before { inset: 9px; background: var(--r5-screw) 0 0 / 10px 10px no-repeat, var(--r5-screw) 100% 0 / 10px 10px no-repeat, var(--r5-screw) 0 100% / 10px 10px no-repeat, var(--r5-screw) 100% 100% / 10px 10px no-repeat,
+  var(--r5-screw) 0 50% / 10px 10px no-repeat, var(--r5-screw) 100% 50% / 10px 10px no-repeat; }
+#main .hero h1.sign--board::after { content: ""; display: block; position: absolute; inset: 22px 26px; pointer-events: none; border: 2px solid hsl(8 55% 36% / .7); outline: 1px solid hsl(8 55% 36% / .4); outline-offset: 4px; border-radius: 2px;
+  background: linear-gradient(45deg, transparent 42%, hsl(215 45% 34% / .85) 43% 57%, transparent 58%) 0 0 / 12px 12px no-repeat, linear-gradient(45deg, transparent 42%, hsl(215 45% 34% / .85) 43% 57%, transparent 58%) 100% 0 / 12px 12px no-repeat,
+    linear-gradient(45deg, transparent 42%, hsl(215 45% 34% / .85) 43% 57%, transparent 58%) 0 100% / 12px 12px no-repeat, linear-gradient(45deg, transparent 42%, hsl(215 45% 34% / .85) 43% 57%, transparent 58%) 100% 100% / 12px 12px no-repeat;
+  -webkit-mask: none; }
+@media (max-width: 760px) { #main .hero h1.sign--board::after { inset: 13px 14px; } }
+
+/* item 7: the hanging grill sign is bigger, with a carved groove, a gilt-painted rule and shaded lettering */
+#main .dishes-sign .board { padding: .5em 1.1em .56em; box-shadow: inset 0 0 0 5px hsl(25 50% 8% / .35), inset 0 0 0 7px hsl(40 55% 58% / .55), inset 0 0 0 8px hsl(25 50% 6% / .6), inset 0 2px 0 hsl(30 60% 70% / .3), 0 3px 4px hsl(0 0% 0% / .35), 0 18px 28px -10px hsl(0 0% 0% / .55); }
+#main .dishes-sign .board h2 { font-size: clamp(34px, 3.3vw, 58px); letter-spacing: .01em; color: #F0DDAE; text-shadow: 0 -1px 0 hsl(25 50% 4% / .95), 0 1px 0 hsl(35 60% 75% / .4), 0 3px 6px hsl(25 50% 4% / .5); }
+@media (max-width: 760px) { #main .dishes-sign .board h2 { font-size: 27px; } }
+
+/* item 16: "Set your table" is a proper enamel sign: double rim, a cream inner line, chipped corners, a glaze highlight */
+#main .sign--enamel { box-shadow: inset 0 0 0 4px var(--rim), inset 0 0 0 8px hsl(42 45% 92%), inset 0 0 0 9.5px var(--rim), inset 0 6px 14px hsl(0 0% 100% / .5), inset 0 -8px 14px hsl(25 30% 30% / .18), 0 0 0 1px hsl(25 30% 25% / .5), 0 3px 4px hsl(0 0% 0% / .3), 0 18px 30px -12px hsl(0 0% 0% / .5); }
+#main .sign--enamel::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(170deg, hsl(0 0% 100% / .5), transparent 22%),
+    radial-gradient(circle at 6px 7px, #2A2420 0 2.4px, hsl(30 20% 40% / .5) 3.4px, transparent 4.4px), radial-gradient(circle at calc(100% - 9px) calc(100% - 6px), #2A2420 0 3px, hsl(30 20% 40% / .5) 4px, transparent 5px),
+    radial-gradient(ellipse 5px 3px at calc(100% - 22px) 5px, #3A322A 0 60%, transparent 100%); }
+
+/* item 27: the "Pull up a chair" tin plaque is lit from above (no muddy diagonal), and the stamped letters are bright, embossed enamel */
+#main .page-hero .sign--tin { background: linear-gradient(180deg, hsl(45 50% 98% / .7), hsl(45 40% 94% / .35) 30%, hsl(45 30% 88% / .2) 70%, hsl(38 25% 50% / .3)), var(--r5-tin) 0 0 / 200px 200px;
+  box-shadow: inset 0 2px 0 hsl(0 0% 100% / .8), inset 0 -2px 0 hsl(35 25% 30% / .4), inset 0 0 0 1px hsl(35 25% 30% / .5), 0 3px 4px hsl(0 0% 0% / .28), 0 20px 30px -12px hsl(0 0% 0% / .45);
+  color: #A0301E; text-shadow: 0 1px 0 hsl(0 0% 100% / .9), 0 -1px 0 hsl(10 50% 18% / .45), 0 2px 3px hsl(10 50% 20% / .25); }
+#main .page-hero .sign--tin .alt { color: #2D5FA8; text-shadow: 0 1px 0 hsl(0 0% 100% / .9), 0 -1px 0 hsl(220 50% 16% / .45), 0 2px 3px hsl(220 50% 20% / .25); }
+#main .dishes .dishes-sign .board { padding: 18px 34px 20px; }
+@media (max-width: 760px) { #main .dishes .dishes-sign .board { padding: 12px 18px 13px; } }
+/* hero sign corners: small painted blue dots rather than slashes */
+#main .hero h1.sign--board::after { background: radial-gradient(circle, hsl(215 45% 34% / .85) 0 3px, transparent 3.6px) -2px -2px / 12px 12px no-repeat, radial-gradient(circle, hsl(215 45% 34% / .85) 0 3px, transparent 3.6px) calc(100% + 2px) -2px / 12px 12px no-repeat,
+  radial-gradient(circle, hsl(215 45% 34% / .85) 0 3px, transparent 3.6px) -2px calc(100% + 2px) / 12px 12px no-repeat, radial-gradient(circle, hsl(215 45% 34% / .85) 0 3px, transparent 3.6px) calc(100% + 2px) calc(100% + 2px) / 12px 12px no-repeat; }
+/* item 2: real cast-brass corner protectors on the "How to read the menu" card */
+#main .legend::before { inset: -6px; background: url("images/r6-corner-tl.svg") 0 0 / 46px 46px no-repeat, url("images/r6-corner-tr.svg") 100% 0 / 46px 46px no-repeat, url("images/r6-corner-br.svg") 100% 100% / 46px 46px no-repeat, url("images/r6-corner-bl.svg") 0 100% / 46px 46px no-repeat;
+  filter: drop-shadow(0 2px 1.5px hsl(25 50% 8% / .45)); }
+#main .legend { padding-left: clamp(30px, 3vw, 46px); padding-right: clamp(30px, 3vw, 46px); }
+
+/* item 4: the "Bringing everyone?" note is pinned on the photo itself, lower left inside the frame */
+@media (min-width: 761px) { #main .hero-note { left: 34px; bottom: 34px; max-width: 290px; transform: rotate(-1.6deg); } }
+
+/* item 29: the "Before you come" niches are carved cantera arches: a stone ring with voussoir joints and a keystone, the plaster card set under it as the sill */
+#main .niche-arch { padding: 14px; background: radial-gradient(120% 100% at 30% 15%, hsl(35 45% 92% / .45), transparent 55%), linear-gradient(hsl(28 30% 62% / .35), hsl(28 30% 62% / .35)), var(--r5-stone) 0 0 / 260px 260px;
+  box-shadow: inset 0 2px 0 hsl(40 50% 92% / .6), inset 0 0 0 1px hsl(25 30% 30% / .45), 0 8px 14px -6px hsl(25 40% 10% / .5); overflow: visible; }
+#main .niche-arch::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background: repeating-conic-gradient(from 270deg at 50% 40%, hsl(25 35% 22% / .55) 0 .7deg, transparent .7deg 15deg);
+  -webkit-mask: linear-gradient(#000 0 40%, transparent 40%); mask: linear-gradient(#000 0 40%, transparent 40%); }
+#main .niche-arch::after { content: ""; position: absolute; left: 50%; top: -6px; width: 30px; height: 30px; margin-left: -15px; z-index: 2; pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%); background: linear-gradient(180deg, hsl(36 40% 86%), hsl(30 30% 66%)), var(--r5-stone) 0 0 / 120px; box-shadow: none;
+  filter: drop-shadow(0 2px 2px hsl(25 40% 10% / .5)); }
+#main .niche-arch img { position: relative; z-index: 1; box-shadow: 0 0 0 2px hsl(25 35% 22% / .6), inset 0 10px 18px hsl(0 0% 0% / .4); }
+@media (max-width: 760px) { #main .niche-arch { padding: 7px; } #main .niche-arch::after { width: 18px; height: 18px; margin-left: -9px; top: -4px; } }
+
+/* item 30: the painted-tin arch around the kitchen photo is crisp: no blurred tin overlay, one cheap shadow, a gilt edge on the window */
+#main .hoja::before { content: none; }
+#main .hoja { filter: drop-shadow(0 18px 22px hsl(0 0% 0% / .5)); }
+#main .hoja-win { box-shadow: inset 0 0 0 2px #4A3A1E, inset 0 0 0 4px #D8B864, inset 0 0 0 5px #4A3A1E, inset 4px 8px 16px hsl(0 0% 0% / .55); }
+#main .qstep output, .qstep output { font: 700 17px/1 var(--font-text, inherit); min-width: 1.6em; text-align: center; }
+/* item 12: the menu boards are narrower and shorter: centred at 900px, tighter rows, the Add/stepper on the dish-name line, a smaller header photo */
+@media (min-width: 1081px) {
+  #main .mcat, #main .mcat + .mcat { max-width: 900px; margin-inline: auto; padding: 30px 30px 18px; margin-bottom: 30px; }
+  #main .mcat-pic.mount { height: clamp(118px, 8.4vw, 150px); }
+  #main .mcat .items { padding-top: 22px; margin-top: 10px; column-gap: 30px; }
+}
+#main .mcat .item { padding-block: 9px; row-gap: 2px; align-items: start; }
+#main .mcat .item h3 { font-size: 20px; margin: 0; }
+#main .mcat .item .gl { font-size: 14.5px; }
+#main .mcat .item p { font-size: 15px; line-height: 1.42; margin: 2px 0 0; }
+#main .mcat .item > .add, #main .mcat .item > .qstep { grid-row: 1 / span 2; align-self: start; margin-top: 2px; }
+/* item 15: "Feeding a crowd instead?" is no longer a clipboard. It is a painted catering banner on the same wall:
+   nopal-green board, sarape stripe down the left edge, the chafing pan in a cream medallion, cream lettering */
+#main .tray-cta { max-width: 900px; margin-inline: auto; padding: 26px 30px 24px 42px; border-radius: 3px;
+  background: linear-gradient(180deg, hsl(150 30% 30% / .25), transparent 40%, hsl(150 40% 6% / .35)), var(--r5-mesq) 0 0 / 520px 520px;
+  background-color: #1F3A2C; background-blend-mode: normal, soft-light;
+  box-shadow: inset 0 0 0 1px hsl(40 50% 70% / .25), inset 0 0 0 5px hsl(150 35% 16% / .9), inset 0 0 0 6px hsl(40 55% 58% / .5), 0 3px 4px hsl(0 0% 0% / .35), 0 18px 30px -12px hsl(0 0% 0% / .55); }
+#main .tray-cta::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; margin: 0; height: auto; border-radius: 3px 0 0 3px;
+  background: linear-gradient(180deg, #B8461F 0 14%, #E8B24A 14% 22%, #2F4C7E 22% 36%, #F2E6C8 36% 40%, #3E7A52 40% 54%, #E8B24A 54% 62%, #8B3527 62% 78%, #F2E6C8 78% 82%, #2F4C7E 82%); }
+#main .tray-cta .tray-ico { background: radial-gradient(circle, #F4EAD2 0 62%, #C9A253 63% 67%, #5A3A12 68% 70%, transparent 71%); padding: 10px; border-radius: 50%; }
+#main .tray-cta .tray-kick { border-color: hsl(40 60% 70% / .7); color: #EED9A6; transform: none; }
+#main .tray-cta h3 { color: #F6EAD0; text-shadow: 0 2px 0 hsl(150 40% 6% / .8); }
+#main .tray-cta p { color: #E1D5B8; }
+#main .tray-cta .tlink { color: #F6EAD0; text-decoration-color: #E8B24A; }
+@media (max-width: 760px) { #main .tray-cta { padding: 20px 16px 18px 28px; } #main .tray-cta::before { width: 10px; } }
+/* items 16 + 17: "Set your table" as a real porcelain-enamel sign: a heavy blue enamel rim (the screws sit in it), a cream pinstripe, a glazed field, centred lettering */
+#main .sign--enamel { border: 0; border-radius: 16px; padding: .5em 1.1em .55em; text-align: center;
+  background: radial-gradient(130% 120% at 30% 10%, #FBF5E6, #EFE5CD 60%, #E2D5B6);
+  box-shadow: inset 0 0 0 11px var(--rim), inset 0 0 0 14px #F4ECD8, inset 0 0 0 16px var(--rim), inset 0 2px 0 11px hsl(0 0% 100% / .18),
+    inset 0 10px 18px 12px hsl(0 0% 100% / .35), 0 0 0 1px hsl(220 40% 12% / .6), 0 3px 4px hsl(0 0% 0% / .3), 0 20px 30px -12px hsl(0 0% 0% / .5); }
+#main .sign--enamel::before { left: 2px; right: 2px; }
+#main h1.sign--enamel { display: block; width: fit-content; max-width: 100%; }
+/* sample reviews (Derick's standing rule, round 6): five guest-check slips (comandas) pegged on a cord across the wall.
+   Every slip says it is a fictional sample; first names only; no stars, averages or counts */
+#main .cordel { position: relative; padding-top: 26px; }
+#main .cordel::before { content: ""; position: absolute; left: -2vw; right: -2vw; top: 22px; height: 30px; pointer-events: none;
+  background: radial-gradient(120% 100% at 50% -60%, transparent 70%, #6E4A2A 71% 74%, transparent 75%) 0 0 / 100% 30px no-repeat; filter: drop-shadow(0 3px 2px hsl(0 0% 0% / .3)); }
+#main .comandas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 26px); align-items: start; }
+#main .comanda { position: relative; padding-top: 18px; }
+#main .comanda:nth-child(odd) figure { transform: rotate(-1.4deg); } #main .comanda:nth-child(even) figure { transform: rotate(1.2deg); margin-top: 14px; }
+#main .comanda:nth-child(3) figure { margin-top: 22px; }
+#main .comanda figure { margin: 0; padding: 22px 18px 14px; border-radius: 2px; color: #2A2116;
+  background: linear-gradient(180deg, transparent 0 46px, hsl(150 40% 34% / .55) 46px 47.5px, transparent 47.5px), repeating-linear-gradient(180deg, transparent 0 25px, hsl(150 35% 40% / .22) 25px 26px), linear-gradient(180deg, #FAF6EA, #F1EAD6);
+  background-position: 0 0, 0 52px, 0 0;
+  box-shadow: 0 1px 1px hsl(25 40% 10% / .25), 0 12px 18px -8px hsl(25 45% 10% / .5); -webkit-mask: radial-gradient(circle 4px at 50% 100%, transparent 98%, #000) 0 0 / 12px 100% repeat-x; mask: radial-gradient(circle 4px at 50% 100%, transparent 98%, #000) 0 0 / 12px 100% repeat-x; }
+#main .comanda .pin { position: absolute; z-index: 2; left: 50%; top: 0; width: 14px; height: 40px; margin-left: -7px; border-radius: 3px;
+  background: linear-gradient(90deg, #A8794A, #E2BE8C 40%, #A8794A 52%, #C99A64 60%, #8A5E34); box-shadow: 0 3px 3px hsl(0 0% 0% / .35), inset 0 -10px 0 -7px #5A3C20; }
+#main .comanda .c-head { display: flex; justify-content: space-between; margin: 0 0 18px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: hsl(150 40% 26%); }
+#main .comanda blockquote { margin: 0; }
+#main .comanda blockquote p { margin: 0; font-family: var(--font-text); font-style: italic; font-size: 16px; line-height: 26px; color: #22304E; }
+#main .comanda figcaption { margin-top: 6px; text-align: right; font-weight: 700; color: #8B3527; }
+#main .comanda .c-label { margin: 12px 0 4px; padding-top: 8px; border-top: 1px dashed hsl(30 30% 40% / .4); font-size: 11.5px; font-style: italic; color: #6E5A44; }
+@media (max-width: 1080px) { #main .comandas { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 30px; } #main .cordel::before { display: none; } }
+@media (max-width: 760px) { #main .comandas { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 6px 4px 18px; margin-inline: -4px; }
+  #main .comanda { flex: 0 0 78%; scroll-snap-align: center; } #main .comanda figure, #main .comanda:nth-child(n) figure { transform: none; margin-top: 0; } }
+#main #resenas-title { padding: .34em 1em .4em; }
+@media (max-width: 760px) { #main #resenas .sec-head--stack { margin-bottom: 4px; } #main #resenas .cordel { padding-top: 0; } }
+/* item 19: the order-page photo pair hangs straight too, so hover (shadow only) never snaps it level */
+#main .ph-duo .fr, #main .ph-duo .fr:last-child, #main .ph-duo .fr:hover { transform: none; }
+/* chile de árbol has no honest stand-in photo yet: the basalt bowl holds the drawn chiles until the restaurant's own photo */
+#main .s-bowl--wait { display: grid; place-items: center; }
+#main .s-bowl--wait::after { inset: 9px; background: radial-gradient(circle at 50% 40%, #4A3A30, #241C18); z-index: 0; }
+#main .s-bowl--wait svg { position: relative; z-index: 1; width: 64%; height: 64%; }
+#main .heat-dot svg { display: block; width: 100%; height: 100%; border-radius: 50%; background: #2E2622; }

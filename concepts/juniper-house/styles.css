@@ -4,6 +4,7 @@
 @font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda-var.woff") format("woff"); font-weight: 400 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Commissioner"; src: url("fonts/commissioner-var-latin.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
 @font-face { font-family: "Source Serif 4"; src: url("fonts/source-serif-4-italic-var.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Limelight"; src: url("fonts/limelight-regular.woff2") format("woff2"), url("fonts/limelight-regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Just Another Hand"; src: url("fonts/just-another-hand-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Bodoni Fallback"; src: local("Georgia"); size-adjust: 96%; ascent-override: 92%; descent-override: 24%; }
 @font-face { font-family: "Commissioner Fallback"; src: local("Arial"); size-adjust: 102%; ascent-override: 94%; descent-override: 24%; }
@@ -2010,3 +2011,188 @@ body::before {
 #room.is-pinned .cine-hud { margin-top: 18px; }
 #room.is-pinned .zone-card { grid-template-rows: auto auto 1fr; }
 #room.is-pinned #zone-link { align-self: end; justify-self: start; }
+
+/* round 8: Limelight, an Art Deco theatre-marquee face, for the next-night name only */
+:root { --f-marquee: "Limelight", "Bodoni Moda", Georgia, serif; }
+.hero-next > b { font-family: var(--f-marquee); font-weight: 400; letter-spacing: .01em; line-height: 1.02; font-size: clamp(34px, 3.6vw, 68px); text-wrap: balance; }
+@media (max-width: 699px) { .hero-next > b { font-size: clamp(30px, 8.6vw, 38px); } }
+/* the piano is now a stand-in photo, graded to the night palette */
+.faq-piano.is-photo { align-self: start; }
+.faq-piano.is-photo img { aspect-ratio: 1024 / 792; object-fit: cover; box-shadow: inset 0 0 0 1px rgba(240, 180, 92, .2), 0 30px 60px -30px rgba(0, 0, 0, .9); }
+.faq-piano.is-photo figcaption { margin-top: 8px; font-size: 13px; color: #d8c8cf; }
+
+/* =================================================================
+   Round 9 (Derick's review): one velvet panel family, a calmer hero head, a real calendar,
+   a wider seat map, inline list rows, even FAQ boxes, clean marquee bulbs, bigger house-rule numbers
+   ================================================================= */
+
+/* 1. hero: the head block sits at the top of its column and gets room between its lines */
+@media (min-width: 700px) { .hero-grid > .hero-copy { align-self: start; padding-top: clamp(4px, 1vw, 18px); } }
+.hero-eyebrow { line-height: 1.5; }
+.hero-next { gap: clamp(10px, 1vw, 16px); margin-top: clamp(22px, 2vw, 34px); }
+.hx-k { line-height: 1.15; }
+.hero-next > b { line-height: 1.12; }
+.hx-meta { margin-top: 2px; line-height: 1.6; row-gap: 6px; }
+.hero h1 { margin-top: clamp(30px, 3vw, 52px); }
+@media (max-width: 699px) {
+  .hero-next { gap: 10px; margin-top: 20px; }
+  .hero h1 { margin-top: 28px; }
+  .hx-meta { gap: 6px 16px; }
+}
+
+/* 2. the house panel family: plum velvet with soft curtain folds, a brass rule with an inner
+      hairline (a programme frame) and four brass studs at the corners, like the marquee */
+.cal-wrap, .zone-card, .bo-grid .map-card, .map-card, .sp-panel {
+  --stud: radial-gradient(circle, #ffe2a8 0 1.6px, #d9963f 2.3px, rgba(217, 150, 63, .35) 2.9px, transparent 3.4px);
+  background-color: #2a1828;
+  background-image: var(--stud), var(--stud), var(--stud), var(--stud), url("images/tex/velvet.svg");
+  background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, 360px 100%;
+  background-position: left 1px top 1px, right 1px top 1px, left 1px bottom 1px, right 1px bottom 1px, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat-x;
+  border: 1px solid rgba(240, 180, 92, .42);
+  outline: 1px solid rgba(240, 180, 92, .16); outline-offset: -9px;
+  border-radius: 2px;
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .9), 0 0 0 1px rgba(10, 5, 9, .6);
+}
+.zone-card::after { content: none; }
+@media (max-width: 699px) {
+  .cal-wrap, .zone-card, .bo-grid .map-card, .map-card, .sp-panel { outline-offset: -6px; background-size: 6px 6px, 6px 6px, 6px 6px, 6px 6px, 300px 100%; }
+}
+
+/* 3. the next nights: rows on the velvet read as a printed programme */
+.cal-wrap { padding: clamp(20px, 2.4vw, 36px) clamp(20px, 2.6vw, 40px); }
+.cal-row { border-top-color: rgba(240, 180, 92, .16); }
+.cal-row:first-child { border-top-color: rgba(240, 180, 92, .4); }
+.cal-list { border-bottom: 1px solid rgba(240, 180, 92, .4); }
+
+/* 5. the zone card hugs the tallest zone (no empty foot, no jump between tabs) and sits centred on the room */
+.zone-card { padding: clamp(22px, 2vw, 30px); }
+.zone-stack { display: grid; }
+.zone-stack > * { grid-area: 1 / 1; min-width: 0; }
+.zone-sizer { visibility: hidden; pointer-events: none; }
+#room.is-pinned .room-grid { align-items: center; }
+#room.is-pinned .zone-card { grid-template-rows: auto; align-self: center; }
+
+/* 7. plan: the set list centres on the four options, not on the whole column */
+@media (min-width: 981px) {
+  .plan-grid { grid-template-rows: auto auto auto auto; align-items: start; row-gap: 0; }
+  .plan-left { display: contents; }
+  .plan-left > * { grid-column: 1; }
+  .plan-pick { grid-row: 4; align-self: center; }
+  .setlist-wrap { grid-column: 2; grid-row: 4; align-self: center; }
+}
+
+/* 8. house rules: the hand-written numbers lead, bigger than the titles */
+.manners li { gap: 6px; }
+.manners .mn-k { font-size: clamp(60px, 4.8vw, 84px); line-height: .9; color: var(--amber); text-shadow: 0 0 28px rgba(240, 180, 92, .35); }
+.manners b { font-size: clamp(22px, 1.6vw, 27px); }
+@media (max-width: 699px) {
+  .manners li { grid-template-columns: 92px minmax(0, 1fr); align-items: center; }
+  .manners .mn-k { font-size: 52px; }
+  .manners b { font-size: 21px; }
+}
+
+/* 9. FAQ: every question box is one shape, two lines tall */
+.qa summary { min-height: calc(2 * 1.25em + 28px); }
+@media (max-width: 699px) { .qa summary { min-height: calc(2 * 1.25em + 24px); } }
+
+/* 10. marquee: one outer brass line, the bulbs centred in their own track, the inner line clear of them */
+.marquee { --bulb: 30px; padding: var(--bulb); background: #1f1019; box-shadow: inset 0 0 0 1px rgba(240, 180, 92, .5), 0 0 90px -20px rgba(208, 86, 111, .45), 0 0 140px -40px rgba(240, 180, 92, .4); }
+.marquee > .slip { box-shadow: 0 0 0 1px rgba(240, 180, 92, .45); }
+@media (max-width: 699px) { .marquee { --bulb: 24px; } }
+
+/* 12. seat map: the grid uses the width it has */
+.seat-grid, .stage-edge, .rake-cue, .bar-edge { max-width: 1080px; }
+@media (min-width: 1280px) { .seat { max-width: clamp(40px, 3vw, 62px); font-size: 13.5px; } }
+
+/* 13. list view: on a wide card the row title, its seats and the pair button share one line */
+.list-rows { container-type: inline-size; }
+@container (min-width: 760px) {
+  .lr { display: grid; grid-template-columns: minmax(150px, 200px) minmax(0, 1fr) auto; column-gap: 16px; align-items: center; padding: 12px 16px; }
+  .lr header { display: contents; }
+  .lr h3 { grid-column: 1; grid-row: 1; align-self: end; }
+  .lr header p { grid-column: 1; grid-row: 2; align-self: start; margin-top: 6px; font-size: 13.5px; }
+  .lr ul { grid-column: 2; grid-row: 1 / 3; margin: 0; align-self: center; gap: 5px; }
+  .lr .ls-seat { min-width: 38px; height: 42px; padding: 0 6px; }
+  .lr-pair, .lr-nopair { grid-column: 3; grid-row: 1 / 3; margin: 0; align-self: center; }
+}
+
+/* 14. calendar: a real month grid, narrower and centred. Sun to Wed are dark nights, Thu to Sat carry the shows */
+.sp-panel { max-width: 940px; margin-inline: auto; padding: clamp(18px, 2vw, 30px); }
+.sp-filter { justify-content: center; }
+.cal-grid { margin-top: 14px; }
+.cal-dow, .sp-wkrow { display: grid; grid-template-columns: repeat(4, minmax(0, .42fr)) repeat(3, minmax(0, 1.5fr)); gap: 6px; }
+.cal-dow { padding-bottom: 8px; border-bottom: 1px solid rgba(240, 180, 92, .4); font: 600 11.5px/1 var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: #f3c9a0; text-align: center; }
+.sp-month { margin: 14px 0 8px; font: 600 clamp(20px, 1.6vw, 26px)/1.1 var(--f-display); color: var(--cream); }
+.sp-month:first-child { margin-top: 4px; }
+.sp-list .sp-week { display: block; padding: 0; border: 0; }
+.sp-wkrow { margin: 6px 0 0; padding: 0; list-style: none; }
+.cal-off { display: grid; align-content: start; justify-items: center; min-height: 92px; padding-top: 10px; border-radius: 2px; background: rgba(10, 5, 9, .28); font: 600 15px/1 var(--f-display); color: #b3a3ad; }
+.cal-off.is-past { opacity: .55; }
+.sp-wkrow .sp-opt { grid-column: auto; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; min-height: 92px; padding: 8px 10px 10px; border-radius: 2px; background: rgba(241, 227, 200, .05); box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .1); }
+.sp-wkrow .sp-opt .nt-date { display: none; }
+.sp-wkrow .sp-opt[aria-selected="true"] { background: rgba(224, 160, 74, .16); box-shadow: inset 0 0 0 1px rgba(240, 180, 92, .8); }
+.sp-wkrow .sp-opt:hover, .sp-wkrow .sp-opt:focus-visible { background: rgba(241, 227, 200, .09); box-shadow: inset 0 0 0 1px rgba(240, 180, 92, .55); }
+.sp-dnum { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font: 600 20px/1 var(--f-display); color: var(--cream); }
+.sp-dnum small { font: 600 10.5px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: #f3c9a0; }
+.sp-wkrow .sp-o-copy b { font-size: 14px; line-height: 1.2; }
+.sp-wkrow .sp-o-copy small, .sp-wkrow .sp-o-copy .sp-open { font-size: 12px; }
+.sp-wkrow .sp-stamp { justify-self: start; }
+.cal-filler { display: grid; align-content: start; min-height: 92px; padding: 8px 10px; border-radius: 2px; background: rgba(10, 5, 9, .2); }
+.cal-filler .sp-dnum { color: #b3a3ad; }
+@media (max-width: 699px) {
+  .cal-dow, .sp-wkrow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .cal-dow > :nth-child(-n+4), .sp-wkrow > .cal-off { display: none; }
+  .sp-wkrow .sp-opt, .cal-filler { min-height: 0; padding: 7px 7px 8px; }
+  .sp-dnum { font-size: 18px; }
+  .sp-wkrow .sp-o-copy b { font-size: 13px; }
+  .sp-wkrow .sp-o-copy small { display: none; }
+}
+
+/* 11. nav: five links in page order */
+@media (max-width: 699px) {
+  .nav a { font-size: clamp(12.5px, 3.6vw, 14.5px); }
+}
+/* the house-lights layer composites on its own layer */
+.house-dim { will-change: opacity; }
+
+/* sample reviews (Derick's standing rule): fictional, first names only, labelled on every card; no stars or counts */
+.hero-quote { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0; }
+.hero-quote blockquote { margin: 0; font: 600 clamp(16px, 1.15vw, 18.5px)/1.35 var(--f-display); color: var(--cream); max-width: 30ch; }
+.hero-quote figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.hero-quote figcaption b { font: 400 22px/1 var(--f-hand); color: #ffb3c4; }
+.hero-quote figcaption span { font-size: 12.5px; color: #d8c8cf; }
+.reviews { position: relative; padding-block: var(--sec); }
+.rev-head { display: grid; gap: 12px; max-width: 760px; margin: 0 auto clamp(24px, 3vw, 44px); text-align: center; justify-items: center; }
+.rev-head h2 { font-size: clamp(32px, 3.4vw, 60px); }
+.rev-note { font-size: 15px; color: #d8c8cf; }
+.rev-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 20px); margin: 0; padding: 0; list-style: none; }
+.rev-list > li { display: flex; }
+.rev { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 14px; width: 100%; margin: 0; padding: 22px 20px 18px;
+  --stud: radial-gradient(circle, #ffe2a8 0 1.6px, #d9963f 2.3px, rgba(217, 150, 63, .35) 2.9px, transparent 3.4px);
+  background-color: #2a1828; background-image: var(--stud), var(--stud), url("images/tex/velvet.svg");
+  background-size: 8px 8px, 8px 8px, 360px 100%; background-position: left 1px top 1px, right 1px top 1px, 0 0; background-repeat: no-repeat, no-repeat, repeat-x;
+  border: 1px solid rgba(240, 180, 92, .42); outline: 1px solid rgba(240, 180, 92, .16); outline-offset: -9px; border-radius: 2px;
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .9); }
+.rev-seat { margin: 0; font: 600 11.5px/1.3 var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: #f3c9a0; }
+.rev blockquote { margin: 0; font: 600 clamp(17px, 1.2vw, 20px)/1.4 var(--f-display); color: var(--cream); }
+.rev figcaption { display: grid; gap: 4px; padding-top: 12px; border-top: 1px dashed rgba(240, 180, 92, .35); }
+.rev figcaption b { font: 400 26px/1 var(--f-hand); color: #ffb3c4; }
+.rev figcaption span { font-size: 12.5px; line-height: 1.35; color: #d8c8cf; }
+@media (max-width: 1279px) { .rev-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .rev-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px) {
+  .rev-list { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 12px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: #5a1a2c transparent; }
+  .rev-list > li { scroll-snap-align: start; }
+  .rev-head { text-align: left; justify-items: start; }
+}
+.hero-proof.hero-quote { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (max-width: 699px) {
+  .hero-proof.hero-quote { padding: 12px 0 0 14px; border-left: 1px solid rgba(240, 180, 92, .45); }
+  .sp-dnum { flex-wrap: wrap; row-gap: 4px; }
+  .sp-dnum .sp-stamp { font-size: 13px; padding: 1px 4px; }
+  .sp-dnum small { display: none; }
+}
+/* every in-page target clears the header (and the phone link strip) when reached from another page */
+main [id] { scroll-margin-top: calc(var(--hdr) + 20px); }
+@media (max-width: 699px) { main [id] { scroll-margin-top: 112px; } }

@@ -11,14 +11,14 @@
 <link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=59">
-<script src="script.js?v=59" defer></script>
+<link rel="stylesheet" href="styles.css?v=62">
+<script src="script.js?v=62" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="box-office.js?v=59" defer></script>
-<script src="motion.js?v=59" defer></script>
-<script src="rive/rive-pieces.js?v=59" defer></script>
+<script src="box-office.js?v=62" defer></script>
+<script src="motion.js?v=62" defer></script>
+<script src="rive/rive-pieces.js?v=62" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,9 +39,10 @@
     <nav class="nav" aria-label="Main">
       <ul role="list">
         <li><a href="index.html#tonight" data-nav="tonight" id="nav-tonight">Tonight</a></li>
-        <li><a href="box-office.html#calendar" aria-current="page" data-nav="calendar">Calendar</a></li>
-        <li><a href="index.html#private" data-nav="private">Private events</a></li>
+        <li><a href="box-office.html#calendar" data-nav="calendar">Calendar</a></li>
+        <li><a href="#seat-map" data-nav="seats">Seats</a></li>
         <li><a href="index.html#visit" data-nav="visit">Visit</a></li>
+        <li><a href="index.html#private" data-nav="private">Private events</a></li>
       </ul>
     </nav>
     <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night · sample</small><b>See the calendar</b></span></a>
@@ -51,7 +52,7 @@
 
 <main id="main" tabindex="-1" class="bo">
 
-  <section class="bo-head bo-head-photo" aria-labelledby="bo-h">
+  <section class="bo-head bo-head-photo" id="bo-top" aria-labelledby="bo-h">
     <img class="head-photo" src="images/stage-band.webp" width="1180" height="1000" alt="" decoding="async">
     <p class="photo-note">Stand-in photo: musicians on a red-lit stage. Not the venue.</p>
     <div class="wrap">
@@ -72,6 +73,7 @@
             <button type="button" data-look="pa-acoustic" aria-pressed="false">Acoustic</button>
             <button type="button" data-look="pa-soul" aria-pressed="false">Soul</button>
           </div>
+          <div class="cal-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
           <ul class="sp-list" id="sp-list" role="listbox" aria-label="Upcoming sample nights" tabindex="-1"></ul>
         </div>
         <p class="sp-count" id="sp-count"></p>
@@ -79,7 +81,7 @@
     </div>
   </section>
 
-  <section class="bo-stage" aria-label="Seat map and your seats">
+  <section class="bo-stage" id="bo-stage" aria-label="Seat map and your seats">
     <div class="wrap bo-grid">
       <div class="map-card" id="seat-map">
         <div class="map-tools">

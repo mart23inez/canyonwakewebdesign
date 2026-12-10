@@ -1,5 +1,6 @@
-// Bluechalk's Rive pieces: the logo mark (chalk line snapping) and three tool icons for the
-// repair visits (taping knife, pole sander, hopper gun), all artboards of rive/bluechalk.riv.
+// Bluechalk's Rive pieces (r10), all artboards of rive/bluechalk.riv: the logo mark; Feather (a taping knife
+// beds tape and feathers a seam away, Services 01); Rake (a flashlight held flat finds a smooth patch in real
+// knockdown, Services 02); Steps (the estimate stepper, Home). Story pieces play once in view; hover/focus replays.
 // Runtime: @rive-app/canvas-lite 2.58.0, self-hosted in rive/vendor (MIT). Built locally with the Rive CLI;
 // the file has no scripts, so it needs no signing.
 // - Each piece is <span class="rv" data-rv="Artboard"> holding a poster (img or svg) and a canvas.
@@ -89,7 +90,11 @@
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } });
       }, { rootMargin: '300px 0px' });
-      pieces.forEach(function (el) { io.observe(el); });
+      // story pieces (data-rv-wait) play once on arrival, so they start only when properly in view
+      var iw = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { iw.unobserve(e.target); start(e.target); } });
+      }, { threshold: 0.45 });
+      pieces.forEach(function (el) { (el.hasAttribute('data-rv-wait') ? iw : io).observe(el); });
     } else pieces.forEach(start);
     window.addEventListener('resize', function () { live.forEach(sizeCanvas); });
     watchDpr();

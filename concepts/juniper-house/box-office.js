@@ -40,17 +40,31 @@
     spBtn.setAttribute('aria-label', 'Night: ' + show.name + ', ' + show.date.full + ', set ' + show.time + '. Choose another night');
     var k = JH.shows.indexOf(show);
     $('#sp-prev').disabled = k === 0; $('#sp-next').disabled = k === JH.shows.length - 1;
-    var list = JH.shows.filter(function (s) { return look === 'all' || s.look === look; }), weeks = [], wk = null;
-    list.forEach(function (s) { var w = Math.floor((s.offset + 1) / 7); if (!wk || wk.w !== w) { wk = { w: w, items: [] }; weeks.push(wk); } wk.items.push(s); });
-    spList.innerHTML = weeks.map(function (g) {
-      var f = g.items[0];
-      var lab = g.w === 0 ? 'This week' : g.w === 1 ? 'Next week' : 'Week of ' + f.date.month + ' ' + f.date.num;
-      return '<li class="sp-week" role="group" aria-label="' + esc(lab) + '"><p class="sp-wk" aria-hidden="true">' + esc(lab) + '</p><ul class="sp-days" role="presentation">' + g.items.map(function (s) {
-        var on = s === show, col = { Thu: 1, Fri: 2, Sat: 3 }[s.date.short] || 'auto';
-        return '<li role="option" class="sp-opt" style="--col:' + col + '" tabindex="-1" data-show="' + s.key + '" aria-selected="' + on + '">' + dateChip(s) +
-          '<span class="sp-o-copy">' + (s.days < 2 ? '<em class="sp-stamp">' + esc(s.rel) + '</em>' : '') + '<b>' + esc(s.name) + '</b><small>' + esc(s.date.short) + ' · set ' + esc(s.time) + ' · ' + esc(s.genre.toLowerCase()) + '</small><span class="sp-open">' + openCount(s) + ' of 96 open</span></span></li>';
-      }).join('') + '</ul></li>';
-    }).join('');
+    /* a month grid: Sunday to Saturday rows; Sun to Wed are dark nights, Thu to Sat carry the sample shows */
+    var byOff = {}, wMin = Infinity, wMax = -Infinity, html = '', lastMonth = '';
+    JH.shows.forEach(function (s) { byOff[s.offset] = s; var w = Math.floor((s.offset + 1) / 7); wMin = Math.min(wMin, w); wMax = Math.max(wMax, w); });
+    for (var w = wMin; w <= wMax; w++) {
+      var sun = w * 7 - 5, cells = '', thu = JH.dateFor(w * 7 - 1);
+      for (var d = 0; d < 7; d++) {
+        var off = sun + d, dt = JH.dateFor(off), past = JH.toFri + off < 0, s = byOff[off];
+        if (d < 4) { cells += '<li class="cal-off' + (past ? ' is-past' : '') + '" aria-hidden="true">' + dt.num + '</li>'; continue; }
+        if (s && (look === 'all' || s.look === look)) {
+          var on = s === show;
+          cells += '<li role="option" class="sp-opt" tabindex="-1" data-show="' + s.key + '" aria-selected="' + on + '" aria-label="' + esc(s.name + ', ' + s.date.full + ', set ' + s.time + ', ' + openCount(s) + ' of 96 open') + '">' +
+            '<span class="sp-dnum">' + dt.num + (s.days < 2 ? '<em class="sp-stamp">' + esc(s.rel) + '</em>' : '<small>' + esc(s.date.short) + '</small>') + '</span>' +
+            '<span class="sp-o-copy"><b>' + esc(s.name) + '</b><small>set ' + esc(s.time) + ' · ' + esc(s.genre.toLowerCase()) + '</small><span class="sp-open">' + openCount(s) + ' of 96 open</span></span></li>';
+        } else {
+          cells += '<li class="cal-filler" aria-hidden="true"><span class="sp-dnum">' + dt.num + '<small>' + esc(dt.short) + '</small></span></li>';
+        }
+      }
+      /* a month heading before the first week, and before the week where a new month starts */
+      var endD = JH.dateFor(sun + 6);
+      var mHead = !lastMonth ? thu.monthLong : (endD.monthLong !== lastMonth ? endD.monthLong : '');
+      if (mHead) { html += '<li class="sp-month" aria-hidden="true">' + esc(mHead) + '</li>'; lastMonth = mHead; }
+      var lab = w === 0 ? 'This week' : w === 1 ? 'Next week' : 'Week of ' + thu.month + ' ' + thu.num;
+      html += '<li class="sp-week" role="group" aria-label="' + esc(lab) + '"><ul class="sp-wkrow" role="presentation">' + cells + '</ul></li>';
+    }
+    spList.innerHTML = html;
     var last = JH.shows[JH.shows.length - 1];
     $('#sp-count').textContent = JH.shows.length + ' sample nights, through ' + last.date.month + ' ' + last.date.num + '. The real calendar is added at launch.';
   }
@@ -64,6 +78,10 @@
   spList.addEventListener('click', function (e) { var o = e.target.closest('.sp-opt'); if (o) { pickShow(o.dataset.show); closePicker(true); } });
   spList.addEventListener('keydown', function (e) {
     var opts = [].slice.call(spList.querySelectorAll('.sp-opt')), k = opts.indexOf(document.activeElement);
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && k > -1) {
+      var cell = opts[k], col = [].indexOf.call(cell.parentNode.children, cell), wkEl = cell.closest('.sp-week'), dir = e.key === 'ArrowDown' ? 'nextElementSibling' : 'previousElementSibling';
+      for (var g = wkEl[dir]; g; g = g[dir]) { var row = g.querySelector && g.querySelector('.sp-wkrow'); var hit = row && row.children[col]; if (hit && hit.classList.contains('sp-opt')) { e.preventDefault(); hit.focus(); hit.scrollIntoView({ block: 'nearest' }); return; } }
+    }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var nx = opts[Math.max(0, Math.min(opts.length - 1, k + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1)))]; if (nx) nx.focus(); }
     else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); opts[e.key === 'Home' ? 0 : opts.length - 1].focus(); }
     else if ((e.key === 'Enter' || e.key === ' ') && k > -1) { e.preventDefault(); pickShow(opts[k].dataset.show); closePicker(true); }

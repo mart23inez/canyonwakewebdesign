@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 56" width="120" height="56">
+  <defs>
+    <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A453C"/><stop offset=".45" stop-color="#2A2721"/><stop offset="1" stop-color="#121110"/></linearGradient>
+    <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F2EE"/><stop offset=".5" stop-color="#B9B5AD"/><stop offset="1" stop-color="#7C776F"/></linearGradient>
+    <linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A554B"/><stop offset="1" stop-color="#1D1B17"/></linearGradient>
+  </defs>
+  <!-- cord -->
+  <path d="M1 41 C6 41 6 30 12 29" fill="none" stroke="#1D1B17" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- tail cap -->
+  <rect x="9" y="21" width="7" height="15" fill="url(#st)"/>
+  <!-- tapered body -->
+  <path d="M15 20 L80 14.5 L80 41.5 L15 36 Z" fill="url(#bd)"/>
+  <path d="M15 20 L80 14.5" stroke="#6E685D" stroke-width="1"/>
+  <!-- grip ridges -->
+  <g stroke="#0B0A08" stroke-width="1.4"><path d="M22 22v12M26 21.6v12.8M30 21.2v13.6"/></g>
+  <!-- red badge and power switch -->
+  <rect x="37" y="23" width="13" height="4" fill="#A8323A"/>
+  <rect x="55" y="23.5" width="15" height="9" fill="#141310" stroke="#4A453C"/>
+  <rect x="57" y="25" width="5" height="6" fill="url(#st)"/>
+  <!-- head housing and adjustment lever -->
+  <rect x="80" y="12" width="13" height="32" fill="url(#hd)"/>
+  <path d="M86 12 L73 5" stroke="url(#st)" stroke-width="3.4" stroke-linecap="square"/>
+  <rect x="70" y="2.5" width="6" height="5" fill="#A8323A"/>
+  <!-- blades: fixed blade, moving blade, and the comb teeth that make it read as clippers -->
+  <rect x="93" y="10" width="8" height="36" fill="url(#st)"/>
+  <rect x="95.5" y="13" width="2.4" height="30" fill="#6F6A61"/>
+  <rect x="101" y="11" width="7" height="1.8" fill="url(#st)"/><rect x="101" y="14" width="7" height="1.8" fill="url(#st)"/><rect x="101" y="17" width="7" height="1.8" fill="url(#st)"/><rect x="101" y="20" width="7" height="1.8" fill="url(#st)"/><rect x="101" y="23" width="7" height="1.8" fill="url(#st)"/><rect x="101" y="26" width="7" height="1.8" fill="url(#st)"/><rect x="101" y="29" width="7" height="1.8" fill="url(#st)"/><rect x="101" y="32" width="7" height="1.8" fill="url(#st)"/><rect x="101" y="35" width="7" height="1.8" fill="url(#st)"/><rect x="101" y="38" width="7" height="1.8" fill="url(#st)"/><rect x="101" y="41" width="7" height="1.8" fill="url(#st)"/><rect x="101" y="44" width="7" height="1.8" fill="url(#st)"/>
+</svg>
