@@ -2196,3 +2196,141 @@ body::before {
 /* every in-page target clears the header (and the phone link strip) when reached from another page */
 main [id] { scroll-margin-top: calc(var(--hdr) + 20px); }
 @media (max-width: 699px) { main [id] { scroll-margin-top: 112px; } }
+
+/* =================================================================
+   Round 10 (Derick: "basically done")
+   ================================================================= */
+
+/* 2. room figures: whole silhouettes with heads, hair, shoulders, arms and posture, still muted plum */
+.sv-person .head, .sv-person .body { fill: #6a4c66; stroke: none; }
+.sv-person .hair { fill: #4e3550; stroke: none; }
+.sv-person .arm { fill: none; stroke: #82607d; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
+.sv-standing .glass-in { fill: rgba(241, 227, 200, .75); stroke: none; }
+.sv-player .head, .sv-player .body { fill: #0a0609; }
+.sv-player .hair { fill: #241520; }
+
+/* 1. the room heading pins with the drawing and stays lit above the dimmed house */
+.room-stage > .sec-head { position: relative; z-index: 3; }
+#room.is-pinned .room-stage > .sec-head { margin-bottom: clamp(14px, 1.4vw, 24px); }
+#room.is-pinned .room-stage > .sec-head h2 { font-size: clamp(30px, 2.7vw, 50px); }
+#room.is-pinned .room-stage > .sec-head .lede { font-size: clamp(15.5px, 1.05vw, 18px); }
+
+/* 9. phones: the whole drawing fits the width; four row bands light it instead of a scroll-scrub */
+@media (max-width: 699px) {
+  .section-view, #room.is-cine .section-view { overflow: visible; }
+  .section-view svg { min-width: 0; width: 100%; transform: none !important; }
+  #room.is-cine .cine-hud { display: none; }
+  .scene-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .scene-tabs button { display: grid; justify-items: center; gap: 2px; min-height: 52px; padding: 6px 4px; border: 1px solid rgba(241, 227, 200, .16); border-radius: 2px; background: #1f1424; color: var(--label); font: 600 12.5px/1.2 var(--f-body); cursor: pointer; transition: background-color .2s var(--ease-out), border-color .2s var(--ease-out); }
+  .scene-tabs button b { font: 600 16px/1 var(--f-display); color: #f3c9a0; }
+  .scene-tabs button[aria-pressed="true"] { border-color: rgba(240, 180, 92, .8); background: rgba(224, 160, 74, .16); }
+}
+.scene-tabs { display: none; }
+@media (max-width: 699px) { .scene-tabs { display: grid; } }
+
+/* 6. iPhone safe areas (viewport-fit=cover): a fixed backing under the status bar, the header sticks below it,
+      and the phone bar's colour runs to the bottom edge and past it on overscroll */
+html { background: #0b080d; }
+.safe-top { position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: env(safe-area-inset-top, 0px); background: #0b080d; pointer-events: none; }
+.notice { padding-top: env(safe-area-inset-top, 0px); }
+.site-header { top: env(safe-area-inset-top, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+@media (max-width: 699px) {
+  .mbar { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); background: #0d0a0f; }
+  .mbar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 160px; background: #0d0a0f; pointer-events: none; }
+}
+
+/* 7. next-night cards on phones: sideways swipe only, the page keeps vertical scroll */
+@media (max-width: 699px) {
+  .show-row { overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+  .show-nav { display: none !important; }
+}
+/* 8. the next nights on phones: three, then the calendar link */
+@media (max-width: 699px) { #cal-list .cal-row:nth-child(n+4) { display: none; } }
+
+/* 3. the set list takes more of the right side and stays centred in it */
+@media (min-width: 981px) {
+  .plan-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .setlist-wrap { justify-self: center; width: 100%; max-width: 760px; padding: clamp(8px, 1.4vw, 24px); }
+  .setlist { --rule: 46px; }
+  .setlist h3 { font-size: 60px; }
+  .setlist li b { font-size: 39px; }
+  .setlist li span { font-size: 29px; }
+  .setlist li::before { font-size: 44px; }
+  .setlist .sl-foot { font-size: 31px; }
+}
+
+/* 4. FAQ: the piano centres on the questions, so the collapsed list leaves no dead corner */
+@media (min-width: 700px) {
+  .faq-grid { align-items: center; }
+  .faq-piano.is-photo { align-self: center; position: relative; top: auto; }
+  .q-list { align-self: center; }
+}
+
+/* 11. phones: FAQ runs into the box office with one background and a brass seam */
+@media (max-width: 699px) {
+  .faq { padding-bottom: 36px; }
+  .ask { padding-top: 40px; }
+  .ask::before { inset: 0; }
+  .ask > .wrap { position: relative; }
+  .ask > .wrap::before { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); top: -40px; height: 1px; background: linear-gradient(90deg, transparent, rgba(240, 180, 92, .55) 20%, rgba(240, 180, 92, .55) 80%, transparent); }
+}
+
+/* 5/12. calendar: an overlay under "Your night", one month at a time, over a scrim */
+.bo-head { z-index: 20; }
+.show-picker { position: relative; }
+.sp-panel { position: absolute; z-index: 40; top: 100%; left: 50%; right: auto; width: min(940px, calc(100vw - 2 * var(--gutter))); margin: 0 0 0 calc(min(940px, calc(100vw - 2 * var(--gutter))) / -2);
+  box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .95), 0 0 0 1px rgba(10, 5, 9, .7); max-height: none; }
+.sp-scrim { position: fixed; inset: 0; z-index: 35; background: rgba(8, 4, 9, .62); }
+.sp-scrim:not([hidden]) { animation: scrimIn .22s var(--ease-out); }
+@keyframes scrimIn { from { opacity: 0; } }
+.cal-mbar { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px 0 6px; }
+.cal-mtitle { min-width: 9.5em; margin: 0; text-align: center; font: 600 clamp(22px, 1.8vw, 30px)/1.1 var(--f-display); color: var(--cream); }
+.cal-mnav { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgba(240, 180, 92, .3); border-radius: 2px; background: transparent; color: #f3c9a0; cursor: pointer; transition: background-color .2s var(--ease-out), border-color .2s var(--ease-out); }
+.cal-mnav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.cal-mnav:hover { background: rgba(240, 180, 92, .1); border-color: rgba(240, 180, 92, .6); }
+.cal-mnav:disabled { opacity: .3; cursor: default; background: transparent; }
+.sp-month { display: none; }
+.sp-wkrow .is-other { opacity: .45; }
+.sp-wkrow .sp-opt.is-other { opacity: .6; }
+.sp-list { touch-action: pan-y; }
+@media (max-width: 699px) {
+  .sp-panel { padding: 12px 10px 14px; }
+  .cal-mnav { width: 32px; height: 32px; }
+}
+
+/* 13. the seat key opens from a "Key" button; the map takes the full card width */
+#map-view:not([hidden]) { display: block; }
+.map-tools { position: relative; }
+.key-pop { position: absolute; z-index: 25; top: calc(100% + 8px); right: 0; width: min(320px, calc(100vw - 2 * var(--gutter)));
+  padding: 6px; background: #1d1220; border: 1px solid rgba(240, 180, 92, .42); border-radius: 2px; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .95); }
+.key-pop:not([hidden]) { animation: scrimIn .18s var(--ease-out); }
+.key-pop .legend { display: block !important; margin: 0 !important; padding: 12px 14px !important; background: transparent !important; box-shadow: none !important; }
+.pop-x { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 2px; background: transparent; color: var(--label); cursor: pointer; }
+.pop-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+.pop-x:hover { background: rgba(241, 227, 200, .08); }
+.key-btn[aria-expanded="true"], .filter-btn[aria-expanded="true"] { border-color: rgba(240, 180, 92, .8); background: rgba(224, 160, 74, .14); }
+
+/* 14. list view: on phones no summary blocks, no pair buttons, filters behind one button, all rows in a short inner scroller */
+.filter-btn { display: none; }
+.list-filters { display: contents; }
+@media (max-width: 699px) {
+  .list-summary, .list-purpose, .lr-pair, .lr-nopair, #list-more { display: none !important; }
+  .list-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .filter-btn { display: inline-flex; }
+  .list-filters { display: none; width: 100%; padding: 10px 12px; border: 1px solid rgba(240, 180, 92, .3); border-radius: 2px; background: #1d1220; }
+  .list-filters.is-open { display: grid; gap: 10px; }
+  .list-rows { max-height: min(430px, 56vh); overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; scrollbar-color: #5a1a2c transparent;
+    -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent); padding-bottom: 24px; }
+}
+#room .room-stage { position: relative; z-index: 3; }
+@media (max-width: 699px) { .zone-sizer { display: none; } }
+@media (max-width: 699px) {
+  .list-rows { max-height: min(540px, 64vh); gap: 6px; }
+  .list-rows .lr { padding: 10px 10px 12px; }
+  .list-rows .lr header { gap: 4px 10px; }
+  .list-rows .lr h3 { font-size: 18px; }
+  .list-rows .lr header p { font-size: 13.5px; }
+  .list-rows .lr ul { gap: 5px; margin-top: 8px; }
+  .list-rows .ls-seat { min-width: 44px; height: 44px; }
+  .tools-r { flex-wrap: wrap; gap: 8px; }
+}

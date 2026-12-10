@@ -72,32 +72,7 @@
         '<a class="tlink show-link" href="box-office.html?show=' + s.key + '">Choose seats for ' + esc(s.name) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>';
     }).join('');
   }
-  /* phone: the cards scroll sideways, so show where you are and give prev/next */
-  if (row) {
-    var cards = $$('.show', row);
-    var navEl = document.createElement('div'); navEl.className = 'show-nav';
-    navEl.innerHTML = '<button type="button" class="sn-btn" data-d="-1" aria-label="Previous show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
-      '<p class="sn-pos" aria-live="polite"><span class="sn-dots" aria-hidden="true">' + cards.map(function () { return '<i></i>'; }).join('') + '</span><span class="sn-text"></span></p>' +
-      '<button type="button" class="sn-btn" data-d="1" aria-label="Next show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
-    row.parentNode.insertBefore(navEl, row.nextSibling);
-    var cur = 0;
-    var syncNav = function () {
-      var x = row.scrollLeft, best = 0, bd = Infinity;
-      cards.forEach(function (c, k) { var d = Math.abs(c.offsetLeft - row.offsetLeft - x - parseFloat(getComputedStyle(row).scrollPaddingLeft || 0)); if (d < bd) { bd = d; best = k; } });
-      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) best = cards.length - 1;
-      cur = best;
-      $$('.sn-dots i', navEl).forEach(function (d, k) { d.classList.toggle('is-on', k === cur); });
-      $('.sn-text', navEl).textContent = 'Show ' + (cur + 1) + ' of ' + cards.length;
-      $$('.sn-btn', navEl).forEach(function (b) { b.disabled = (+b.dataset.d < 0 && cur === 0) || (+b.dataset.d > 0 && cur === cards.length - 1); });
-    };
-    var st = 0; row.addEventListener('scroll', function () { cancelAnimationFrame(st); st = requestAnimationFrame(syncNav); }, { passive: true });
-    navEl.addEventListener('click', function (e) {
-      var b = e.target.closest('.sn-btn'); if (!b) return;
-      var k = Math.max(0, Math.min(cards.length - 1, cur + +b.dataset.d));
-      row.scrollTo({ left: cards[k].offsetLeft - row.offsetLeft - parseFloat(getComputedStyle(row).scrollPaddingLeft || 0), behavior: reduce.matches ? 'auto' : 'smooth' });
-    });
-    syncNav();
-  }
+  /* phone: the cards scroll sideways by swipe only (Derick's rule: no arrows, pagers or pause buttons) */
 
   /* ---------------- the hero leads with the next night ---------------- */
   var n0 = SHOWS[0], hd = $('#hero-date'), hn = $('#hero-next'), hc = $('#hero-cta');
@@ -321,7 +296,17 @@
   /* ---------------- FAQ: more questions / fewer (glide to the heading, then collapse) ---------------- */
   var more = $('#q-more'), rest = $('#q-rest');
   if (more && rest) {
-    var n = rest.querySelectorAll('.qa').length;
+    /* round 10: on phones only three questions show; questions 4 to 6 move to the top of the hidden rest */
+    var qPhone = matchMedia('(max-width: 699px)'), qList = $('#q-list'), qExtra = $$('#q-list > .qa').slice(3);
+    var n = 0;
+    var qPlace = function () {
+      if (qPhone.matches) { for (var i = qExtra.length - 1; i >= 0; i--) rest.insertBefore(qExtra[i], rest.firstChild); }
+      else qExtra.forEach(function (q) { qList.insertBefore(q, rest); });
+      n = rest.querySelectorAll('.qa').length;
+      if (more.getAttribute('aria-expanded') !== 'true') more.innerHTML = 'More questions <span>(' + n + ')</span>';
+    };
+    qPlace();
+    if (qPhone.addEventListener) qPhone.addEventListener('change', qPlace);
     var anchor = $('.faq-grid') || more;
     more.addEventListener('click', function () {
       var open = more.getAttribute('aria-expanded') === 'true';

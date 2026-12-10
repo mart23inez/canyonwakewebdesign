@@ -113,16 +113,18 @@
     var mm = gsap.matchMedia();
     mm.add({ wide: '(min-width: 700px) and (prefers-reduced-motion: no-preference)', narrow: '(max-width: 699px) and (prefers-reduced-motion: no-preference)' }, function (ctx) {
       var hdrH = hdr ? hdr.getBoundingClientRect().height : 80;
-      /* pin only when the whole room fits under the header; otherwise scrub it as it passes */
+      var wide = ctx.conditions.wide;
+      /* round 10: the room's heading pins with the drawing, so "Every seat is a good one" stays up while the scene plays */
+      var stage = $('.room-stage', room) || grid;
       room.classList.add('is-cine');
-      var pin = ctx.conditions.wide && grid.offsetHeight < innerHeight - hdrH - 24;
-      /* while pinned, both columns share one bottom edge and the room sits centred under the header */
-      room.classList.toggle('is-pinned', !!pin);
+      room.classList.toggle('is-pinned', !!wide);
+      var pin = wide && stage.offsetHeight < innerHeight - hdrH - 16;
+      if (!pin) room.classList.toggle('is-pinned', false);
       gsap.set(steps, { opacity: 0 });
       gsap.set(letters, { opacity: 0.3 });
       gsap.set(beams, { opacity: 0.2 });
       gsap.set(pool, { opacity: 0.25 });
-      gsap.set(call, { opacity: 0, y: 10 });
+      gsap.set(call, wide ? { opacity: 0, y: 10 } : { opacity: 1, y: 0 });
       var labels = $$('.cine-label span', grid), bar = $('.cine-progress b', grid);
       /* chapter waypoints on the timeline: House lights, The stage, Row A ... Row H */
       var marks = [0, 0.35].concat(steps.map(function (_, i) { return 1.0 + i * 0.2; }));
@@ -137,36 +139,60 @@
       };
       var tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: pin
-          ? { trigger: grid, start: function () { return 'center ' + Math.round(hdrH + (innerHeight - hdrH) / 2) + 'px'; }, end: '+=' + Math.round(innerHeight * 1.2), pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true }
+        paused: !wide,
+        scrollTrigger: !wide ? undefined : pin
+          ? { trigger: stage, start: function () { return 'center ' + Math.round(hdrH + (innerHeight - hdrH) / 2) + 'px'; }, end: '+=' + Math.round(innerHeight * 1.2), pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true }
           : { trigger: svg, start: 'top 80%', end: 'bottom 35%', scrub: 0.6, invalidateOnRefresh: true },
         onUpdate: function () { chapter(tl.time()); if (bar) bar.style.transform = 'scaleX(' + tl.progress().toFixed(4) + ')'; }
       });
       chapter(0);
-      /* 1. the house lights go down, 2. the stage lamps come up, 3. step lights row by row to H, 4. the call */
-      /* round 9: eased, overlapping phases plus scrub smoothing, so every wheel tick reads as one continuous fade */
-      tl.to(dim, { opacity: 0.66, duration: 1.1, ease: 'sine.inOut' }, 0)
-        .to(beams, { opacity: 1, duration: 0.9, ease: 'sine.inOut' }, 0.3)
+      /* 1. the house lights go down, 2. the stage lamps come up, 3. step lights row by row to H, 4. the call.
+         eased, overlapping phases plus scrub smoothing, so every wheel tick reads as one continuous fade */
+      if (wide) tl.to(dim, { opacity: 0.66, duration: 1.1, ease: 'sine.inOut' }, 0);
+      tl.to(beams, { opacity: 1, duration: 0.9, ease: 'sine.inOut' }, 0.3)
         .to(pool, { opacity: 1, duration: 0.9, ease: 'sine.inOut' }, 0.3);
       steps.forEach(function (s, i) {
         tl.to([s, letters[i]], { opacity: 1, duration: 0.5, ease: 'sine.out' }, 0.95 + i * 0.2);
       });
-      /* narrow screens: the drawing is wider than the phone, so the scene pans with the step lights to Row H */
-      var view = svg.closest('.section-view');
-      if (!pin && view) {
-        var maxPan = function () {
-          var cs = getComputedStyle(view), inner = view.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-          return Math.max(0, svg.getBoundingClientRect().width - inner);
+      if (wide) tl.to(call, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, '>-0.05');
+      var up = null, tabs = null;
+      if (wide) {
+        /* the lights come back up as the room leaves */
+        up = gsap.fromTo(dim, { opacity: 0.66 }, {
+          opacity: 0, ease: 'none', immediateRender: false,
+          scrollTrigger: { start: function () { return tl.scrollTrigger.end; }, end: function () { return tl.scrollTrigger.end + innerHeight * 0.45; }, scrub: 0.6, invalidateOnRefresh: true }
+        });
+      } else {
+        /* round 10, phones: no scroll-scrub. The whole drawing fits the width and four row bands are tabs;
+           tap one, or swipe the drawing sideways, and the step lights come up to that band */
+        var view = svg.closest('.section-view');
+        var BANDS = [['Rows A–C', 0.95 + 2 * 0.2 + 0.5, 'front'], ['Rows D–F', 0.95 + 5 * 0.2 + 0.5, 'middle'], ['Rows G–H', 0.95 + 7 * 0.2 + 0.5, 'back'], ['The Rail', tl.duration(), 'bar']];
+        tabs = document.createElement('div');
+        tabs.className = 'scene-tabs'; tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Light the room up to');
+        tabs.innerHTML = BANDS.map(function (b, i) { return '<button type="button" data-band="' + i + '" aria-pressed="false"><b>' + (i + 1) + '</b>' + b[0] + '</button>'; }).join('');
+        view.parentNode.insertBefore(tabs, view.nextSibling);
+        var band = -1;
+        var go = function (i, fromSwipe) {
+          i = Math.max(0, Math.min(BANDS.length - 1, i)); band = i;
+          $$('button', tabs).forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
+          tl.tweenTo(BANDS[i][1], { duration: 0.55, ease: 'power2.out' });
+          var zt = $('.zone-tabs [data-zone="' + BANDS[i][2] + '"]');
+          if (zt && zt.getAttribute('aria-pressed') !== 'true') zt.click();
         };
-        if (maxPan() > 4) tl.fromTo(svg, { x: 0 }, { x: function () { return -maxPan(); }, duration: 1.6 }, 0.9);
+        tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.dataset.band); });
+        var x0 = null, y0 = 0;
+        view.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+        view.addEventListener('touchend', function (e) {
+          if (x0 === null) return;
+          var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(band + (dx < 0 ? 1 : -1), true);
+        }, { passive: true });
       }
-      tl.to(call, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, '>-0.05');
-      /* the lights come back up as the room leaves */
-      var up = gsap.fromTo(dim, { opacity: 0.66 }, {
-        opacity: 0, ease: 'none', immediateRender: false,
-        scrollTrigger: { start: function () { return tl.scrollTrigger.end; }, end: function () { return tl.scrollTrigger.end + innerHeight * 0.45; }, scrub: 0.6, invalidateOnRefresh: true }
-      });
-      return function () { room.classList.toggle('is-cine', false); room.classList.toggle('is-pinned', false); up.kill(); };
+      return function () {
+        room.classList.toggle('is-cine', false); room.classList.toggle('is-pinned', false);
+        if (up) up.kill();
+        if (tabs) tabs.remove();
+      };
     });
     /* fonts and Rive posters settle the layout late: re-measure once everything is in */
     addEventListener('load', function () { ScrollTrigger.refresh(); });

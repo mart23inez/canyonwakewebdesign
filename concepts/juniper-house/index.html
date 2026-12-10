@@ -13,15 +13,16 @@
 <link rel="preload" href="images/stage-tall.webp" as="image" media="(min-width: 700px)">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=62">
-<script src="script.js?v=62" defer></script>
+<link rel="stylesheet" href="styles.css?v=64">
+<script src="script.js?v=64" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="motion.js?v=62" defer></script>
-<script src="rive/rive-pieces.js?v=62" defer></script>
+<script src="motion.js?v=64" defer></script>
+<script src="rive/rive-pieces.js?v=64" defer></script>
 </head>
 <body>
+<div class="safe-top" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="notice" role="note">
@@ -116,6 +117,8 @@
   <!-- ===================== THE ROOM ===================== -->
   <section class="room paper" id="room" aria-labelledby="room-h">
     <div class="wrap">
+      <div class="house-dim" id="house-dim" aria-hidden="true"></div>
+      <div class="room-stage">
       <div class="sec-head">
         <div>
           <p class="kicker">The room</p>
@@ -123,7 +126,6 @@
         </div>
         <p class="lede">Eight rows, twelve seats a row. Tap a part of the room to see how it sounds, what you'll see and who it suits.</p>
       </div>
-      <div class="house-dim" id="house-dim" aria-hidden="true"></div>
       <div class="room-grid">
         <figure class="section-view">
 <svg viewBox="0 0 760 300" role="group" aria-label="Side section of the room: the stage on the left with a bass player, eight rows stepping up to the right, the wheelchair spaces in row H and the bar at the back">
@@ -157,13 +159,11 @@
 <text class="sv-stage" x="108" y="216">STAGE</text>
 <!-- bass player: a standing figure behind an upright bass -->
 <g class="sv-player">
-  <circle cx="98" cy="127" r="8"/>
-  <path d="M93 134 h11 l1 4 h-13z"/>
-  <path d="M89 138 h20 l3 36 h-26z"/>
-  <path d="M87 172 h10 l-1 24 h-9z"/>
-  <path d="M100 172 h10 l1 24 h-9z"/>
-  <path class="limb" d="M106 142 L121 128"/>
-  <path class="limb" d="M92 144 L104 166 L116 168"/>
+  <circle class="head" cx="97" cy="124" r="8"/>
+  <path class="hair" d="M88.8 123.5 a8.3 8.3 0 0 1 16.4 -3.2 q1 4 -1 6.4 q-3 -5.4 -9 -5.2 q-4 .6 -6.4 2 z"/>
+  <path class="body" d="M93 131 h9 l1 4 Q110 137 111 144 L109 172 Q108 175 106 175 L107 193 Q110 194.5 113 196 H100 L99 176 H96 L95 196 H83 Q86 194 88 193 L89 175 Q86 173 86 170 L86 144 Q87 137 93 135 Z"/>
+  <path class="limb" d="M107 141 Q114 139 121 129"/>
+  <path class="limb" d="M90 143 Q92 160 100 166 Q107 168 115 167"/>
 </g>
 <g class="sv-bass">
   <path class="neck" d="M127 96 L121 150"/>
@@ -185,17 +185,17 @@
 <g class="sv-sight"><path d="M222 186 L101 128"/><path d="M534 128 L101 128"/></g>
 <!-- rows A to G: a theatre seat and, in most rows, a whole seated listener facing the stage -->
 <g class="sv-seat" transform="translate(226 226)"><path class="leg" d="M8 0 v-14"/><path class="cush" d="M-4 -16 h20"/><path class="back" d="M16 -16 l4 -22"/></g>
-<g class="sv-sitter" transform="translate(226 226)"><circle cx="13" cy="-51" r="6.5"/><path class="trunk" d="M12 -22 L15 -42"/><path class="thigh" d="M12 -21 H-2"/><path class="shin" d="M-2 -21 L-5 -2 H-11"/><path class="arm" d="M14 -40 L4 -29 H-1"/></g>
+<g class="sv-person sv-sitter" transform="translate(226 226)"><circle class="head" cx="4" cy="-49.5" r="6.3"/><path class="hair" d="M-2.2 -50.5 a6.4 6.4 0 0 1 12.4 -2.6 q1.6 3.4 -.4 7 q-2 -5 -6.2 -5.4 q-3 .2 -5.8 1 z"/><path class="body" d="M2 -43 Q-1 -40 0 -35 Q1 -31 4 -29 L-3 -27 Q-6 -26 -6 -22 L-8 -5 Q-12 -3.5 -13 -1 L-13 0 H-4 L-3 -3 L-1 -17 H15 Q18.5 -18 18 -23 L15 -36 Q12 -44 7 -44.5 Z"/><path class="arm" d="M9 -40 Q5 -32 -2 -27 Q-1 -36 1.5 -43.5"/></g>
 <g class="sv-seat" transform="translate(278 218)"><path class="leg" d="M8 0 v-14"/><path class="cush" d="M-4 -16 h20"/><path class="back" d="M16 -16 l4 -22"/></g>
-<g class="sv-sitter" transform="translate(278 218)"><circle cx="13" cy="-51" r="6.5"/><path class="trunk" d="M12 -22 L15 -42"/><path class="thigh" d="M12 -21 H-2"/><path class="shin" d="M-2 -21 L-5 -2 H-11"/><path class="arm" d="M14 -40 L4 -29 H-1"/></g>
+<g class="sv-person sv-sitter" transform="translate(278 218)"><circle class="head" cx="13" cy="-53" r="6.2"/><path class="hair" d="M6.6 -54 a6.5 6.5 0 0 1 13 -1 q1.6 6 .6 14.5 q-2 2.2 -4.2 .2 q1.2 -6.4 -1 -11.2 q-3 -3 -8.4 -2.5 z"/><path class="body" d="M9.5 -45.5 Q6 -43 5.5 -39 Q5 -33 7 -29 L-3 -27 Q-6 -26 -6 -22 L-8 -5 Q-12 -3.5 -13 -1 L-13 0 H-4 L-3 -3 L-1 -17 H15 Q18.5 -18 18.5 -23 L19.5 -38 Q19 -44 15 -46 Z"/><path class="arm" d="M14 -41 Q15.5 -33 11.5 -29.5 Q7 -27 1.5 -28"/></g>
 <g class="sv-seat" transform="translate(330 210)"><path class="leg" d="M8 0 v-14"/><path class="cush" d="M-4 -16 h20"/><path class="back" d="M16 -16 l4 -22"/></g>
 <g class="sv-seat" transform="translate(382 202)"><path class="leg" d="M8 0 v-14"/><path class="cush" d="M-4 -16 h20"/><path class="back" d="M16 -16 l4 -22"/></g>
-<g class="sv-sitter" transform="translate(382 202)"><circle cx="13" cy="-51" r="6.5"/><path class="trunk" d="M12 -22 L15 -42"/><path class="thigh" d="M12 -21 H-2"/><path class="shin" d="M-2 -21 L-5 -2 H-11"/><path class="arm" d="M14 -40 L4 -29 H-1"/></g>
+<g class="sv-person sv-sitter" transform="translate(382 202)"><circle class="head" cx="12" cy="-52" r="6.3"/><path class="hair" d="M5.8 -53 a6.4 6.4 0 0 1 12.6 -1.6 q1 4 -1 7 q-1 -5 -6 -6 q-3 1 -5.6 .6 z"/><path class="body" d="M9.5 -45.5 Q6 -43 5.5 -39 Q5 -33 7 -29 L-3 -27 Q-6 -26 -6 -22 L-8 -5 Q-12 -3.5 -13 -1 L-13 0 H-4 L-3 -3 L-1 -17 H15 Q18.5 -18 18.5 -23 L19.5 -38 Q19 -44 15 -46 Z"/><path class="arm" d="M13 -41 Q11 -33 9 -29 Q5 -26 -1 -27"/></g>
 <g class="sv-seat" transform="translate(434 194)"><path class="leg" d="M8 0 v-14"/><path class="cush" d="M-4 -16 h20"/><path class="back" d="M16 -16 l4 -22"/></g>
-<g class="sv-sitter" transform="translate(434 194)"><circle cx="13" cy="-51" r="6.5"/><path class="trunk" d="M12 -22 L15 -42"/><path class="thigh" d="M12 -21 H-2"/><path class="shin" d="M-2 -21 L-5 -2 H-11"/><path class="arm" d="M14 -40 L4 -29 H-1"/></g>
+<g class="sv-person sv-sitter" transform="translate(434 194)"><circle class="head" cx="12" cy="-52" r="6.3"/><path class="hair" d="M5.6 -53.4 a6.5 6.5 0 0 1 13 0 z M6 -54 h-5 v1.8 h5.4 z"/><path class="body" d="M9.5 -45.5 Q6 -43 5.5 -39 Q5 -33 7 -29 L-3 -27 Q-6 -26 -6 -22 L-8 -5 Q-12 -3.5 -13 -1 L-13 0 H-4 L-3 -3 L-1 -17 H15 Q18.5 -18 18.5 -23 L19.5 -38 Q19 -44 15 -46 Z"/><path class="arm" d="M13 -41.5 Q18 -40.5 21.5 -35.5"/></g>
 <g class="sv-seat" transform="translate(486 186)"><path class="leg" d="M8 0 v-14"/><path class="cush" d="M-4 -16 h20"/><path class="back" d="M16 -16 l4 -22"/></g>
 <g class="sv-seat" transform="translate(538 178)"><path class="leg" d="M8 0 v-14"/><path class="cush" d="M-4 -16 h20"/><path class="back" d="M16 -16 l4 -22"/></g>
-<g class="sv-sitter" transform="translate(538 178)"><circle cx="13" cy="-51" r="6.5"/><path class="trunk" d="M12 -22 L15 -42"/><path class="thigh" d="M12 -21 H-2"/><path class="shin" d="M-2 -21 L-5 -2 H-11"/><path class="arm" d="M14 -40 L4 -29 H-1"/></g>
+<g class="sv-person sv-sitter" transform="translate(538 178)"><circle class="head" cx="5" cy="-50" r="6.3"/><circle class="hair" cx="11" cy="-56" r="3.2"/><path class="hair" d="M-1.2 -51 a6.4 6.4 0 0 1 12.4 -2 q.4 2 -.6 3.6 q-3 -4 -6.6 -4.2 q-3 .2 -5.2 2.6 z"/><path class="body" d="M2 -43 Q-1 -40 0 -35 Q1 -31 4 -29 L-3 -27 Q-6 -26 -6 -22 L-8 -5 Q-12 -3.5 -13 -1 L-13 0 H-4 L-3 -3 L-1 -17 H15 Q18.5 -18 18 -23 L15 -36 Q12 -44 7 -44.5 Z"/><path class="arm" d="M9 -40.5 Q6 -33 3 -28.5 Q0 -27 -4 -26.5"/></g>
 <!-- row H: a wheelchair user drawn like the access symbol, a whole person in a whole chair, facing the stage -->
 <g class="sv-wc" transform="translate(590 170)">
   <circle class="wheel" cx="7" cy="-19" r="17"/>
@@ -235,7 +235,7 @@
   <g class="glass"><path d="M676 112 h6 l-1 10 h-4 z"/><path d="M716 114 h5 v8 h-5 z"/></g>
   <g class="stool"><rect x="690" y="140" width="18" height="4"/><path d="M693 144 l-3 26 M705 144 l3 26 M692 160 h16"/></g><g class="stool"><rect x="716" y="140" width="18" height="4"/><path d="M719 144 l-3 26 M731 144 l3 26 M718 160 h16"/></g>
 </g>
-<g class="sv-standing" transform="translate(644 170)"><circle cx="0" cy="-58" r="6.5"/><path class="trunk" d="M0 -50 V-26"/><path class="shin" d="M-2 -26 L-5 0 M2 -26 L4 0"/><path class="arm" d="M1 -46 L10 -36 L14 -44"/><path class="glass-in" d="M12 -50 h5 l-1 7 h-3 z"/></g>
+<g class="sv-person sv-standing" transform="translate(644 170)"><circle class="head" cx="0" cy="-60" r="6.4"/><path class="hair" d="M-6.2 -61 a6.5 6.5 0 0 1 12.6 -2 q.6 3 -1 5.2 q-2 -4.2 -6 -4.2 q-3 0 -5.6 1 z"/><path class="body" d="M-3 -53 Q-7 -51 -7 -46 L-6 -30 Q-6 -27 -5 -26 L-6 -2 Q-9 -1 -11 0 H-3 L-1 -22 L1 0 H7 Q5 -1 4 -2 L5 -27 Q7 -30 7 -36 L7 -46 Q6 -52 2 -53 Z"/><path class="arm" d="M1 -49 Q-2 -41 -6 -38 Q-10 -41 -12 -45"/><path class="glass-in" d="M-15.5 -52 h5 l-1 7 h-3 z"/></g>
 <!-- zones: one wash each; the numbered markers share one baseline above the room -->
 <g class="sv-zone" data-zone="front" tabindex="0" role="button" aria-label="Front, rows A to C"><rect class="hit" x="200" y="50" width="156" height="180"/><rect class="wash" x="200" y="74" width="156" height="156"/><g class="sv-pin" transform="translate(278 60)"><rect x="-12" y="-12" width="24" height="24"/><text>1</text></g></g>
 <g class="sv-zone" data-zone="middle" tabindex="0" role="button" aria-label="Middle, rows D to F"><rect class="hit" x="356" y="50" width="156" height="156"/><rect class="wash" x="356" y="74" width="156" height="132"/><g class="sv-pin" transform="translate(434 60)"><rect x="-12" y="-12" width="24" height="24"/><text>2</text></g></g>
@@ -273,6 +273,7 @@
           </div>
           <a class="tlink" id="zone-link" href="box-office.html?zone=front">Find rows A to C on the seat map</a>
         </div>
+      </div>
       </div>
       <aside class="the-rail" aria-labelledby="rail-h">
         <p class="rail-mark" id="rail-h"><span>the</span> Rail</p>

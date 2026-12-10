@@ -26,6 +26,7 @@
   var zoneHint = ZONE_ROWS[params.get('zone')] || null;
   var phone = window.matchMedia('(max-width: 699px)').matches;
   var cart = [], cursor = 0, view = phone && !zoneHint ? 'list' : 'map', rowsShown = 3;
+  var phoneMQ = window.matchMedia('(max-width: 699px)');
   var WC = '<svg class="wc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="4" r="2"/><path d="M10 7v7h6l3 6M10 10h6"/><path d="M7.5 12a6 6 0 1 0 8 7"/></svg>';
   var taken = function (s) { return show.taken.indexOf(s.id) > -1; };
   var mine = function (s) { return cart.indexOf(s.id) > -1; };
@@ -35,49 +36,87 @@
   /* ---------- the show picker: scales to any number of nights ---------- */
   var spBtn = $('#sp-btn'), spPanel = $('#sp-panel'), spList = $('#sp-list'), look = 'all';
   function dateChip(s) { return '<span class="nt-date ' + s.look + '"><b>' + s.date.num + '</b>' + esc(s.date.month) + '</span>'; }
+  /* the sample months, from the first night's month to the last night's month (no sample data before December) */
+  var calMonths = (function () {
+    var out = [], first = JH.shows[0].offset, last = JH.shows[JH.shows.length - 1].offset;
+    var off = first - (JH.dateFor(first).num - 1);
+    while (off <= last) {
+      var lab = JH.dateFor(off).monthLong, end = off;
+      while (JH.dateFor(end + 1).monthLong === lab) end++;
+      out.push({ label: lab, start: off, end: end });
+      off = end + 1;
+    }
+    return out;
+  })();
+  var monthOf = function (s) { for (var i = 0; i < calMonths.length; i++) if (s.offset >= calMonths[i].start && s.offset <= calMonths[i].end) return i; return 0; };
+  var calM = monthOf(show);
+  function setMonth(i, keepFocus) {
+    i = Math.max(0, Math.min(calMonths.length - 1, i));
+    if (i === calM) return;
+    calM = i; renderPicker();
+    if (keepFocus) { var o = spList.querySelector('.sp-opt:not(.is-other)') || spList.querySelector('.sp-opt'); if (o) o.focus({ preventScroll: true }); }
+  }
   function renderPicker() {
     spBtn.innerHTML = dateChip(show) + '<span class="sp-copy">' + (show.days < 2 ? '<em class="sp-stamp">' + esc(show.rel) + '</em>' : '') + '<small>' + esc(show.date.full) + ' · set ' + esc(show.time) + '</small><b>' + esc(show.name) + '</b><span>' + esc(show.genre) + ' · ' + openCount(show) + ' of 96 seats open</span></span><svg class="sp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     spBtn.setAttribute('aria-label', 'Night: ' + show.name + ', ' + show.date.full + ', set ' + show.time + '. Choose another night');
     var k = JH.shows.indexOf(show);
     $('#sp-prev').disabled = k === 0; $('#sp-next').disabled = k === JH.shows.length - 1;
-    /* a month grid: Sunday to Saturday rows; Sun to Wed are dark nights, Thu to Sat carry the sample shows */
-    var byOff = {}, wMin = Infinity, wMax = -Infinity, html = '', lastMonth = '';
-    JH.shows.forEach(function (s) { byOff[s.offset] = s; var w = Math.floor((s.offset + 1) / 7); wMin = Math.min(wMin, w); wMax = Math.max(wMax, w); });
-    for (var w = wMin; w <= wMax; w++) {
-      var sun = w * 7 - 5, cells = '', thu = JH.dateFor(w * 7 - 1);
+    /* round 10: ONE month at a time (Sunday to Saturday rows). Days outside the month are shown dim, as on a
+       wall calendar; Sun to Wed are dark nights, Thu to Sat carry the sample shows */
+    var byOff = {}, html = '', M = calMonths[calM];
+    JH.shows.forEach(function (s) { byOff[s.offset] = s; });
+    var DOWS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var sun0 = M.start - DOWS.indexOf(JH.dateFor(M.start).short);
+    for (var sun = sun0; sun <= M.end; sun += 7) {
+      var cells = '', thu = JH.dateFor(sun + 4);
       for (var d = 0; d < 7; d++) {
-        var off = sun + d, dt = JH.dateFor(off), past = JH.toFri + off < 0, s = byOff[off];
-        if (d < 4) { cells += '<li class="cal-off' + (past ? ' is-past' : '') + '" aria-hidden="true">' + dt.num + '</li>'; continue; }
+        var off = sun + d, dt = JH.dateFor(off), past = JH.toFri + off < 0, s = byOff[off], other = off < M.start || off > M.end;
+        if (d < 4) { cells += '<li class="cal-off' + (past ? ' is-past' : '') + (other ? ' is-other' : '') + '" aria-hidden="true">' + dt.num + '</li>'; continue; }
         if (s && (look === 'all' || s.look === look)) {
           var on = s === show;
-          cells += '<li role="option" class="sp-opt" tabindex="-1" data-show="' + s.key + '" aria-selected="' + on + '" aria-label="' + esc(s.name + ', ' + s.date.full + ', set ' + s.time + ', ' + openCount(s) + ' of 96 open') + '">' +
+          cells += '<li role="option" class="sp-opt' + (other ? ' is-other' : '') + '" tabindex="-1" data-show="' + s.key + '" aria-selected="' + on + '" aria-label="' + esc(s.name + ', ' + s.date.full + ', set ' + s.time + ', ' + openCount(s) + ' of 96 open') + '">' +
             '<span class="sp-dnum">' + dt.num + (s.days < 2 ? '<em class="sp-stamp">' + esc(s.rel) + '</em>' : '<small>' + esc(s.date.short) + '</small>') + '</span>' +
             '<span class="sp-o-copy"><b>' + esc(s.name) + '</b><small>set ' + esc(s.time) + ' · ' + esc(s.genre.toLowerCase()) + '</small><span class="sp-open">' + openCount(s) + ' of 96 open</span></span></li>';
         } else {
-          cells += '<li class="cal-filler" aria-hidden="true"><span class="sp-dnum">' + dt.num + '<small>' + esc(dt.short) + '</small></span></li>';
+          cells += '<li class="cal-filler' + (past ? ' is-past' : '') + (other ? ' is-other' : '') + '" aria-hidden="true"><span class="sp-dnum">' + dt.num + '<small>' + esc(dt.short) + '</small></span></li>';
         }
       }
-      /* a month heading before the first week, and before the week where a new month starts */
-      var endD = JH.dateFor(sun + 6);
-      var mHead = !lastMonth ? thu.monthLong : (endD.monthLong !== lastMonth ? endD.monthLong : '');
-      if (mHead) { html += '<li class="sp-month" aria-hidden="true">' + esc(mHead) + '</li>'; lastMonth = mHead; }
-      var lab = w === 0 ? 'This week' : w === 1 ? 'Next week' : 'Week of ' + thu.month + ' ' + thu.num;
-      html += '<li class="sp-week" role="group" aria-label="' + esc(lab) + '"><ul class="sp-wkrow" role="presentation">' + cells + '</ul></li>';
+      html += '<li class="sp-week" role="group" aria-label="' + esc('Week of ' + thu.month + ' ' + thu.num) + '"><ul class="sp-wkrow" role="presentation">' + cells + '</ul></li>';
     }
+    $('#cal-mtitle').textContent = M.label;
+    $('#cal-mprev').disabled = calM === 0; $('#cal-mnext').disabled = calM === calMonths.length - 1;
+    $('#cal-mprev').setAttribute('aria-label', calM > 0 ? 'Previous month, ' + calMonths[calM - 1].label : 'Previous month');
+    $('#cal-mnext').setAttribute('aria-label', calM < calMonths.length - 1 ? 'Next month, ' + calMonths[calM + 1].label : 'Next month');
     spList.innerHTML = html;
     var last = JH.shows[JH.shows.length - 1];
     $('#sp-count').textContent = JH.shows.length + ' sample nights, through ' + last.date.month + ' ' + last.date.num + '. The real calendar is added at launch.';
   }
   function openPicker() {
-    spPanel.hidden = false; spBtn.setAttribute('aria-expanded', 'true');
+    if (calM !== monthOf(show)) { calM = monthOf(show); renderPicker(); }
+    var bar = $('.sp-bar'); spPanel.style.top = (bar.offsetTop + bar.offsetHeight + 10) + 'px';
+    spPanel.hidden = false; spBtn.setAttribute('aria-expanded', 'true'); $('#sp-scrim').hidden = false;
     var sel = spList.querySelector('[aria-selected="true"]') || spList.querySelector('.sp-opt');
     if (sel) { sel.focus({ preventScroll: true }); sel.scrollIntoView({ block: 'nearest' }); }
   }
-  function closePicker(focusBtn) { spPanel.hidden = true; spBtn.setAttribute('aria-expanded', 'false'); if (focusBtn) spBtn.focus(); }
+  function closePicker(focusBtn) { spPanel.hidden = true; $('#sp-scrim').hidden = true; spBtn.setAttribute('aria-expanded', 'false'); if (focusBtn) spBtn.focus(); }
+  $('#sp-scrim').addEventListener('click', function () { closePicker(true); });
+  $('#cal-mprev').addEventListener('click', function () { setMonth(calM - 1); });
+  $('#cal-mnext').addEventListener('click', function () { setMonth(calM + 1); });
+  /* phones: swipe the month sideways */
+  (function () {
+    var x0 = null, y0 = 0;
+    spList.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    spList.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) setMonth(calM + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  })();
   spBtn.addEventListener('click', function () { spPanel.hidden ? openPicker() : closePicker(); });
   spList.addEventListener('click', function (e) { var o = e.target.closest('.sp-opt'); if (o) { pickShow(o.dataset.show); closePicker(true); } });
   spList.addEventListener('keydown', function (e) {
     var opts = [].slice.call(spList.querySelectorAll('.sp-opt')), k = opts.indexOf(document.activeElement);
+    if (e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); setMonth(calM + (e.key === 'PageDown' ? 1 : -1), true); return; }
     if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && k > -1) {
       var cell = opts[k], col = [].indexOf.call(cell.parentNode.children, cell), wkEl = cell.closest('.sp-week'), dir = e.key === 'ArrowDown' ? 'nextElementSibling' : 'previousElementSibling';
       for (var g = wkEl[dir]; g; g = g[dir]) { var row = g.querySelector && g.querySelector('.sp-wkrow'); var hit = row && row.children[col]; if (hit && hit.classList.contains('sp-opt')) { e.preventDefault(); hit.focus(); hit.scrollIntoView({ block: 'nearest' }); return; } }
@@ -237,7 +276,7 @@
       if (!open.length || (listPairs.checked && !pairs.length)) continue;
       rows.push({ r: i, open: open, pair: bestPair(pairs) });
     }
-    var shown = rows.slice(0, rowsShown), seatTotal = rows.reduce(function (t, x) { return t + x.open.length; }, 0);
+    var shown = rows.slice(0, phoneMQ.matches ? rows.length : rowsShown), seatTotal = rows.reduce(function (t, x) { return t + x.open.length; }, 0);
     $('#list-rows').innerHTML = shown.map(function (x) {
       return '<section class="lr" style="--r:' + x.r + '" aria-labelledby="lr-' + x.r + '"><header><h3 id="lr-' + x.r + '"><span class="lr-letter">' + ROWS[x.r] + '</span>Row ' + ROWS[x.r] + '</h3><p>' + cap(rowWhere(x.r)) + ' · ' + x.open.length + ' of 12 open</p>' +
         (x.pair ? '<button type="button" class="lr-pair" data-pair="' + x.pair[0].id + ',' + x.pair[1].id + '">Take ' + x.pair[0].id + ' + ' + x.pair[1].id + '</button>' : '<span class="lr-nopair">No pair together</span>') + '</header>' +
@@ -248,7 +287,7 @@
     }).join('');
     $('#list-count').textContent = rows.length ? 'Showing ' + shown.length + ' of ' + rows.length + ' rows · ' + seatTotal + ' open seats match' : 'No seats match these choices. Try "All rows", or clear a tick box.';
     var more = $('#list-more');
-    more.hidden = rows.length <= 3;
+    more.hidden = phoneMQ.matches || rows.length <= 3;
     more.textContent = rowsShown >= 8 ? 'Show fewer rows' : 'Show all ' + rows.length + ' rows';
     more.setAttribute('aria-expanded', String(rowsShown >= 8));
     if (focusId) { var f = $('#list-rows [data-seat="' + focusId + '"]'); if (f) f.focus({ preventScroll: true }); }
@@ -325,6 +364,27 @@
   }
   if (view === 'list') { $$('.view-toggle button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.view === 'list')); }); $('#map-view').hidden = true; $('#list-view').hidden = false; }
   renderPicker(); syncAll();
+  /* round 10: the list follows the breakpoint (phones list every row in a short inner scroller) */
+  if (phoneMQ.addEventListener) phoneMQ.addEventListener('change', function () { syncList(); });
+  /* a small popover helper: one button, one panel; Escape or a click outside closes it */
+  function pop(btn, panel) {
+    var set = function (open) { panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(panel.hidden); });
+    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); set(false); btn.focus(); } });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); set(false); } });
+    document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) set(false); });
+    var x = panel.querySelector('.pop-x'); if (x) x.addEventListener('click', function () { set(false); btn.focus(); });
+  }
+  /* the seat key lives behind a "Key" button beside Map / List */
+  var keyBtn = $('#key-btn'), keyPop = $('#key-pop');
+  if (keyBtn && keyPop) pop(keyBtn, keyPop);
+  /* phones: the two tick boxes sit behind one "Filter" button */
+  var fBtn = $('#filter-btn'), fPanel = $('#list-filters');
+  if (fBtn && fPanel) {
+    fBtn.addEventListener('click', function () { var open = !fPanel.classList.contains('is-open'); fPanel.classList.toggle('is-open', open); fBtn.setAttribute('aria-expanded', String(open)); });
+    var fSync = function () { var n = [listAccess, listPairs].filter(function (c) { return c.checked; }).length; fBtn.querySelector('.f-n').textContent = n ? ' (' + n + ')' : ''; };
+    [listAccess, listPairs].forEach(function (c) { c.addEventListener('change', fSync); }); fSync();
+  }
   /* "Calendar" in the menu opens the night picker in place */
   function calHash() {
     if (location.hash !== '#calendar') return;

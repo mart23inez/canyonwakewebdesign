@@ -11,16 +11,17 @@
 <link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=62">
-<script src="script.js?v=62" defer></script>
+<link rel="stylesheet" href="styles.css?v=64">
+<script src="script.js?v=64" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="box-office.js?v=62" defer></script>
-<script src="motion.js?v=62" defer></script>
-<script src="rive/rive-pieces.js?v=62" defer></script>
+<script src="box-office.js?v=64" defer></script>
+<script src="motion.js?v=64" defer></script>
+<script src="rive/rive-pieces.js?v=64" defer></script>
 </head>
 <body>
+<div class="safe-top" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="notice" role="note">
@@ -66,12 +67,18 @@
           <button type="button" class="sp-current" id="sp-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sp-panel" aria-describedby="sp-label"></button>
           <button type="button" class="sp-step" id="sp-next" aria-label="Next night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
+        <div class="sp-scrim" id="sp-scrim" hidden></div>
         <div class="sp-panel" id="sp-panel" hidden>
           <div class="sp-filter" role="group" aria-label="Show only">
             <button type="button" data-look="all" aria-pressed="true">All nights</button>
             <button type="button" data-look="pa-jazz" aria-pressed="false">Jazz</button>
             <button type="button" data-look="pa-acoustic" aria-pressed="false">Acoustic</button>
             <button type="button" data-look="pa-soul" aria-pressed="false">Soul</button>
+          </div>
+          <div class="cal-mbar">
+            <button type="button" class="cal-mnav" id="cal-mprev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <p class="cal-mtitle" id="cal-mtitle" aria-live="polite"></p>
+            <button type="button" class="cal-mnav" id="cal-mnext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           </div>
           <div class="cal-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
           <ul class="sp-list" id="sp-list" role="listbox" aria-label="Upcoming sample nights" tabindex="-1"></ul>
@@ -92,16 +99,11 @@
               <button type="button" data-view="map" aria-pressed="true">Map</button>
               <button type="button" data-view="list" aria-pressed="false">List</button>
             </div>
+            <button type="button" class="tool-btn key-btn" id="key-btn" aria-expanded="false" aria-controls="key-pop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><path d="M13 16.5h7"/></svg>Key</button>
           </div>
-        </div>
-
-        <div class="map-view" id="map-view">
-          <div class="stage-edge" aria-hidden="true"><span>Stage</span></div>
-          <p class="rake-cue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>The floor steps down toward the stage, one step per row</p>
-          <div class="seat-grid" id="seat-grid" role="grid" aria-label="Seats, row A nearest the stage" aria-describedby="seat-help"></div>
-          <p class="vh" id="seat-help">Use the arrow keys to move between seats and Enter or Space to choose one.</p>
-          <div class="bar-edge" aria-hidden="true"><span>Bar rail</span></div>
-          <div class="legend" role="group" aria-labelledby="key-h">
+        <div class="key-pop" id="key-pop" role="dialog" aria-label="Seat map key" hidden>
+          <button type="button" class="pop-x" aria-label="Close the key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="legend" role="group" aria-labelledby="key-h">
             <p class="key-h" id="key-h">Key</p>
             <ul class="key-list" role="list">
               <li><span class="seat key-seat" aria-hidden="true"><span class="sl">A1</span></span><span><b>Open</b>Tap to add it</span></li>
@@ -113,16 +115,28 @@
             </ul>
           </div>
         </div>
+        </div>
+
+        <div class="map-view" id="map-view">
+          <div class="stage-edge" aria-hidden="true"><span>Stage</span></div>
+          <p class="rake-cue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>The floor steps down toward the stage, one step per row</p>
+          <div class="seat-grid" id="seat-grid" role="grid" aria-label="Seats, row A nearest the stage" aria-describedby="seat-help"></div>
+          <p class="vh" id="seat-help">Use the arrow keys to move between seats and Enter or Space to choose one.</p>
+          <div class="bar-edge" aria-hidden="true"><span>Bar rail</span></div>
+        </div>
 
         <div class="list-view" id="list-view" hidden>
           <p class="list-purpose">The same seats as the map, written out row by row. Handy with a screen reader, a keyboard or a small screen, and quick for finding seats together.</p>
           <ul class="list-summary" id="list-summary" role="list"></ul>
           <div class="list-head">
             <label class="lh-field" for="list-row">Row <select id="list-row"><option value="all">All rows</option></select></label>
-            <label class="lh-check"><input type="checkbox" id="list-access"> Wheelchair and companion seats only</label>
-            <label class="lh-check"><input type="checkbox" id="list-pairs"> Only rows with 2 together</label>
+            <button type="button" class="tool-btn filter-btn" id="filter-btn" aria-expanded="false" aria-controls="list-filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter<span class="f-n"></span></button>
+            <div class="list-filters" id="list-filters">
+              <label class="lh-check"><input type="checkbox" id="list-access"> Wheelchair and companion seats only</label>
+              <label class="lh-check"><input type="checkbox" id="list-pairs"> Only rows with 2 together</label>
+            </div>
           </div>
-          <div class="list-rows" id="list-rows"></div>
+          <div class="list-rows" id="list-rows" data-lenis-prevent></div>
           <p id="list-count" class="list-count" role="status"></p>
           <button type="button" class="more-btn" id="list-more" aria-controls="list-rows" hidden>Show all rows</button>
         </div>
