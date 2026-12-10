@@ -2551,3 +2551,68 @@ main { overflow-x: clip; }
   html.visit-folded .seeyou.edge-top::before { display: none; }
   html.visit-folded .seeyou { padding-top: 1rem !important; }
 }
+
+/* ======================================================================
+   16. FAQ on home ("Asked at the counter"), round 16b. A letterboard of
+   questions; details/summary, so it works without JS.
+   ====================================================================== */
+.faq-sec { background: var(--oat) var(--grain); padding: calc(var(--band) + 1rem) 0 var(--band); --edge: var(--espresso); --edge-img: var(--wave-espresso); --edge-sh: #2A1B1466; isolation: isolate; }
+.faq-sec + .seeyou { padding-top: calc(var(--band) * .5); }
+.faq-wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.45fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: start; }
+.faq-head p { margin-top: var(--s4); color: var(--ink-2); max-width: 26rem; }
+.faq-head .tag-sample { display: inline-block; margin-top: var(--s3); }
+.faq-board { interpolate-size: allow-keywords; position: relative; padding: clamp(1.1rem, 2.2vw, 1.75rem) clamp(1.1rem, 2.4vw, 2rem) clamp(.6rem, 1.2vw, 1rem); border-radius: 18px; background: #2E1F17 var(--grain-lt, none); color: var(--on-dark); box-shadow: inset 0 0 0 1px #E9C99A2e, inset 0 0 0 7px #2E1F17, inset 0 0 0 8px #E9C99A1f, 0 30px 50px -30px #000c; }
+.faq-cap { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .8rem; margin-bottom: .2rem; border-bottom: 3px double #E9C99A59; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--crema); }
+.faq-q { border-bottom: 1px dashed #F3EADD26; }
+.faq-q > summary, .faq-more > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 30px; align-items: center; gap: .75rem; min-height: 56px; padding: .65rem 0; border-radius: 8px; }
+.faq-q > summary::-webkit-details-marker, .faq-more > summary::-webkit-details-marker { display: none; }
+.fq-n { font-weight: 700; font-size: .85rem; letter-spacing: .06em; color: #CDBBA6; font-variant-numeric: tabular-nums; }
+.fq-t { font: 400 clamp(1.1rem, 1rem + .35vw, 1.35rem)/1.2 var(--display); color: #FBF5EC; text-shadow: 0 1px 0 #00000080; }
+.fq-x { position: relative; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #E9C99A80; justify-self: end; transition: transform .3s var(--ease), background-color .2s var(--ease); }
+.fq-x::before, .fq-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.8px; margin: -.9px 0 0 -6px; background: var(--crema); border-radius: 2px; transition: transform .3s var(--ease); }
+.fq-x::after { transform: rotate(90deg); }
+details[open] > summary > .fq-x { background: #E9C99A1f; }
+details[open] > summary > .fq-x::after { transform: rotate(0deg); }
+.faq-q > summary:hover .fq-t, .faq-q[open] > summary .fq-t { color: var(--crema); }
+.faq-q > summary:focus-visible, .faq-more > summary:focus-visible { outline: 3px solid var(--crema); outline-offset: 2px; }
+.faq-a { padding: 0 2.6rem .95rem calc(2.4rem + .75rem); }
+.faq-a p { color: #D9C9B5; font-size: .975rem; line-height: 1.55; max-width: 40rem; }
+.faq-a a { color: var(--crema); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #E9C99A80; }
+.faq-a a:hover { text-decoration-color: currentColor; }
+.faq-a .ph { color: #CDBBA6; }
+.faq-more { margin-top: .2rem; }
+.faq-more > summary { grid-template-columns: minmax(0, 1fr) 30px; border-top: 0; font-weight: 700; font-size: .9375rem; color: var(--crema); letter-spacing: .02em; }
+.faq-more > summary > span:first-child { display: inline-flex; align-items: center; gap: .6rem; }
+.faq-more > summary > span:first-child::before { content: ""; width: 1.1rem; height: 2px; background: repeating-linear-gradient(90deg, #E9C99A 0 4px, #0000 4px 7px); }
+.faq-more[open] > summary { border-bottom: 3px double #E9C99A40; }
+.faq-more > .faq-q:last-child { border-bottom: 0; }
+/* smooth open where the browser can animate to auto height; a soft fade everywhere else */
+.faq-q::details-content, .faq-more::details-content { block-size: 0; overflow: clip; transition: block-size .35s var(--ease), content-visibility .35s allow-discrete; }
+.faq-q[open]::details-content, .faq-more[open]::details-content { block-size: auto; }
+.faq-q[open] > .faq-a { animation: faq-in .35s var(--ease) both; }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .faq-q::details-content, .faq-more::details-content { transition: none; }
+  .faq-q[open] > .faq-a { animation: none; }
+  .fq-x, .fq-x::before, .fq-x::after { transition: none; }
+}
+@media (max-width: 900px) { .faq-wrap { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .faq-sec { padding: 3rem 0 2.5rem; }
+  .faq-sec + .seeyou { padding-top: 1.5rem !important; }
+  .faq-head p { margin-top: var(--s3); font-size: .95rem; }
+  .faq-board { padding: 1rem 1rem .4rem; border-radius: 16px; }
+  .faq-q > summary, .faq-more > summary { grid-template-columns: 1.9rem minmax(0, 1fr) 28px; gap: .6rem; min-height: 52px; padding: .5rem 0; }
+  .faq-more > summary { grid-template-columns: minmax(0, 1fr) 28px; }
+  .fq-t { font-size: 1.05rem; }
+  .fq-x { width: 28px; height: 28px; }
+  .faq-a { padding: 0 0 .8rem calc(1.9rem + .6rem); }
+  .faq-a p { font-size: .9rem; line-height: 1.5; }
+  /* folded home: the paper Getting here card runs straight into the paper FAQ band */
+  html.visit-folded .faq-sec.edge-top::before { display: none; }
+  html.visit-folded .faq-sec { padding-top: 1rem; }
+}
+@media (max-width: 760px) { .faq-a a { padding-block: .7rem; } }
+.faq-sec .faq-head { display: block; margin-bottom: 0; }
+@media (max-width: 900px) { .faq-sec .faq-head p { max-width: 36rem; } }
+@media (max-width: 760px) { .getting-here, #walk { scroll-margin-top: calc(var(--header-h) + 14px); } }

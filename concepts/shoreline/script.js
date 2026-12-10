@@ -584,7 +584,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && rcEl.classList.contains('is-open')) setSheet(false); });
     /* a failed Send (missing name etc.) keeps the sheet open so the marked fields are in view */
     oForm.addEventListener('submit', function () { if (rcEl.classList.contains('rc-sheet') && !rcEl.classList.contains('is-open')) setSheet(true); }, true);
-    /* links that point at the ticket (#order-ticket, "Start my ticket") stay on the board on phones */
+    /* links that point at the ticket (#order-ticket, "Place my order") stay on the board on phones */
     sheetMode(phoneOrder.matches);
     if (phoneOrder.addEventListener) phoneOrder.addEventListener('change', function (e) { sheetMode(e.matches); });
   }

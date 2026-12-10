@@ -1534,3 +1534,70 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; user-select:
   .tr-list b { font: 700 12.5px/1.5 var(--f-sc); letter-spacing: .06em; color: var(--tc); white-space: nowrap; }
 }
 @media (max-width: 699px) { .town-card .tc-k { display: none; } }
+
+/* =================================================================
+   ROUND 16: easier to call, and a FAQ led by what people ask most
+   ================================================================= */
+/* ---------- header call: a labelled "Call" plus the number line (placeholder until launch) ---------- */
+.call .call-t { display: grid; gap: 3px; line-height: 1; text-align: left; }
+.call .call-t b { font: 700 18px/1 var(--f-body); color: #fff; }
+.call .call-t i { font: 500 13px/1 var(--f-body); font-style: normal; color: rgba(233, 234, 223, .72); }
+.call svg { background: rgba(226, 167, 79, .22); fill: var(--sun); }
+.call:hover svg { background: rgba(226, 167, 79, .36); }
+@media (min-width: 700px) {
+  .hdr-quote { display: inline-flex; align-items: center; min-height: 44px; margin-left: 4px; padding: 0 4px; color: #f4f2e8; font: 600 16px/1 var(--f-body); text-decoration: none; white-space: nowrap;
+    background: linear-gradient(var(--sun), var(--sun)) 4px calc(100% - 10px) / calc(100% - 8px) 2px no-repeat; }
+  .hdr-quote:hover { color: #fff; }
+  .hdr-quote + .call { margin-left: 22px; padding-left: 22px; border-left: 1px solid rgba(233, 234, 223, .14); }
+}
+@media (min-width: 700px) and (max-width: 900px) { .hdr-quote { margin-left: auto; } }
+
+/* ---------- FAQ: one list, six first, "More questions (n)" for the rest ---------- */
+.q-side-l { font-size: 15.5px; color: var(--ink); margin-bottom: 8px; }
+.q-rest { display: contents; }
+.q-rest[hidden] { display: none; }
+.q-more-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; margin-top: 4px; border: 1px dashed rgba(27, 35, 28, .3); border-radius: 10px; background: transparent; color: var(--ink); font: 600 16.5px/1 var(--f-body); cursor: pointer; transition: background .3s var(--ease); }
+.q-more-btn:hover { background: rgba(108, 125, 92, .1); }
+.q-more-btn span { color: var(--muted); font-weight: 500; }
+
+/* ---------- phone: contact bar (links styled as bar items, not buttons) ---------- */
+.mbar { display: none; }
+@media (max-width: 699px) {
+  .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: 1fr 1fr 1.25fr; background: rgba(20, 30, 24, .98); border-top: 1px solid rgba(233, 234, 223, .12); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -6px 18px rgba(0, 0, 0, .18); transition: transform .35s var(--ease), visibility 0s .35s; }
+  .mbar.is-away { transform: translateY(110%); visibility: hidden; }
+  .mbar:not(.is-away) { transition: transform .35s var(--ease), visibility 0s; }
+  .mbar a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; color: var(--on-dark); font: 600 16px/1 var(--f-body); text-decoration: none; }
+  .mbar a + a { border-left: 1px solid rgba(233, 234, 223, .12); }
+  .mbar svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+  .mbar a:first-child svg { fill: var(--sun); stroke: none; }
+  .mbar a:first-child { color: #fff; }
+  .mbar a:last-child { color: var(--sun); }
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  /* the bar carries "Get a quote", so the header keeps just a labelled Call */
+  .hdr-quote { display: none !important; }
+  .call { gap: 8px; padding: 0 14px 0 4px; min-height: 44px; border-radius: 999px; background: rgba(226, 167, 79, .14); box-shadow: inset 0 0 0 1px rgba(226, 167, 79, .35); }
+  .call svg { width: 34px; height: 34px; padding: 8px; background: transparent; }
+  .call .call-t { display: grid; }
+  .call .call-t i { display: none; }
+  .call .call-t b { font-size: 16.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .mbar, .mbar:not(.is-away) { transition: none; } }
+/* round 16b: the header row stays on one line with the quote link and labelled Call added */
+@media (min-width: 700px) {
+  .nav a, .season-now b, .season-now i, .call .call-t b, .call .call-t i, .hdr-quote { white-space: nowrap; }
+  .hdr-quote + .call { margin-left: 14px; padding-left: 18px; }
+}
+@media (min-width: 901px) {
+  .header-row { gap: clamp(16px, 1.7vw, 34px); }
+  .nav ul { gap: clamp(14px, 1.6vw, 34px); }
+}
+@media (min-width: 901px) and (max-width: 1499px) { .season-now i { display: none; } .season-now { padding-block: 10px; } }
+@media (min-width: 901px) and (max-width: 1259px) { .season-now { display: none; } }
+@media (min-width: 901px) and (max-width: 1259px) { .nav a { white-space: normal; } }
+@media (min-width: 901px) and (max-width: 1179px) { .call .call-t i { display: none; } .hdr-quote + .call { margin-left: 6px; padding-left: 14px; } }
+@media (min-width: 901px) and (max-width: 979px) { .header-row { gap: 12px; } .nav ul { gap: 12px; } .nav a { font-size: 16px; } .hdr-quote + .call { padding-left: 10px; } }
+
+/* round 16c: the wordmark never blanks. The poster's "Tierra Verde / Landscape" stays on top of the Rive canvas
+   from first paint; once Rive is live it is clipped to just the wordmark, so only the emblem and the line animate. */
+.rive-logo img, .rive-logo.is-live img { visibility: visible !important; z-index: 1; transition: none; }
+.rive-logo.is-live img { clip-path: inset(28% 6% 27% 36%); }

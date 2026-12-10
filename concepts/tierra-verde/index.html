@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://images.pexels.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Alegreya+Sans+SC:wght@500;700&amp;display=swap">
 <link rel="preload" href="fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=r15b">
+<link rel="stylesheet" href="styles.css?v=r16e">
 <!-- No LocalBusiness schema: this is a fictional concept page. -->
 </head>
 <body>
@@ -31,7 +31,7 @@
 <header class="site-header" id="top">
   <div class="header-row">
     <a class="plate" href="#top" aria-label="Tierra Verde Landscape, back to top">
-      <span class="rive-logo" aria-hidden="true"><img src="logo/poster.png" width="960" height="320" alt="" decoding="async"><canvas width="330" height="110"></canvas></span>
+      <span class="rive-logo" aria-hidden="true"><img src="logo/poster.png" width="960" height="320" alt="" fetchpriority="high"><canvas width="330" height="110"></canvas></span>
     </a>
     <nav class="nav" aria-label="Main">
       <ul role="list">
@@ -43,10 +43,10 @@
       </ul>
     </nav>
     <a class="season-now" href="#seasons" id="season-now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10"/><path d="M12 15c-4-1-6-4-6-8 4 0 6 3 6 8Z"/><path d="M12 12c3-1 5-3 5-6-3 0-5 2-5 6Z"/></svg><span><b id="sn-season">Planting calendar</b><i id="sn-line">When to plant here</i></span></a>
-    <a class="hdr-quote" href="#contact">Quote</a>
+    <a class="hdr-quote" href="#contact">Get a quote</a>
     <a class="call" href="tel:PHONE_PLACEHOLDER" aria-label="Call Tierra Verde (number added at launch)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>
-      <span>Call the crew</span>
+      <span class="call-t"><b>Call</b><i>Number added at launch</i></span>
     </a>
   </div>
 </header>
@@ -370,122 +370,106 @@
 
       <div class="faq-grid">
         <div class="faq-side">
-          <p class="faq-side-h" id="q-filter-l">Pick a topic</p>
-          <div class="q-filter" role="group" aria-labelledby="q-filter-l">
-            <button type="button" class="q-chip" aria-pressed="true" data-cat="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 15c-4-1-6-4-6-8 4 0 6 3 6 8Z"/><path d="M12 12c3-1 5-3 5-6-3 0-5 2-5 6Z"/></svg><span>Main questions</span><span class="q-n">5</span></button>
-            <button type="button" class="q-chip" aria-pressed="false" data-cat="steps"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6" cy="18" rx="3.2" ry="2.2"/><ellipse cx="12.5" cy="12" rx="3.2" ry="2.2"/><ellipse cx="18" cy="6" rx="3.2" ry="2.2"/></svg><span>The makeover</span><span class="q-n">3</span></button>
-            <button type="button" class="q-chip" aria-pressed="false" data-cat="cost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Cost and rebates</span><span class="q-n">5</span></button>
-            <button type="button" class="q-chip" aria-pressed="false" data-cat="water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20"/><rect x="9" y="4" width="6" height="6" rx="2"/><path d="M12 13c-2 3-3 4.4-3 5.6a3 3 0 0 0 6 0c0-1.2-1-2.6-3-5.6Z"/></svg><span>Water and drip</span><span class="q-n">5</span></button>
-            <button type="button" class="q-chip" aria-pressed="false" data-cat="plants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 7 6M12 20 17 6M12 20V4M12 20 3 12M12 20l9-8"/></svg><span>Plants and ground</span><span class="q-n">5</span></button>
-            <button type="button" class="q-chip" aria-pressed="false" data-cat="crew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18"/><path d="M5 15c0-4 3-7 7-7s7 3 7 7"/><path d="M12 8V5"/><path d="M8 19h8"/></svg><span>Working with the crew</span><span class="q-n">5</span></button>
-          </div>
-          <p class="q-status" id="q-status" role="status"></p>
+          <p class="faq-side-h">Most asked first</p>
+          <p class="q-side-l">Cost, timing, rebates, water bills, the yard walk and the towns. The rest are one tap away.</p>
           <p class="q-more">Something else? Put it in the message and the reply will answer it.</p>
         </div>
         <div class="q-list" id="q-tags">
-          <details class="qtag" data-cat="cost" data-main>
+          <details class="qtag">
             <summary><span class="q-text">What does a lawn conversion cost?</span><span class="q-cat">Cost</span></summary>
-            <div class="q-a"><p>It's quoted in writing after a yard walk, because these things move the price:</p>
-              <ul><li>how much lawn comes out, and hauling it away</li><li>how much of the old sprinkler system can be reused for drip</li><li>boulders, paving or gravel depth</li><li>the size the plants go in at (smaller plants cost less and fill in over time)</li></ul></div>
+            <div class="q-a"><p>It's quoted in writing after a yard walk, with each part on its own line. The price moves with how much lawn comes out and is hauled away, how much of the old sprinkler system can feed new drip, any boulders, paving or gravel, and the size the plants go in at.</p></div>
           </details>
-          <details class="qtag" data-cat="steps" data-main>
-            <summary><span class="q-text">How does a yard makeover go, start to finish?</span><span class="q-cat">The makeover</span></summary>
-            <div class="q-a"><ol class="steps">
-              <li><b>The walk.</b> Sun and shade, slope and drainage, the soil, the old valves, and what you want the space for. <i>You leave with notes and photos of the yard.</i></li>
-              <li><b>The sketch and the price.</b> Beds, paths, boulders and plants drawn onto your own yard, with a written quote that lists each part on its own line.</li>
-              <li><b>The dig.</b> Turf out and hauled away, the ground shaped to drain away from the house, and the drip run before anything covers it. <i>You see it running before it's buried.</i></li>
-              <li><b>The planting.</b> Plants where the sketch put them, boulders set partly into the ground, then the top layer, and the controller set for the season.</li>
-            </ol></div>
-          </details>
-          <details class="qtag" data-cat="cost" data-main>
-            <summary><span class="q-text">Are there rebates for taking out turf?</span><span class="q-cat">Rebates</span></summary>
-            <div class="q-a"><p>Some local water districts run turf-replacement rebates, and the rules and amounts change. Many want approval <em>before</em> any lawn comes out. Check the rebate page of the district named on your water bill first; the crew can take the before photos with you.</p></div>
-          </details>
-          <details class="qtag" data-cat="water" data-main>
-            <summary><span class="q-text">Will my water bill go down?</span><span class="q-cat">Water</span></summary>
-            <div class="q-a"><p>Usually, once new plants settle in. How much depends on your yard, your district's rates and how the old system was set. Nobody can honestly promise you a number before seeing the yard, so we won't.</p></div>
-          </details>
-          <details class="qtag" data-cat="crew" data-main>
-            <summary><span class="q-text">What happens on the yard walk?</span><span class="q-cat">The walk</span></summary>
-            <div class="q-a"><p>Someone from the crew walks the yard with you: sun and shade, slope and drainage, soil, the valves and controller, and what you want to use the space for. The sketch and written quote follow.</p></div>
-          </details>
-
-          <details class="qtag" data-cat="steps">
+          <details class="qtag">
             <summary><span class="q-text">How long does the work take?</span><span class="q-cat">Timing</span></summary>
             <div class="q-a"><p>It depends on the size of the yard, how much lawn comes out and how much hardscape goes in. The written quote gives the expected days once the yard has been walked, and the start date is agreed with you.</p></div>
           </details>
-          <details class="qtag" data-cat="steps">
+          <details class="qtag">
+            <summary><span class="q-text">Are there rebates for taking out turf?</span><span class="q-cat">Rebates</span></summary>
+            <div class="q-a"><p>Some local water districts run turf-replacement rebates, and the rules and amounts change. Many want approval <em>before</em> any lawn comes out, so check the rebate page of the district named on your water bill first; the crew can take the before photos with you.</p></div>
+          </details>
+          <details class="qtag">
+            <summary><span class="q-text">Will my water bill go down?</span><span class="q-cat">Water</span></summary>
+            <div class="q-a"><p>Usually, once new plants settle in. How much depends on your yard, your district's rates and how the old system was set, so nobody can honestly promise a number before seeing the yard.</p></div>
+          </details>
+          <details class="qtag">
+            <summary><span class="q-text">Do I need to be home for the yard walk?</span><span class="q-cat">The walk</span></summary>
+            <div class="q-a"><p>Yes: someone from the crew walks the yard with you, looking at sun and shade, slope, soil, the valves and what you want the space for. For the work itself, only if gates, pets or the controller need you.</p></div>
+          </details>
+          <details class="qtag">
+            <summary><span class="q-text">Which areas do you cover?</span><span class="q-cat">Towns</span></summary>
+            <div class="q-a"><p>Wildomar, where the crew is based, plus Lake Elsinore, Murrieta, Temecula and Canyon Lake. Just outside those towns? Ask anyway.</p></div>
+          </details>
+          <div class="q-rest" id="q-rest" hidden>
+          <details class="qtag">
+            <summary><span class="q-text">How does a yard makeover go, start to finish?</span><span class="q-cat">The makeover</span></summary>
+            <div class="q-a"><p>Four steps: the yard walk, then a sketch of your own yard with a written quote, then the dig (turf out, ground shaped to drain, drip run and shown to you before it is buried), then planting, boulders, the top layer and the controller set for the season.</p></div>
+          </details>
+          <details class="qtag">
+            <summary><span class="q-text">What happens on the yard walk?</span><span class="q-cat">The walk</span></summary>
+            <div class="q-a"><p>Someone from the crew walks the yard with you: sun and shade, slope and drainage, soil, the valves and controller, and what you want to use the space for. The sketch and written quote follow.</p></div>
+          </details>
+          <details class="qtag">
             <summary><span class="q-text">When is the best time to plant?</span><span class="q-cat">Timing</span></summary>
             <div class="q-a"><p>Fall first, early spring second (see the seasons above). Summer installs work too; they need closer watering for the first weeks.</p></div>
           </details>
-
-          <details class="qtag" data-cat="cost">
+          <details class="qtag">
             <summary><span class="q-text">Why isn't there a price list on the site?</span><span class="q-cat">Pricing</span></summary>
             <div class="q-a"><p>Two yards of the same size can need very different work: one has good valves and soft soil, the next has a slope and roots everywhere. A number on the page would be wrong for most people, so the figure comes after the walk, in writing.</p></div>
           </details>
-          <details class="qtag" data-cat="cost">
+          <details class="qtag">
             <summary><span class="q-text">Can the yard be done in parts?</span><span class="q-cat">Stages</span></summary>
             <div class="q-a"><p>Ask on the walk. Doing the front yard first and the back later is a common way to spread the work out, and a quote broken out by area makes it easy to see each part.</p></div>
           </details>
-          <details class="qtag" data-cat="cost">
+          <details class="qtag">
             <summary><span class="q-text">Does a rebate change when the work can start?</span><span class="q-cat">Rebates</span></summary>
             <div class="q-a"><p>Often, yes. Many programs ask for an application, photos and approval before the lawn comes out, and photos again after. Read your water district's own rebate page for the current steps, then the start date is planned around them.</p></div>
           </details>
-
-          <details class="qtag" data-cat="water">
+          <details class="qtag">
             <summary><span class="q-text">How often will a new yard need watering?</span><span class="q-cat">Watering</span></summary>
             <div class="q-a"><p>More in the first summer while roots grow, then much less. Exact schedules depend on soil, sun and the plant mix, so they're set on site, not from a chart.</p></div>
           </details>
-          <details class="qtag" data-cat="water">
+          <details class="qtag">
             <summary><span class="q-text">Can you just fix my sprinklers, or convert them to drip?</span><span class="q-cat">Repairs</span></summary>
             <div class="q-a"><p>Yes. Repairs and drip conversions are booked on their own, without a full makeover. Often the old valves and pipe can feed the new drip.</p></div>
           </details>
-          <details class="qtag" data-cat="water">
+          <details class="qtag">
             <summary><span class="q-text">What does the controller need through the year?</span><span class="q-cat">Controller</span></summary>
             <div class="q-a"><p>Longer run times in the heat, shorter in winter, and off after a good rain. It's set for the season at install, and you're shown how to change it yourself.</p></div>
           </details>
-          <details class="qtag" data-cat="water">
+          <details class="qtag">
             <summary><span class="q-text">What if a drip line leaks or gets cut?</span><span class="q-cat">Leaks</span></summary>
             <div class="q-a"><p>Drip tubing is easy to mend: the damaged piece is cut out and joined with a coupling. On weekly care the lines are checked as part of the visit; otherwise it's booked as a repair.</p></div>
           </details>
-
-          <details class="qtag" data-cat="plants">
+          <details class="qtag">
             <summary><span class="q-text">Will it look bare at first?</span><span class="q-cat">First year</span></summary>
             <div class="q-a"><p>A little. Plants go in spaced for their full size, so more gravel shows in the first year. Boulders and a few larger plants carry the look while the rest fill in.</p></div>
           </details>
-          <details class="qtag" data-cat="plants">
+          <details class="qtag">
             <summary><span class="q-text">Gravel, decomposed granite or mulch?</span><span class="q-cat">Ground</span></summary>
             <div class="q-a"><p>Gravel and decomposed granite don't blow away or break down, and suit cactus and succulents. Bark mulch keeps soil cooler and damper, which many shrubs like. Plenty of yards use both: mulch in the planted beds, gravel or DG on paths and dry areas.</p></div>
           </details>
-          <details class="qtag" data-cat="plants">
+          <details class="qtag">
             <summary><span class="q-text">What about dogs and children?</span><span class="q-cat">Pets and kids</span></summary>
             <div class="q-a"><p>Say so on the walk. Spiny plants like agave and prickly pear are kept back from paths and play areas, and the plant list can leave out anything you'd rather not have. For a specific plant and your pet, your vet is the one to ask.</p></div>
           </details>
-          <details class="qtag" data-cat="plants">
+          <details class="qtag">
             <summary><span class="q-text">Can I keep some lawn?</span><span class="q-cat">Lawn</span></summary>
             <div class="q-a"><p>Yes. Plenty of yards keep a small patch for kids or a dog and convert the rest. The sketch shows both, and the lawn keeps its own watering zone.</p></div>
           </details>
-          <details class="qtag" data-cat="plants">
-            <summary><span class="q-text">When is the best time to plant?</span><span class="q-cat">Timing</span></summary>
-            <div class="q-a"><p>Fall first, early spring second (see the seasons above). Summer installs work too; they need closer watering for the first weeks.</p></div>
-          </details>
-
-          <details class="qtag" data-cat="crew">
+          <details class="qtag">
             <summary><span class="q-text">I'm in an HOA. Can you help with approval?</span><span class="q-cat">HOA</span></summary>
             <div class="q-a"><p>The sketch and plant list can go to your HOA (or, in Canyon Lake, the property owners' association) for sign-off. Get their approval before any work starts.</p></div>
           </details>
-          <details class="qtag" data-cat="crew">
+          <details class="qtag">
             <summary><span class="q-text">Do you look after yards you didn't build?</span><span class="q-cat">Care</span></summary>
             <div class="q-a"><p>Yes, inside the five towns. The first visit is a walk-round so the crew knows the valves, the plants and anything that needs attention.</p></div>
           </details>
-          <details class="qtag" data-cat="crew">
-            <summary><span class="q-text">Do I need to be home while the work is done?</span><span class="q-cat">Access</span></summary>
-            <div class="q-a"><p>For the yard walk, yes. For the work itself, only if gates, pets or the controller need you. Access is agreed when the start date is set.</p></div>
-          </details>
-          <details class="qtag" data-cat="crew">
+          <details class="qtag">
             <summary><span class="q-text">What's the best way to reach the crew?</span><span class="q-cat">Getting in touch</span></summary>
             <div class="q-a"><p>The form at the bottom of this page: your name, an email, and a phone number too if you like. The reply sets a time for the walk. The phone number is added here at launch.</p></div>
           </details>
+          </div>
+          <button type="button" class="q-more-btn" aria-expanded="false" aria-controls="q-rest">More questions <span>(17)</span></button>
         </div>
       </div>
     </div>
@@ -592,7 +576,13 @@
   </div>
 </footer>
 
-<script src="script.js?v=r15b"></script>
-<script src="logo/logo.js?v=r15b" defer></script>
+<nav class="mbar is-away" aria-label="Quick contact">
+  <a href="tel:PHONE_PLACEHOLDER"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg><span>Call</span></a>
+  <a href="sms:PHONE_PLACEHOLDER"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/></svg><span>Text</span></a>
+  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 11h7M9 15h7"/></svg><span>Get a quote</span></a>
+</nav>
+
+<script src="script.js?v=r16e"></script>
+<script src="logo/logo.js?v=r16e" defer></script>
 </body>
 </html>

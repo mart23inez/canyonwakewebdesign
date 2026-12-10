@@ -846,16 +846,31 @@
     (wide.addEventListener ? wide.addEventListener.bind(wide, 'change') : wide.addListener.bind(wide))(function () { openSeason($('.season.is-open') || openNow); });
   }
 
-  /* ---------- FAQ filter: "Main" shows five; each topic shows its own deeper set ---------- */
-  var qStatus = $('#q-status'), chips = $$('.q-chip');
-  function filterQ(chip) {
-    var cat = chip.dataset.cat, n = 0;
-    chips.forEach(function (o) { o.setAttribute('aria-pressed', o === chip ? 'true' : 'false'); });
-    $$('.qtag').forEach(function (q) { var show = cat === 'all' ? q.hasAttribute('data-main') : q.dataset.cat === cat; q.hidden = !show; if (!show) q.open = false; if (show) n++; });
-    if (qStatus) qStatus.textContent = cat === 'all' ? 'Showing the ' + n + ' main questions.' : 'Showing ' + n + ' questions on ' + $('span', chip).textContent.toLowerCase() + '.';
+  /* ---------- FAQ (round 16): six most-asked first, the rest behind "More questions (n)" ---------- */
+  var qBtn = $('.q-more-btn'), qRest = $('#q-rest');
+  if (qBtn && qRest) {
+    var qN = $$('.qtag', qRest).length;
+    qBtn.addEventListener('click', function () {
+      var open = qRest.hidden;
+      qRest.hidden = !open;
+      qBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      qBtn.innerHTML = open ? 'Fewer questions' : 'More questions <span>(' + qN + ')</span>';
+      if (open) { var first = $('summary', qRest); if (first) first.focus({ preventScroll: true }); }
+      else $$('.qtag', qRest).forEach(function (d) { d.open = false; });
+    });
   }
-  chips.forEach(function (c) { c.addEventListener('click', function () { filterQ(c); }); });
-  if (chips.length) filterQ(chips[0]);
+
+  /* ---------- phone contact bar (round 16): steps aside while the contact form is on screen ---------- */
+  var mbar = $('.mbar'), contact = $('#quote-form') || $('#contact');
+  // round 16b: it also waits until the hero's own quote button has scrolled out of view
+  var heroCta = $('.hero-actions');
+  if (mbar && contact && 'IntersectionObserver' in window) {
+    var overForm = false, heroOn = !!heroCta;
+    var syncBar = function () { mbar.classList.toggle('is-away', overForm || heroOn); };
+    mbar.classList.add('is-away');
+    new IntersectionObserver(function (es) { overForm = es[0].isIntersecting; syncBar(); }, { threshold: 0.05 }).observe(contact);
+    if (heroCta) new IntersectionObserver(function (es) { heroOn = es[0].isIntersecting || es[0].boundingClientRect.top > 0; syncBar(); }).observe(heroCta);
+  }
 
   /* =================================================================
      FORM: name, town, email and message required; phone optional. Never sent: FORM_ENDPOINT placeholder.
