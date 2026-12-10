@@ -2961,3 +2961,39 @@ img.fd { display: block; max-width: none; }
 .dt input::-webkit-datetime-edit { padding: 0; }
 @media (max-width: 760px) { .dt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (max-width: 360px) { .dt { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* ================= ROUND 10 (outside review) ================= */
+/* order hero: a plain text jump to the builder (not a third button) */
+#main .hero-jump { margin: 14px 0 0; font-weight: 700; font-size: 17px; }
+#main .hero-jump a { color: inherit; }
+/* jump strip at the top of the builder: phones and tablets only, never sticky */
+#main .jump { display: none; }
+#order-form, #g-meal, #g-mains, #g-sides, #g-extras { scroll-margin-top: calc(var(--hdr-vis, 90px) + 16px); }
+@media (max-width: 1080px) {
+  #main .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; }
+  #main .jump a { flex: 1 1 auto; text-align: center; padding: 9px 12px; min-height: 40px; box-sizing: border-box; border-radius: 999px; font-weight: 700; font-size: 15px; line-height: 1.4;
+    color: var(--ink, #2A1A0E); text-decoration: none; background: hsl(40 45% 94%); border: 1px solid hsl(30 30% 40% / .3); box-shadow: 0 2px 4px -2px hsl(25 40% 10% / .3); transition: background-color .2s, box-shadow .2s; }
+  #main .jump a:hover, #main .jump a:focus-visible { background: hsl(40 60% 88%); box-shadow: 0 4px 8px -3px hsl(25 40% 10% / .35); }
+}
+/* "V = vegetarian" key beside the first V on the order page */
+#main .v-key { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; white-space: nowrap; font-style: normal; }
+/* phones: the optional groups fold behind a header with the count picked */
+.fold-btn { display: none; }
+@media (max-width: 760px) {
+  #main fieldset.is-fold > legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #main fieldset.is-fold .fold-btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 12px 16px; box-sizing: border-box; border-radius: 12px; cursor: pointer;
+    background: hsl(40 45% 94%); border: 1px solid hsl(30 30% 40% / .3); color: var(--ink, #2A1A0E); font: inherit; text-align: left; box-shadow: 0 2px 6px -3px hsl(25 40% 10% / .35); }
+  #main fieldset.is-fold .fold-t { font-family: var(--display); font-size: 22px; line-height: 1.1; flex: 1 1 auto; color: var(--chile, #8E2A12); }
+  #main fieldset.is-fold .fold-n { font-size: 14px; font-weight: 700; opacity: .8; }
+  #main fieldset.is-fold .fold-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+  #main fieldset.is-fold.is-open .fold-btn svg { transform: rotate(180deg); }
+  #main fieldset.is-fold:not(.is-open) > .picks { display: none; }
+  #main fieldset.is-fold.is-open > .picks { margin-top: 12px; }
+}
+/* the fixed Call/Text/Order bar never covers the last fields or Send: room for the bar plus the safe area */
+@media (max-width: 760px) {
+  body:has(.util) main { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  html:has(.util) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+#main .v-key .v { color: var(--nopal); font-weight: 700; font-family: var(--font-text); }

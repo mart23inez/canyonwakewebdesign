@@ -550,7 +550,15 @@
 
     /* phones: the bottom bar steps aside while you fill in the form */
     var util = $('.util'), sendBox = $('#send');
-    if (util && sendBox && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { util.classList.toggle('is-hidden', es[0].isIntersecting); }, { rootMargin: '0px 0px -30% 0px' }).observe(sendBox);
+    /* round 10: the bar also steps aside while a form field has focus (on iOS it would otherwise float over the field above the keyboard) */
+    var sendIn = false, typing = false;
+    var barState = function () { if (util) util.classList.toggle('is-hidden', sendIn || typing); };
+    if (util && sendBox && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { sendIn = es[0].isIntersecting; barState(); }, { rootMargin: '0px 0px -30% 0px' }).observe(sendBox);
+    var formEl = $('#order-form');
+    if (util && formEl) {
+      formEl.addEventListener('focusin', function (e) { if (e.target.matches('input:not([type="checkbox"]):not([type="radio"]), textarea, select')) { typing = true; barState(); } });
+      formEl.addEventListener('focusout', function () { typing = false; setTimeout(barState, 0); });
+    }
     window.addEventListener('storage', paint);
     paint();
     if (location.hash === '#table' && q.get('mode')) setTimeout(function () { window.scrollTo({ top: glideY($('#table')), behavior: 'instant' }); }, 0);
@@ -564,6 +572,28 @@
       setTimeout(toSend, 0); window.addEventListener('load', function () { setTimeout(toSend, 60); });
     }
   }
+
+  /* round 10: on phones the optional groups (drinks, dessert) fold behind a header that shows how many are picked */
+  (function () {
+    var groups = $$('fieldset[data-group="drinks"], fieldset[data-group="dessert"]'); if (!groups.length || !window.matchMedia) return;
+    var mq = window.matchMedia('(max-width: 760px)');
+    groups.forEach(function (fs) {
+      var t = $('.step-t', fs), list = $('.picks', fs); if (!t || !list) return;
+      if (!list.id) list.id = 'fold-' + fs.getAttribute('data-group');
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'fold-btn'; btn.setAttribute('aria-controls', list.id); btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<span class="fold-t">' + t.textContent + '</span><span class="fold-n"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      fs.insertBefore(btn, list);
+      var n = $('.fold-n', btn);
+      var count = function () { var k = $$('input:checked', fs).length; n.textContent = k ? k + ' picked' : 'Optional'; };
+      var apply = function () { fs.classList.toggle('is-fold', mq.matches); };
+      btn.addEventListener('click', function () { var open = !fs.classList.contains('is-open'); fs.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); });
+      fs.addEventListener('change', count);
+      if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
+      count(); apply();
+      if ($$('input:checked', fs).length) { fs.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+  })();
 
   /* ---------- every same-page link glides; the logo glides home ---------- */
   document.addEventListener('click', function (e) {
