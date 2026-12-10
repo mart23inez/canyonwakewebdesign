@@ -13,8 +13,8 @@
 <link rel="preload" href="images/barber-work.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 <link rel="preload" href="images/barber-work-mobile.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="styles.css?v=20">
-<script defer src="script.js?v=10"></script>
+<link rel="stylesheet" href="styles.css?v=22">
+<script defer src="script.js?v=11"></script>
 <script defer src="rive/rive-pieces.js?v=10"></script>
 </head>
 <body class="os os-home">
@@ -72,37 +72,6 @@
   </figure>
 </section>
 
-<!-- BEFORE YOU HEAD OVER: a steel shop plate screwed to the wall, gutter to gutter -->
-<section class="visit" id="visit" aria-labelledby="visit-title">
-  <div class="wrap">
-    <div class="plate" data-rv-host>
-      <span class="screw s1" aria-hidden="true"></span><span class="screw s2" aria-hidden="true"></span><span class="screw s3" aria-hidden="true"></span><span class="screw s4" aria-hidden="true"></span>
-      <div class="plate-head">
-        <span class="plate-rv rv" data-rv="Shears" aria-hidden="true"><img class="rv-poster" src="rive/poster-shears.svg" width="140" height="120" alt=""><canvas></canvas></span>
-        <h2 id="visit-title" class="plate-h"><small>The short version</small>Before you head over</h2>
-      </div>
-      <dl class="facts">
-        <div class="fact">
-          <dt><span class="fact-n" aria-hidden="true">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>Walk in</dt>
-          <dd>Come in when a chair is free. The desk tells you the wait before you sit.</dd>
-        </div>
-        <div class="fact">
-          <dt><span class="fact-n" aria-hidden="true">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/></svg>Book ahead</dt>
-          <dd>Pick a barber, a service and a time. <a href="#book" data-book>Book a time</a></dd>
-        </div>
-        <div class="fact">
-          <dt><span class="fact-n" aria-hidden="true">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Find us</dt>
-          <dd>Lake Elsinore, CA. Address, parking and map added at launch.</dd>
-        </div>
-        <div class="fact">
-          <dt><span class="fact-n" aria-hidden="true">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Hours</dt>
-          <dd>Posted here at launch, with today marked.</dd>
-        </div>
-      </dl>
-    </div>
-  </div>
-</section>
-
 <!-- MEET THE BARBERS -->
 <section class="barbers" id="barbers" aria-labelledby="barbers-title">
   <div class="wrap">
@@ -113,54 +82,47 @@
     </header>
     <div class="crew">
       <article class="barber" data-barber="mateo">
-        <div class="portrait"><span class="chair-no" aria-hidden="true"><small>Chair</small>01</span><span class="mono" aria-hidden="true">MR</span><span class="slot-note">Photo of Mateo at launch</span></div>
         <div class="barber-body">
-          <p class="known">Fades · Line-ups · Beards</p>
-          <h3>Mateo Ruiz</h3>
+          <div class="b-top"><span class="marker" aria-hidden="true"><b>MR</b><small>01</small></span><div><p class="known">Fades · Line-ups · Beards</p><h3>Mateo Ruiz</h3><p class="chair">Chair 1 · photo at launch</p></div></div>
           <p class="bio">Works fast and clean: skin and low fades with a sharp edge, line-ups that follow your hairline, and beards blended into the fade so there's no step where they meet.</p>
           <ul class="hair" aria-label="Mateo specialises in">
             <li>Straight</li><li>Wavy</li><li>Coily</li><li>Beards</li>
           </ul>
-          <div class="b-act"><button class="tlink" type="button" data-book="mateo">Book with Mateo</button><a class="see" href="#work" data-work="mateo">See his work</a></div>
+          <div class="b-act"><button class="sel" type="button" data-book="mateo">Select Mateo</button><a class="see" href="#work" data-work="mateo">See his styles</a></div>
         </div>
       </article>
       <article class="barber" data-barber="jordan">
-        <div class="portrait"><span class="chair-no" aria-hidden="true"><small>Chair</small>02</span><span class="mono" aria-hidden="true">JE</span><span class="slot-note">Photo of Jordan at launch</span></div>
         <div class="barber-body">
-          <p class="known">Curls · Longer hair · Scissors</p>
-          <h3>Jordan Ellis</h3>
+          <div class="b-top"><span class="marker" aria-hidden="true"><b>JE</b><small>02</small></span><div><p class="known">Curls · Longer hair · Scissors</p><h3>Jordan Ellis</h3><p class="chair">Chair 2 · photo at launch</p></div></div>
           <p class="bio">Cuts curls and longer hair by hand, shaping it the way it actually sits rather than flattening it. Good company for anyone growing their hair out, and patient with first haircuts.</p>
           <ul class="hair" aria-label="Jordan specialises in">
             <li>Curly</li><li>Long hair</li><li>Wavy</li><li>Kids</li>
           </ul>
-          <div class="b-act"><button class="tlink" type="button" data-book="jordan">Book with Jordan</button><a class="see" href="#work" data-work="jordan">See their work</a></div>
+          <div class="b-act"><button class="sel" type="button" data-book="jordan">Select Jordan</button><a class="see" href="#work" data-work="jordan">See their styles</a></div>
         </div>
       </article>
       <article class="barber" data-barber="alex">
-        <div class="portrait"><span class="chair-no" aria-hidden="true"><small>Chair</small>03</span><span class="mono" aria-hidden="true">AR</span><span class="slot-note">Photo of Alex at launch</span></div>
         <div class="barber-body">
-          <p class="known">Classics · Tapers · Shaves</p>
-          <h3>Alex Rivera</h3>
+          <div class="b-top"><span class="marker" aria-hidden="true"><b>AR</b><small>03</small></span><div><p class="known">Classics · Tapers · Shaves</p><h3>Alex Rivera</h3><p class="chair">Chair 3 · photo at launch</p></div></div>
           <p class="bio">Does the classics: soft tapers, side parts and short crops that still look right three weeks later, plus the hot-towel straight-razor shave.</p>
           <ul class="hair" aria-label="Alex specialises in">
             <li>Straight</li><li>Wavy</li><li>Shaves</li>
           </ul>
-          <div class="b-act"><button class="tlink" type="button" data-book="alex">Book with Alex</button><a class="see" href="#work" data-work="alex">See their work</a></div>
+          <div class="b-act"><button class="sel" type="button" data-book="alex">Select Alex</button><a class="see" href="#work" data-work="alex">See their styles</a></div>
         </div>
       </article>
       <article class="barber" data-barber="nico">
-        <div class="portrait"><span class="chair-no" aria-hidden="true"><small>Chair</small>04</span><span class="mono" aria-hidden="true">NB</span><span class="slot-note">Photo of Nico at launch</span></div>
         <div class="barber-body">
-          <p class="known">Coily hair · Waves · Kids</p>
-          <h3>Nico Bautista</h3>
+          <div class="b-top"><span class="marker" aria-hidden="true"><b>NB</b><small>04</small></span><div><p class="known">Coily hair · Waves · Kids</p><h3>Nico Bautista</h3><p class="chair">Chair 4 · photo at launch</p></div></div>
           <p class="bio">Takes his time with coily and tightly curled hair, waves and low tapers that keep their shape. Kids get the same care and no rush.</p>
           <ul class="hair" aria-label="Nico specialises in">
             <li>Coily</li><li>Curly</li><li>Kids</li>
           </ul>
-          <div class="b-act"><button class="tlink" type="button" data-book="nico">Book with Nico</button><a class="see" href="#work" data-work="nico">See his work</a></div>
+          <div class="b-act"><button class="sel" type="button" data-book="nico">Select Nico</button><a class="see" href="#work" data-work="nico">See his styles</a></div>
         </div>
       </article>
     </div>
+    <div class="crew-ctl" aria-label="Barbers" role="group"><button type="button" class="rc" id="crew-prev" aria-label="Previous barber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p class="crew-count" id="crew-count" aria-live="polite">1 of 4</p><button type="button" class="rc" id="crew-next" aria-label="Next barber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <p class="photo-note">Portraits go in at launch. The shop is fictional, so we don't show stock faces as its barbers.</p>
   </div>
 </section>
@@ -173,7 +135,7 @@
         <p class="eyebrow">From the chairs</p>
         <h2 id="work-title" class="sec-h">Their work</h2>
       </div>
-      <p class="lede">Four kinds of cut from each chair. Hover or tap to stop the reel, or pick a barber to see only theirs.</p>
+      <p class="lede">Style references for the cuts each barber specializes in. They're stock photos, not the barbers' own work. Hover or tap to stop the reel, or pick a barber.</p>
     </header>
     <div class="work-bar">
       <div class="work-filter" role="group" aria-label="Show work by">
@@ -193,40 +155,56 @@
   <div class="reel" id="reel" role="region" aria-roledescription="carousel" aria-label="Haircuts from the four chairs">
     <div class="reel-view" id="reel-view" tabindex="-1">
       <ul class="reel-track" id="reel-track">
-        <li class="shot w-wide" data-by="mateo"><img src="images/cut-fade.webp" width="1000" height="667" alt="Skin fade with a textured top, seen from the side" loading="lazy" decoding="async"><span class="cat"><small>Mateo</small>Skin fades</span></li>
-        <li class="shot" data-by="mateo"><img src="images/beard-trim.webp" width="1600" height="1068" alt="A barber trimming a client's beard with clippers" loading="lazy" decoding="async"><span class="cat"><small>Mateo</small>Beard shaping</span></li>
-        <li class="shot w-tall" data-by="mateo"><img src="images/work-mateo-lineup.webp" width="960" height="1200" alt="A barber edging a client's hairline with clippers" loading="lazy" decoding="async"><span class="cat"><small>Mateo</small>Line-ups</span></li>
-        <li class="shot w-wide" data-by="mateo"><img src="images/work-mateo-textured-top.webp" width="960" height="638" alt="A long textured top over short sides, in profile" loading="lazy" decoding="async"><span class="cat"><small>Mateo</small>Textured tops</span></li>
-        <li class="shot w-tall" data-by="jordan"><img src="images/cut-curls.webp" width="920" height="1150" alt="Natural curls kept full on top" loading="lazy" decoding="async"><span class="cat"><small>Jordan</small>Curls</span></li>
-        <li class="shot w-wide" data-by="jordan"><img src="images/kids-cut.webp" width="1600" height="1066" alt="A barber cutting a young boy's hair with clippers" loading="lazy" decoding="async"><span class="cat"><small>Jordan</small>First haircuts</span></li>
-        <li class="shot" data-by="jordan"><img src="images/work-jordan-longer-hair.webp" width="960" height="640" alt="Longer, loosely layered hair pushed back by hand" loading="lazy" decoding="async"><span class="cat"><small>Jordan</small>Longer hair</span></li>
-        <li class="shot w-tall" data-by="jordan"><img src="images/work-jordan-scissor-cut.webp" width="960" height="1440" alt="Scissors and a comb cutting fair hair close up" loading="lazy" decoding="async"><span class="cat"><small>Jordan</small>Scissor cuts</span></li>
-        <li class="shot w-tall" data-by="alex"><img src="images/cut-classic.webp" width="933" height="1400" alt="A short classic cut, neat at the sides" loading="lazy" decoding="async"><span class="cat"><small>Alex</small>Classic cuts</span></li>
-        <li class="shot w-wide" data-by="alex"><img src="images/razor-shave.webp" width="1600" height="1068" alt="A straight-razor shave after a hot towel" loading="lazy" decoding="async"><span class="cat"><small>Alex</small>Hot-towel shaves</span></li>
-        <li class="shot" data-by="alex"><img src="images/cut-buzz.webp" width="980" height="551" alt="A close buzz cut" loading="lazy" decoding="async"><span class="cat"><small>Alex</small>Buzz cuts</span></li>
-        <li class="shot w-wide" data-by="alex"><img src="images/work-alex-side-part.webp" width="1024" height="684" alt="A barber combing a short side part, in black and white" loading="lazy" decoding="async"><span class="cat"><small>Alex</small>Side parts</span></li>
-        <li class="shot w-wide" data-by="nico"><img src="images/clipper-fade.webp" width="1600" height="1066" alt="Clippers tapering the side of a short cut" loading="lazy" decoding="async"><span class="cat"><small>Nico</small>Low tapers</span></li>
-        <li class="shot slot" data-by="nico"><span class="slot-art" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 8l6 3.5-12 3.5 12 3.5-12 3.5 12 3.5-12 3.5 12 3.5-12 3.5 6 2"/></svg></span><span class="slot-note">Nico's photo at launch</span><span class="cat"><small>Nico</small>Coily hair</span></li>
-        <li class="shot w-wide" data-by="nico"><img src="images/work-nico-waves.webp" width="1200" height="902" alt="360 waves brushed in short hair, seen from the side" loading="lazy" decoding="async"><span class="cat"><small>Nico</small>Waves</span></li>
-        <li class="shot slot" data-by="nico"><span class="slot-art" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="20" r="10"/><path d="M19.5 22.5c2.5 2.5 6.5 2.5 9 0M14 42c2.5-6 6-8 10-8s7.5 2 10 8"/></svg></span><span class="slot-note">Nico's photo at launch</span><span class="cat"><small>Nico</small>Kids' cuts</span></li>
+        <li class="shot w-wide" data-by="mateo"><img src="images/cut-fade.webp" width="1000" height="667" alt="Skin fade with a textured top, seen from the side" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Skin fades<em>A style Mateo specializes in</em></span></li>
+        <li class="shot" data-by="mateo"><img src="images/beard-trim.webp" width="1600" height="1068" alt="A barber trimming a client's beard with clippers" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Beard shaping<em>A style Mateo specializes in</em></span></li>
+        <li class="shot w-tall" data-by="mateo"><img src="images/work-mateo-lineup.webp" width="960" height="1200" alt="A barber edging a client's hairline with clippers" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Line-ups<em>A style Mateo specializes in</em></span></li>
+        <li class="shot w-wide" data-by="mateo"><img src="images/work-mateo-textured-top.webp" width="960" height="638" alt="A long textured top over short sides, in profile" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Textured tops<em>A style Mateo specializes in</em></span></li>
+        <li class="shot w-tall" data-by="jordan"><img src="images/cut-curls.webp" width="920" height="1150" alt="Natural curls kept full on top" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Curls<em>A style Jordan specializes in</em></span></li>
+        <li class="shot w-wide" data-by="jordan"><img src="images/kids-cut.webp" width="1600" height="1066" alt="A barber cutting a young boy's hair with clippers" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>First haircuts<em>A style Jordan specializes in</em></span></li>
+        <li class="shot" data-by="jordan"><img src="images/work-jordan-longer-hair.webp" width="960" height="640" alt="Longer, loosely layered hair pushed back by hand" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Longer hair<em>A style Jordan specializes in</em></span></li>
+        <li class="shot w-tall" data-by="jordan"><img src="images/work-jordan-scissor-cut.webp" width="960" height="1440" alt="Scissors and a comb cutting fair hair close up" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Scissor cuts<em>A style Jordan specializes in</em></span></li>
+        <li class="shot w-tall" data-by="alex"><img src="images/cut-classic.webp" width="933" height="1400" alt="A short classic cut, neat at the sides" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Classic cuts<em>A style Alex specializes in</em></span></li>
+        <li class="shot w-wide" data-by="alex"><img src="images/razor-shave.webp" width="1600" height="1068" alt="A straight-razor shave after a hot towel" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Hot-towel shaves<em>A style Alex specializes in</em></span></li>
+        <li class="shot" data-by="alex"><img src="images/cut-buzz.webp" width="980" height="551" alt="A close buzz cut" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Buzz cuts<em>A style Alex specializes in</em></span></li>
+        <li class="shot w-wide" data-by="alex"><img src="images/work-alex-side-part.webp" width="1024" height="684" alt="A barber combing a short side part, in black and white" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Side parts<em>A style Alex specializes in</em></span></li>
+        <li class="shot w-wide" data-by="nico"><img src="images/clipper-fade.webp" width="1600" height="1066" alt="Clippers tapering the side of a short cut" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Low tapers<em>A style Nico specializes in</em></span></li>
+        <li class="shot w-wide" data-by="nico"><img src="images/work-nico-waves.webp" width="1200" height="902" alt="360 waves brushed in short hair, seen from the side" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Waves<em>A style Nico specializes in</em></span></li>
       </ul>
     </div>
   </div>
   <div class="wrap work-foot">
-    <p class="photo-note">Illustrative stock photos, not the work of Ortega Street barbers. Each barber's own photos replace them at launch.</p>
-    <button class="tlink" type="button" id="work-book" data-book="">Book a chair</button>
+    <p class="photo-note">Style references only: illustrative stock photos, not the work of Ortega Street barbers. Each barber's own photos replace them at launch.</p>
   </div>
 </section>
 
-<!-- PULL UP A CHAIR: the shop floor, faded into the sections around it -->
-<section class="bleed" aria-labelledby="bleed-title">
+<!-- VISIT: the shop floor, with the one steel plate (walk in / book ahead) set into it -->
+<section class="bleed visit" id="visit" aria-labelledby="visit-title">
   <div class="bleed-media" aria-hidden="true"><img class="bleed-img" src="images/shop-floor.webp" width="1600" height="1066" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap bleed-in">
-    <div class="bleed-panel">
-      <h2 id="bleed-title" class="bleed-h">Pull up a chair.</h2>
-      <p>Got a barber in mind? Book ahead. Otherwise bring a coffee, take a seat by the window and wait for the next free chair.</p>
-      <p class="photo-note">Illustrative photo, not the Ortega Street shop</p>
+    <div class="bleed-copy">
+      <p class="eyebrow">Visit the shop</p>
+      <h2 id="visit-title" class="bleed-h">Pull up a chair.</h2>
+      <p class="bleed-lede">Got a barber in mind? Book ahead. Otherwise bring a coffee, take a seat by the window and wait for the next free chair.</p>
     </div>
+    <div class="plate" data-rv-host>
+      <span class="screw s1" aria-hidden="true"></span><span class="screw s2" aria-hidden="true"></span><span class="screw s3" aria-hidden="true"></span><span class="screw s4" aria-hidden="true"></span>
+      <div class="plate-head">
+        <span class="plate-rv rv" data-rv="Shears" aria-hidden="true"><img class="rv-poster" src="rive/poster-shears.svg" width="140" height="120" alt=""><canvas></canvas></span>
+        <h3 class="plate-h"><small>The short version</small>Before you head over</h3>
+      </div>
+      <div class="plate-cols">
+        <div class="plate-col">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>Walk in</h4>
+          <p>Come in when a chair is free. The front desk tells you the wait before you sit, so you can stay or book a time instead.</p>
+        </div>
+        <div class="plate-col">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/></svg>Book ahead</h4>
+          <p>Pick a barber, a service and a time, and the shop confirms by email. <a href="#book" data-book>Book a time</a></p>
+        </div>
+      </div>
+      <p class="plate-note">Concept note: the street address, parking, opening hours and phone number go here at launch.</p>
+    </div>
+    <p class="photo-note">Illustrative photo, not the Ortega Street shop</p>
   </div>
 </section>
 
@@ -238,10 +216,6 @@
       <h2 id="faq-title" class="sec-h">Straight <span>answers.</span></h2>
       <p class="lede">What people ask before they sit down, answered the way the barbers would.</p>
       <span class="razor rv" data-rv="Razor" aria-hidden="true"><img class="rv-poster" src="rive/poster-razor.svg" width="330" height="190" alt=""><canvas></canvas></span>
-      <a class="desk-call" href="tel:PHONE_PLACEHOLDER" aria-label="Call the shop (number added at launch)">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
-        <span><small>Still asking?</small><b>Call the shop</b><em>Number added at launch</em></span>
-      </a>
     </div>
     <div class="faq-main">
       <div class="qa-list" id="qa-list">
@@ -269,15 +243,15 @@
   </div>
 </section>
 
-<!-- CLOSE: a slim band, the second solid button, a lit barber pole -->
+<!-- CLOSE: a quiet line, a text link to booking, a lit barber pole -->
 <section class="close" aria-labelledby="close-title" data-rv-host>
   <div class="wrap close-in">
     <span class="close-pole rv" data-rv="Pole" aria-hidden="true"><img class="rv-poster" src="rive/poster-pole.svg" width="120" height="300" alt=""><canvas></canvas></span>
     <div class="close-copy">
       <h2 id="close-title" class="close-h">Your chair's <span>waiting.</span></h2>
-      <p class="close-lede">Pick a barber, a service and a time. The shop confirms by email or text. Just a question? <a href="tel:PHONE_PLACEHOLDER">Call the shop</a> (number added at launch).</p>
+      <p class="close-lede">Pick a barber, a service and a time. The shop confirms by email.</p>
     </div>
-    <button class="btn" type="button" data-book>Book your appointment <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button>
+    <button class="tlink close-link" type="button" data-book>Book your appointment</button>
   </div>
 </section>
 
@@ -311,10 +285,9 @@
   </div>
 </footer>
 
-<nav class="dock" aria-label="Quick actions">
-  <a href="tel:PHONE_PLACEHOLDER" aria-label="Call the shop (number added at launch)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>Call</a>
+<nav class="dock" id="dock" aria-label="Quick links">
   <a href="#barbers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Barbers</a>
-  <a href="#book" class="dock-main" data-book><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/></svg>Book</a>
+  <a href="#book" class="dock-book" data-book><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/></svg>Book</a>
 </nav>
 
 <!-- BOOKING POP-UP: one step at a time; each step appears once the one before it is answered -->

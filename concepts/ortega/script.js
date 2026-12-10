@@ -9,6 +9,7 @@
 //   Tab stays inside, Esc closes, focus goes back to whatever opened it. The form posts to FORM_ENDPOINT
 //   in the real site; this concept validates in place and shows a confirmation, sending nothing.
 // - FAQ "Four more questions", the logo back to the top, the shop-floor photo's reveal and parallax.
+// - Round 4: the phone bar hides while the hero is on screen; the barber cards on phones get prev / next and "1 of 4".
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -45,6 +46,26 @@
       move();
     }
   }
+
+  // ---------- the phone bar stays out of the way while the hero is on screen ----------
+  var dock = $('#dock'), hero = $('.hero');
+  if (dock && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { dock.classList.toggle('is-away', es[0].isIntersecting); }, { threshold: 0.02 }).observe(hero);
+  }
+
+  // ---------- meet the barbers on phones: one card at a time, "1 of 4", prev / next ----------
+  (function crew() {
+    var row = $('.crew'), prev = $('#crew-prev'), next = $('#crew-next'), count = $('#crew-count');
+    if (!row || !prev || !next) return;
+    var cards = $$('.barber', row);
+    var idx = function () { var w = cards[0].offsetWidth + (parseFloat(getComputedStyle(row).columnGap) || 0); return Math.max(0, Math.min(cards.length - 1, Math.round(row.scrollLeft / w))); };
+    var sync = function () { var i = idx(); count.textContent = (i + 1) + ' of ' + cards.length; prev.disabled = i === 0; next.disabled = i === cards.length - 1; };
+    var go = function (d) { var i = Math.max(0, Math.min(cards.length - 1, idx() + d)); row.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: smooth() }); };
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    var t; row.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(sync, 60); }, { passive: true });
+    sync();
+  })();
 
   // ======================================================= THEIR WORK: the reel =======================================================
   (function reel() {
