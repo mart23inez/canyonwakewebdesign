@@ -380,10 +380,10 @@ html:has(.cw) { scroll-behavior: smooth; }
   transition: transform var(--slow) var(--ease), box-shadow var(--slow) var(--ease);
 }
 .cw .cw-demo:hover { transform: translateY(-6px); box-shadow: 0 40px 60px -30px #000; }
-.cw .cw-demo-barber { --d-bg: #dce7ed; --d-ink: #1d2c36; --d-accent: #8f3530; --d-sub: #34454f; }
-.cw .cw-demo-detail { --d-bg: #101721; --d-ink: #f0f8ff; --d-accent: #a5e4ff; --d-sub: #c3d3df; }
-.cw .cw-demo-field { --d-bg: #f1ecdc; --d-ink: #263628; --d-accent: #7a4f1e; --d-sub: #3d4b3e; }
-.cw .cw-demo-venue { --d-bg: #2a1830; --d-ink: #f8eef6; --d-accent: #f2b65c; --d-sub: #dccbdb; }
+.cw .cw-demo-ortega { --d-bg: #1c1a16; --d-ink: #f2f0ec; --d-accent: #e3797f; --d-sub: #cfc8bd; }
+.cw .cw-demo-mesa { --d-bg: #ecd3bd; --d-ink: #2a1a12; --d-accent: #9b2f1f; --d-sub: #4b3226; }
+.cw .cw-demo-chalk { --d-bg: #121a24; --d-ink: #eef3f8; --d-accent: #8fb0ff; --d-sub: #c1cbd6; }
+.cw .cw-demo-juniper { --d-bg: #2a1830; --d-ink: #f8eef6; --d-accent: #f2b65c; --d-sub: #dccbdb; }
 .cw .cw-demo .project-hit { display: flex; flex-direction: column; height: 100%; padding: 0; color: inherit; text-decoration: none; border-radius: inherit; }
 .cw .cw-demo .project-hit:focus-visible { outline-offset: -5px; }
 .cw-demo-photo { display: block; overflow: hidden; aspect-ratio: 4 / 3; }
@@ -936,8 +936,8 @@ html:has(.cw) { scroll-behavior: smooth; }
   background: linear-gradient(transparent, #000c 75%); color: #fff; transition: opacity .45s var(--ease);
 }
 .cw .is-spot .cw-demo-tab small { color: var(--d-accent); font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-.cw-demo-detail .cw-demo-tab small, .cw-demo-venue .cw-demo-tab small { filter: none; }
-.cw-demo-barber .cw-demo-tab small { color: #ffb4a8; } .cw-demo-field .cw-demo-tab small { color: #f0d39c; }
+.cw-demo-chalk .cw-demo-tab small, .cw-demo-juniper .cw-demo-tab small { filter: none; }
+.cw-demo-ortega .cw-demo-tab small { color: #ffb4a8; } .cw-demo-mesa .cw-demo-tab small { color: #f0d39c; }
 .cw .is-spot .cw-demo-tab b { font-size: 1.05rem; line-height: 1.15; letter-spacing: -.02em; }
 .cw .is-spot .cw-demo.is-active .cw-demo-tab { opacity: 0; }
 .cw .is-spot .cw-demo .project-photo { transition: transform 1.4s var(--ease); }
@@ -1460,7 +1460,8 @@ html:has(.cw) { scroll-behavior: smooth; }
 .cw .cw-demo-ridge { --d-bg: #1F1D1B; --d-ink: #F2F0EA; --d-accent: #F1B53A; --d-sub: #C2BDB4; }
 .cw .cw-demo-shore { --d-bg: #F1E9DC; --d-ink: #2A1B14; --d-accent: #2D5873; --d-sub: #4a3326; }
 .cw .cw-demo-tierra { --d-bg: #141e18; --d-ink: #e9eadf; --d-accent: #e2a74f; --d-sub: #c9cdbf; }
-.cw .cw-demo-shore .cw-demo-photo img, .cw .cw-demo-ridge .cw-demo-photo img, .cw .cw-demo-tierra .cw-demo-photo img { object-position: 0 0; }
+.cw .cw-demo-shore .cw-demo-photo img, .cw .cw-demo-ridge .cw-demo-photo img, .cw .cw-demo-tierra .cw-demo-photo img,
+.cw .cw-demo-ortega .cw-demo-photo img, .cw .cw-demo-mesa .cw-demo-photo img, .cw .cw-demo-chalk .cw-demo-photo img, .cw .cw-demo-juniper .cw-demo-photo img { object-position: 0 0; }
 .cw .is-spot .cw-demo.is-active { flex-grow: 6.5; }
 @media (max-width: 1500px) { .cw .is-spot .cw-demo { --body-w: clamp(280px, 22vw, 360px); } }
 @media (max-width: 899px) {
@@ -1617,7 +1618,7 @@ html { scroll-padding-top: 76px; }
 .cw-motion .cw-try-dot::after { animation-iteration-count: 5; }
 /* Spotlight flash fix (root cause: when a card lost the spotlight, its photo slid back to full width over
    .75 s while the card itself shrank and the text panel faded, so a band of the card's own background,
-   light on Ortega and Fieldstone, showed at the right edge). The photo now snaps back to full width when a
+   light on the paler cards, showed at the right edge). The photo now snaps back to full width when a
    card goes narrow (only the widening is animated), and photos are anchored left so the snap only reveals
    more picture instead of re-centring it. */
 .cw .is-spot .cw-demo-photo { transition: none; }
@@ -1757,8 +1758,7 @@ html { scroll-padding-top: 76px; }
    3. When a card opens, the card widens first (.75 s). Only then does its opaque panel slide in over the
       right side of the photo (.4 s), and only after that does the text fade in.
    4. When a card closes, the panel and text disappear in the same frame. */
-.cw .is-spot .cw-demo-barber { --d-bg: #1d2c36; --d-ink: #eef3f6; --d-accent: #f0a29b; --d-sub: #c3d0d8; }
-.cw .is-spot .cw-demo-field { --d-bg: #263628; --d-ink: #f3efe2; --d-accent: #e6b97a; --d-sub: #cfd6c6; }
+.cw .is-spot .cw-demo-mesa { --d-bg: #1d2a22; --d-ink: #f4e9d8; --d-accent: #e9b46a; --d-sub: #d2c6b4; }
 .cw .is-spot .cw-demo-shore { --d-bg: #2a1b14; --d-ink: #f4ece0; --d-accent: #9cc6e0; --d-sub: #dccbb8; }
 .cw .is-spot .cw-demo { background: var(--d-bg); }
 .cw .is-spot .cw-demo .cw-demo-photo, .cw .is-spot .cw-demo.is-active .cw-demo-photo { right: 0; transition: none; }
