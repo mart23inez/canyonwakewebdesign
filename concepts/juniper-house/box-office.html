@@ -10,10 +10,10 @@
 <link rel="preload" href="fonts/bodoni-moda-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=29">
-<script src="script.js?v=29" defer></script>
-<script src="box-office.js?v=29" defer></script>
-<script src="rive/rive-pieces.js?v=29" defer></script>
+<link rel="stylesheet" href="styles.css?v=32">
+<script src="script.js?v=32" defer></script>
+<script src="box-office.js?v=32" defer></script>
+<script src="rive/rive-pieces.js?v=32" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,10 +41,7 @@
       </ul>
     </nav>
     <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night · sample</small><b>See the calendar</b></span></a>
-    <a class="hdr-call" href="tel:" data-no-number aria-label="Call the box office (number added at launch)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
-      <span><b>Box office</b><i>Number added at launch</i></span>
-    </a>
+    <a class="hdr-call" href="index.html#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>Ask the box office</b><i>Questions, groups, access</i></span></a>
   </div>
 </header>
 
@@ -101,7 +98,7 @@
             <li><i class="lg lg-open"></i>Open</li>
             <li><i class="lg lg-mine">✓</i>Yours</li>
             <li><i class="lg lg-taken">×</i>Taken</li>
-            <li><i class="lg lg-w">W</i>Wheelchair space (ADA)</li>
+            <li><i class="lg lg-w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="4" r="2"/><path d="M10 7v7h6l3 6M10 10h6"/><path d="M7.5 12a6 6 0 1 0 8 7"/></svg></i>Wheelchair space (ADA)</li>
             <li><i class="lg lg-c">C</i>Companion seat</li>
             <li class="lg-steps"><i class="lg lg-step"></i>Each band is one step</li>
           </ul>
@@ -120,6 +117,13 @@
           <button type="button" class="more-btn" id="list-more" aria-controls="list-rows" hidden>Show all rows</button>
         </div>
         <p class="map-note" id="map-note" role="status" aria-live="polite"></p>
+        <div class="sel-bar" id="sel-bar">
+          <p class="sel-sum" id="sel-sum" aria-live="polite"><b>No seats yet</b><span>0 of 4</span></p>
+          <div class="sel-act">
+            <button type="button" class="btn sel-go" id="sel-go" disabled>Hold these seats</button>
+            <small>Demo hold · no payment or booking</small>
+          </div>
+        </div>
       </div>
 
       <aside class="bo-aside" id="bo-aside" aria-labelledby="yours-h" tabindex="-1">
@@ -146,6 +150,7 @@
             <div><dt>Charged today</dt><dd>Nothing</dd></div>
           </dl>
           <button type="button" class="btn t-go" id="t-go" disabled>Hold these seats <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="t-demo">Demo hold · no payment or booking</p>
           <p class="t-fine">A hold asks the box office to keep these seats for you and reply by email. <button type="button" class="t-clear" id="t-clear" hidden>Clear seats</button></p>
         </div>
 
@@ -197,8 +202,7 @@
 </footer>
 
 <nav class="mbar is-away" id="mbar" aria-label="Quick contact">
-  <a href="tel:" data-no-number aria-label="Call the box office (number added at launch)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call</a>
-  <a href="index.html#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</a>
+  <a href="index.html#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask the box office</a>
   <a href="#bo-aside"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M4 11h16v5H4zM6 16v4M18 16v4"/></svg>Your seats</a>
 </nav>
 </body>

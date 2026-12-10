@@ -65,12 +65,39 @@
       return '<article class="show" role="listitem" data-rv-in data-show="' + s.key + '">' +
         '<div class="poster-art ' + s.look + (s.photo ? ' has-photo' : '') + '">' + (s.photo ? '<img class="pa-photo" src="' + s.photo + '" alt="" loading="lazy" decoding="async">' : '') + '<p class="pa-day"><span>' + esc(s.date.day) + '</span><span>' + esc(s.time) + '</span></p>' +
         '<div><h3 class="pa-name">' + esc(s.name) + '</h3><p class="pa-sub">' + esc(s.genre.toLowerCase()) + '</p></div></div>' +
-        '<div class="show-body"><p class="show-meta"><span>' + ICO.cal + esc(s.date.month + ' ' + s.date.num) + '</span><span>' + ICO.clock + 'Set starts ' + esc(s.time) + '</span></p>' +
+        '<div class="show-body"><p class="show-meta"><span>' + ICO.cal + esc(s.date.month + ' ' + s.date.num) + '</span><span class="sample-tag">Sample</span><span>' + ICO.clock + 'Set starts ' + esc(s.time) + '</span></p>' +
         '<p class="show-d">' + esc(s.desc) + '</p>' +
         '<div class="seat-gauge"><div class="bar" aria-hidden="true"><i style="--open:' + Math.round(open / 96 * 100) + '%"></i></div><small>' + open + ' of 96 seats open in this sample</small></div>' +
         '<a class="tlink show-link" href="box-office.html?show=' + s.key + '">Choose seats for ' + esc(s.name) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>';
     }).join('');
   }
+  /* phone: the cards scroll sideways, so show where you are and give prev/next */
+  if (row) {
+    var cards = $$('.show', row);
+    var navEl = document.createElement('div'); navEl.className = 'show-nav';
+    navEl.innerHTML = '<button type="button" class="sn-btn" data-d="-1" aria-label="Previous show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+      '<p class="sn-pos" aria-live="polite"><span class="sn-dots" aria-hidden="true">' + cards.map(function () { return '<i></i>'; }).join('') + '</span><span class="sn-text"></span></p>' +
+      '<button type="button" class="sn-btn" data-d="1" aria-label="Next show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
+    row.parentNode.insertBefore(navEl, row.nextSibling);
+    var cur = 0;
+    var syncNav = function () {
+      var x = row.scrollLeft, best = 0, bd = Infinity;
+      cards.forEach(function (c, k) { var d = Math.abs(c.offsetLeft - row.offsetLeft - x - parseFloat(getComputedStyle(row).scrollPaddingLeft || 0)); if (d < bd) { bd = d; best = k; } });
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) best = cards.length - 1;
+      cur = best;
+      $$('.sn-dots i', navEl).forEach(function (d, k) { d.classList.toggle('is-on', k === cur); });
+      $('.sn-text', navEl).textContent = 'Show ' + (cur + 1) + ' of ' + cards.length;
+      $$('.sn-btn', navEl).forEach(function (b) { b.disabled = (+b.dataset.d < 0 && cur === 0) || (+b.dataset.d > 0 && cur === cards.length - 1); });
+    };
+    var st = 0; row.addEventListener('scroll', function () { cancelAnimationFrame(st); st = requestAnimationFrame(syncNav); }, { passive: true });
+    navEl.addEventListener('click', function (e) {
+      var b = e.target.closest('.sn-btn'); if (!b) return;
+      var k = Math.max(0, Math.min(cards.length - 1, cur + +b.dataset.d));
+      row.scrollTo({ left: cards[k].offsetLeft - row.offsetLeft - parseFloat(getComputedStyle(row).scrollPaddingLeft || 0), behavior: reduce.matches ? 'auto' : 'smooth' });
+    });
+    syncNav();
+  }
+
   var fShow = $('#f-show');
   if (fShow) SHOWS.slice(0, 12).forEach(function (s) { var o = document.createElement('option'); o.value = s.key; o.textContent = s.name + ', ' + s.date.short + ' ' + s.date.month + ' ' + s.date.num; fShow.appendChild(o); });
 
@@ -173,15 +200,15 @@
 
   /* ---------------- the room explorer ---------------- */
   var ZONES = {
-    front: { h: 'Front', rows: 'Rows A to C · the first three steps', intro: 'The closest you can get without joining the band.', link: 'Find rows A to C on the seat map',
+    front: { rec: 'Rows A–C · closest to the musicians', short: [['Sound', 'Straight off the stage'], ['View', 'Hands and faces up close'], ['Access', 'Steps down from row H']], h: 'Front', rows: 'Rows A to C · the first three steps', intro: 'The closest you can get without joining the band.', link: 'Find rows A to C on the seat map',
       d: [['Sound', 'Mostly straight off the stage: you hear the instruments before the speakers, with the drums a little forward.'], ['You see', 'Hands on the keys, fingers on the strings and the looks between players.'], ['Feels like', 'Intimate. The players can see you, so you become part of the set.'], ['Suits', 'Listeners who came for one musician in particular, and anyone who likes it up close.'], ['Tip', 'Seats 5 to 8 sit square to the stage; the row ends give an angled view across the band.']] },
-    middle: { h: 'Middle', rows: 'Rows D to F · the middle steps', intro: 'Where the band and the room meet.', link: 'Find rows D to F on the seat map',
+    middle: { rec: 'Rows D–F · the most balanced sound', short: [['Sound', 'Stage and speakers in balance'], ['View', 'The whole band in one look'], ['Access', 'Steps down from row H']], h: 'Middle', rows: 'Rows D to F · the middle steps', intro: 'Where the band and the room meet.', link: 'Find rows D to F on the seat map',
       d: [['Sound', 'The most even mix in the room: stage and speakers arrive together.'], ['You see', 'The whole band in one look, a step above the heads in front.'], ['Feels like', 'Settled and balanced, with space to take it all in.'], ['Suits', 'First visits, date nights and anyone who wants the balanced version.'], ['Tip', '"Find 2 together" on the seat map looks here first.']] },
-    back: { h: 'Back', rows: 'Rows G and H · the top steps', intro: 'The whole picture, with a little room to breathe.', link: 'Find rows G and H on the seat map',
+    back: { rec: 'Rows G–H · the whole stage in view', short: [['Sound', 'Full and roomy'], ['View', 'Down over every row'], ['Access', 'Row H is step-free']], h: 'Back', rows: 'Rows G and H · the top steps', intro: 'The whole picture, with a little room to breathe.', link: 'Find rows G and H on the seat map',
       d: [['Sound', 'Fuller and roomier, with more of the room in it.'], ['You see', 'Down over every row to the stage and the light on the band.'], ['Feels like', 'Relaxed: an easy place to settle in, close to the bar rail.'], ['Suits', 'Anyone who likes a little space, and groups who want a row together.'], ['Tip', 'Row H is the step-free row, level with the bar.']] },
-    access: { h: 'Access', rows: 'Row H, seats 1, 2, 11 and 12', intro: 'Step-free, with a companion seat beside you.', link: 'Find the wheelchair spaces on the map',
+    access: { rec: 'Row H ends · step-free, companion beside you', short: [['Sound', 'Full and roomy, like the back rows'], ['View', 'Clear over every row'], ['Access', 'Wheelchair space + companion seat']], h: 'Access', rows: 'Row H, seats 1, 2, 11 and 12', intro: 'Step-free, with a companion seat beside you.', link: 'Find the wheelchair spaces on the map',
       d: [['Spaces', 'Two wheelchair spaces, one at each end of row H.'], ['Beside', 'Each has a companion seat right next to it, so you sit together.'], ['Level', 'Row H is on the same level as the bar: no steps to reach it.'], ['On the map', 'Marked W and C on the seat map.'], ['Ask', 'Mention anything else you need in the hold request.']] },
-    bar: { h: 'Bar rail', rows: 'Standing rail at the back', intro: 'Behind the last row, on the top level.', link: 'Ask the box office about the bar',
+    bar: { rec: 'Bar rail · standing, at the back', short: [['Sound', 'The room as well as the band'], ['View', 'The whole room'], ['Access', 'Level with row H']], h: 'Bar rail', rows: 'Standing rail at the back', intro: 'Behind the last row, on the top level.', link: 'Ask the box office about the bar',
       d: [['Sound', 'Further from the stage, so it carries the room as well as the band.'], ['You see', 'The whole room and the stage beyond it.'], ['Feels like', 'Social between songs; during the set, the rail listens too.'], ['Note', 'Bar details and whether the rail is ticketed are added at launch.']] }
   };
   var zBody = $('#zone-body'), zLink = $('#zone-link');
@@ -192,8 +219,9 @@
       zTabs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.zone === key)); });
       zShapes.forEach(function (g) { g.classList.toggle('is-on', g.dataset.zone === key); g.setAttribute('aria-pressed', String(g.dataset.zone === key)); });
       var render = function () {
-        zBody.innerHTML = '<h3>' + z.h + '</h3><p class="zb-rows">' + z.rows + '</p><p class="zb-intro">' + z.intro + '</p><dl>' + z.d.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl>';
-        zLink.textContent = z.link;
+        zBody.innerHTML = '<p class="zb-rec">' + z.rec + '</p><dl class="zb-short">' + z.short.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl>' +
+          '<div class="zb-full"><h3>' + z.h + '</h3><p class="zb-rows">' + z.rows + '</p><p class="zb-intro">' + z.intro + '</p><dl>' + z.d.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl></div>';
+        zLink.innerHTML = '<span class="zl-short">' + (key === 'bar' ? 'Ask about the bar' : 'See these seats') + '</span><span class="zl-full">' + z.link + '</span>';
         zLink.href = key === 'bar' ? '#ask' : 'box-office.html?zone=' + key;
         zBody.classList.remove('is-out');
       };

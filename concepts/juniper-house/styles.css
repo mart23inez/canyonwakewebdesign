@@ -1415,3 +1415,123 @@ html::after { content: ""; position: fixed; inset: 0; z-index: 69; pointer-event
   .section-view svg { min-width: 600px; }
   .sv-legend { position: sticky; left: 0; }
 }
+
+/* =================================================================
+   Round 4 (outside review notes, applied under Derick's round-2 notes)
+   ================================================================= */
+:root { --panel: #291c28; --panel-2: #2f2130; --label: #f3e7d6; }
+
+/* 3. coming up: title, date and link are there on first paint; only artwork and light animate in */
+.show[data-rv-in]:not(.is-in) { opacity: 1; transform: none; }
+.show[data-rv-in] .pa-photo { transition: opacity .9s var(--ease), transform 1.4s var(--ease); }
+.show[data-rv-in]:not(.is-in) .pa-photo { opacity: 0; transform: scale(1.08); }
+.show[data-rv-in]:not(.is-in)::after { opacity: 0; }
+.sample-tag { padding: 2px 8px; border-radius: 999px; font: 600 11px/1.5 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--label); background: rgba(241, 227, 200, .1); box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .16); }
+.show-nav { display: none; }
+@media (max-width: 699px) {
+  .show-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+  .sn-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--panel); color: var(--label); box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .16); cursor: pointer; }
+  .sn-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sn-btn:disabled { opacity: .35; cursor: default; }
+  .sn-pos { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--label); }
+  .sn-dots { display: flex; gap: 6px; }
+  .sn-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(241, 227, 200, .25); transition: width .3s var(--ease), background .3s; }
+  .sn-dots i.is-on { width: 22px; border-radius: 4px; background: var(--label); }
+}
+
+/* 4. the room on phones: one-line recommendation, three short rows, "See these seats" */
+.zb-rec, .zb-short, .zl-short { display: none; }
+@media (max-width: 699px) {
+  .zb-full, .zl-full { display: none; }
+  .zb-rec { display: block; margin-top: 4px; font: 600 21px/1.25 var(--f-display); color: var(--cream); }
+  .zl-short { display: inline; }
+  .zb-short { display: grid; gap: 0; margin-top: 12px; }
+  .zb-short div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid rgba(241, 227, 200, .12); }
+  .zb-short dt { font: 600 12.5px/1.5 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: #c9b9c2; }
+  .zb-short dd { font-size: 16px; line-height: 1.4; color: var(--label); }
+  .zone-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* 5. CTA hierarchy: only the hero button and the form submit are vivid */
+.hdr-next { background: none; box-shadow: none; padding: 6px 4px; min-height: 44px; }
+.hdr-next:hover { box-shadow: none; transform: none; }
+.hdr-next b { text-decoration: underline; text-decoration-color: rgba(241, 227, 200, .35); text-underline-offset: .25em; }
+.hdr-next:hover b { text-decoration-color: var(--label); }
+.hdr-call svg { fill: none; stroke: var(--label); stroke-width: 1.7; stroke-linejoin: round; background: rgba(241, 227, 200, .08); box-shadow: none; }
+@media (max-width: 699px) {
+  .mbar { grid-template-columns: 1fr 1fr; }
+  .mbar a, .mbar a:last-child { color: var(--label); }
+  .mbar a:first-child svg { fill: none; stroke: currentColor; }
+  .mbar a:last-child span, .mbar a:last-child { text-decoration: underline; text-decoration-color: rgba(241, 227, 200, .35); text-underline-offset: .3em; }
+}
+
+/* 6. functional panels: a lighter matte surface, warm near-white labels; gold only for the next action */
+.map-card, .ticket, .hold-form, .zone-card, .sp-panel, .bo-grid .bo-help, .slip {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel)); -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .09), 0 30px 60px -36px rgba(0, 0, 0, .9);
+}
+.zone-card { box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .09), 0 30px 60px -36px rgba(0, 0, 0, .9), 0 0 90px -34px rgba(208, 86, 111, .45); }
+.slip { box-shadow: inset 0 0 0 1px rgba(240, 180, 92, .22); }
+.lr, .list-summary li, .sp-step { background: #322331; }
+.legend { background: rgba(0, 0, 0, .14) !important; }
+.t-facts dt, .legend li, .lh-field, .lh-check, .lr header p, .sp-copy > span, .field label, .list-purpose, .list-count, .t-empty, .t-show, .zone-body dt, .bo-grid .help-list span, .map-title span, .rake-cue, .row-tag { color: var(--label); }
+.t-facts dt, .legend li, .lh-check, .lr header p { font-size: 15px; }
+/* Find 2 sits beside the view toggle; neutral, not gold */
+.tool-btn { border-color: rgba(241, 227, 200, .4); color: var(--label); }
+.tool-btn:hover { border-color: var(--label); }
+.tools-r { align-items: center; }
+@media (max-width: 699px) { .tools-r { width: auto; justify-content: flex-start; } .map-tools { justify-content: flex-start; } }
+.lr-pair { border-color: rgba(241, 227, 200, .4); color: var(--label); }
+.lr-pair:hover { background: rgba(241, 227, 200, .08); }
+.sp-current { background: linear-gradient(90deg, #3a2636, var(--panel)); box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .22); }
+.sp-current:hover { box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .5); }
+.sp-chev { stroke: var(--label); }
+.sp-opt[aria-selected="true"] { background: rgba(241, 227, 200, .09); box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .4); }
+.sp-copy small, .sp-open, .list-summary em, .sp-month { color: #e7b9a4; }
+.view-toggle button[aria-pressed="true"] { background: rgba(241, 227, 200, .16); color: var(--label); }
+/* seat states carry a mark, not only a colour: ✓ yours, × taken, wheelchair icon, C companion */
+.seat.is-mine, .ls-seat.is-mine, .lg-mine, .ts-id { background: linear-gradient(180deg, #fbf1df, #e9d8bd); color: #241520; box-shadow: 0 0 0 2px rgba(241, 227, 200, .35), 0 0 18px rgba(241, 227, 200, .35); }
+.ls.is-mine .ls-id { background: #e9d8bd; }
+.t-pips i.is-on, .t-rake i.is-on { background: linear-gradient(180deg, #fbf1df, #d9c4a4); box-shadow: 0 0 10px rgba(241, 227, 200, .4); }
+.t-seats li { background: rgba(241, 227, 200, .05); box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .12); }
+.seat .wc-ico { width: 64%; height: 64%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ls-seat .wc-ico, .lg-w svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ls-seat { gap: 2px; grid-auto-flow: column; }
+.ls-mark { font-size: 13px; margin-right: 2px; }
+/* the one gold button: hold these seats, with the demo note right beside it */
+.t-demo { margin-top: 8px; text-align: center; font-size: 14px; font-weight: 600; color: var(--label); }
+.ticket.is-holding .t-demo { display: none; }
+.t-fine { margin-top: 4px; }
+.sel-bar { display: none; }
+@media (max-width: 699px) {
+  .ticket .t-go, .ticket .t-demo { display: none; }
+  .sel-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 56px; margin-top: 10px; padding: 6px 8px 6px 14px; border-radius: 14px; background: #322331; box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .14); }
+  .sel-sum { display: grid; gap: 1px; min-width: 0; }
+  .sel-sum b { font-size: 15px; line-height: 1.25; color: var(--label); }
+  .sel-sum span { font-size: 13px; color: #c9b9c2; }
+  .sel-act { display: grid; justify-items: center; gap: 2px; }
+  .sel-go { min-height: 44px; padding: 0 16px; font-size: 15px; gap: 0; }
+  .sel-go[disabled] { background: rgba(241, 227, 200, .12); color: #c9b9c2; box-shadow: none; cursor: not-allowed; }
+  .sel-act small { font-size: 10.5px; line-height: 1.2; color: var(--label); white-space: nowrap; }
+  .map-note { margin-top: 10px; }
+  /* list rows: 44px seat targets with the row label */
+  .ls-seat { min-width: 44px; height: 44px; }
+}
+/* round 4 pass b: summary stays 52-56px; short notes stay phone-only */
+.zone-body .zb-rec, .zone-body .zb-short, .zone-link .zl-short { display: none; }
+@media (max-width: 699px) {
+  .zone-body .zb-rec { display: block; }
+  .zone-body .zb-short { display: grid; }
+  .zone-link .zl-short { display: inline; }
+  .zone-body .zb-full, .zone-link .zl-full { display: none; }
+  .sel-bar { gap: 8px; padding: 5px 6px 5px 12px; min-height: 54px; }
+  .sel-act { display: flex; align-items: center; gap: 8px; }
+  .sel-go { padding: 0 13px; font-size: 14.5px; }
+  .sel-act small { max-width: 78px; white-space: normal; font-size: 11px; line-height: 1.2; text-align: left; }
+  .sel-sum b { font-size: 14.5px; }
+  .sel-sum span { font-size: 12.5px; }
+}
+/* text links read as cream actions; gold stays on the next-action buttons */
+.show-link, .zone-link { color: var(--label); text-decoration-color: rgba(240, 180, 92, .7); }
+.show-link svg { stroke: var(--amber); }
+.show-link:hover, .zone-link:hover { color: #fff8ec; text-decoration-color: var(--amber); }

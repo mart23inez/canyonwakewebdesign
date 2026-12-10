@@ -12,9 +12,9 @@
 <link rel="preload" href="images/stage-tall-720.webp" as="image" media="(max-width: 699px)">
 <link rel="preload" href="images/stage-tall.webp" as="image" media="(min-width: 700px)">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=29">
-<script src="script.js?v=29" defer></script>
-<script src="rive/rive-pieces.js?v=29" defer></script>
+<link rel="stylesheet" href="styles.css?v=32">
+<script src="script.js?v=32" defer></script>
+<script src="rive/rive-pieces.js?v=32" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,10 +42,7 @@
       </ul>
     </nav>
     <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night · sample</small><b>See the calendar</b></span></a>
-    <a class="hdr-call" href="tel:" data-no-number aria-label="Call the box office (number added at launch)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
-      <span><b>Box office</b><i>Number added at launch</i></span>
-    </a>
+    <a class="hdr-call" href="#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>Ask the box office</b><i>Questions, groups, access</i></span></a>
   </div>
 </header>
 
@@ -101,7 +98,6 @@
         <!-- filled by script.js from the same sample data the box office uses; this fallback shows without JS -->
         <article class="show" role="listitem"><div class="poster-art pa-jazz"><p class="pa-day"><span>Friday</span><span>7:30 PM</span></p><div><h3 class="pa-name">The Blue Hour Quartet</h3><p class="pa-sub">late-night jazz</p></div></div><div class="show-body"><p class="show-d">Brush drums, warm bass and a horn line that hangs in the room.</p><a class="tlink" href="box-office.html?show=blue">Choose seats for this night</a></div></article>
       </div>
-      <p class="shows-note">Sample listings for the concept. Dates move with today's date so the page never looks out of date.</p>
     </div>
   </section>
 
@@ -319,8 +315,7 @@
 </footer>
 
 <nav class="mbar is-away" id="mbar" aria-label="Quick contact">
-  <a href="tel:" data-no-number aria-label="Call the box office (number added at launch)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call</a>
-  <a href="#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</a>
+  <a href="#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask the box office</a>
   <a href="box-office.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M4 11h16v5H4zM6 16v4M18 16v4"/></svg>Pick seats</a>
 </nav>
 </body>
