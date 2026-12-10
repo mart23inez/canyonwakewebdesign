@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" rx="14" fill="#17201D"/><rect x="3.5" y="3.5" width="49" height="49" rx="11" fill="none" stroke="#B8904A" stroke-width="1.2" opacity=".75"/><clipPath id="w"><rect x="21" y="13" width="14" height="30" rx="2"/></clipPath><rect x="21" y="13" width="14" height="30" rx="2" fill="#FAF8F1"/><g clip-path="url(#w)"><path d="M21 10L35 3V6.5L21 13.5Z" fill="#8A2E2A"/><path d="M21 20L35 13V16.5L21 23.5Z" fill="#8A2E2A"/><path d="M21 30L35 23V26.5L21 33.5Z" fill="#8A2E2A"/><path d="M21 40L35 33V36.5L21 43.5Z" fill="#8A2E2A"/><path d="M21 50L35 43V46.5L21 53.5Z" fill="#8A2E2A"/><path d="M21 5L35 -2V1.5L21 8.5Z" fill="#A8C9B5"/><path d="M21 15L35 8V11.5L21 18.5Z" fill="#A8C9B5"/><path d="M21 25L35 18V21.5L21 28.5Z" fill="#A8C9B5"/><path d="M21 35L35 28V31.5L21 38.5Z" fill="#A8C9B5"/><path d="M21 45L35 38V41.5L21 48.5Z" fill="#A8C9B5"/><path d="M21 55L35 48V51.5L21 58.5Z" fill="#A8C9B5"/><rect x="21" y="13" width="4" height="30" fill="#000" opacity=".12"/><rect x="31" y="13" width="2" height="30" fill="#fff" opacity=".35"/></g><rect x="18.5" y="9" width="19" height="5" rx="2" fill="#B8904A"/><rect x="18.5" y="42" width="19" height="5" rx="2" fill="#B8904A"/><circle cx="28" cy="7" r="2.3" fill="#F1D592"/><circle cx="28" cy="49" r="2.3" fill="#F1D592"/><rect x="19.5" y="10" width="17" height="1.2" rx=".6" fill="#F1D592" opacity=".8"/><rect x="19.5" y="43" width="17" height="1.2" rx=".6" fill="#F1D592" opacity=".8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="lp" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2A2E34"/><stop offset="1" stop-color="#0F1113"/></linearGradient>
+<linearGradient id="lr" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#8C939B"/><stop offset=".22" stop-color="#F4F6F8"/><stop offset=".45" stop-color="#B7BDC4"/>
+<stop offset=".62" stop-color="#6E757D"/><stop offset=".85" stop-color="#D9DDE1"/><stop offset="1" stop-color="#7C838B"/></linearGradient><linearGradient id="lc" x1="21" y1="0" x2="43" y2="0" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#8C939B"/><stop offset=".22" stop-color="#F4F6F8"/><stop offset=".45" stop-color="#B7BDC4"/>
+<stop offset=".62" stop-color="#6E757D"/><stop offset=".85" stop-color="#D9DDE1"/><stop offset="1" stop-color="#7C838B"/></linearGradient><linearGradient id="lg" x1="25" y1="0" x2="39" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".26" stop-color="#fff" stop-opacity=".5"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+<clipPath id="lclip"><rect x="25" y="15" width="14" height="33" rx="2"/></clipPath>
+</defs>
+<rect x="0" y="0" width="64" height="64" rx="15" fill="url(#lp)"/>
+<rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="url(#lr)" stroke-width="1.4"/>
+<g id="Glass" clip-path="url(#lclip)">
+<rect x="25" y="15" width="14" height="33" fill="#F1F2F4"/>
+<g id="Stripes"><path d="M25 -3L39 -10L39 -5.8L25 1.2Z" fill="#B5343B"/><path d="M25 5L39 -2L39 2.2L25 9.2Z" fill="#3E6296"/><path d="M25 13L39 6L39 10.2L25 17.2Z" fill="#B5343B"/><path d="M25 21L39 14L39 18.2L25 25.2Z" fill="#3E6296"/><path d="M25 29L39 22L39 26.2L25 33.2Z" fill="#B5343B"/><path d="M25 37L39 30L39 34.2L25 41.2Z" fill="#3E6296"/><path d="M25 45L39 38L39 42.2L25 49.2Z" fill="#B5343B"/><path d="M25 53L39 46L39 50.2L25 57.2Z" fill="#3E6296"/><path d="M25 61L39 54L39 58.2L25 65.2Z" fill="#B5343B"/><path d="M25 69L39 62L39 66.2L25 73.2Z" fill="#3E6296"/></g>
+</g>
+<rect x="25" y="15" width="14" height="33" rx="2" fill="url(#lg)"/>
+<rect id="Glint" x="28" y="15" width="2" height="33" fill="#fff" opacity="0"/>
+<g id="CapTop"><rect x="22" y="11" width="20" height="5" rx="2" fill="url(#lc)"/><circle cx="32" cy="8" r="3.2" fill="url(#lc)"/></g>
+<g id="CapBottom"><rect x="22" y="47" width="20" height="5" rx="2" fill="url(#lc)"/><rect x="29" y="52" width="6" height="4" rx="1" fill="url(#lc)"/></g>
+</svg>

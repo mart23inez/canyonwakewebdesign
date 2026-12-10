@@ -1,5 +1,6 @@
-// Ortega Street Barbers Rive pieces: the logo (a barber pole whose stripes climb), the take-a-number dispenser by
-// the FAQ and the clippers on the guard-number card, all artboards of rive/ortega.riv (source: ../rive-ortega/gen.py).
+// Ortega Street Barbers Rive pieces (round 3): the logo (a barber pole whose stripes climb), the shears on the visit plate,
+// the straight razor by the FAQ, the lit pole in the close band and the clippers in the booking pop-up, all artboards of
+// rive/ortega.riv (source: ../rive-ortega/gen3.py; the posters are the same SVG art).
 // Runtime: @rive-app/canvas-lite 2.58.0, self-hosted in rive/vendor (MIT). Built locally with the Rive CLI;
 // the file has no scripts, so it needs no signing.
 // - Each piece is <span class="rv" data-rv="Artboard"> holding a poster (img) and a canvas.
@@ -33,7 +34,7 @@
     return runtimeP;
   }
   function riv() {
-    if (!bufferP) bufferP = fetch('rive/ortega.riv?v=2').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); });
+    if (!bufferP) bufferP = fetch('rive/ortega.riv?v=3').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); });
     return bufferP;
   }
 

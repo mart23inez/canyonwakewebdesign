@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 190">
+<defs>
+<linearGradient id="rb" x1="0" y1="-16" x2="0" y2="13" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6F767E"/><stop offset=".12" stop-color="#F6F8FA"/><stop offset=".5" stop-color="#C3C9CF"/><stop offset=".78" stop-color="#8E959D"/><stop offset="1" stop-color="#E9ECEF"/></linearGradient>
+<linearGradient id="rh" x1="0" y1="122" x2="0" y2="148" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3A3F46"/><stop offset=".35" stop-color="#1E2125"/><stop offset="1" stop-color="#0C0D0F"/></linearGradient>
+<linearGradient id="rp" x1="0" y1="0" x2="8" y2="8" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#8C939B"/><stop offset=".22" stop-color="#F4F6F8"/><stop offset=".45" stop-color="#B7BDC4"/>
+<stop offset=".62" stop-color="#6E757D"/><stop offset=".85" stop-color="#D9DDE1"/><stop offset="1" stop-color="#7C838B"/></linearGradient>
+</defs>
+<ellipse cx="210" cy="165" rx="120" ry="7" fill="#000" opacity=".35"/>
+<g id="Blade" transform="translate(150 135) rotate(20)">
+<path d="M6 -6 L-14 -11 L-100 -15.5 C-110 -15.5 -114 -10 -113 -2 L-112 9 C-112 12 -110 13 -106 13 L-24 10 C-17 9 -12 6 -10 2 L6 4 Z" fill="url(#rb)"/>
+<path d="M-100 -14.2 L-14 -9.8" fill="none" stroke="#565C63" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M-60 -4 L-26 -3" fill="none" stroke="#7E858D" stroke-width=".8" stroke-linecap="round" opacity=".8"/>
+<path d="M-60 -1 L-34 -.4" fill="none" stroke="#7E858D" stroke-width=".8" stroke-linecap="round" opacity=".6"/>
+<path d="M-107 10.6 L-24 8.2" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity=".9"/>
+<path id="Gleam" d="M-108 10.2 L-24 7.8" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+</g>
+<path d="M142 126 C142 122 146 121 150 121 L290 124 C304 125 314 129 314 135 C314 141 304 145 290 146 L150 149 C146 149 142 148 142 144 Z" fill="url(#rh)"/>
+<path d="M152 123.5 L290 126.4" fill="none" stroke="#5B6168" stroke-width="1" stroke-linecap="round" opacity=".9"/>
+<rect x="172" y="134.1" width="112" height="1.8" rx=".9" fill="#B5343B"/>
+<circle cx="150" cy="135" r="4" fill="url(#rp)"/>
+<circle cx="302" cy="135" r="3" fill="url(#rp)"/>
+</svg>

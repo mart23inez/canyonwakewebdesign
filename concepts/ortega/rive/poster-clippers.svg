@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 56">
+<defs>
+<linearGradient id="cb" x1="0" y1="14" x2="0" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A5058"/><stop offset=".3" stop-color="#23272C"/><stop offset="1" stop-color="#0D0E10"/></linearGradient>
+<linearGradient id="cc" x1="0" y1="12" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#8C939B"/><stop offset=".22" stop-color="#F4F6F8"/><stop offset=".45" stop-color="#B7BDC4"/>
+<stop offset=".62" stop-color="#6E757D"/><stop offset=".85" stop-color="#D9DDE1"/><stop offset="1" stop-color="#7C838B"/></linearGradient>
+</defs>
+<g id="Body">
+<rect x="20" y="15" width="66" height="26" rx="12" fill="url(#cb)"/>
+<rect x="26" y="17" width="54" height="2" rx="1" fill="#fff" opacity=".22"/>
+<rect x="56" y="24" width="24" height="8" rx="4" fill="url(#cc)"/>
+<rect x="38" y="23" width="10" height="10" rx="2.5" fill="#B5343B"/>
+<rect x="84" y="23" width="9" height="10" rx="3" fill="url(#cc)"/>
+<g id="Blade"><rect x="11" y="17" width="12" height="22" rx="2" fill="url(#cc)"/>
+<path d="M11 20h-3M11 24h-3M11 28h-3M11 32h-3M11 36h-3" stroke="#AEB5BC" stroke-width="1.4"/></g>
+</g>
+<g id="Guard"><rect x="2" y="14" width="13" height="28" rx="3" fill="#2C3137" opacity=".92"/>
+<path d="M4 19h9M4 23.5h9M4 28h9M4 32.5h9M4 37h9" stroke="#8C939B" stroke-width="1.2"/></g>
+</svg>
