@@ -2334,3 +2334,34 @@ html { background: #0b080d; }
   .list-rows .ls-seat { min-width: 44px; height: 44px; }
   .tools-r { flex-wrap: wrap; gap: 8px; }
 }
+
+/* ---------- round 11 ---------- */
+/* 1. hero: clear air between the bulb line under "feel it." and the paragraph */
+.hero-lede { margin-top: clamp(40px, 3.4vw, 60px); }
+@media (max-width: 699px) { .hero-lede { margin-top: 30px; } }
+
+/* 2. next nights on phone: native momentum, gentle proximity snap, no JS on the scroll */
+@media (max-width: 699px) {
+  .show-row { scroll-snap-type: x proximity; scroll-behavior: auto; -webkit-overflow-scrolling: touch; }
+  .show { scroll-snap-align: start; scroll-snap-stop: normal; }
+}
+
+/* 3. "Choose seats for ..." underline follows each wrapped line; arrow stays on the last line */
+.show-link { background: none; align-items: flex-end; padding-bottom: 6px; }
+.show-link .sl-t { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; text-decoration-skip-ink: auto; line-height: 1.45; }
+.show-link svg { flex: none; margin-bottom: .2em; }
+
+/* 4. phone calendar: a centred modal card, page held still behind it, card scrolls inside */
+@media (max-width: 699px) {
+  html.modal-open, html.modal-open body { overflow: hidden; }
+  .sp-panel { position: fixed; z-index: 70; top: 50% !important; left: 50%; right: auto; bottom: auto;
+    width: calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)); margin: 0;
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    transform: translate(-50%, -50%); }
+  .sp-panel:not([hidden]) { animation: none; transition: opacity .22s var(--ease-out); }
+  @starting-style { .sp-panel:not([hidden]) { opacity: 0; transform: translate(-50%, -50%); } }
+  .sp-scrim { z-index: 65; background: rgba(8, 4, 9, .74); }
+}
+.hero-lede { margin-top: clamp(54px, 4.4vw, 76px); }
+@media (max-width: 699px) { .hero-lede { margin-top: 42px; } }

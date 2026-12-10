@@ -69,7 +69,7 @@
         '<p class="show-d">' + esc(s.desc) + '</p>' +
         '<p class="price-slot"><b>Tickets</b><span>price added at launch</span></p>' +
         '<div class="seat-gauge"><div class="bar" aria-hidden="true"><i style="--open:' + Math.round(open / 96 * 100) + '%"></i></div><small>' + open + ' of 96 seats open in this sample</small></div>' +
-        '<a class="tlink show-link" href="box-office.html?show=' + s.key + '">Choose seats for ' + esc(s.name) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>';
+        '<a class="tlink show-link" href="box-office.html?show=' + s.key + '"><span class="sl-t">Choose seats for ' + esc(s.name) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>';
     }).join('');
   }
   /* phone: the cards scroll sideways by swipe only (Derick's rule: no arrows, pagers or pause buttons) */

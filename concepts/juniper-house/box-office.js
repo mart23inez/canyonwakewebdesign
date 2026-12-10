@@ -93,12 +93,13 @@
   }
   function openPicker() {
     if (calM !== monthOf(show)) { calM = monthOf(show); renderPicker(); }
-    var bar = $('.sp-bar'); spPanel.style.top = (bar.offsetTop + bar.offsetHeight + 10) + 'px';
+    var bar = $('.sp-bar'); spPanel.style.top = phoneMQ.matches ? '' : (bar.offsetTop + bar.offsetHeight + 10) + 'px';
+    if (phoneMQ.matches) { document.documentElement.classList.add('modal-open'); if (window.JH && JH.lenis) JH.lenis.stop(); }
     spPanel.hidden = false; spBtn.setAttribute('aria-expanded', 'true'); $('#sp-scrim').hidden = false;
     var sel = spList.querySelector('[aria-selected="true"]') || spList.querySelector('.sp-opt');
     if (sel) { sel.focus({ preventScroll: true }); sel.scrollIntoView({ block: 'nearest' }); }
   }
-  function closePicker(focusBtn) { spPanel.hidden = true; $('#sp-scrim').hidden = true; spBtn.setAttribute('aria-expanded', 'false'); if (focusBtn) spBtn.focus(); }
+  function closePicker(focusBtn) { document.documentElement.classList.remove('modal-open'); if (window.JH && JH.lenis) JH.lenis.start(); spPanel.hidden = true; $('#sp-scrim').hidden = true; spBtn.setAttribute('aria-expanded', 'false'); if (focusBtn) spBtn.focus(); }
   $('#sp-scrim').addEventListener('click', function () { closePicker(true); });
   $('#cal-mprev').addEventListener('click', function () { setMonth(calM - 1); });
   $('#cal-mnext').addEventListener('click', function () { setMonth(calM + 1); });
@@ -125,7 +126,7 @@
     else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); opts[e.key === 'Home' ? 0 : opts.length - 1].focus(); }
     else if ((e.key === 'Enter' || e.key === ' ') && k > -1) { e.preventDefault(); pickShow(opts[k].dataset.show); closePicker(true); }
   });
-  spPanel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closePicker(true); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !spPanel.hidden) { e.preventDefault(); closePicker(true); } });
   document.addEventListener('click', function (e) { if (!spPanel.hidden && !e.target.closest('#show-picker')) closePicker(); });
   $$('.sp-filter button').forEach(function (b) {
     b.addEventListener('click', function () {
