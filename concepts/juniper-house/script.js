@@ -15,7 +15,7 @@
   function dateFor(offset) {
     var d = new Date(today); d.setDate(d.getDate() + toFri + offset);
     var f = function (o) { return new Intl.DateTimeFormat('en-US', o).format(d); };
-    return { day: f({ weekday: 'long' }), short: f({ weekday: 'short' }), num: d.getDate(), month: f({ month: 'short' }), full: f({ weekday: 'long', month: 'long', day: 'numeric' }) };
+    return { day: f({ weekday: 'long' }), short: f({ weekday: 'short' }), num: d.getDate(), month: f({ month: 'short' }), monthLong: f({ month: 'long', year: 'numeric' }), full: f({ weekday: 'long', month: 'long', day: 'numeric' }) };
   }
   var SHOWS = [
     { key: 'blue', name: 'The Blue Hour Quartet', genre: 'Late-night jazz', look: 'pa-jazz', photo: 'images/player-sax.webp', offset: 0, time: '7:30 PM',
@@ -28,6 +28,27 @@
       desc: 'Late-night grooves from a keys-led five-piece.',
       taken: ['A3', 'A4', 'A10', 'B1', 'B2', 'C10', 'D3', 'D9', 'E4', 'E5', 'F8', 'G11', 'H10'] }
   ];
+  SHOWS.forEach(function (s) { s.featured = true; });
+  // more sample nights so the box office can show a realistic calendar: Thursday, Friday and Saturday for seven weeks.
+  // Acts are invented sample listings (the real calendar is added at launch); taken seats come from a seeded shuffle.
+  var POOL = [
+    { slug: 'standards', name: 'Thursday Standards Trio', genre: 'Jazz standards', look: 'pa-jazz', time: '7:30 PM', desc: 'Piano, upright bass and brushes working through the songbook.' },
+    { slug: 'lowlamp', name: 'Low Lamp', genre: 'Folk duo', look: 'pa-acoustic', time: '7:00 PM', desc: 'Two voices and one guitar: close-harmony folk.' },
+    { slug: 'velvet', name: 'Velvet Static', genre: 'Soul and R&B', look: 'pa-soul', time: '8:00 PM', desc: 'Slow-burn grooves with a two-horn front line.' },
+    { slug: 'blue', name: 'The Blue Hour Quartet', genre: 'Late-night jazz', look: 'pa-jazz', time: '7:30 PM', desc: 'Brush drums, warm bass and a horn line that hangs in the room.' },
+    { slug: 'ridge', name: 'Songs from the Ridge', genre: 'Acoustic double bill', look: 'pa-acoustic', time: '7:00 PM', desc: 'Two songwriters, quiet guitars and the stories between songs.' },
+    { slug: 'orchard', name: 'Night Orchard', genre: 'Indie soul', look: 'pa-soul', time: '8:00 PM', desc: 'Late-night grooves from a keys-led five-piece.' }
+  ];
+  function seeded(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+  var used = {}; SHOWS.forEach(function (s) { used[s.offset] = 1; });
+  for (var w = 0, k = 0; w < 7; w++) [-1, 0, 1].forEach(function (d) {
+    var off = w * 7 + d;
+    if (used[off] || toFri + off < 0) return;
+    var a = POOL[(k++) % POOL.length], rnd = seeded(a.slug + off), n = 8 + Math.floor(rnd() * 40), ids = [];
+    while (ids.length < n) { var id = 'ABCDEFGH'[Math.floor(rnd() * 8)] + (1 + Math.floor(rnd() * 12)); if (ids.indexOf(id) < 0) ids.push(id); }
+    SHOWS.push({ key: a.slug + '-' + (off + 1), name: a.name, genre: a.genre, look: a.look, offset: off, time: d === -1 ? '7:30 PM' : a.time, desc: a.desc, taken: ids });
+  });
+  SHOWS.sort(function (a, b) { return a.offset - b.offset; });
   SHOWS.forEach(function (s) { s.date = dateFor(s.offset); });
   window.JH = { shows: SHOWS, reduce: reduce };
 
@@ -39,19 +60,28 @@
 
   var row = $('#show-row');
   if (row) {
-    row.innerHTML = SHOWS.map(function (s) {
+    row.innerHTML = SHOWS.filter(function (s) { return s.featured; }).map(function (s) {
       var open = 96 - s.taken.length;
-      return '<article class="show" role="listitem" data-rv-in>' +
+      return '<article class="show" role="listitem" data-rv-in data-show="' + s.key + '">' +
         '<div class="poster-art ' + s.look + (s.photo ? ' has-photo' : '') + '">' + (s.photo ? '<img class="pa-photo" src="' + s.photo + '" alt="" loading="lazy" decoding="async">' : '') + '<p class="pa-day"><span>' + esc(s.date.day) + '</span><span>' + esc(s.time) + '</span></p>' +
         '<div><h3 class="pa-name">' + esc(s.name) + '</h3><p class="pa-sub">' + esc(s.genre.toLowerCase()) + '</p></div></div>' +
         '<div class="show-body"><p class="show-meta"><span>' + ICO.cal + esc(s.date.month + ' ' + s.date.num) + '</span><span>' + ICO.clock + 'Set starts ' + esc(s.time) + '</span></p>' +
         '<p class="show-d">' + esc(s.desc) + '</p>' +
         '<div class="seat-gauge"><div class="bar" aria-hidden="true"><i style="--open:' + Math.round(open / 96 * 100) + '%"></i></div><small>' + open + ' of 96 seats open in this sample</small></div>' +
-        '<a class="tlink" href="box-office.html?show=' + s.key + '">Choose seats for this night</a></div></article>';
+        '<a class="tlink show-link" href="box-office.html?show=' + s.key + '">Choose seats for ' + esc(s.name) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>';
     }).join('');
   }
   var fShow = $('#f-show');
-  if (fShow) SHOWS.forEach(function (s) { var o = document.createElement('option'); o.value = s.key; o.textContent = s.name + ', ' + s.date.short + ' ' + s.date.month + ' ' + s.date.num; fShow.appendChild(o); });
+  if (fShow) SHOWS.slice(0, 12).forEach(function (s) { var o = document.createElement('option'); o.value = s.key; o.textContent = s.name + ', ' + s.date.short + ' ' + s.date.month + ' ' + s.date.num; fShow.appendChild(o); });
+
+  /* ---------------- header: the next sample night ---------------- */
+  var nx = $('#hdr-next');
+  if (nx) {
+    var s0 = SHOWS[0];
+    nx.href = 'box-office.html?show=' + s0.key;
+    nx.innerHTML = '<i class="hn-lamp" aria-hidden="true"></i><span><small>Next night · sample</small><b>' + esc(s0.date.short + ' ' + s0.date.month + ' ' + s0.date.num) + ' · ' + esc(s0.name) + '</b></span>';
+    nx.setAttribute('aria-label', 'Next sample night: ' + s0.name + ', ' + s0.date.full + ', set ' + s0.time + '. Choose seats');
+  }
 
   /* ---------------- eased glides ---------------- */
   var header = $('.site-header');
@@ -143,16 +173,16 @@
 
   /* ---------------- the room explorer ---------------- */
   var ZONES = {
-    front: { h: 'Front', rows: 'Rows A to C', link: 'Find rows A to C on the seat map',
-      d: [['Sound', 'Mostly straight off the stage: you hear the instruments before the speakers.'], ['You see', 'Hands on the keys and the looks between players.'], ['Suits', 'Listeners who came for one musician in particular.']] },
-    middle: { h: 'Middle', rows: 'Rows D to F', link: 'Find rows D to F on the seat map',
-      d: [['Sound', 'The most even mix in the room: stage and speakers arrive together.'], ['You see', 'The whole band in one look, without turning your head.'], ['Suits', 'First visits, and anyone who wants the balanced version.']] },
-    back: { h: 'Back', rows: 'Rows G and H', link: 'Find rows G and H on the seat map',
-      d: [['Sound', 'Fuller and roomier, with more of the room in it.'], ['You see', 'The stage over the rows ahead, with the light on the band.'], ['Suits', 'Late arrivals and anyone who likes a little space.']] },
-    access: { h: 'Access', rows: 'Row H, seats 1, 2, 11 and 12', link: 'Find the wheelchair spaces on the map',
-      d: [['Spaces', 'Two wheelchair spaces at the ends of row H.'], ['Beside', 'Each one has a companion seat right next to it.'], ['On the map', 'Marked W and C, in the step-free back row.']] },
-    bar: { h: 'Bar rail', rows: 'Standing rail at the back', link: 'Ask the box office about the bar',
-      d: [['Sound', 'Further from the stage, so it carries the room as well as the band.'], ['You see', 'The whole room and the stage beyond it.'], ['Note', 'Bar details and whether the rail is ticketed are added at launch.']] }
+    front: { h: 'Front', rows: 'Rows A to C · the first three steps', intro: 'The closest you can get without joining the band.', link: 'Find rows A to C on the seat map',
+      d: [['Sound', 'Mostly straight off the stage: you hear the instruments before the speakers, with the drums a little forward.'], ['You see', 'Hands on the keys, fingers on the strings and the looks between players.'], ['Feels like', 'Intimate. The players can see you, so you become part of the set.'], ['Suits', 'Listeners who came for one musician in particular, and anyone who likes it up close.'], ['Tip', 'Seats 5 to 8 sit square to the stage; the row ends give an angled view across the band.']] },
+    middle: { h: 'Middle', rows: 'Rows D to F · the middle steps', intro: 'Where the band and the room meet.', link: 'Find rows D to F on the seat map',
+      d: [['Sound', 'The most even mix in the room: stage and speakers arrive together.'], ['You see', 'The whole band in one look, a step above the heads in front.'], ['Feels like', 'Settled and balanced, with space to take it all in.'], ['Suits', 'First visits, date nights and anyone who wants the balanced version.'], ['Tip', '"Find 2 together" on the seat map looks here first.']] },
+    back: { h: 'Back', rows: 'Rows G and H · the top steps', intro: 'The whole picture, with a little room to breathe.', link: 'Find rows G and H on the seat map',
+      d: [['Sound', 'Fuller and roomier, with more of the room in it.'], ['You see', 'Down over every row to the stage and the light on the band.'], ['Feels like', 'Relaxed: an easy place to settle in, close to the bar rail.'], ['Suits', 'Anyone who likes a little space, and groups who want a row together.'], ['Tip', 'Row H is the step-free row, level with the bar.']] },
+    access: { h: 'Access', rows: 'Row H, seats 1, 2, 11 and 12', intro: 'Step-free, with a companion seat beside you.', link: 'Find the wheelchair spaces on the map',
+      d: [['Spaces', 'Two wheelchair spaces, one at each end of row H.'], ['Beside', 'Each has a companion seat right next to it, so you sit together.'], ['Level', 'Row H is on the same level as the bar: no steps to reach it.'], ['On the map', 'Marked W and C on the seat map.'], ['Ask', 'Mention anything else you need in the hold request.']] },
+    bar: { h: 'Bar rail', rows: 'Standing rail at the back', intro: 'Behind the last row, on the top level.', link: 'Ask the box office about the bar',
+      d: [['Sound', 'Further from the stage, so it carries the room as well as the band.'], ['You see', 'The whole room and the stage beyond it.'], ['Feels like', 'Social between songs; during the set, the rail listens too.'], ['Note', 'Bar details and whether the rail is ticketed are added at launch.']] }
   };
   var zBody = $('#zone-body'), zLink = $('#zone-link');
   if (zBody) {
@@ -162,7 +192,7 @@
       zTabs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.zone === key)); });
       zShapes.forEach(function (g) { g.classList.toggle('is-on', g.dataset.zone === key); g.setAttribute('aria-pressed', String(g.dataset.zone === key)); });
       var render = function () {
-        zBody.innerHTML = '<h3>' + z.h + '</h3><p class="zb-rows">' + z.rows + '</p><dl>' + z.d.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl>';
+        zBody.innerHTML = '<h3>' + z.h + '</h3><p class="zb-rows">' + z.rows + '</p><p class="zb-intro">' + z.intro + '</p><dl>' + z.d.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl>';
         zLink.textContent = z.link;
         zLink.href = key === 'bar' ? '#ask' : 'box-office.html?zone=' + key;
         zBody.classList.remove('is-out');

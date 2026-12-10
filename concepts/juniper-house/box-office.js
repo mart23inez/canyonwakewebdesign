@@ -1,5 +1,6 @@
 /* Juniper House box office (concept): the seat map. 8 rows x 12 seats, an aisle between 6 and 7.
-   Row H seats 1 and 12 are wheelchair spaces, 2 and 11 their companion seats.
+   One room, one seat colour: the only differences are open, yours, taken, wheelchair space (W) and companion seat (C).
+   Row H seats 1 and 12 are wheelchair spaces, 2 and 11 their companion seats. The floor is raked: one step per row.
    No prices anywhere: "added at launch". A hold request is confirmed in place and sends nothing. */
 (function () {
   'use strict';
@@ -7,11 +8,10 @@
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var ROWS = 'ABCDEFGH', LIMIT = 4;
-  /* one room, one seat colour: the only differences are open, yours, taken, wheelchair space and companion seat.
-     The floor is raked: each row is one step up from the row in front of it. */
   var ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
   var rowWhere = function (r) { return r === 0 ? 'front row, nearest the stage' : r === 7 ? 'back row, step-free' : ORD[r] + ' row from the stage'; };
   var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var seats = [];
   for (var r = 0; r < 8; r++) for (var n = 1; n <= 12; n++) {
     var kind = r === 7 && (n === 1 || n === 12) ? 'W' : r === 7 && (n === 2 || n === 11) ? 'C' : '';
@@ -24,36 +24,66 @@
   // links from the home page's room explorer arrive with ?zone=: those rows are pointed out, the seats keep one colour
   var ZONE_ROWS = { front: [0, 2, 'Rows A to C are the three nearest the stage.'], middle: [3, 5, 'Rows D to F are the middle of the room.'], back: [6, 7, 'Rows G and H are the top two steps, nearest the bar rail.'], access: [7, 7, 'Row H has the wheelchair spaces (W) and companion seats (C).'] };
   var zoneHint = ZONE_ROWS[params.get('zone')] || null;
-  var cart = [], cursor = 0, view = 'map', listLimit = 12;
+  var cart = [], cursor = 0, view = 'map', rowsShown = 3;
   var taken = function (s) { return show.taken.indexOf(s.id) > -1; };
   var mine = function (s) { return cart.indexOf(s.id) > -1; };
   var kindName = function (s) { return s.kind === 'W' ? 'wheelchair space' : s.kind === 'C' ? 'companion seat' : ''; };
+  var openCount = function (sh) { return 96 - sh.taken.length; };
 
-  /* ---------- night tabs ---------- */
-  var tabs = $('#night-tabs');
-  tabs.innerHTML = JH.shows.map(function (s) {
-    return '<button type="button" role="radio" data-show="' + s.key + '" class="night ' + s.look + '"><span class="nt-date"><b>' + s.date.num + '</b>' + s.date.month + '</span><span class="nt-copy"><b>' + s.name + '</b><small>' + s.date.short + ' · set ' + s.time + ' · ' + s.genre.toLowerCase() + '</small></span></button>';
-  }).join('');
-  var nightBtns = $$('#night-tabs .night');
-  function syncNights() {
-    nightBtns.forEach(function (b) { var on = b.dataset.show === show.key; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
+  /* ---------- the show picker: scales to any number of nights ---------- */
+  var spBtn = $('#sp-btn'), spPanel = $('#sp-panel'), spList = $('#sp-list'), look = 'all';
+  function dateChip(s) { return '<span class="nt-date ' + s.look + '"><b>' + s.date.num + '</b>' + esc(s.date.month) + '</span>'; }
+  function renderPicker() {
+    spBtn.innerHTML = dateChip(show) + '<span class="sp-copy"><small>' + esc(show.date.full) + ' · set ' + esc(show.time) + '</small><b>' + esc(show.name) + '</b><span>' + esc(show.genre) + ' · ' + openCount(show) + ' of 96 seats open</span></span><svg class="sp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    spBtn.setAttribute('aria-label', 'Night: ' + show.name + ', ' + show.date.full + ', set ' + show.time + '. Choose another night');
+    var k = JH.shows.indexOf(show);
+    $('#sp-prev').disabled = k === 0; $('#sp-next').disabled = k === JH.shows.length - 1;
+    var list = JH.shows.filter(function (s) { return look === 'all' || s.look === look; }), month = '';
+    spList.innerHTML = list.map(function (s) {
+      var head = '';
+      if (s.date.monthLong !== month) { month = s.date.monthLong; head = '<li class="sp-month" role="presentation">' + esc(month) + '</li>'; }
+      var on = s === show;
+      return head + '<li role="option" class="sp-opt" tabindex="-1" data-show="' + s.key + '" aria-selected="' + on + '">' + dateChip(s) +
+        '<span class="sp-o-copy"><b>' + esc(s.name) + '</b><small>' + esc(s.date.short) + ' · set ' + esc(s.time) + ' · ' + esc(s.genre.toLowerCase()) + '</small></span><span class="sp-open">' + openCount(s) + ' open</span></li>';
+    }).join('');
+    var last = JH.shows[JH.shows.length - 1];
+    $('#sp-count').textContent = JH.shows.length + ' sample nights, through ' + last.date.month + ' ' + last.date.num + '. The real calendar is added at launch.';
   }
-  nightBtns.forEach(function (b, k) {
-    b.addEventListener('click', function () { pickShow(b.dataset.show); });
-    b.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
-      if (!d) return; e.preventDefault();
-      var nb = nightBtns[(k + d + nightBtns.length) % nightBtns.length]; nb.focus(); pickShow(nb.dataset.show);
+  function openPicker() {
+    spPanel.hidden = false; spBtn.setAttribute('aria-expanded', 'true');
+    var sel = spList.querySelector('[aria-selected="true"]') || spList.querySelector('.sp-opt');
+    if (sel) { sel.focus({ preventScroll: true }); sel.scrollIntoView({ block: 'nearest' }); }
+  }
+  function closePicker(focusBtn) { spPanel.hidden = true; spBtn.setAttribute('aria-expanded', 'false'); if (focusBtn) spBtn.focus(); }
+  spBtn.addEventListener('click', function () { spPanel.hidden ? openPicker() : closePicker(); });
+  spList.addEventListener('click', function (e) { var o = e.target.closest('.sp-opt'); if (o) { pickShow(o.dataset.show); closePicker(true); } });
+  spList.addEventListener('keydown', function (e) {
+    var opts = [].slice.call(spList.querySelectorAll('.sp-opt')), k = opts.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); var nx = opts[Math.max(0, Math.min(opts.length - 1, k + (e.key === 'ArrowDown' ? 1 : -1)))]; if (nx) nx.focus(); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); opts[e.key === 'Home' ? 0 : opts.length - 1].focus(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && k > -1) { e.preventDefault(); pickShow(opts[k].dataset.show); closePicker(true); }
+  });
+  spPanel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closePicker(true); } });
+  document.addEventListener('click', function (e) { if (!spPanel.hidden && !e.target.closest('#show-picker')) closePicker(); });
+  $$('.sp-filter button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      look = b.dataset.look;
+      $$('.sp-filter button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      renderPicker();
     });
   });
+  function step(d) { var k = JH.shows.indexOf(show) + d; if (JH.shows[k]) pickShow(JH.shows[k].key); }
+  $('#sp-prev').addEventListener('click', function () { step(-1); });
+  $('#sp-next').addEventListener('click', function () { step(1); });
   function pickShow(key) {
     if (key === show.key) return;
     var had = cart.length;
     show = JH.shows.filter(function (s) { return s.key === key; })[0];
     cart = [];
-    syncNights(); syncAll();
-    note(had ? 'Switched to ' + show.name + '. Your seats were cleared because each night has its own map.' : 'Showing seats for ' + show.name + ', ' + show.date.full + '.');
+    renderPicker(); syncAll();
+    note(had ? 'Switched to ' + show.name + ', ' + show.date.full + '. Your seats were cleared because each night has its own map.' : 'Showing seats for ' + show.name + ', ' + show.date.full + '.');
     closeHold();
+    var u = new URL(location.href); u.searchParams.set('show', show.key); u.searchParams.delete('zone'); history.replaceState(null, '', u);
   }
 
   /* ---------- the grid ---------- */
@@ -65,7 +95,7 @@
       if (s.n === 7) { var gap = document.createElement('span'); gap.className = 'aisle-gap'; gap.setAttribute('aria-hidden', 'true'); line.appendChild(gap); }
       var cell = document.createElement('span'); cell.setAttribute('role', 'gridcell'); cell.className = 'cell';
       // a gentle arc: seats further from the centre sit slightly lower, like rows that curve to face the stage
-      var off = Math.abs(s.n - 6.5); cell.style.setProperty('--arc', (off * off * .16).toFixed(2) + 'px');
+      var off = Math.abs(s.n - 6.5); cell.style.setProperty('--arc', (off * off * .12).toFixed(2) + 'px');
       var b = document.createElement('button'); b.type = 'button'; b.className = 'seat'; b.dataset.i = s.i;
       cell.appendChild(b); line.appendChild(cell); btns.push(b);
     });
@@ -111,25 +141,37 @@
     syncAll(s.id);
   }
 
-  /* ---------- find 2 together: the best open pair, near the middle of the room ---------- */
-  $('#find-two').addEventListener('click', function () {
-    var best = null, bestScore = Infinity;
+  /* ---------- pairs: the best open pair near the middle of the room ---------- */
+  function pairsIn(rowIdx) {
+    var out = [];
     seats.forEach(function (a) {
+      if (rowIdx != null && a.r !== rowIdx) return;
       if (a.n === 12 || a.n === 6) return; // no pairs across the aisle or past the row end
       var b = seats[a.i + 1];
       if ([a, b].some(function (s) { return taken(s) || s.kind === 'W'; })) return;
-      var score = Math.abs(a.r - 3.6) * 1.4 + Math.abs(a.n + .5 - 6.5) * .55;
-      if (score < bestScore) { bestScore = score; best = [a, b]; }
+      out.push([a, b]);
     });
-    if (!best) { note('There are no two open seats side by side on this night. Try another night, or ask the box office.'); return; }
+    return out;
+  }
+  function bestPair(list) {
+    var best = null, bestScore = Infinity;
+    list.forEach(function (p) { var a = p[0], score = Math.abs(a.r - 3.6) * 1.4 + Math.abs(a.n + .5 - 6.5) * .55; if (score < bestScore) { bestScore = score; best = p; } });
+    return best;
+  }
+  function takePair(best) {
     cart = best.map(function (s) { return s.id; });
     cursor = best[0].i;
     syncAll();
     note('Found ' + best[0].id + ' and ' + best[1].id + ': side by side in the ' + rowWhere(best[0].r) + '.');
     $$('.seat.is-mine').forEach(function (b) { b.classList.add('is-found'); setTimeout(function () { b.classList.remove('is-found'); }, 1300); });
+  }
+  $('#find-two').addEventListener('click', function () {
+    var best = bestPair(pairsIn(null));
+    if (!best) { note('There are no two open seats side by side on this night. Try another night, or ask the box office.'); return; }
+    takePair(best);
   });
 
-  /* ---------- view ---------- */
+  /* ---------- view toggle ---------- */
   $$('.view-toggle button').forEach(function (b) {
     b.addEventListener('click', function () {
       view = b.dataset.view;
@@ -138,38 +180,76 @@
       syncAll();
     });
   });
-  var listRow = $('#list-row');
-  ROWS.split('').forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = 'Row ' + c; listRow.appendChild(o); });
-  listRow.addEventListener('change', function () { listLimit = 12; syncList(); });
-  $('#list-more').addEventListener('click', function () { listLimit += 12; syncList(); });
+
+  /* ---------- list view: the accessible alternative, row by row ---------- */
+  var listRow = $('#list-row'), listAccess = $('#list-access'), listPairs = $('#list-pairs');
+  ROWS.split('').forEach(function (c, i) { var o = document.createElement('option'); o.value = c; o.textContent = 'Row ' + c + ' (' + rowWhere(i) + ')'; listRow.appendChild(o); });
+  [listRow, listAccess, listPairs].forEach(function (el) { el.addEventListener('change', function () { rowsShown = 3; syncList(); }); });
+  $('#list-more').addEventListener('click', function () {
+    var all = rowsShown >= 8;
+    rowsShown = all ? 3 : 8; syncList();
+    var target = all ? $('#list-rows .lr') : $('#list-rows .lr:nth-child(4) .ls-seat');
+    if (all) { var lv = $('#list-view'); var top = lv.getBoundingClientRect().top; if (top < JH.offset()) JH.glideTo(top + scrollY - JH.offset(), null, 600); }
+    if (target && target.focus) target.focus({ preventScroll: all });
+  });
+  function syncSummary() {
+    var groups = [['Front', 'Rows A–C', 0, 2], ['Middle', 'Rows D–F', 3, 5], ['Back', 'Rows G–H', 6, 7]];
+    var html = groups.map(function (g) {
+      var open = seats.filter(function (s) { return s.r >= g[2] && s.r <= g[3] && !taken(s); }).length, all = (g[3] - g[2] + 1) * 12;
+      return '<li><b>' + open + '<small> / ' + all + '</small></b><span>' + g[0] + ' open</span><em>' + g[1] + '</em></li>';
+    }).join('');
+    var acc = seats.filter(function (s) { return s.kind && !taken(s); });
+    html += '<li><b>' + acc.filter(function (s) { return s.kind === 'W'; }).length + ' W · ' + acc.filter(function (s) { return s.kind === 'C'; }).length + ' C</b><span>Step-free open</span><em>Row H</em></li>';
+    $('#list-summary').innerHTML = html;
+  }
   function syncList(focusId) {
     if (view !== 'list') return;
-    var items = seats.filter(function (s) { return !taken(s) && (listRow.value === 'all' || ROWS[s.r] === listRow.value); });
-    var ul = $('#list-seats');
-    ul.innerHTML = items.slice(0, listLimit).map(function (s) {
-      var m = mine(s);
-      return '<li class="ls' + (m ? ' is-mine' : '') + '"><span class="ls-id">' + s.id + '</span><span class="ls-t"><b>Row ' + ROWS[s.r] + ', seat ' + s.n + '</b><small>' + (s.kind ? cap(kindName(s)) : cap(rowWhere(s.r))) + '</small></span>' +
-        '<button type="button" class="ls-btn" data-seat="' + s.id + '" aria-pressed="' + m + '" aria-label="' + (m ? 'Remove' : 'Add') + ' seat ' + s.id + '">' + (m ? 'Remove' : 'Add') + '</button></li>';
+    syncSummary();
+    var rows = [];
+    for (var i = 0; i < 8; i++) {
+      if (listRow.value !== 'all' && ROWS[i] !== listRow.value) continue;
+      var open = seats.filter(function (s) { return s.r === i && !taken(s) && (!listAccess.checked || s.kind); });
+      var pairs = pairsIn(i);
+      if (!open.length || (listPairs.checked && !pairs.length)) continue;
+      rows.push({ r: i, open: open, pair: bestPair(pairs) });
+    }
+    var shown = rows.slice(0, rowsShown), seatTotal = rows.reduce(function (t, x) { return t + x.open.length; }, 0);
+    $('#list-rows').innerHTML = shown.map(function (x) {
+      return '<section class="lr" style="--r:' + x.r + '" aria-labelledby="lr-' + x.r + '"><header><h3 id="lr-' + x.r + '"><span class="lr-letter">' + ROWS[x.r] + '</span>Row ' + ROWS[x.r] + '</h3><p>' + cap(rowWhere(x.r)) + ' · ' + x.open.length + ' of 12 open</p>' +
+        (x.pair ? '<button type="button" class="lr-pair" data-pair="' + x.pair[0].id + ',' + x.pair[1].id + '">Take ' + x.pair[0].id + ' + ' + x.pair[1].id + '</button>' : '<span class="lr-nopair">No pair together</span>') + '</header>' +
+        '<ul role="list">' + x.open.map(function (s) {
+          var m = mine(s);
+          return '<li><button type="button" class="ls-seat' + (m ? ' is-mine' : '') + (s.kind ? ' is-' + s.kind.toLowerCase() : '') + '" data-seat="' + s.id + '" aria-pressed="' + m + '" aria-label="Row ' + ROWS[s.r] + ' seat ' + s.n + (s.kind ? ', ' + kindName(s) : '') + (m ? ', yours. Remove' : ', open. Add') + '">' + s.n + (s.kind ? '<small>' + s.kind + '</small>' : '') + '</button></li>';
+        }).join('') + '</ul></section>';
     }).join('');
-    $('#list-count').textContent = items.length ? 'Showing ' + Math.min(listLimit, items.length) + ' of ' + items.length + ' open seats' : 'No open seats in this row. Try another row or "All rows".';
-    $('#list-more').hidden = items.length <= listLimit;
-    if (focusId) { var f = ul.querySelector('[data-seat="' + focusId + '"]'); if (f) f.focus({ preventScroll: true }); }
+    $('#list-count').textContent = rows.length ? 'Showing ' + shown.length + ' of ' + rows.length + ' rows · ' + seatTotal + ' open seats match' : 'No seats match these choices. Try "All rows", or clear a tick box.';
+    var more = $('#list-more');
+    more.hidden = rows.length <= 3;
+    more.textContent = rowsShown >= 8 ? 'Show fewer rows' : 'Show all ' + rows.length + ' rows';
+    more.setAttribute('aria-expanded', String(rowsShown >= 8));
+    if (focusId) { var f = $('#list-rows [data-seat="' + focusId + '"]'); if (f) f.focus({ preventScroll: true }); }
   }
-  $('#list-seats').addEventListener('click', function (e) {
+  $('#list-rows').addEventListener('click', function (e) {
+    var p = e.target.closest('[data-pair]');
+    if (p) { var ids = p.dataset.pair.split(','); takePair([byId[ids[0]], byId[ids[1]]]); var f = $('#list-rows [data-seat="' + ids[0] + '"]'); if (f) f.focus({ preventScroll: true }); return; }
     var b = e.target.closest('[data-seat]'); if (!b) return;
-    var s = byId[b.dataset.seat]; toggle(s); syncList(s.id);
+    var s = byId[b.dataset.seat]; toggle(s);
   });
 
-  /* ---------- your seats (ticket) ---------- */
+  /* ---------- your seats ---------- */
   function syncTicket() {
     $('#t-show').textContent = show.name + ' · ' + show.date.full + ' · set ' + show.time;
     var list = cart.map(function (id) { return byId[id]; }).sort(function (a, b) { return a.i - b.i; });
     $('#t-seats').innerHTML = list.map(function (s) {
-      return '<li><span class="ts-id">' + s.id + '</span><span class="ts-t">Row ' + ROWS[s.r] + ', seat ' + s.n + '<small>' + (s.kind ? kindName(s) : rowWhere(s.r)) + '</small></span><button type="button" class="ts-x" data-x="' + s.id + '" aria-label="Remove seat ' + s.id + '">×</button></li>';
+      return '<li><span class="ts-id">' + s.id + '</span><span class="ts-t">Row ' + ROWS[s.r] + ', seat ' + s.n + '<small>' + cap(s.kind ? kindName(s) : rowWhere(s.r)) + '</small></span><button type="button" class="ts-x" data-x="' + s.id + '" aria-label="Remove seat ' + s.id + '">×</button></li>';
     }).join('');
     $('#t-empty').hidden = !!list.length;
     $('#t-count').textContent = list.length + ' of ' + LIMIT;
     $('#t-go').disabled = !list.length;
+    $('#t-clear').hidden = !list.length;
+    $$('#t-pips i').forEach(function (p, k) { p.classList.toggle('is-on', k < list.length); });
+    var rowsOn = list.map(function (s) { return s.r; });
+    $$('#t-rake i').forEach(function (p, k) { p.classList.toggle('is-on', rowsOn.indexOf(k) > -1); });
     if (window.JHRive) window.JHRive.set('Seat', !!list.length);
   }
   $('#t-seats').addEventListener('click', function (e) {
@@ -178,10 +258,9 @@
     var next = $('#t-seats [data-x]');
     if (next) next.focus(); else { cursor = s.i; syncGrid(); btns[s.i].focus({ preventScroll: true }); }
   });
+  $('#t-clear').addEventListener('click', function () { cart = []; syncAll(); closeHold(); note('Seats cleared.'); btns[cursor].focus({ preventScroll: true }); });
 
-  function syncAll(focusId) {
-    syncGrid(); syncList(focusId); syncTicket();
-  }
+  function syncAll(focusId) { syncGrid(); syncList(focusId); syncTicket(); }
   var noteEl = $('#map-note');
   function note(t) { noteEl.textContent = t; noteEl.classList.remove('is-pop'); void noteEl.offsetWidth; noteEl.classList.add('is-pop'); }
   function bump() { var c = $('.ticket'); c.classList.remove('is-bump'); void c.offsetWidth; c.classList.add('is-bump'); }
@@ -217,6 +296,6 @@
     var first = seats.filter(function (s) { return s.r >= zoneHint[0] && s.r <= zoneHint[1] && !taken(s) && (params.get('zone') !== 'access' || s.kind); })[0];
     if (first) cursor = first.i;
   }
-  syncNights(); syncAll();
+  renderPicker(); syncAll();
   if (zoneHint) note(zoneHint[2] + ' Their row letters are lit on the map.');
 })();

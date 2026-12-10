@@ -12,9 +12,9 @@
 <link rel="preload" href="images/stage-tall-720.webp" as="image" media="(max-width: 699px)">
 <link rel="preload" href="images/stage-tall.webp" as="image" media="(min-width: 700px)">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=21">
-<script src="script.js?v=21" defer></script>
-<script src="rive/rive-pieces.js?v=21" defer></script>
+<link rel="stylesheet" href="styles.css?v=29">
+<script src="script.js?v=29" defer></script>
+<script src="rive/rive-pieces.js?v=29" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,6 +41,7 @@
         <li><a href="box-office.html">Seats</a></li>
       </ul>
     </nav>
+    <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night · sample</small><b>See the calendar</b></span></a>
     <a class="hdr-call" href="tel:" data-no-number aria-label="Call the box office (number added at launch)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
       <span><b>Box office</b><i>Number added at launch</i></span>
@@ -115,60 +116,56 @@
         <p class="lede">Eight rows, twelve seats a row. Tap a part of the room to see how it sounds, what you'll see and who it suits.</p>
       </div>
       <div class="room-grid">
-        <div class="section-view">
-          <svg viewBox="0 0 900 430" role="group" aria-label="Side view of the room, from the stage on the left to the bar on the right">
-            <defs>
-              <linearGradient id="sv-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b45c" stop-opacity=".6"/><stop offset="1" stop-color="#f0b45c" stop-opacity="0"/></linearGradient>
-              <pattern id="sv-boards" width="40" height="10" patternUnits="userSpaceOnUse"><path d="M0 9.5h40M20 0v10" stroke="#3b2a36" stroke-width="1"/></pattern>
-            </defs>
-            <!-- ceiling and floor -->
-            <path d="M20 40 H880" stroke="#3e3040" stroke-width="2"/>
-            <rect x="20" y="360" width="860" height="22" fill="url(#sv-boards)"/>
-            <path d="M20 360 H880" stroke="#7a4a2a" stroke-width="2"/>
-            <!-- stage lamp and beam -->
-            <path d="M110 46 L60 300 H200 Z" fill="url(#sv-light)"/>
-            <rect x="100" y="40" width="20" height="14" rx="3" fill="#f0b45c"/>
-            <!-- stage -->
-            <rect x="20" y="300" width="190" height="60" fill="#4a1626"/>
-            <text x="115" y="336" fill="#f4e8d6" font-family="Commissioner, Arial" font-size="15" font-weight="600" text-anchor="middle" letter-spacing="3">STAGE</text>
-            <!-- performer: upright bass silhouette -->
-            <g fill="#0b070c"><circle cx="96" cy="208" r="11"/><path d="M84 222 h24 l6 50 h-12 l-2 28 h-8 l-2 -28 h-12 z"/><path d="M128 190 l4 0 l2 60 q14 8 8 30 q-6 18 -18 18 q-14 0 -18 -18 q-4 -22 10 -30 z"/></g>
-            <!-- sound arcs -->
-            <g class="sv-sound"><path d="M230 230 q18 30 0 60"/><path d="M262 214 q28 46 0 92"/><path d="M296 198 q38 62 0 124"/></g>
-            <!-- seats: three zones, each a group of row silhouettes -->
-            <g class="sv-zone" data-zone="front" tabindex="0" role="button" aria-label="Front, rows A to C">
-              <rect class="hit" x="236" y="150" width="170" height="210"/><rect class="wash" x="236" y="150" width="170" height="210" rx="8"/>
-              <g fill="#7a2a3e"><path d="M262 360v-34h26v34M310 360v-34h26v34M358 360v-34h26v34"/><path d="M258 326h34v-8h-34zM306 326h34v-8h-34zM354 326h34v-8h-34z"/></g>
-              <g class="sv-pin" transform="translate(321 280)"><circle r="17"/><text>1</text></g>
-            </g>
-            <g class="sv-zone" data-zone="middle" tabindex="0" role="button" aria-label="Middle, rows D to F">
-              <rect class="hit" x="414" y="150" width="170" height="210"/><rect class="wash" x="414" y="150" width="170" height="210" rx="8"/>
-              <g fill="#66243a"><path d="M440 360v-38h26v38M488 360v-42h26v42M536 360v-46h26v46"/><path d="M436 322h34v-8h-34zM484 318h34v-8h-34zM532 314h34v-8h-34z"/></g>
-              <g class="sv-pin" transform="translate(499 262)"><circle r="17"/><text>2</text></g>
-            </g>
-            <g class="sv-zone" data-zone="back" tabindex="0" role="button" aria-label="Back, rows G and H">
-              <rect class="hit" x="592" y="150" width="120" height="210"/><rect class="wash" x="592" y="150" width="120" height="210" rx="8"/>
-              <g fill="#521d31"><path d="M612 360v-50h26v50M660 360v-54h26v54"/><path d="M608 310h34v-8h-34zM656 306h34v-8h-34z"/></g>
-              <g class="sv-pin" transform="translate(652 250)"><circle r="17"/><text>3</text></g>
-            </g>
-            <g class="sv-zone" data-zone="access" tabindex="0" role="button" aria-label="Step-free spaces in row H">
-              <rect class="hit" x="592" y="60" width="120" height="84"/><rect class="wash" x="592" y="60" width="120" height="84" rx="8"/>
-              <g transform="translate(652 100)" fill="none" stroke="#efe1c8" stroke-width="2.4" stroke-linecap="round"><circle cx="-2" cy="-22" r="3.6" fill="#efe1c8" stroke="none"/><path d="M-4 -14 v14 h12 l5 12"/><path d="M-4 -6 h10"/><circle cx="-2" cy="10" r="12"/></g>
-              <g class="sv-pin" transform="translate(694 74)"><circle r="14"/><text>4</text></g>
-            </g>
-            <g class="sv-zone" data-zone="bar" tabindex="0" role="button" aria-label="The bar rail at the back">
-              <rect class="hit" x="720" y="150" width="160" height="210"/><rect class="wash" x="720" y="150" width="160" height="210" rx="8"/>
-              <g fill="#2a1820"><rect x="760" y="282" width="110" height="78" rx="4"/><rect x="752" y="274" width="126" height="10" rx="3" fill="#9a6a3a"/></g>
-              <g fill="#d39a4a" fill-opacity=".8"><rect x="782" y="246" width="8" height="26" rx="2"/><rect x="800" y="240" width="8" height="32" rx="2"/><rect x="818" y="250" width="8" height="22" rx="2"/><rect x="836" y="236" width="8" height="36" rx="2"/></g>
-              <g class="sv-pin" transform="translate(815 205)"><circle r="17"/><text>5</text></g>
-            </g>
-            <text x="321" y="404" fill="#b3a4ae" font-family="Commissioner, Arial" font-size="14" text-anchor="middle">Rows A–C</text>
-            <text x="499" y="404" fill="#b3a4ae" font-family="Commissioner, Arial" font-size="14" text-anchor="middle">Rows D–F</text>
-            <text x="652" y="404" fill="#b3a4ae" font-family="Commissioner, Arial" font-size="14" text-anchor="middle">Rows G–H</text>
-            <text x="815" y="404" fill="#b3a4ae" font-family="Commissioner, Arial" font-size="14" text-anchor="middle">Bar rail</text>
-          </svg>
-          <p class="sv-legend"><span><i></i>Sound from the stage</span><span>Side view, not to scale</span></p>
-        </div>
+        <figure class="section-view">
+          <svg viewBox="0 0 760 300" role="group" aria-label="Side section of the room: the stage on the left, eight rows stepping up to the right, and the bar level at the back">
+<defs>
+<linearGradient id="sv-beam-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b45c" stop-opacity=".55"/><stop offset="1" stop-color="#f0b45c" stop-opacity="0"/></linearGradient>
+<linearGradient id="sv-beam-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0566f" stop-opacity=".45"/><stop offset="1" stop-color="#d0566f" stop-opacity="0"/></linearGradient>
+<linearGradient id="sv-mass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a2a"/><stop offset="1" stop-color="#140c14" stop-opacity="0"/></linearGradient>
+<radialGradient id="sv-pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f0b45c" stop-opacity=".35"/><stop offset="1" stop-color="#f0b45c" stop-opacity="0"/></radialGradient>
+</defs>
+<path class="sv-line" d="M20 22 H744"/>
+<g class="sv-cloud"><path d="M262 44 l70 -8"/><path d="M402 40 l70 -8"/><path d="M542 36 l70 -8"/></g>
+<path class="sv-truss" d="M50 34 H210"/><g class="sv-lamp"><path d="M84 34 h12 l3 9 h-18z"/><path d="M164 34 h12 l3 9 h-18z"/></g>
+<path d="M84 43 h15 L150 196 H40 Z" fill="url(#sv-beam-a)"/><path d="M164 43 h15 L190 196 H92 Z" fill="url(#sv-beam-m)"/>
+<ellipse cx="110" cy="196" rx="70" ry="8" fill="url(#sv-pool)"/>
+<polygon points="20,196 190,196 190,226 200,226 252,226 252,218 252,218 304,218 304,210 304,210 356,210 356,202 356,202 408,202 408,194 408,194 460,194 460,186 460,186 512,186 512,178 512,178 564,178 564,170 564,170 616,170 744,170 744,262 20,262" fill="url(#sv-mass)"/>
+<polyline class="sv-floor" points="20,196 190,196 190,226 200,226 252,226 252,218 252,218 304,218 304,210 304,210 356,210 356,202 356,202 408,202 408,194 408,194 460,194 460,186 460,186 512,186 512,178 512,178 564,178 564,170 564,170 616,170 744,170"/>
+<text class="sv-stage" x="104" y="216">STAGE</text>
+<rect class="sv-spk" x="172" y="172" width="14" height="24" rx="2"/><circle class="sv-spk-c" cx="179" cy="180" r="3.4"/><circle class="sv-spk-c" cx="179" cy="190" r="2.2"/>
+<g class="sv-player" transform="translate(5 -38) scale(.78)"><circle cx="96" cy="208" r="11"/><path d="M84 222 h24 l6 50 h-12 l-2 28 h-8 l-2 -28 h-12 z"/><path d="M128 190 l4 0 l2 60 q14 8 8 30 q-6 18 -18 18 q-14 0 -18 -18 q-4 -22 10 -30 z"/></g>
+<g class="sv-sound"><path d="M196 150 q12 20 0 40"/><path d="M210 140 q20 30 0 60"/><path d="M226 130 q28 40 0 80"/></g>
+<g class="sv-sight"><path d="M221 190 L118 166"/><path d="M533 142 L118 166"/></g>
+<g class="sv-chair"><path d="M212 226 v-12 M232 226 v-12"/><rect x="210" y="210" width="26" height="5" rx="2"/><rect x="232" y="192" width="5" height="23" rx="2"/></g><g class="sv-person"><path d="M216 210 q2 -18 12 -18 q7 0 6 18 z"/><circle cx="224" cy="186" r="6.5" transform="rotate(6 224 192)"/></g>
+<g class="sv-chair"><path d="M264 218 v-12 M284 218 v-12"/><rect x="262" y="202" width="26" height="5" rx="2"/><rect x="284" y="184" width="5" height="23" rx="2"/></g><g class="sv-person"><path d="M268 202 q2 -18 12 -18 q7 0 6 18 z"/><circle cx="276" cy="178" r="6.5" transform="rotate(-8 276 184)"/></g>
+<g class="sv-chair"><path d="M316 210 v-12 M336 210 v-12"/><rect x="314" y="194" width="26" height="5" rx="2"/><rect x="336" y="176" width="5" height="23" rx="2"/></g>
+<g class="sv-chair"><path d="M368 202 v-12 M388 202 v-12"/><rect x="366" y="186" width="26" height="5" rx="2"/><rect x="388" y="168" width="5" height="23" rx="2"/></g><g class="sv-person"><path d="M372 186 q2 -18 12 -18 q7 0 6 18 z"/><circle cx="380" cy="162" r="6.5" transform="rotate(6 380 168)"/></g>
+<g class="sv-chair"><path d="M420 194 v-12 M440 194 v-12"/><rect x="418" y="178" width="26" height="5" rx="2"/><rect x="440" y="160" width="5" height="23" rx="2"/></g><g class="sv-person"><path d="M424 178 q2 -18 12 -18 q7 0 6 18 z"/><circle cx="432" cy="154" r="6.5" transform="rotate(-8 432 160)"/></g>
+<g class="sv-chair"><path d="M472 186 v-12 M492 186 v-12"/><rect x="470" y="170" width="26" height="5" rx="2"/><rect x="492" y="152" width="5" height="23" rx="2"/></g>
+<g class="sv-chair"><path d="M524 178 v-12 M544 178 v-12"/><rect x="522" y="162" width="26" height="5" rx="2"/><rect x="544" y="144" width="5" height="23" rx="2"/></g><g class="sv-person"><path d="M528 162 q2 -18 12 -18 q7 0 6 18 z"/><circle cx="536" cy="138" r="6.5" transform="rotate(6 536 144)"/></g>
+<g class="sv-wc"><circle cx="586" cy="159" r="11"/><circle cx="603" cy="166" r="4"/><path d="M576 146 h22 M598 146 v-18 M576 146 l-3 -6"/></g><g class="sv-person"><path d="M580 145 q2 -16 11 -16 q7 0 6 16 z"/><circle cx="588" cy="123" r="6.5"/></g>
+<text class="sv-row" x="226.0" y="241">A</text>
+<text class="sv-row" x="278.0" y="233">B</text>
+<text class="sv-row" x="330.0" y="225">C</text>
+<text class="sv-row" x="382.0" y="217">D</text>
+<text class="sv-row" x="434.0" y="209">E</text>
+<text class="sv-row" x="486.0" y="201">F</text>
+<text class="sv-row" x="538.0" y="193">G</text>
+<text class="sv-row" x="590.0" y="185">H</text>
+<g class="sv-bar"><rect x="668" y="134" width="62" height="36" rx="3"/><rect class="sv-bar-top" x="662" y="130" width="74" height="6" rx="2"/></g><g class="sv-bottles"><rect x="680" y="112" width="6" height="18" rx="2"/><rect x="692" y="108" width="6" height="22" rx="2"/><rect x="704" y="114" width="6" height="16" rx="2"/><rect x="716" y="110" width="6" height="20" rx="2"/></g>
+<g class="sv-person sv-standing"><path d="M640 170 v-26 q0 -12 9 -12 q9 0 9 12 v26 z"/><circle cx="649" cy="124" r="6.5"/></g>
+<g class="sv-zone" data-zone="front" tabindex="0" role="button" aria-label="Front, rows A to C"><rect class="hit" x="200" y="52" width="156" height="178"/><rect class="wash" x="200" y="52" width="156" height="178" rx="8"/><g class="sv-pin" transform="translate(278 92)"><circle r="13"/><text>1</text></g></g>
+<g class="sv-zone" data-zone="middle" tabindex="0" role="button" aria-label="Middle, rows D to F"><rect class="hit" x="356" y="52" width="156" height="154"/><rect class="wash" x="356" y="52" width="156" height="154" rx="8"/><g class="sv-pin" transform="translate(434 84)"><circle r="13"/><text>2</text></g></g>
+<g class="sv-zone" data-zone="back" tabindex="0" role="button" aria-label="Back, rows G and H"><rect class="hit" x="512" y="52" width="104" height="130"/><rect class="wash" x="512" y="52" width="104" height="130" rx="8"/><g class="sv-pin" transform="translate(538 76)"><circle r="13"/><text>3</text></g></g>
+<g class="sv-zone" data-zone="access" tabindex="0" role="button" aria-label="Step-free spaces in row H"><rect class="hit" x="564" y="96" width="52" height="78"/><rect class="wash" x="564" y="96" width="52" height="78" rx="8"/><g class="sv-pin" transform="translate(604 110)"><circle r="11"/><text>4</text></g></g>
+<g class="sv-zone" data-zone="bar" tabindex="0" role="button" aria-label="The bar rail at the back"><rect class="hit" x="616" y="52" width="128" height="122"/><rect class="wash" x="616" y="52" width="128" height="122" rx="8"/><g class="sv-pin" transform="translate(690 84)"><circle r="13"/><text>5</text></g></g>
+<text class="sv-lab" x="278" y="290">Rows A–C</text>
+<text class="sv-lab" x="434" y="290">Rows D–F</text>
+<text class="sv-lab" x="564" y="290">Rows G–H</text>
+<text class="sv-lab" x="680" y="290">Bar level</text>
+</svg>
+          <figcaption class="sv-legend"><span><i></i>Sightlines to the stage</span><span>Side section, not to scale: the floor rises one step per row</span></figcaption>
+        </figure>
         <div class="zone-card" aria-live="polite">
           <div class="zone-tabs" role="group" aria-label="Parts of the room">
             <button type="button" data-zone="front" aria-pressed="true">Front</button>
@@ -179,11 +176,14 @@
           </div>
           <div class="zone-body" id="zone-body">
             <h3>Front</h3>
-            <p class="zb-rows">Rows A to C</p>
+            <p class="zb-rows">Rows A to C · the first three steps</p>
+            <p class="zb-intro">The closest you can get without joining the band.</p>
             <dl>
-              <div><dt>Sound</dt><dd>Mostly straight off the stage: you hear the instruments before the speakers.</dd></div>
-              <div><dt>You see</dt><dd>Hands on the keys and the looks between players.</dd></div>
-              <div><dt>Suits</dt><dd>Listeners who came for one musician in particular.</dd></div>
+              <div><dt>Sound</dt><dd>Mostly straight off the stage: you hear the instruments before the speakers, with the drums a little forward.</dd></div>
+              <div><dt>You see</dt><dd>Hands on the keys, fingers on the strings and the looks between players.</dd></div>
+              <div><dt>Feels like</dt><dd>Intimate. The players can see you, so you become part of the set.</dd></div>
+              <div><dt>Suits</dt><dd>Listeners who came for one musician in particular, and anyone who likes it up close.</dd></div>
+              <div><dt>Tip</dt><dd>Seats 5 to 8 sit square to the stage; the row ends give an angled view across the band.</dd></div>
             </dl>
           </div>
           <a class="tlink" id="zone-link" href="box-office.html?zone=front">Find rows A to C on the seat map</a>
@@ -195,22 +195,20 @@
   <!-- ===================== PLAN YOUR NIGHT ===================== -->
   <section class="plan" id="plan" aria-labelledby="plan-h">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
+      <div class="plan-grid">
+        <div class="plan-left">
           <p class="kicker">Plan your night</p>
           <h2 id="plan-h">How are you <em>doing tonight?</em></h2>
-        </div>
-        <p class="lede">Choose the kind of night you have in mind and we'll write you a short set list for it.</p>
-      </div>
-      <div class="plan-grid">
+          <p class="lede">Choose the kind of night you have in mind and we'll write you a short set list for it.</p>
         <div class="plan-pick" role="group" aria-label="Kind of night">
           <button type="button" data-plan="music" aria-pressed="true"><span class="pp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span><b>Just the music</b><small>Here for the set, nothing else</small></span><span class="pp-tick"></span></button>
           <button type="button" data-plan="date" aria-pressed="false"><span class="pp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M8 21h8"/></svg></span><span><b>A night out for two</b><small>Two seats together, an easy evening</small></span><span class="pp-tick"></span></button>
           <button type="button" data-plan="group" aria-pressed="false"><span class="pp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M12 20c0-3.5 1.8-6 4-6 3.3 0 6 2.5 6 6"/></svg></span><span><b>Bringing a group</b><small>Five or more friends</small></span><span class="pp-tick"></span></button>
           <button type="button" data-plan="access" aria-pressed="false"><span class="pp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="4" r="2"/><path d="M10 7v7h6l3 6M10 10h6"/><path d="M7.5 12a6 6 0 1 0 8 7"/></svg></span><span><b>A step-free night</b><small>Wheelchair space and a companion seat</small></span><span class="pp-tick"></span></button>
-          <figure class="plan-photo"><img src="images/bar.webp" width="1024" height="683" alt="A cocktail on a wooden bar under strings of small lights." loading="lazy" decoding="async"><figcaption>Illustrative photo. Bar and menu details are added at launch.</figcaption></figure>
+          
         </div>
-        <div class="setlist" id="setlist" aria-live="polite">
+        </div>
+        <div class="setlist-wrap"><div class="setlist" id="setlist" aria-live="polite">
           <h3>Set list: just the music</h3>
           <ol>
             <li style="--i:0"><b>Pick the night</b><span>Find the sample show that fits under Shows.</span></li>
@@ -218,7 +216,7 @@
             <li style="--i:2"><b>Ask for a hold</b><span>Send the seats to the box office. Nothing is charged online.</span></li>
           </ol>
           <p class="sl-foot">Door times and ticket prices: added at launch.</p>
-        </div>
+        </div></div>
       </div>
     </div>
   </section>
@@ -266,24 +264,23 @@
   <!-- ===================== ASK THE BOX OFFICE (CTA 2) ===================== -->
   <section class="ask" id="ask" aria-labelledby="ask-h">
     <img class="ask-photo" src="images/mic.webp" width="1024" height="701" alt="" loading="lazy" decoding="async">
-    <div class="wrap ask-grid">
-      <div class="ask-copy">
-        <p class="kicker">Box office</p>
-        <h2 id="ask-h">Ask us <em>anything.</em></h2>
-        <p>Group nights, access needs, a song you hope they'll play. A person at the box office reads every message.</p>
+    <div class="wrap">
+      <div class="ask-head">
+        <div class="ask-copy">
+          <p class="kicker">Box office</p>
+          <h2 id="ask-h">Ask us <em>anything.</em></h2>
+          <p>Group nights, access needs, a song you hope they'll play. A person at the box office reads every message.</p>
+        </div>
         <ol class="ask-steps" role="list">
           <li><b>1</b><span>Send your question. Only your name and email are needed.</span></li>
           <li><b>2</b><span>The box office answers by email.</span></li>
           <li><b>3</b><span>If you'd like seats, they hold them for you.</span></li>
         </ol>
-        <dl class="ask-facts">
-          <div><dt>Phone</dt><dd>Added at launch</dd></div>
-          <div><dt>Box office hours</dt><dd>Added at launch</dd></div>
-          <div><dt>Address</dt><dd>Added at launch</dd></div>
-        </dl>
       </div>
-      <form class="form-card" id="ask-form" action="FORM_ENDPOINT" method="post" novalidate>
-        <p class="fc-h">Send a message</p>
+      <div class="ask-stage">
+        <div class="marquee">
+          <form class="form-card slip" id="ask-form" action="FORM_ENDPOINT" method="post" novalidate>
+        <p class="fc-h"><span class="slip-to">To: the box office</span>Send a message</p>
         <p class="fc-sub">Concept form: it checks your answers and confirms here, but sends nothing.</p>
         <div class="fields">
           <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><p class="err" id="e-name"></p></div>
@@ -298,6 +295,13 @@
         </div>
         <p class="form-status" id="ask-status" role="status" tabindex="-1"></p>
       </form>
+        </div>
+        <dl class="ask-facts">
+          <div><dt>Phone</dt><dd>Added at launch</dd></div>
+          <div><dt>Box office hours</dt><dd>Added at launch</dd></div>
+          <div><dt>Address</dt><dd>Added at launch</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 </main>
