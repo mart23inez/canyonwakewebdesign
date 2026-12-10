@@ -12,9 +12,9 @@
 <link rel="preload" href="fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="styles.css?v=34">
-<script src="script.js?v=34" defer></script>
-<script src="rive/rive-pieces.js?v=34" defer></script>
+<link rel="stylesheet" href="styles.css?v=42">
+<script src="script.js?v=42" defer></script>
+<script src="rive/rive-pieces.js?v=42" defer></script>
 </head>
 <body class="page-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +43,7 @@
         <li><a href="#top" aria-current="page">Home</a></li>
         <li><a href="services.html">Services</a></li>
         <li><a href="about.html">About</a></li>
-        <li class="nav-c"><a class="nav-contact" href="#estimate" data-contact><span>Contact</span><small>Free estimate</small></a></li>
+        <li class="nav-c"><a class="nav-contact" href="#estimate" data-contact>Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -64,7 +64,7 @@
         <p class="hero-lead">A door handle punched through. A wall that took a hit during the move. A ceiling stain after a leak. Bluechalk patches it, matches your texture so nobody can find the repair, and leaves the room clean.</p>
         <div class="hero-act">
           <a class="btn" href="#estimate" data-go-form>Get a free estimate <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
-          <a class="text-link on-dark" href="tel:PHONE_PLACEHOLDER">Or call or text <span class="tl-note">(number added at launch)</span></a>
+          <a class="text-link on-dark" href="about.html#check">See how a patch is checked</a>
         </div>
       </div>
     </div>
@@ -75,7 +75,7 @@
     <ul class="trust wrap" role="list" aria-label="Why homeowners call Bluechalk">
       <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 15 16 6l11 9M8 13v13h16V13"/><path d="M13 26v-7h6v7"/></svg><span><b>Locally owned</b>Southwest Riverside County</span></li>
       <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 5h13l5 5v17H7z"/><path d="M11 15h10M11 19h10M11 23h6"/></svg><span><b>Free written estimates</b>From a visit or a few photos</span></li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4 26 8v7c0 6-4 10-10 13C10 25 6 21 6 15V8z"/><path d="m11.5 15.5 3 3 6-6"/></svg><span><b>Licensed &amp; insured</b>CSLB licence no. <em>added at launch</em></span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="5" y="7" width="15" height="13"/><rect x="12" y="13" width="15" height="13"/><path d="M15 17h2M19 21h3"/></svg><span><b>Texture tested first</b>On scrap board, before your wall</span></li>
       <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 24h24M7 24V12l9-5 9 5v12"/><path d="M4 28h24" stroke-dasharray="2 3"/></svg><span><b>Floors covered, dust gone</b>Plastic down, vacuumed after</span></li>
     </ul>
   </div>
@@ -119,37 +119,32 @@
     </div>
   </section>
 
-  <!-- 4. REVIEWS: designed slots, honest placeholders -->
-  <section class="reviews" id="neighbours" aria-labelledby="rev-title">
-    <div class="wrap rev-grid">
-      <div class="rev-plate">
-        <h2 id="rev-title" class="sec-h on-dark">What neighbours say</h2>
-        <p class="on-dark">Bluechalk's Google reviews appear here at launch, word for word. None are written for this mockup.</p>
-        <dl class="rev-sum">
-          <div><dt>Google rating</dt><dd>Added at launch</dd></div>
-          <div><dt>Reviews</dt><dd>Count added at launch</dd></div>
-        </dl>
-        <a class="text-link on-dark" href="about.html#reviews">Read every review</a>
+  <!-- 4. REVIEWS: one honest note until real Google reviews exist -->
+  <section class="rev-note-s" id="neighbours" aria-labelledby="rev-title">
+    <div class="wrap">
+      <div class="rev-note">
+        <h2 id="rev-title" class="rn-h">What neighbours say</h2>
+        <p>Bluechalk's Google reviews are shown here at launch, quoted word for word. None are written for this concept.</p>
+        <a class="text-link" href="about.html#check">Meanwhile: how every patch is checked</a>
       </div>
-      <ul class="rev-cards" role="list">
-        <li class="rev-card" data-rise><span class="rev-q" aria-hidden="true">&ldquo;</span><span class="rev-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span><p class="rev-slot">Customer review 1 appears here at launch</p><p class="rev-who"><span class="rev-av" aria-hidden="true"></span><span>Name and town<small>Google review</small></span></p></li>
-        <li class="rev-card" data-rise style="--d:.08s"><span class="rev-q" aria-hidden="true">&ldquo;</span><span class="rev-lines" aria-hidden="true"><i></i><i></i><i></i></span><p class="rev-slot">Customer review 2 appears here at launch</p><p class="rev-who"><span class="rev-av" aria-hidden="true"></span><span>Name and town<small>Google review</small></span></p></li>
-        <li class="rev-card" data-rise style="--d:.16s"><span class="rev-q" aria-hidden="true">&ldquo;</span><span class="rev-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span><p class="rev-slot">Customer review 3 appears here at launch</p><p class="rev-who"><span class="rev-av" aria-hidden="true"></span><span>Name and town<small>Google review</small></span></p></li>
-      </ul>
     </div>
   </section>
 
-  <!-- 5. COMMUNITY -->
-  <section class="community blend" aria-labelledby="com-title">
-    <div class="wrap com-grid">
-      <div>
-        <h2 id="com-title" class="sec-h on-chalk">Around town</h2>
-        <p class="on-chalk">A local business is part of the towns it works in. The teams, schools and causes Bluechalk supports are listed here at launch, with photos, in Bluechalk's own words.</p>
+  <!-- 5. AROUND TOWN: the towns Bluechalk works in -->
+  <section class="town dark" id="around" aria-labelledby="com-title">
+    <div class="wrap town-grid">
+      <div class="town-tx">
+        <h2 id="com-title" class="sec-h on-dark">Around town</h2>
+        <p class="lede on-dark">Bluechalk works in homes across six towns in southwest Riverside County, from the lake down the I-15 to Temecula. Just outside them? Ask anyway.</p>
+        <a class="text-link on-dark" href="services.html#areas">See the service area map</a>
       </div>
-      <ul class="com-slots" role="list">
-        <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 27V9l10-5 10 5v18"/><path d="M11 27v-8h10v8M6 13h20"/></svg><b>Team or school</b><span>Added at launch</span></li>
-        <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 27s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z"/></svg><b>Local cause</b><span>Added at launch</span></li>
-        <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="5" y="8" width="22" height="17"/><path d="M5 21l7-6 5 4 4-3 6 5"/><circle cx="21" cy="13" r="2"/></svg><b>Event photo</b><span>Added at launch</span></li>
+      <ul class="town-list" role="list">
+        <li><b>Lake Elsinore</b><span>East shore of the lake, off the I-15</span></li>
+        <li><b>Canyon Lake</b><span>Just east of Lake Elsinore</span></li>
+        <li><b>Menifee</b><span>North-east, along the I-215</span></li>
+        <li><b>Wildomar</b><span>South of Lake Elsinore on the I-15</span></li>
+        <li><b>Murrieta</b><span>Where the I-15 and I-215 meet</span></li>
+        <li><b>Temecula</b><span>The south end of the area</span></li>
       </ul>
     </div>
   </section>
@@ -179,7 +174,7 @@
   </section>
 
   <!-- 7. FREE ESTIMATE -->
-  <section class="estimate dark blend-t" id="estimate" aria-labelledby="est-title" tabindex="-1">
+  <section class="estimate dark" id="estimate" aria-labelledby="est-title" tabindex="-1">
     <div class="wrap est-grid">
       <div class="est-head">
         <h2 id="est-title" class="sec-h on-dark">Get a free estimate</h2>
@@ -198,29 +193,32 @@
             <div class="field"><label for="f-name">Name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
             <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
           </div>
-          <div class="f2">
-            <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-            <div class="field"><label for="f-town">Town <span class="req" aria-hidden="true">*</span></label><input id="f-town" name="town" type="text" autocomplete="address-level2" required aria-describedby="e-town"><p class="err" id="e-town"></p></div>
-          </div>
-          <div class="field">
-            <label for="f-tex">Wall texture <span class="opt">(optional)</span></label>
-            <select id="f-tex" name="texture">
-              <option value="">Not sure</option><option>Orange peel</option><option>Knockdown</option><option>Skip trowel</option><option>Smooth</option><option>Popcorn</option>
-            </select>
-          </div>
+          <div class="field"><label for="f-town">Town <span class="req" aria-hidden="true">*</span></label><input id="f-town" name="town" type="text" autocomplete="address-level2" required aria-describedby="e-town"><p class="err" id="e-town"></p></div>
           <div class="field">
             <label for="f-msg">What needs fixing? <span class="req" aria-hidden="true">*</span></label>
             <textarea id="f-msg" name="message" rows="4" maxlength="1000" required aria-describedby="e-msg"></textarea>
             <p class="err" id="e-msg"></p>
           </div>
+          <details class="more-d">
+            <summary>Add repair details <span class="opt">(optional: phone, texture, photos)</span></summary>
+            <div class="more-in">
+              <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field">
+              <label for="f-tex">Wall texture <span class="opt">(optional)</span></label>
+              <select id="f-tex" name="texture">
+                <option value="">Not sure</option><option>Orange peel</option><option>Knockdown</option><option>Skip trowel</option><option>Smooth</option><option>Popcorn</option>
+              </select>
+            </div>
           <div class="field field-photos">
-            <span class="lbl" id="ph-lbl">Photos <span class="opt">(optional)</span></span>
-            <label class="ph-drop" for="f-photos">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="14"/><circle cx="12" cy="12.5" r="3.6"/><path d="M8.5 5.5l1.4-2h4.2l1.4 2"/></svg>
-              <span class="ph-t"><strong>Add photos</strong><span class="ph-s" id="ph-s">One close up and one from across the room.</span></span>
-            </label>
-            <input class="ph-in" id="f-photos" name="photos" type="file" accept="image/*" multiple aria-labelledby="ph-lbl" aria-describedby="ph-s">
-          </div>
+              <span class="lbl" id="ph-lbl">Photos <span class="opt">(optional)</span></span>
+              <label class="ph-drop" for="f-photos">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="14"/><circle cx="12" cy="12.5" r="3.6"/><path d="M8.5 5.5l1.4-2h4.2l1.4 2"/></svg>
+                <span class="ph-t"><strong>Add photos</strong><span class="ph-s" id="ph-s">One close up and one from across the room.</span></span>
+              </label>
+              <input class="ph-in" id="f-photos" name="photos" type="file" accept="image/*" multiple aria-labelledby="ph-lbl" aria-describedby="ph-s">
+            </div>
+            </div>
+          </details>
           <button class="btn btn-submit" type="submit">Send for a free estimate <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
           <p class="est-status" id="est-status" role="status"></p>
           <div class="est-done" id="est-done" tabindex="-1" hidden>
@@ -232,16 +230,6 @@
     </div>
   </section>
 
-  <!-- 8. CITIES SERVED -->
-  <section class="cities blend-t" aria-labelledby="cities-title">
-    <div class="wrap">
-      <h2 id="cities-title" class="cities-k">Cities served</h2>
-      <ul class="cities-list" role="list">
-        <li>Lake Elsinore</li><li>Wildomar</li><li>Murrieta</li><li>Temecula</li><li>Menifee</li><li>Canyon Lake</li>
-      </ul>
-      <p class="cities-note">Just outside these? Ask anyway. <a class="text-link on-chalk" href="services.html#areas">See the service area</a></p>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">
@@ -278,7 +266,7 @@
     </div>
     <div class="foot-col foot-wide">
       <p class="foot-k">Credits &amp; concept</p>
-      <p>Photos are stand-ins, replaced by Bluechalk's own work at launch (cropped; brand marks cropped out or blurred): &ldquo;Drywall Repair Portland Oregon Cascade&rdquo; by Carl Nurmi, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; &ldquo;Drywall and tools&rdquo; by Timothyjosephwood, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; &ldquo;Taping gypsum board seams&hellip;&rdquo; by MTA Capital Construction Mega Projects, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Gib board aka plasterboard tapered edges 01&rdquo; by Panamitsu, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; all via Wikimedia Commons. Type: Big Shoulders Display and Inter (SIL Open Font License). Texture samples, the ceiling drawing, the map and the icons were made for this concept.</p>
+      <p>Photos are stand-ins, replaced by Bluechalk's own work at launch (cropped; brand marks cropped out or blurred): &ldquo;Drywall Repair Portland Oregon Cascade&rdquo; by Carl Nurmi, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; &ldquo;Drywall and tools&rdquo; by Timothyjosephwood, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; &ldquo;Taping gypsum board seams&hellip;&rdquo; by MTA Capital Construction Mega Projects, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Gib board aka plasterboard tapered edges 01&rdquo; by Panamitsu, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; all via Wikimedia Commons. Type: Big Shoulders Display and Inter (SIL Open Font License). Texture samples, example illustrations, the ceiling drawing, the map and the icons were made for this concept and are labelled as examples.</p>
       <p>Bluechalk Drywall is fictional. Licence, insurance, contact details, reviews and prices are placeholders, added at launch.</p>
     </div>
   </div>
