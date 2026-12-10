@@ -568,3 +568,10 @@ function dragRow(row) {
 }
 dragRow(document.querySelector('.cw-demos'));
 dragRow(document.querySelector('.cw-specimens'));
+
+// Round r2: the extra demos open from a disclosure; make sure their entrance runs (and never stays
+// at opacity 0) the moment it opens.
+(() => {
+ const more = document.querySelector('.cw-more-demos');
+ if (more) more.addEventListener('toggle', () => { if (more.open) more.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-in')); });
+})();

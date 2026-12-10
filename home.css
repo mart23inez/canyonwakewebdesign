@@ -2031,16 +2031,16 @@ html { scroll-padding-top: 76px; }
   .cw-scope-note { padding: .85rem .95rem; }
 }
 
-/* What you get from working with me: sits under "Who you'll work with" in the process column */
-.cw-assure { padding: clamp(1.2rem, 2vw, 1.7rem); border: 1px solid #d0d8c8; border-radius: 22px; background: #fffef8d9; box-shadow: 0 30px 50px -44px #14281f66; }
-.cw-assure h3 { margin: 0 0 1rem; font-size: clamp(1.25rem, 1.7vw, 1.45rem); letter-spacing: -.03em; }
-.cw-assure-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .95rem; margin: 0; padding: 0; list-style: none; }
+/* What you get from working with me: a full-width strip under the heading/Derick column and the steps */
+.cw .cw-assure { margin-top: clamp(2.4rem, 4.5vw, 4rem); padding: clamp(1.3rem, 2.2vw, 2rem); border: 1px solid #d0d8c8; border-radius: 22px; background: #fffef8d9; box-shadow: 0 30px 50px -44px #14281f66; }
+.cw-assure h3 { margin: 0 0 1.2rem; font-size: clamp(1.3rem, 1.8vw, 1.6rem); letter-spacing: -.03em; }
+.cw-assure-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem clamp(1.2rem, 2.4vw, 2.4rem); margin: 0; padding: 0; list-style: none; }
 .cw-assure-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-content: start; gap: .15rem .85rem; }
 .cw-assure-list svg { grid-row: 1 / span 2; width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: var(--sage); fill: none; stroke: #2f6b4a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .cw-assure-list b { font-size: 1rem; }
 .cw-assure-list span { color: var(--muted); font-size: .92rem; line-height: 1.5; }
-@media (max-width: 1180px) { .cw-assure { grid-column: 1 / -1; } .cw-assure-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 2rem; } }
-@media (max-width: 640px) { .cw-assure-list { grid-template-columns: minmax(0, 1fr); } .cw-assure { border-radius: 18px; } }
+@media (max-width: 1100px) { .cw-assure-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cw-assure-list { grid-template-columns: minmax(0, 1fr); } .cw .cw-assure { border-radius: 18px; } }
 .cw-more-demos, .cw-more-demos:last-child { border: 0; }
 /* the lead tag: picker and tag side by side once there's room (the .mm is its own container,
    so its row layout has to come from a media query, not @container) */
@@ -2069,13 +2069,6 @@ html { scroll-padding-top: 76px; }
 @media (max-width: 640px) { .cw-scope-grid { grid-template-columns: minmax(0, 1fr); } .cw-scope-more > summary { padding: .8rem .8rem .8rem 1rem; } }
 
 /* Phone pass (review 2026-12-10) */
-@media (max-width: 760px) {
-  /* the assurances follow the three steps on phones, instead of splitting "Who you'll work with" from them */
-  .cw-process-side { display: contents; }
-  .cw .cw-process-grid > .cw-trail { order: 1; }
-  .cw-assure { order: 2; }
-  .cw-process-head { order: -1; }
-}
 @media (max-width: 560px) {
   .cw .question-group summary { grid-template-columns: minmax(0, 1fr) auto; min-height: 54px; }
   .cw .question-group summary .cw-qno { display: none; }
@@ -2087,3 +2080,24 @@ html { scroll-padding-top: 76px; }
 .cw .cw-pause-hero { white-space: nowrap; flex: none; }
 @media (max-width: 420px) { .cw .cw-browser-top .cw-dots { display: none; } .cw .cw-pause-hero { padding-inline: .75rem .85rem; } }
 @media (max-width: 420px) { .cw .cw-browser-top .cw-fict { flex: 1 1 auto; min-width: 0; white-space: normal; line-height: 1.25; } }
+
+/* Round r2 (Derick, 2026-12-10): the two extra demos get the lead demo's layout. Every specimen is
+   full width: a tight intro column on the left, the working demo on the right, its two halves side by
+   side. Nothing stretches to a neighbour's height, so there are no dead gaps between the intro lines. */
+.cw .cw-specimens-more { grid-template-columns: minmax(0, 1fr); gap: clamp(1.2rem, 2vw, 1.8rem); }
+.cw .cw-specimens > .cw-spec { justify-content: flex-start; }
+@media (min-width: 1101px) {
+  .cw .cw-specimens-more > .cw-spec { display: grid; grid-template-columns: minmax(240px, .62fr) minmax(0, 2fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(1.6rem, 3.4vw, 3.6rem); align-items: start; }
+  .cw .cw-specimens-more > .cw-spec > :not(.mm) { grid-column: 1; }
+  .cw .cw-specimens-more > .cw-spec > .mm { grid-column: 2; grid-row: 1 / span 4; }
+  .cw .cw-specimens-more > .cw-spec > .cw-slot { align-self: end; }
+  .cw .cw-specimens-more > .cw-spec > p:not(.cw-slot, .cw-try) { font-size: 1.02rem; }
+}
+@media (min-width: 761px) {
+  .cw .cw-specimens-more .mm-shore { flex-direction: row; align-items: flex-start; gap: clamp(14px, 2vw, 28px); }
+  .cw .cw-specimens-more .mm-shore .sh-board { flex: 1.25 1 0; min-width: 0; }
+  .cw .cw-specimens-more .mm-shore .sh-receipt { flex: 1 1 0; min-width: 0; }
+  .cw .cw-specimens-more .mm-tierra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: 12px clamp(14px, 2vw, 28px); }
+  .cw .cw-specimens-more .mm-tierra .tv-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cw .cw-specimens-more .mm-tierra .tv-credit { grid-column: 1 / -1; margin: 0; }
+}
