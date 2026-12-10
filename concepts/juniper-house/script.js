@@ -1,0 +1,274 @@
+/* Juniper House (concept). Shared behaviour for both pages: sample shows, eased glides, the phone bar,
+   the room explorer, the plan-your-night set list, FAQ "More questions", and in-place form confirmations.
+   Nothing is sent anywhere: forms point at FORM_ENDPOINT and are confirmed in place. */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------------- sample shows (shared with the box office) ---------------- */
+  // Dates are relative to today (Pacific) so the samples never look stale. No prices: added at launch.
+  var todayStr = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  var today = new Date(todayStr + 'T12:00:00');
+  var toFri = (5 - today.getDay() + 7) % 7; // this Friday (today if Friday)
+  function dateFor(offset) {
+    var d = new Date(today); d.setDate(d.getDate() + toFri + offset);
+    var f = function (o) { return new Intl.DateTimeFormat('en-US', o).format(d); };
+    return { day: f({ weekday: 'long' }), short: f({ weekday: 'short' }), num: d.getDate(), month: f({ month: 'short' }), full: f({ weekday: 'long', month: 'long', day: 'numeric' }) };
+  }
+  var SHOWS = [
+    { key: 'blue', name: 'The Blue Hour Quartet', genre: 'Late-night jazz', look: 'pa-jazz', photo: 'images/player-sax.webp', offset: 0, time: '7:30 PM',
+      desc: 'Brush drums, warm bass and a horn line that hangs in the room.',
+      taken: ['A1', 'A2', 'A5', 'A9', 'B4', 'B5', 'C2', 'C7', 'C8', 'D6', 'D7', 'E3', 'F6', 'G5'] },
+    { key: 'ridge', name: 'Songs from the Ridge', genre: 'Acoustic double bill', look: 'pa-acoustic', offset: 1, time: '7:00 PM',
+      desc: 'Two songwriters, quiet guitars and the stories between songs.',
+      taken: ['A4', 'A5', 'A6', 'A7', 'B2', 'B6', 'B7', 'B8', 'B9', 'C5', 'C6', 'D1', 'D8', 'E1', 'E6', 'E7', 'F3', 'F4', 'G6', 'H1', 'H2'] },
+    { key: 'orchard', name: 'Night Orchard', genre: 'Indie soul', look: 'pa-soul', offset: 7, time: '8:00 PM',
+      desc: 'Late-night grooves from a keys-led five-piece.',
+      taken: ['A3', 'A4', 'A10', 'B1', 'B2', 'C10', 'D3', 'D9', 'E4', 'E5', 'F8', 'G11', 'H10'] }
+  ];
+  SHOWS.forEach(function (s) { s.date = dateFor(s.offset); });
+  window.JH = { shows: SHOWS, reduce: reduce };
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var ICO = {
+    cal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+  };
+
+  var row = $('#show-row');
+  if (row) {
+    row.innerHTML = SHOWS.map(function (s) {
+      var open = 96 - s.taken.length;
+      return '<article class="show" role="listitem" data-rv-in>' +
+        '<div class="poster-art ' + s.look + (s.photo ? ' has-photo' : '') + '">' + (s.photo ? '<img class="pa-photo" src="' + s.photo + '" alt="" loading="lazy" decoding="async">' : '') + '<p class="pa-day"><span>' + esc(s.date.day) + '</span><span>' + esc(s.time) + '</span></p>' +
+        '<div><h3 class="pa-name">' + esc(s.name) + '</h3><p class="pa-sub">' + esc(s.genre.toLowerCase()) + '</p></div></div>' +
+        '<div class="show-body"><p class="show-meta"><span>' + ICO.cal + esc(s.date.month + ' ' + s.date.num) + '</span><span>' + ICO.clock + 'Set starts ' + esc(s.time) + '</span></p>' +
+        '<p class="show-d">' + esc(s.desc) + '</p>' +
+        '<div class="seat-gauge"><div class="bar" aria-hidden="true"><i style="--open:' + Math.round(open / 96 * 100) + '%"></i></div><small>' + open + ' of 96 seats open in this sample</small></div>' +
+        '<a class="tlink" href="box-office.html?show=' + s.key + '">Choose seats for this night</a></div></article>';
+    }).join('');
+  }
+  var fShow = $('#f-show');
+  if (fShow) SHOWS.forEach(function (s) { var o = document.createElement('option'); o.value = s.key; o.textContent = s.name + ', ' + s.date.short + ' ' + s.date.month + ' ' + s.date.num; fShow.appendChild(o); });
+
+  /* ---------------- eased glides ---------------- */
+  var header = $('.site-header');
+  var nav = $('.nav');
+  function offset() {
+    var h = header ? header.offsetHeight : 0;
+    if (nav && getComputedStyle(nav).position === 'absolute' && nav.offsetParent) h += nav.offsetHeight;
+    return h + 16;
+  }
+  var glideRaf = 0, cancelGlide = null;
+  function easeIO(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function glideTo(y, done, dur) {
+    y = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
+    var start = scrollY, dist = y - start;
+    if (cancelGlide) cancelGlide();
+    if (reduce.matches || Math.abs(dist) < 2) { scrollTo(0, y); if (done) done(); return; }
+    dur = dur || Math.min(1000, Math.max(700, Math.abs(dist) * .35));
+    var t0 = performance.now(), stopped = false;
+    var stop = function () { stopped = true; cancelAnimationFrame(glideRaf); off(); cancelGlide = null; };
+    var off = function () { ['wheel', 'touchstart', 'keydown'].forEach(function (e) { removeEventListener(e, stop, { passive: true }); }); };
+    ['wheel', 'touchstart', 'keydown'].forEach(function (e) { addEventListener(e, stop, { passive: true }); });
+    cancelGlide = stop;
+    (function step(now) {
+      if (stopped) return;
+      var p = Math.min(1, (now - t0) / dur);
+      scrollTo(0, start + dist * easeIO(p));
+      if (p < 1) glideRaf = requestAnimationFrame(step); else { off(); cancelGlide = null; if (done) done(); }
+    })(t0);
+  }
+  window.JH.glideTo = glideTo; window.JH.offset = offset;
+  function focusTarget(el) {
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = a.getAttribute('href');
+    if (a.hasAttribute('data-glide-top') || id === '#top') {
+      e.preventDefault(); glideTo(0, function () { history.replaceState(null, '', location.pathname + location.search); });
+      return;
+    }
+    var el = id.length > 1 && document.getElementById(id.slice(1));
+    if (!el) return;
+    e.preventDefault();
+    glideTo(el.getBoundingClientRect().top + scrollY - offset(), function () { focusTarget(el); history.replaceState(null, '', id); });
+  });
+
+  /* ---------------- "number added at launch" links: confirm in place ---------------- */
+  $$('[data-no-number]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var tip = $('#jh-tip');
+      if (!tip) { tip = document.createElement('p'); tip.id = 'jh-tip'; tip.className = 'jh-tip'; tip.setAttribute('role', 'status'); document.body.appendChild(tip); }
+      tip.textContent = 'The box office number is added at launch. For now, use the message form.';
+      var r = a.getBoundingClientRect();
+      tip.style.left = Math.max(12, Math.min(r.left + r.width / 2 - 150, innerWidth - 312)) + 'px';
+      tip.style.top = (r.top > innerHeight / 2 ? r.top - 76 : r.bottom + 10) + 'px';
+      tip.classList.add('is-on');
+      clearTimeout(tip._t); tip._t = setTimeout(function () { tip.classList.remove('is-on'); }, 3200);
+    });
+  });
+
+  /* ---------------- phone bar: out of the way until the hero CTA has scrolled past; never over the form ---------------- */
+  var mbar = $('#mbar');
+  if (mbar && 'IntersectionObserver' in window) {
+    var heroPast = false, overForm = false;
+    var sync = function () { mbar.classList.toggle('is-away', !heroPast || overForm); };
+    var cta = $('#hero-cta') || $('.bo-head');
+    if (cta) new IntersectionObserver(function (es) { es.forEach(function (en) { heroPast = !(en.isIntersecting || en.boundingClientRect.top > 0); }); sync(); }).observe(cta);
+    else heroPast = true;
+    $$('form.form-card').forEach(function (f) {
+      new IntersectionObserver(function (es) { es.forEach(function (en) { overForm = en.isIntersecting; }); sync(); }, { rootMargin: '0px 0px -60px 0px' }).observe(f);
+    });
+    sync();
+  }
+
+  /* ---------------- nav: mark the section in view ---------------- */
+  var navLinks = $$('.nav a[href^="#"]');
+  if (navLinks.length && 'IntersectionObserver' in window) {
+    var secIO = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) { a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id); if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'true'); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    navLinks.forEach(function (a) { var s = document.getElementById(a.getAttribute('href').slice(1)); if (s) secIO.observe(s); });
+  }
+
+  /* ---------------- the room explorer ---------------- */
+  var ZONES = {
+    front: { h: 'Front', rows: 'Rows A to C', link: 'See open seats in the front',
+      d: [['Sound', 'Mostly straight off the stage: you hear the instruments before the speakers.'], ['You see', 'Hands on the keys and the looks between players.'], ['Suits', 'Listeners who came for one musician in particular.']] },
+    middle: { h: 'Middle', rows: 'Rows D to F', link: 'See open seats in the middle',
+      d: [['Sound', 'The most even mix in the room: stage and speakers arrive together.'], ['You see', 'The whole band in one look, without turning your head.'], ['Suits', 'First visits, and anyone who wants the balanced version.']] },
+    back: { h: 'Back', rows: 'Rows G and H', link: 'See open seats at the back',
+      d: [['Sound', 'Fuller and roomier, with more of the room in it.'], ['You see', 'The stage over the rows ahead, with the light on the band.'], ['Suits', 'Late arrivals and anyone who likes a little space.']] },
+    access: { h: 'Access', rows: 'Row H, seats 1, 2, 11 and 12', link: 'See the step-free spaces',
+      d: [['Spaces', 'Two wheelchair spaces at the ends of row H.'], ['Beside', 'Each one has a companion seat right next to it.'], ['On the map', 'Marked W and C, with a "Step-free" filter.']] },
+    bar: { h: 'Bar rail', rows: 'Standing rail at the back', link: 'Ask the box office about the bar',
+      d: [['Sound', 'Further from the stage, so it carries the room as well as the band.'], ['You see', 'The whole room and the stage beyond it.'], ['Note', 'Bar details and whether the rail is ticketed are added at launch.']] }
+  };
+  var zBody = $('#zone-body'), zLink = $('#zone-link');
+  if (zBody) {
+    var zTabs = $$('.zone-tabs button'), zShapes = $$('.sv-zone');
+    var setZone = function (key, focusShape) {
+      var z = ZONES[key]; if (!z) return;
+      zTabs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.zone === key)); });
+      zShapes.forEach(function (g) { g.classList.toggle('is-on', g.dataset.zone === key); g.setAttribute('aria-pressed', String(g.dataset.zone === key)); });
+      var render = function () {
+        zBody.innerHTML = '<h3>' + z.h + '</h3><p class="zb-rows">' + z.rows + '</p><dl>' + z.d.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl>';
+        zLink.textContent = z.link;
+        zLink.href = key === 'bar' ? '#ask' : 'box-office.html?zone=' + key;
+        zBody.classList.remove('is-out');
+      };
+      if (reduce.matches) render(); else { zBody.classList.add('is-out'); setTimeout(render, 180); }
+    };
+    zTabs.forEach(function (b) { b.addEventListener('click', function () { setZone(b.dataset.zone); }); });
+    zShapes.forEach(function (g) {
+      g.addEventListener('click', function () { setZone(g.dataset.zone); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZone(g.dataset.zone); } });
+    });
+    setZone('front');
+  }
+
+  /* ---------------- plan your night: a set list ---------------- */
+  var PLANS = {
+    music: { t: 'just the music', foot: 'Door times and ticket prices: added at launch.', s: [
+      ['Pick the night', 'Find the sample show that fits under Shows.'],
+      ['Sit rows A to C', 'The front three rows hear the instruments before the speakers.'],
+      ['Ask for a hold', 'Send the seats to the box office. Nothing is charged online.']] },
+    date: { t: 'a night out for two', foot: 'Bar and menu details: added at launch.', s: [
+      ['Pick a quieter set', 'The acoustic nights suit talking between songs.'],
+      ['Find 2 together', 'The seat map picks the best open pair for you.'],
+      ['Middle rows', 'D to F give the most even sound in the room.'],
+      ['Hold, then relax', 'The box office confirms by email.']] },
+    group: { t: 'bringing a group', foot: 'Group bookings go through the box office.', s: [
+      ['Hold four online', 'The seat map holds up to four at once.'],
+      ['Message the box office', 'Say how many of you there are and which night.'],
+      ['Ask for one row', 'Twelve seats a row, so most groups fit side by side.']] },
+    access: { t: 'a step-free night', foot: 'Ask about anything else you need.', s: [
+      ['Use the "Step-free" filter', 'It shows only the wheelchair and companion seats.'],
+      ['Row H, at the ends', 'Seats 1 and 12 are wheelchair spaces; 2 and 11 sit beside them.'],
+      ['Tell the box office', 'Mention any other needs in the hold request.']] }
+  };
+  var setlist = $('#setlist');
+  if (setlist) {
+    $$('.plan-pick button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('.plan-pick button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        var p = PLANS[b.dataset.plan];
+        setlist.innerHTML = '<h3>Set list: ' + p.t + '</h3><ol>' + p.s.map(function (x, i) { return '<li style="--i:' + i + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join('') + '</ol><p class="sl-foot">' + p.foot + '</p>';
+      });
+    });
+  }
+
+  /* ---------------- FAQ: more questions / fewer (glide to the heading, then collapse) ---------------- */
+  var more = $('#q-more'), rest = $('#q-rest');
+  if (more && rest) {
+    var n = rest.querySelectorAll('.qa').length;
+    var anchor = $('.faq-grid') || more;
+    more.addEventListener('click', function () {
+      var open = more.getAttribute('aria-expanded') === 'true';
+      if (!open) {
+        rest.hidden = false; more.setAttribute('aria-expanded', 'true');
+        more.innerHTML = 'Fewer questions';
+        var first = rest.querySelector('summary'); if (first) first.focus({ preventScroll: true });
+        return;
+      }
+      var collapse = function () {
+        rest.hidden = true; $$('.qa', rest).forEach(function (d) { d.open = false; });
+        more.setAttribute('aria-expanded', 'false'); more.innerHTML = 'More questions <span>(' + n + ')</span>';
+        more.focus({ preventScroll: true });
+      };
+      var top = anchor.getBoundingClientRect().top;
+      if (top >= offset() - 20 && top < innerHeight * .5) collapse();
+      else glideTo(anchor.getBoundingClientRect().top + scrollY - offset(), collapse, 700);
+    });
+  }
+
+  /* ---------------- forms: check, then confirm in place (sends nothing) ---------------- */
+  function setErr(input, id, msg) {
+    var p = document.getElementById(id); if (p) p.textContent = msg || '';
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (msg) input.setAttribute('aria-describedby', id); else input.removeAttribute('aria-describedby');
+    return !msg;
+  }
+  window.JH.setErr = setErr;
+  var ask = $('#ask-form');
+  if (ask) {
+    ask.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#f-name'), email = $('#f-email'), msg = $('#f-msg');
+      var ok = [
+        setErr(name, 'e-name', name.value.trim() ? '' : 'Please add your name.'),
+        setErr(email, 'e-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Please add an email we can reply to.'),
+        setErr(msg, 'e-msg', msg.value.trim() ? '' : 'Please write your question.')
+      ];
+      var status = $('#ask-status');
+      if (ok.indexOf(false) > -1) {
+        status.classList.add('is-err'); status.textContent = 'A couple of things need a look before this can go.';
+        var bad = ask.querySelector('[aria-invalid="true"]'); if (bad) bad.focus();
+        return;
+      }
+      status.classList.remove('is-err');
+      var first = name.value.trim().split(/\s+/)[0];
+      ask.classList.add('is-sent');
+      status.textContent = 'Thanks, ' + first + '. In the live site this goes straight to the box office; in this concept nothing was sent.';
+      status.focus();
+    });
+    ask.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') setErr(e.target, e.target.getAttribute('aria-describedby'), ''); });
+  }
+
+  /* ---------------- gentle reveals ---------------- */
+  var ins = $$('[data-rv-in]');
+  if (ins.length && 'IntersectionObserver' in window && !reduce.matches) {
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); rio.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    ins.forEach(function (el) { rio.observe(el); });
+  } else ins.forEach(function (el) { el.classList.add('is-in'); });
+})();

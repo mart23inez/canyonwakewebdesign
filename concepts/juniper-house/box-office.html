@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Seat map | Juniper House (concept)</title>
+<meta name="description" content="Concept seat map for Juniper House, a fictional 96-seat listening room: choose a night, pick up to four seats and send a hold request.">
+<meta name="theme-color" content="#140f17">
+<link rel="preload" href="fonts/bodoni-moda-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=10">
+<script src="script.js?v=10" defer></script>
+<script src="box-office.js?v=10" defer></script>
+<script src="rive/rive-pieces.js?v=10" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="notice" role="note">
+  <p class="wrap"><span class="n-chip">Concept</span><span class="n-long">Juniper House is a fictional business: a design concept by Canyon Wake Web Design. Shows, seats and forms are samples and send nothing.</span><span class="n-short">Fictional venue, design concept. Nothing here is sent.</span></p>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap hdr">
+    <a class="brand" href="index.html" aria-label="Juniper House home" data-rv-host>
+      <span class="rv rv-logo" data-rv="Logo" aria-hidden="true">
+        <svg class="poster" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28.5" fill="#f0b45c"/><circle cx="30" cy="30" r="26.2" fill="#22192a"/><circle cx="30" cy="30" r="24.4" fill="none" stroke="#f0b45c" stroke-opacity=".35" stroke-width=".7"/><path d="M31 49 C30.5 40 31 29 35 14" fill="none" stroke="#9bb98f" stroke-width="2" stroke-linecap="round"/><g stroke="#9bb98f" stroke-width="1.7" stroke-linecap="round"><path d="M34.6 17 l5 -2.6M34 21.5 l-5 -3M33.4 25.5 l5.4 -2.2M32.6 30 l-5.6 -2.4M32.1 34.4 l5.4 -1.6M31.6 38.8 l-5.4 -1.6M35 14 l1.4 -4M30.6 40 l-5.6 1.4M31 34 l-10.4 2.2M30.8 38 l7.2 2.6"/></g><circle cx="24.5" cy="41.5" r="3.4" fill="#6f84b0"/><circle cx="20" cy="36" r="2.9" fill="#5b6f96"/><circle cx="38.4" cy="41" r="2.7" fill="#7a8fba"/><circle cx="23.4" cy="40.4" r="1" fill="#e4ebf7" fill-opacity=".8"/><circle cx="19.2" cy="35" r=".8" fill="#e4ebf7" fill-opacity=".7"/></svg>
+        <canvas></canvas>
+      </span>
+      <span class="wordmark"><b>Juniper House</b><i>The listening room</i></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="index.html#shows">Shows</a></li>
+        <li><a href="index.html#room">The room</a></li>
+        <li><a href="index.html#plan">Plan</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="box-office.html" aria-current="page">Seats</a></li>
+      </ul>
+    </nav>
+    <a class="hdr-call" href="tel:" data-no-number aria-label="Call the box office (number added at launch)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+      <span><b>Box office</b><i>Number added at launch</i></span>
+    </a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="bo">
+
+  <section class="bo-head bo-head-photo" aria-labelledby="bo-h">
+    <img class="head-photo" src="images/stage-band.webp" width="1180" height="1000" alt="" decoding="async">
+    <div class="wrap">
+      <p class="kicker">Box office · seat map</p>
+      <h1 id="bo-h">Pick your <em>seats.</em></h1>
+      <p class="hero-lede">Choose a night, then tap up to four seats. We'll send them to the box office as a hold request: nothing is charged here.</p>
+      <div class="night-tabs" role="radiogroup" aria-label="Choose a night" id="night-tabs"></div>
+    </div>
+  </section>
+
+  <section class="bo-stage" aria-label="Seat map and your seats">
+    <div class="wrap bo-grid">
+      <div class="map-card" id="seat-map">
+        <div class="map-tools">
+          <div class="chips" role="group" aria-label="Show seats in">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="front" aria-pressed="false">Front</button>
+            <button type="button" data-filter="middle" aria-pressed="false">Middle</button>
+            <button type="button" data-filter="back" aria-pressed="false">Back</button>
+            <button type="button" data-filter="access" aria-pressed="false">Step-free</button>
+          </div>
+          <div class="tools-r">
+            <button type="button" class="tool-btn" id="find-two"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Find 2 together</button>
+            <div class="view-toggle" role="group" aria-label="View">
+              <button type="button" data-view="map" aria-pressed="true">Map</button>
+              <button type="button" data-view="list" aria-pressed="false">List</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-view" id="map-view">
+          <div class="stage-edge" aria-hidden="true"><span>Stage</span></div>
+          <div class="seat-grid" id="seat-grid" role="grid" aria-label="Seats, row A nearest the stage" aria-describedby="seat-help"></div>
+          <p class="vh" id="seat-help">Use the arrow keys to move between seats and Enter or Space to choose one.</p>
+          <div class="bar-edge" aria-hidden="true"><span>Bar rail</span></div>
+          <ul class="legend" role="list">
+            <li><i class="lg lg-open"></i>Open</li>
+            <li><i class="lg lg-mine">✓</i>Yours</li>
+            <li><i class="lg lg-taken">×</i>Taken</li>
+            <li><i class="lg lg-w">W</i>Wheelchair space</li>
+            <li><i class="lg lg-c">C</i>Companion seat</li>
+          </ul>
+        </div>
+
+        <div class="list-view" id="list-view" hidden>
+          <div class="list-head">
+            <label for="list-row">Row</label>
+            <select id="list-row"><option value="all">All rows</option></select>
+            <p id="list-count" class="list-count"></p>
+          </div>
+          <ul class="list-seats" id="list-seats" role="list"></ul>
+          <button type="button" class="more-btn" id="list-more" hidden>Show more seats</button>
+        </div>
+        <p class="map-note" id="map-note" role="status" aria-live="polite"></p>
+      </div>
+
+      <aside class="bo-aside" id="bo-aside" aria-labelledby="yours-h" tabindex="-1">
+        <div class="ticket">
+          <div class="t-top">
+            <span class="rv rv-seat" data-rv="Seat" aria-hidden="true">
+              <svg class="poster" viewBox="0 0 120 120"><rect x="26" y="20" width="68" height="58" rx="14" fill="#c43d63"/><rect x="34" y="28" width="52" height="44" rx="9" fill="#a3304f"/><rect x="18" y="70" width="12" height="36" rx="4" fill="#3d3040"/><rect x="90" y="70" width="12" height="36" rx="4" fill="#3d3040"/><rect x="28" y="80" width="64" height="10" rx="5" fill="#8b2346"/></svg>
+              <canvas></canvas>
+            </span>
+            <div>
+              <h2 id="yours-h">Your seats</h2>
+              <p class="t-show" id="t-show"></p>
+            </div>
+          </div>
+          <ol class="t-seats" id="t-seats" role="list"></ol>
+          <p class="t-empty" id="t-empty">No seats yet. Tap an open seat on the map, or use "Find 2 together".</p>
+          <dl class="t-facts">
+            <div><dt>Seats</dt><dd id="t-count">0 of 4</dd></div>
+            <div><dt>Ticket prices</dt><dd>Added at launch</dd></div>
+            <div><dt>Charged today</dt><dd>Nothing</dd></div>
+          </dl>
+          <button type="button" class="btn t-go" id="t-go" disabled>Hold these seats <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="t-fine">A hold asks the box office to keep these seats for you and reply by email.</p>
+        </div>
+
+        <form class="form-card hold-form" id="hold-form" action="FORM_ENDPOINT" method="post" novalidate hidden>
+          <p class="fc-h">Where should we send the hold?</p>
+          <p class="fc-sub">Concept form: it checks your answers and confirms here, but sends nothing.</p>
+          <input type="hidden" name="show" id="h-show"><input type="hidden" name="seats" id="h-seats">
+          <div class="fields">
+            <div class="field full"><label for="h-name">Your name</label><input id="h-name" name="name" autocomplete="name" required><p class="err" id="eh-name"></p></div>
+            <div class="field full"><label for="h-email">Email</label><input id="h-email" name="email" type="email" autocomplete="email" required><p class="err" id="eh-email"></p></div>
+            <div class="field full"><label for="h-phone">Phone <small>(optional)</small></label><input id="h-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field full"><label for="h-note">Anything the box office should know? <small>(optional)</small></label><textarea id="h-note" name="note" rows="3"></textarea></div>
+          </div>
+          <div class="form-foot">
+            <button class="btn" type="submit">Send hold request <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button class="tlink back-link" type="button" id="h-back">Change seats</button>
+          </div>
+          <p class="form-status" id="hold-status" role="status" tabindex="-1"></p>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bo-help paper" aria-labelledby="help-h">
+    <div class="wrap help-grid">
+      <h2 id="help-h">Good to <em>know.</em></h2>
+      <ul role="list" class="help-list">
+        <li><b>Row A is nearest the stage.</b><span>Rows A to C hear the instruments first; D to F get the most even mix.</span></li>
+        <li><b>Up to four seats per hold.</b><span>For a bigger group, say so in the note and the box office will help.</span></li>
+        <li><b>Step-free spaces are in row H.</b><span>Seats 1 and 12 are wheelchair spaces, with companion seats 2 and 11 beside them.</span></li>
+        <li><b>Nothing is charged online.</b><span>Ticket prices and how to pay are added at launch.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><p class="foot-name">Juniper House</p><p>A fictional 96-seat listening room. Concept only.</p></div>
+      <div><p class="foot-h">Visit</p><ul role="list"><li>Address added at launch</li><li>Box office hours added at launch</li></ul></div>
+      <div><p class="foot-h">Pages</p><ul role="list"><li><a href="index.html#shows">Shows</a></li><li><a href="index.html#room">The room</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
+      <div><p class="foot-h">Made by</p><ul role="list"><li>Canyon Wake Web Design</li><li><a href="credits.html">Photo &amp; font credits</a></li></ul></div>
+    </div>
+    <p class="credits">Photos are illustrative stock, not the venue or its performers: stage by Priyanka Chechi (Unsplash); crowd by donterase (StockSnap, CC0); bar and microphone via rawpixel (CC0); saxophone by Image Catalog and piano keys via Flickr (CC0). Full list on the <a href="credits.html">credits page</a>. Fonts: Bodoni Moda, Commissioner, Source Serif 4 and Just Another Hand (SIL Open Font License), self-hosted.</p>
+  </div>
+</footer>
+
+<nav class="mbar is-away" id="mbar" aria-label="Quick contact">
+  <a href="tel:" data-no-number aria-label="Call the box office (number added at launch)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call</a>
+  <a href="index.html#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</a>
+  <a href="#bo-aside"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M4 11h16v5H4zM6 16v4M18 16v4"/></svg>Your seats</a>
+</nav>
+</body>
+</html>
