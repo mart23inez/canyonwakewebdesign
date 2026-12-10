@@ -1218,3 +1218,8 @@ img.is-broken { visibility: hidden; }
 .os-mini-links .os-nav-w { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .55em; text-decoration-color: transparent; transition: text-decoration-color .2s; }
 .os-mini-links a:hover .os-nav-w, .os-mini-links .os-mini-book .os-nav-w { text-decoration-color: var(--red-text); }
 .os-mini-links .os-mini-book:hover .os-nav-w { text-decoration-color: var(--text); }
+/* r10c: full header too: the red line sits under the word, never under the number */
+.os-nav a::after { display: none !important; }
+.os-nav .os-nav-w { position: relative; }
+.os-nav .os-nav-w::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 2px; background-color: transparent; transition: background-color .2s; }
+.os-nav a:hover .os-nav-w::after, .os-nav a:focus-visible .os-nav-w::after, .os-nav .os-nav-book .os-nav-w::after { background-color: var(--red-text); }
