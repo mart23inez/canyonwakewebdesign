@@ -722,3 +722,37 @@ html { scroll-behavior: auto !important; }
   .zone-key { display: none; }
   .map-view { grid-template-areas: "stage legend" "seats legend" "bar legend"; grid-template-rows: auto; }
 }
+
+/* =================================================================
+   Breakout grid (iteration-9/LAYOUT-WIDTH-RULE.md). Replaces the old centred
+   .wrap box on desktop/tablet: no px cap; the default track is "feature"
+   (viewport minus the gutter). Only paragraphs keep a measure (their own ch caps).
+   Phones (< 700px) keep their existing layout.
+   ================================================================= */
+@media (min-width: 700px) {
+  :root {
+    --gutter: clamp(16px, 3vw, 56px);
+    --edge: var(--gutter);
+  }
+  .notice, .site-header, main > section, .site-footer {
+    --content: min(100% - 2 * var(--gutter), 1500px); /* text-heavy blocks only */
+    display: grid;
+    grid-template-columns:
+      [full-start] var(--gutter)
+      [feature-start] minmax(0, 1fr)
+      [content-start] var(--content) [content-end]
+      minmax(0, 1fr) [feature-end]
+      var(--gutter) [full-end];
+  }
+  .notice > .wrap, .site-header > .wrap, main > section > .wrap, .site-footer > .wrap {
+    grid-column: feature; width: auto; margin-inline: 0;
+  }
+  .prose { grid-column: content; }
+  .bleed { grid-column: full; }
+  .bleed-left { grid-column: full-start / content-end; }
+  .bleed-right { grid-column: content-start / full-end; }
+}
+@media (min-width: 981px) {
+  /* hero: copy on the feature line, the photo runs off the right edge */
+  .hero > .hero-grid { grid-column: feature-start / full-end; margin: 0; }
+}
