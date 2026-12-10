@@ -960,7 +960,7 @@ body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
   background: radial-gradient(80% 90% at 50% 0%, #3A3631, transparent 70%), linear-gradient(180deg, #2A2724, #1D1B19);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), inset 0 0 0 1px #141210, 0 18px 30px -12px rgb(20 16 10 / .45); }
 .drops::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .5;
-  background: url("https://images.unsplash.com/photo-1780586585338-c56fe47b49f4?auto=format&fit=crop&w=900&h=500&q=50") center / cover; mix-blend-mode: soft-light;
+  background: url("images/photos/1780586585338-c56fe47b49f4-900x500-be1b9a.webp") center / cover; mix-blend-mode: soft-light;
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%); mask-image: linear-gradient(180deg, #000, transparent 75%); }
 .drop-fig { position: relative; background: radial-gradient(120% 80% at 50% 20%, #3B3833, #282522); box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), inset 0 -10px 20px rgb(0 0 0 / .25), 0 1px 0 rgb(0 0 0 / .4); border: 1px solid #47423B; }
 .drop-fig figcaption { color: #D9D4CA; }
@@ -1124,7 +1124,7 @@ body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 /* Footer: the big wordmark filled with the foam from the hero photo */
 .foot-mark-fill { color: #E9E5DD; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .foot-mark-fill { color: transparent; background: linear-gradient(rgb(255 255 255 / .5), rgb(255 255 255 / .5)), url("https://images.unsplash.com/photo-1708805282706-f44730b7e527?auto=format&fit=crop&w=1800&h=500&q=60") 50% 50% / cover; -webkit-background-clip: text; background-clip: text; }
+  .foot-mark-fill { color: transparent; background: linear-gradient(rgb(255 255 255 / .5), rgb(255 255 255 / .5)), url("images/photos/1708805282706-f44730b7e527-1800x500-137381.webp") 50% 50% / cover; -webkit-background-clip: text; background-clip: text; }
 }
 @media (prefers-contrast: more) { .foot-mark-fill { color: #E9E5DD; background: none; } }
 

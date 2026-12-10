@@ -1581,12 +1581,12 @@ body[data-page="work"] .room-sec::after, body[data-page="work"] .patio::after{
   -webkit-mask: var(--ph-mask, radial-gradient(75% 80% at 80% 40%, #000 0%, #0008 45%, #0000 78%));
           mask: var(--ph-mask, radial-gradient(75% 80% at 80% 40%, #000 0%, #0008 45%, #0000 78%));
 }
-body[data-page="work"] .phero { --ph: url("https://images.unsplash.com/photo-1631345346020-f9ca0902f5be?auto=format&fit=crop&w=1200&h=900&q=45"); --ph-op: .2; }
-body[data-page="order"] .phero { --ph: url("https://images.unsplash.com/photo-1632405440112-4ed7c79e3116?auto=format&fit=crop&w=1200&h=900&q=45"); --ph-op: .17; }
-body[data-page="about"] .phero { --ph: url("https://images.unsplash.com/photo-1674414927618-ff2e9f40fde2?auto=format&fit=crop&w=1200&h=900&q=45"); --ph-op: .17; }
-body[data-page="work"] .room-sec { --ph: url("https://images.unsplash.com/photo-1779988507960-1d9bcfcfa354?auto=format&fit=crop&w=1600&h=700&q=45"); --ph-inset: auto 0 0 0; --ph-w: 100%; --ph-h: 58%; --ph-op: .22;
+body[data-page="work"] .phero { --ph: url("images/photos/1631345346020-f9ca0902f5be-1200x900-8f489b.webp"); --ph-op: .2; }
+body[data-page="order"] .phero { --ph: url("images/photos/1632405440112-4ed7c79e3116-1200x900-63a55d.webp"); --ph-op: .17; }
+body[data-page="about"] .phero { --ph: url("images/photos/1674414927618-ff2e9f40fde2-1200x900-e1148c.webp"); --ph-op: .17; }
+body[data-page="work"] .room-sec { --ph: url("images/photos/1779988507960-1d9bcfcfa354-1600x700-f597fe.webp"); --ph-inset: auto 0 0 0; --ph-w: 100%; --ph-h: 58%; --ph-op: .22;
   --ph-mask: linear-gradient(0deg, #0000 0, #000 20%, #0009 55%, #0000 95%); }
-body[data-page="work"] .patio { --ph: url("https://images.unsplash.com/photo-1710718030212-f64076c199d5?auto=format&fit=crop&w=1400&h=900&q=45"); --ph-op: .2; }
+body[data-page="work"] .patio { --ph: url("images/photos/1710718030212-f64076c199d5-1400x900-c834ab.webp"); --ph-op: .2; }
 body[data-page="work"] .patio::after { mix-blend-mode: luminosity; filter: grayscale(1) sepia(.3) brightness(.85); }
 @media (max-width: 760px) {
   body[data-page] .phero::after { width: 100%; --ph-op: .11; }
@@ -1838,12 +1838,12 @@ body[data-page="menu"] main { overflow-x: clip; }
    and only in the empty corners beside headings, so they never sit under text. ---------- */
 .prop { position: absolute; z-index: -1; pointer-events: none; background: no-repeat center / contain; opacity: .5;
   filter: drop-shadow(0 1px 1px #2A1B1438) drop-shadow(0 10px 12px #2A1B1440); }
-.prop-bean { background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Coffee_bean_transparent.png/330px-Coffee_bean_transparent.png"); }
-.prop-bean2 { background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Coffee_bean_transparent.png/330px-Coffee_bean_transparent.png"); }
-.prop-napkin { background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Napkins_-_isolated.png/500px-Napkins_-_isolated.png"); opacity: .62; }
-.prop-knife { background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Fish_knive_IKEA.png/960px-Fish_knive_IKEA.png"); }
-.prop-cutlery { background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Plasticware_-_isolated.png/500px-Plasticware_-_isolated.png"); opacity: .45; }
-.prop-moka { background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Moka_Express_sideview.png/500px-Moka_Express_sideview.png"); opacity: .42; }
+.prop-bean { background-image: url("images/props/330px-Coffee_bean_transparent-af57b1.webp"); }
+.prop-bean2 { background-image: url("images/props/330px-Coffee_bean_transparent-af57b1.webp"); }
+.prop-napkin { background-image: url("images/props/500px-Napkins_-_isolated-4cb97d.webp"); opacity: .62; }
+.prop-knife { background-image: url("images/props/960px-Fish_knive_IKEA-b50717.webp"); }
+.prop-cutlery { background-image: url("images/props/500px-Plasticware_-_isolated-b11e08.webp"); opacity: .45; }
+.prop-moka { background-image: url("images/props/500px-Moka_Express_sideview-3b2f9a.webp"); opacity: .42; }
 
 .teasers { isolation: isolate; }
 .teasers .prop-bean { top: 70px; right: 13%; width: 58px; height: 58px; transform: rotate(24deg); }
@@ -1859,7 +1859,7 @@ body[data-page="work"] .sec.sand:not(.room-sec) .prop-cutlery { top: 10px; right
 
 /* ---------- 3b. Visit "Write up an order ticket": a dark café interior behind the board (99.films, Unsplash) ---------- */
 body[data-page="order"] .order::after { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: 0;
-  background: url("https://images.unsplash.com/photo-1565650839149-2c48a094196c?auto=format&fit=crop&w=1800&h=1100&q=50") center 35% / cover no-repeat;
+  background: url("images/photos/1565650839149-2c48a094196c-1800x1100-fa12a1.webp") center 35% / cover no-repeat;
   opacity: .3; mix-blend-mode: luminosity; filter: grayscale(.35) sepia(.35) brightness(.7) contrast(1.05);
   -webkit-mask: linear-gradient(180deg, #0000 0, #000 9%, #000 52%, #0006 78%, #0000 100%);
           mask: linear-gradient(180deg, #0000 0, #000 9%, #000 52%, #0006 78%, #0000 100%); }
