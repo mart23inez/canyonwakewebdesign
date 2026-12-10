@@ -13,9 +13,15 @@
 <link rel="preload" href="images/hero-shop.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 <link rel="preload" href="images/hero-shop-mobile.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="styles.css?v=32">
-<script defer src="script.js?v=21"></script>
-<script defer src="rive/rive-pieces.js?v=21"></script>
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="styles.css?v=35">
+<!-- GSAP 3.15.1 + ScrollTrigger (GreenSock standard licence) and Lenis 1.3 (MIT): local copies in vendor/, no CDN -->
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
+<script defer src="script.js?v=22"></script>
+<script defer src="motion.js?v=3"></script>
+<script defer src="rive/rive-pieces.js?v=22"></script>
 </head>
 <body class="os os-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -45,6 +51,15 @@
   <div class="os-stripe" aria-hidden="true"></div>
 </header>
 
+<!-- The shrunk header: a solid compact bar that slides down once the full header has scrolled away (wide screens only).
+     It is inert until it shows, so keyboard users meet one nav at a time. -->
+<nav class="os-mini" id="os-mini" aria-label="Sections" inert>
+  <a class="os-mini-brand" href="#top" data-top><img src="rive/ortega-mark.svg" width="34" height="34" alt=""><span>Ortega Street</span></a>
+  <span class="os-mini-links"><a href="#barbers">Barbers</a><a href="#work">Their work</a><a href="#visit">Visit</a><a href="#questions">Questions</a></span>
+  <a class="os-mini-book" href="#book" data-book>Book</a>
+  <span class="os-mini-stripe" aria-hidden="true"></span>
+</nav>
+
 <main id="main">
 
 <!-- HERO: the station: a white-tile wall, a square mirror plate with an extruded edge, a barber-pole rail -->
@@ -67,7 +82,7 @@
   <figure class="station">
     <span class="station-tile" aria-hidden="true"></span>
     <div class="station-plate">
-      <span class="station-rail" aria-hidden="true"></span>
+      <span class="station-rail" aria-hidden="true"><span class="rail-stripe"></span></span>
       <div class="station-glass">
         <picture>
           <source media="(max-width: 760px)" srcset="images/hero-shop-mobile.webp" width="740" height="583">
@@ -170,7 +185,7 @@
         <p class="eyebrow">From the chairs</p>
         <h2 id="work-title" class="sec-h">Their work</h2>
       </div>
-      <p class="lede">Style references for the cuts each barber specializes in. They're stock photos, not the barbers' own work. Hover or tap to stop the reel, or pick a barber.</p>
+      <p class="lede">Style references for the cuts each barber specializes in. They're stock photos, not the barbers' own work. Pick a barber to see only their chair.</p>
     </header>
     <div class="work-bar">
       <div class="work-filter" role="group" aria-label="Show work by">
@@ -207,6 +222,10 @@
       </ul>
     </div>
   </div>
+  <!-- shown only while the reel is pinned and scrubbed: a chapter label for the chair you're passing (bottom left),
+       the pole turning with the scroll, and a thin progress line for how far along the four chairs you are -->
+  <div class="wrap reel-rail" aria-hidden="true"><span class="reel-chair"><small>Chair 01</small><b>Mateo</b></span><span class="reel-pole"><i></i></span></div>
+  <div class="wrap reel-progress" aria-hidden="true"><span><i></i></span></div>
   <div class="wrap work-foot">
     <p class="photo-note">Style references only: illustrative stock photos, not the work of Ortega Street barbers. Each barber's own photos replace them at launch.</p>
   </div>
@@ -317,12 +336,16 @@
         <li>Barbers' work, CC0: line-up by Nick Demou, textured top, longer hair by Matt Moloney, and scissor cut by Candace McDaniel, all on StockSnap; side part on rawpixel</li>
         <li>360 waves: <a href="https://commons.wikimedia.org/wiki/File:360_wave_process_hair_waves.jpg">"360 wave process hair waves"</a> by 360WaveProcess, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, cropped and resized</li>
                 <li>Fonts: Alfa Slab One and Alegreya Sans, SIL Open Font License</li>
+                <li>Motion: GSAP 3.15.1 with ScrollTrigger (GreenSock standard no-charge licence, vendor/GSAP-LICENSE.md) and Lenis 1.3 by darkroom.engineering (MIT, vendor/LENIS-LICENSE)</li>
         <li>Animations: drawn for this concept and built with Rive (runtime: @rive-app/canvas-lite, MIT)</li>
       </ul>
     </details>
     <p class="foot-fine">© 2026 Canyon Wake Web Design. A concept: fictional shop, illustrative stock photography, no real bookings. <a href="/#work">Back to Canyon Wake examples</a></p>
   </div>
 </footer>
+
+<!-- Back to the top: appears after about two screens; sits above the phone bar on phones -->
+<a class="to-top" id="to-top" href="#top" data-top aria-label="Back to the top" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></a>
 
 <!-- Phone bar: Call and Text are honest placeholders (no number exists yet); Book opens the pop-up. No solid button here. -->
 <nav class="dock" id="dock" aria-label="Quick contact">
@@ -332,7 +355,7 @@
 </nav>
 
 <!-- BOOKING POP-UP: one step at a time; each step appears once the one before it is answered -->
-<dialog class="bk" id="book" aria-labelledby="bk-title">
+<dialog class="bk" id="book" aria-labelledby="bk-title" data-lenis-prevent>
   <div class="bk-in">
     <header class="bk-head" data-rv-host>
       <span class="rv bk-rv" data-rv="Clippers" aria-hidden="true"><img class="rv-poster" src="rive/poster-clippers.svg" width="96" height="56" alt=""><canvas></canvas></span>

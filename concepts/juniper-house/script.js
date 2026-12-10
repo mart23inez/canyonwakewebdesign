@@ -165,8 +165,10 @@
     y = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
     var start = scrollY, dist = y - start;
     if (cancelGlide) cancelGlide();
-    if (reduce.matches || Math.abs(dist) < 2) { scrollTo(0, y); if (done) done(); return; }
+    if (reduce.matches || Math.abs(dist) < 2) { if (window.JH.lenis) window.JH.lenis.scrollTo(y, { immediate: true, force: true }); scrollTo(0, y); if (done) done(); return; }
     dur = dur || Math.min(1000, Math.max(700, Math.abs(dist) * .35));
+    /* with smooth scroll on, Lenis owns the glide (one scroller, interruptible by the wheel) */
+    if (window.JH.lenis) { window.JH.lenis.scrollTo(y, { duration: dur / 1000, easing: easeIO, force: true, onComplete: function () { if (done) done(); } }); return; }
     var t0 = performance.now(), stopped = false;
     var stop = function () { stopped = true; cancelAnimationFrame(glideRaf); off(); cancelGlide = null; };
     var off = function () { ['wheel', 'touchstart', 'keydown'].forEach(function (e) { removeEventListener(e, stop, { passive: true }); }); };

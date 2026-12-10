@@ -871,3 +871,112 @@ main > section + section.dark { box-shadow: inset 0 1px 0 rgb(255 255 255 / .09)
 /* no blue glows anywhere: dark bands are flat navy over the plaster relief */
 .dark, .reviews-all, .reviews-dark, .town { background: linear-gradient(180deg, #1A2731 0%, #141E26 100%); }
 .site-footer { background: #10181F; }
+
+/* ===== VIDEO-SKILLS ROUND ===== */
+/* ---------- cinematic: From hole to gone ---------- */
+.cine { position: relative; isolation: isolate; color: var(--on-ink); background: linear-gradient(180deg, #1A2731 0%, #141E26 100%); padding-block: var(--pad); overflow: clip; }
+.cine::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--relief) 0 0 / 280px 280px; mix-blend-mode: soft-light; opacity: .14; pointer-events: none; }
+.cine-in { display: grid; gap: 36px clamp(40px, 5vw, 96px); align-items: center; }
+@media (min-width: 1000px) { .cine-in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.cine-tx .sec-h { margin-top: 12px; }
+.cine-lede { margin-bottom: 26px; }
+.cine-steps { display: grid; border-top: 1px solid rgb(255 255 255 / .12); }
+.cine-steps li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgb(255 255 255 / .12); color: var(--on-ink-2); font-size: .9375rem; transition: color .2s ease; }
+.cine-steps b { font: 900 1.35rem/1 var(--display); color: #5E7088; transition: color .2s ease; }
+.cine-steps strong { display: block; font: 800 1.15rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; color: #F1F3F5; }
+/* static (no JS, reduced motion, no GSAP): every stage is visible, in order */
+.cine-frame { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cine-f { position: relative; margin: 0; }
+.cine-f img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; box-shadow: 4px 4px 0 #0B1117; }
+.cine-f figcaption { margin-top: 8px; font-size: .8125rem; color: var(--on-ink-2); }
+.cine-f figcaption b { font: 900 1rem/1 var(--display); color: var(--accent); margin-right: 4px; }
+.cine-paint .paint, .cine-paint::after { content: none; }
+.cine-paint .paint { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 1; background: rgb(208 199 175 / .9); mix-blend-mode: normal; pointer-events: none; }
+.cine-paint .paint::after { content: ""; position: absolute; inset: 0; background: url(images/stage-5-textured.webp) center / cover; mix-blend-mode: luminosity; opacity: .22; filter: contrast(.6) brightness(1.5); }
+.cine-now, .cine-bar { display: none; }
+.cine-cap { margin-top: 14px; font-size: .8125rem; color: var(--on-ink-2); }
+@media (max-width: 699px) { .cine-frame { grid-template-columns: 1fr 1fr; } }
+/* live (GSAP + motion allowed): stack the stages in one frame and let the scroll play them */
+.cine-live { padding-top: calc(78px + clamp(20px, 3vw, 44px)); padding-bottom: clamp(28px, 4vw, 56px); min-height: 100svh; box-sizing: border-box; }
+.cine-live .cine-frame { display: block; position: relative; width: min(100%, 560px, calc(100svh - 230px)); aspect-ratio: 1; margin-inline: auto; box-shadow: 6px 6px 0 #0B1117; overflow: hidden; background: #0B1117; }
+.cine-live .cine-f { position: absolute; inset: 0; will-change: opacity, transform; }
+.cine-live .cine-f img { height: 100%; box-shadow: none; }
+.cine-live .cine-f figcaption { display: none; }
+.cine-live .cine-paint .paint { bottom: 0; aspect-ratio: auto; }
+.cine-live .cine-now { display: flex; align-items: baseline; gap: 10px; position: absolute; left: 0; bottom: 0; z-index: 5; margin: 0; padding: 10px 16px; background: rgb(11 17 23 / .86); color: #F1F3F5; font: 800 1.2rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.cine-live .cn-n { color: var(--accent); }
+.cine-live .cine-bar { display: block; width: min(100%, 560px, calc(100svh - 230px)); height: 3px; margin: 14px auto 0; background: rgb(255 255 255 / .14); }
+.cine-live .cine-bar span { display: block; height: 100%; background: var(--cta); transform: scaleX(0); transform-origin: 0 50%; }
+.cine-live .cine-cap { width: min(100%, 560px, calc(100svh - 230px)); margin-inline: auto; }
+.cine-live .cine-steps li.is-on { color: #E6EAEE; }
+.cine-live .cine-steps li.is-on b, .cine-live .cine-steps li.is-done b { color: var(--accent); }
+.cine-live .cine-steps li:not(.is-on) span { color: #7F8C99; }
+@media (max-width: 999px) {
+  .cine-live .cine-steps, .cine-live .cine-lede, .cine-live .kicker { display: none; }
+  .cine-live .cine-in { gap: 16px; }
+  .cine-live .cine-tx .sec-h { margin-top: 0; }
+}
+@media (max-width: 699px) {
+  .cine-live { padding-top: calc(70px + 16px); }
+  .cine-live .cine-frame, .cine-live .cine-bar, .cine-live .cine-cap { width: min(100%, calc(100svh - 300px)); }
+  .cine-live .cine-cap { font-size: .75rem; }
+}
+.cine-live .cine-steps li span { transition: color .2s ease; }
+
+/* ---------- cursor spotlight: the card edges nearest the pointer catch the light ---------- */
+[data-spot] > * { position: relative; }
+[data-spot] > *::after { content: ""; position: absolute; inset: -1px; pointer-events: none; border: 1px solid rgb(143 177 245 / .75); opacity: 0; transition: opacity .2s ease; -webkit-mask: radial-gradient(180px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 70%); mask: radial-gradient(180px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 70%); }
+[data-spot].is-lit > *::after { opacity: 1; }
+[data-spot] > * { background-image: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), rgb(143 177 245 / .07), transparent 70%); }
+
+/* ---------- header tightens on scroll: transform only, so nothing below moves ---------- */
+.site-header { transition: transform .25s var(--ease-out), box-shadow .25s ease; }
+.site-header .header-row, .site-header .rv-logo { transition: transform .25s var(--ease-out); }
+.site-header.is-tight { transform: translateY(-12px); box-shadow: 0 1px 0 #0A1016, 0 10px 24px -14px rgb(0 0 0 / .8); }
+.site-header.is-tight .header-row { transform: translateY(6px); }
+.site-header.is-tight .rv-logo { transform: scale(.86); }
+
+/* ---------- back to top: appears after two screens; sits above the phone bar on phones ---------- */
+.to-top { position: fixed; right: 18px; bottom: 22px; z-index: 39; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; background: var(--primary); color: #F1F3F5; font: 800 .9375rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; box-shadow: 4px 4px 0 #0B1117; }
+.to-top svg { width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: square; }
+.to-top:hover { background: #22364A; }
+.to-top:focus-visible { outline: 3px solid var(--cta); outline-offset: 3px; }
+.js .to-top { transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), visibility 0s; }
+.js .to-top:not(.is-on) { opacity: 0; transform: translateY(8px); visibility: hidden; transition: opacity .15s ease, transform .15s ease, visibility 0s .15s; }
+@media (max-width: 699px) { .to-top { right: 12px; bottom: calc(57px + 12px + env(safe-area-inset-bottom, 0px)); min-height: 44px; padding: 0 12px; } }
+
+/* ---------- press feedback (Emil: scale .97 on :active, 160ms); 'scale' composes with the magnetic transform ---------- */
+.btn { transition: background-color .15s var(--ease-out), box-shadow .15s var(--ease-out), scale .16s var(--ease-out); }
+.btn:active { scale: .97; }
+.est-status.is-busy { color: var(--muted); }
+.btn-submit[aria-busy="true"] { cursor: progress; background: #3B6FD8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .site-header .header-row, .site-header .rv-logo, .to-top, .btn { transition: none !important; }
+  .site-header.is-tight, .site-header.is-tight .header-row, .site-header.is-tight .rv-logo { transform: none; }
+}
+.cine-live { display: grid; align-content: center; }
+/* addendum: chapter label bottom-left, progress line along the bottom edge, the wall the scene pushes into */
+.cine-live .cine-now, .cine-live .cine-bar { display: none; }
+.cine-chap { position: absolute; left: max(var(--gutter, 24px), calc((100% - var(--max, 1340px)) / 2)); bottom: 26px; z-index: 6; margin: 0; font: 900 clamp(2.2rem, 1.2rem + 3vw, 4.4rem)/.9 var(--display); text-transform: uppercase; letter-spacing: .01em; color: #F4F5F6; text-shadow: 0 2px 0 #06080A, 0 14px 30px rgb(0 0 0 / .55); pointer-events: none; }
+.cine-chap span { font-size: .42em; vertical-align: .9em; color: var(--accent); margin-right: .2em; }
+.cine-line { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; height: 3px; background: rgb(255 255 255 / .12); }
+.cine-line span { display: block; height: 100%; background: var(--cta); transform: scaleX(0); transform-origin: 0 50%; }
+.cine-cover { position: absolute; inset: 0; z-index: 7; background: #E3E6E8; opacity: 0; visibility: hidden; pointer-events: none; }
+.cine-live .cine-frame { transform-origin: 50% 50%; z-index: 4; }
+.cine-live .cine-stage { position: relative; z-index: 4; }
+@media (max-width: 699px) {
+  .cine-chap { left: 16px; bottom: calc(57px + 18px); font-size: 2.4rem; }
+  .cine-line { bottom: 57px; }
+}
+/* break-ui: the pinned scene is exactly one screen; chapter label and progress line clear the phone bar */
+.cine-live { --top: 78px; --bot: 84px; --txt: 64px; height: 100svh; min-height: 0; overflow: hidden; padding-top: calc(var(--top) + 16px); padding-bottom: var(--bot); align-content: center; }
+.cine-live .cine-frame, .cine-live .cine-cap { width: min(100%, 560px, calc(100svh - var(--top) - var(--bot) - var(--txt) - 24px)); }
+.cine-chap { bottom: calc(var(--bot) - 66px); }
+@media (max-width: 999px) { .cine-live { --txt: 150px; } }
+@media (max-width: 899px) {
+  .cine-live { --bot: calc(57px + 76px + env(safe-area-inset-bottom, 0px)); }
+  .cine-line { bottom: calc(57px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 699px) { .cine-live { --top: 70px; } .cine-chap { left: 16px; font-size: 2.4rem; } }
+@media (max-height: 820px) and (min-width: 1000px) { .cine-live .cine-steps li span { font-size: 0; } .cine-live .cine-steps li span strong { font-size: 1.15rem; } .cine-live .cine-steps li { padding: 8px 0; } }

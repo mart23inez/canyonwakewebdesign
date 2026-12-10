@@ -12,9 +12,14 @@
 <link rel="preload" href="fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="styles.css?v=82">
-<script src="script.js?v=82" defer></script>
-<script src="rive/rive-pieces.js?v=82" defer></script>
+<link rel="stylesheet" href="styles.css?v=95">
+<script src="script.js?v=95" defer></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=95">
+<script src="vendor/gsap.min.js?v=95" defer></script>
+<script src="vendor/ScrollTrigger.min.js?v=95" defer></script>
+<script src="vendor/lenis.min.js?v=95" defer></script>
+<script src="motion.js?v=95" defer></script>
+<script src="rive/rive-pieces.js?v=95" defer></script>
 </head>
 <body class="page-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -162,6 +167,57 @@
     </div>
   </section>
 
+  <!-- 2b. CINEMATIC: one repair, hole to gone. Pinned + scrubbed with GSAP when motion is allowed; a complete grid otherwise. -->
+  <section class="cine" id="disappear" aria-labelledby="cine-title">
+    <div class="wrap cine-in">
+      <div class="cine-tx">
+        <p class="kicker">Cut &middot; tape &middot; mud &middot; texture &middot; paint &middot; gone</p>
+        <h2 id="cine-title" class="sec-h on-dark">From hole to gone</h2>
+        <p class="lede on-dark cine-lede">Keep scrolling and one hole goes from torn paper to a wall you can't read. This is the order every Bluechalk patch follows.</p>
+        <ol class="cine-steps" role="list">
+          <li><b>01</b><span><strong>Cut</strong> The damage is cut back to clean, solid board, so nothing soft is left at the edge.</span></li>
+          <li><b>02</b><span><strong>Tape</strong> Backers go in behind the opening, a new piece is screwed to them, and the seams are taped.</span></li>
+          <li><b>03</b><span><strong>Mud</strong> Thin coats of compound, each a little wider than the last, sanded flat between.</span></li>
+          <li><b>04</b><span><strong>Texture</strong> Texture is tried on scrap board, then matched to the wall around the patch.</span></li>
+          <li><b>05</b><span><strong>Paint</strong> Primed so it can't flash, then painted to match. (Simulated over the last photo.)</span></li>
+          <li><b>06</b><span><strong>Gone</strong> Under the same light as the rest of the room, nobody can find where the hole was.</span></li>
+        </ol>
+      </div>
+      <div class="cine-stage">
+        <div class="cine-frame">
+          <figure class="cine-f">
+            <img src="images/stage-1-damage.webp" width="368" height="368" alt="A large hole torn through drywall, with the paper ripped and insulation showing." loading="lazy">
+            <figcaption><b>01</b> Damage</figcaption>
+          </figure>
+          <figure class="cine-f">
+            <img src="images/stage-2-cut.webp" width="368" height="368" alt="The damaged area cut back to a clean rectangular opening." loading="lazy">
+            <figcaption><b>02</b> Cut back</figcaption>
+          </figure>
+          <figure class="cine-f">
+            <img src="images/stage-3-backed.webp" width="368" height="368" alt="Two wood backers screwed in behind the opening." loading="lazy">
+            <figcaption><b>03</b> Backed</figcaption>
+          </figure>
+          <figure class="cine-f">
+            <img src="images/stage-4-taped.webp" width="368" height="368" alt="A new piece of drywall screwed in, with mesh tape over the seams." loading="lazy">
+            <figcaption><b>04</b> Patched &amp; taped</figcaption>
+          </figure>
+          <figure class="cine-f">
+            <img src="images/stage-5-textured.webp" width="368" height="368" alt="The patch coated and textured to match the wall, before paint." loading="lazy">
+            <figcaption><b>05</b> Mudded &amp; textured</figcaption>
+          </figure>
+          <figure class="cine-f cine-paint">
+            <img src="images/stage-5-textured.webp" width="368" height="368" alt="The same patch with paint matching the wall, simulated over the previous photo." loading="lazy">
+            <span class="paint" aria-hidden="true"></span>
+            <figcaption><b>06</b> Painted</figcaption>
+          </figure>
+          <p class="cine-now" aria-hidden="true"><span class="cn-n">01</span> <span class="cn-t">Damage</span></p>
+        </div>
+        <div class="cine-bar" aria-hidden="true"><span></span></div>
+        <p class="cine-cap">Stand-in photos of one repair by someone else (D. M. Hendricks, CC BY-SA 2.0), not a Bluechalk job. Step 6 is simulated.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 4. REVIEWS: sample reviews, each labelled fictional; real Google reviews replace them at launch -->
   <section class="reviews-s" id="neighbours" aria-labelledby="rev-title">
     <div class="wrap">
@@ -203,7 +259,7 @@
         <p class="lede on-dark">Bluechalk works in homes across six towns in southwest Riverside County, from the lake down the I-15 to Temecula. Just outside them? Ask anyway.</p>
         <a class="text-link on-dark" href="services.html#areas">See the service area map</a>
       </div>
-      <ul class="town-list" role="list">
+      <ul class="town-list" role="list" data-spot>
         <li><b>Lake Elsinore</b><span>East shore of the lake, off the I-15</span></li>
         <li><b>Canyon Lake</b><span>Just east of Lake Elsinore</span></li>
         <li><b>Menifee</b><span>North-east, along the I-215</span></li>
@@ -340,7 +396,7 @@
     </div>
     <div class="foot-col foot-wide">
       <p class="foot-k">Credits &amp; concept</p>
-      <p>Photos are stand-ins, replaced by Bluechalk's own work at launch (cropped; brand marks and a coloured tool handle cropped out or blurred): &ldquo;Drywall Repair Portland Oregon Cascade&rdquo; by Carl Nurmi, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; &ldquo;Drywall and tools&rdquo; by Timothyjosephwood, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; &ldquo;Taping gypsum board seams&hellip;&rdquo; by MTA Capital Construction Mega Projects, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Ceiling texture&rdquo; by Laurel F. (CC0) and &ldquo;Popcorn Ceiling&rdquo; by Doggo19292 (public domain), all via Wikimedia Commons. &ldquo;Free SpackleTexture&rdquo; by inspire*dream*create*, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Drywall repair&rdquo; by Daniel M. Hendricks, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> (two panels cropped from a collage); &ldquo;Patching a hole in the drywall - part i&rdquo; by Ken Dyck, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; all via Flickr. Plaster 001 by ambientCG (CC0). Texture photos desaturated and cropped. Type: Big Shoulders Display and Commissioner (SIL Open Font License). The map, the logo and the icons were made for this concept.</p>
+      <p>Photos are stand-ins, replaced by Bluechalk's own work at launch (cropped; brand marks and a coloured tool handle cropped out or blurred): &ldquo;Drywall Repair Portland Oregon Cascade&rdquo; by Carl Nurmi, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; &ldquo;Drywall and tools&rdquo; by Timothyjosephwood, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; &ldquo;Taping gypsum board seams&hellip;&rdquo; by MTA Capital Construction Mega Projects, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Ceiling texture&rdquo; by Laurel F. (CC0) and &ldquo;Popcorn Ceiling&rdquo; by Doggo19292 (public domain), all via Wikimedia Commons. &ldquo;Free SpackleTexture&rdquo; by inspire*dream*create*, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Drywall repair&rdquo; by Daniel M. Hendricks, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> (two panels cropped from a collage); &ldquo;Patching a hole in the drywall - part i&rdquo; by Ken Dyck, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; all via Flickr. Plaster 001 by ambientCG (CC0). Texture photos desaturated and cropped. Type: Big Shoulders Display and Commissioner (SIL Open Font License). Motion: GSAP and ScrollTrigger (GSAP standard licence), Lenis (MIT), self-hosted. The map, the logo and the icons were made for this concept.</p>
       <p>Bluechalk Drywall is fictional. Licence, insurance, contact details, reviews and prices are placeholders, added at launch.</p>
     </div>
   </div>
@@ -351,5 +407,6 @@
   <a href="#contact-info" data-ph="text" title="Text number added at launch">Text</a>
   <a href="#estimate" data-contact class="ut-main">Free estimate</a>
 </nav>
+<a class="to-top" href="#top"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 16V4M5 9l5-5 5 5"/></svg><span>Top</span></a>
 </body>
 </html>

@@ -13,6 +13,8 @@
 // - Round 5: the reel runs faster (64 px/s); times sit in Morning / Midday / Afternoon tabs beside the calendar; changing
 //   the barber clears service, day and time (back to step 2 with a prompt), changing the service clears day and time.
 //   [data-service] on an opener ("Book a shave") preselects a service.
+// - Video-skills round: page scrolls go through window.OrtegaScroll (Lenis, from motion.js) when it exists; the reel
+//   exposes window.OrtegaReel so motion.js can hold it and scrub it while the Work section is pinned.
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,11 +22,17 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var smooth = function () { return reduce.matches ? 'auto' : 'smooth'; };
   var NAMES = { mateo: 'Mateo', jordan: 'Jordan', alex: 'Alex', nico: 'Nico' };
+  // one way to move the page: Lenis when motion.js has started it, the browser otherwise
+  var pageTo = function (target) {
+    if (window.OrtegaScroll) return window.OrtegaScroll.to(target);
+    if (typeof target === 'number') window.scrollTo({ top: target, behavior: smooth() });
+    else target.scrollIntoView({ behavior: smooth(), block: 'start' });
+  };
 
   // ---------- logo goes to the top ----------
   $$('[data-top]').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      e.preventDefault(); window.scrollTo({ top: 0, behavior: smooth() });
+      e.preventDefault(); pageTo(0);
       history.replaceState(null, '', location.pathname + location.search);
     });
   });
@@ -79,7 +87,7 @@
     var filters = $$('.work-filter [data-filter]');
     var status = document.createElement('p'); status.className = 'visually-hidden'; status.setAttribute('aria-live', 'polite'); root.appendChild(status);
     var SPEED = 64; // px per second (round 5: a little faster, was 42)
-    var offset = 0, setW = 1, playing = !reduce.matches, hover = false, focus = false, inView = true, drag = null, tween = null, last = 0;
+    var offset = 0, setW = 1, playing = !reduce.matches, hover = false, focus = false, inView = true, drag = null, tween = null, last = 0, held = false;
     root.classList.add('is-live');
 
     function gapPx() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
@@ -99,10 +107,19 @@
       }
       offset = ((offset % setW) + setW) % setW;
       paint();
+      if (window.OrtegaReel && window.OrtegaReel.onBuild) window.OrtegaReel.onBuild();
     }
+    // motion.js drives the reel from the scroll while the Work section is pinned
+    window.OrtegaReel = {
+      width: function () { return setW; },
+      current: function () { return offset; },
+      hold: function (v) { held = v; last = 0; if (v) tween = null; },
+      to: function (px) { if (drag) return; tween = null; offset = px; norm(); paint(); },
+      onBuild: null
+    };
     function paint() { track.style.transform = 'translate3d(' + (-offset).toFixed(2) + 'px,0,0)'; }
     function norm() { offset = ((offset % setW) + setW) % setW; }
-    function running() { return playing && !hover && !focus && !drag && !tween && inView && !document.hidden; }
+    function running() { return playing && !held && !hover && !focus && !drag && !tween && inView && !document.hidden; }
     function frame(t) {
       var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
       if (tween) {
@@ -191,7 +208,7 @@
     $$('[data-work]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault(); applyFilter(a.dataset.work, true);
-        $('#work').scrollIntoView({ behavior: smooth(), block: 'start' });
+        pageTo($('#work'));
         var f = $('.work-filter [data-filter="' + a.dataset.work + '"]'); if (f) f.focus({ preventScroll: true });
       });
     });

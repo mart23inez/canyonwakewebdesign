@@ -12,9 +12,14 @@
 <link rel="preload" href="images/stage-tall-720.webp" as="image" media="(max-width: 699px)">
 <link rel="preload" href="images/stage-tall.webp" as="image" media="(min-width: 700px)">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=46">
-<script src="script.js?v=46" defer></script>
-<script src="rive/rive-pieces.js?v=46" defer></script>
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="styles.css?v=59">
+<script src="script.js?v=59" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="motion.js?v=59" defer></script>
+<script src="rive/rive-pieces.js?v=59" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -100,7 +105,7 @@
         <article class="show" role="listitem"><div class="poster-art pa-jazz"><p class="pa-day"><span>Friday</span><span>7:30 PM</span></p><div><h3 class="pa-name">The Blue Hour Quartet</h3><p class="pa-sub">late-night jazz</p></div></div><div class="show-body"><p class="show-d">Brush drums, warm bass and a horn line that hangs in the room.</p><a class="tlink" href="box-office.html?show=blue">Choose seats for this night</a></div></article>
       </div>
       <div class="cal-wrap" id="cal-wrap" hidden>
-        <div class="cal-head"><h3 class="cal-h">The next nights</h3><p>Every set is seated. Ticket prices are added at launch.</p></div>
+        <div class="cal-head"><h3 class="cal-h">The next nights</h3><p>Every set is seated. Times are Pacific. Ticket prices are added at launch.</p></div>
         <ol class="cal-list" id="cal-list" role="list"></ol>
         <a class="tlink cal-all" href="box-office.html#calendar">See all sample nights on the calendar</a>
       </div>
@@ -117,6 +122,7 @@
         </div>
         <p class="lede">Eight rows, twelve seats a row. Tap a part of the room to see how it sounds, what you'll see and who it suits.</p>
       </div>
+      <div class="house-dim" id="house-dim" aria-hidden="true"></div>
       <div class="room-grid">
         <figure class="section-view">
 <svg viewBox="0 0 760 300" role="group" aria-label="Side section of the room: the stage on the left with a bass player, eight rows stepping up to the right, the wheelchair spaces in row H and the bar at the back">
@@ -136,13 +142,13 @@
 <rect x="626" y="40" width="130" height="134" fill="url(#sv-bar-glow)"/>
 <!-- lighting truss and three stage lamps (yoke, can, lens) aimed at the player -->
 <g class="sv-truss"><path d="M44 30 H200"/><path d="M44 36 H200"/><path d="M50 30 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6"/></g>
-<path d="M66 50 L80 54 L150 196 H64 Z" fill="url(#sv-beam-a)"/>
+<g class="sv-beams"><path d="M66 50 L80 54 L150 196 H64 Z" fill="url(#sv-beam-a)"/>
 <path d="M114 52 L126 52 L170 196 H96 Z" fill="url(#sv-beam-m)"/>
-<path d="M164 54 L176 50 L156 196 H90 Z" fill="url(#sv-beam-a)" opacity=".7"/>
+<path d="M164 54 L176 50 L156 196 H90 Z" fill="url(#sv-beam-a)" opacity=".7"/></g>
 <g class="sv-fixture" transform="translate(72 44) rotate(18)"><path class="yoke" d="M-9 -8 v-2 h18 v2"/><rect x="-7" y="-8" width="14" height="13"/><rect class="lens" x="-6" y="5" width="12" height="3"/></g>
 <g class="sv-fixture" transform="translate(120 44)"><path class="yoke" d="M-9 -8 v-2 h18 v2"/><rect x="-7" y="-8" width="14" height="13"/><rect class="lens rose" x="-6" y="5" width="12" height="3"/></g>
 <g class="sv-fixture" transform="translate(170 44) rotate(-18)"><path class="yoke" d="M-9 -8 v-2 h18 v2"/><rect x="-7" y="-8" width="14" height="13"/><rect class="lens" x="-6" y="5" width="12" height="3"/></g>
-<ellipse cx="118" cy="196" rx="72" ry="7" fill="url(#sv-pool)"/>
+<ellipse class="sv-poolglow" cx="118" cy="196" rx="72" ry="7" fill="url(#sv-pool)"/>
 <!-- the floor: stage, then eight rows stepping up, then bar level -->
 <polygon points="20,196 196,196 196,226 252,226 252,218 304,218 304,210 356,210 356,202 408,202 408,194 460,194 460,186 512,186 512,178 564,178 564,170 744,170 744,262 20,262" fill="url(#sv-mass)"/>
 <polyline class="sv-floor" points="20,196 196,196 196,226 252,226 252,218 304,218 304,210 356,210 356,202 408,202 408,194 460,194 460,186 512,186 512,178 564,178 564,170 744,170"/>
@@ -210,6 +216,8 @@
 <text class="sv-row" x="486" y="201">F</text>
 <text class="sv-row" x="538" y="193">G</text>
 <text class="sv-row" x="590" y="185">H</text>
+<!-- aisle step lights: they come on row by row as the house lights go down -->
+<g class="sv-steps"><g class="sv-step" data-row="A"><ellipse cx="224" cy="226" rx="34" ry="5" fill="url(#sv-pool)"/><path d="M202 224.5 H246"/></g><g class="sv-step" data-row="B"><ellipse cx="278" cy="218" rx="32" ry="5" fill="url(#sv-pool)"/><path d="M258 216.5 H298"/></g><g class="sv-step" data-row="C"><ellipse cx="330" cy="210" rx="32" ry="5" fill="url(#sv-pool)"/><path d="M310 208.5 H350"/></g><g class="sv-step" data-row="D"><ellipse cx="382" cy="202" rx="32" ry="5" fill="url(#sv-pool)"/><path d="M362 200.5 H402"/></g><g class="sv-step" data-row="E"><ellipse cx="434" cy="194" rx="32" ry="5" fill="url(#sv-pool)"/><path d="M414 192.5 H454"/></g><g class="sv-step" data-row="F"><ellipse cx="486" cy="186" rx="32" ry="5" fill="url(#sv-pool)"/><path d="M466 184.5 H506"/></g><g class="sv-step" data-row="G"><ellipse cx="538" cy="178" rx="32" ry="5" fill="url(#sv-pool)"/><path d="M518 176.5 H558"/></g><g class="sv-step" data-row="H"><ellipse cx="596" cy="170" rx="38" ry="5" fill="url(#sv-pool)"/><path d="M570 168.5 H622"/></g></g>
 <!-- the bar: pendant lamp, lit back bar, a wood counter with a brass rail, stools and a listener at the rail -->
 <g class="sv-barzone">
   <path class="cord" d="M718 22 V54"/>
@@ -238,6 +246,8 @@
 <text class="sv-lab" x="564" y="290">Rows G–H</text>
 <text class="sv-lab" x="692" y="290">The Rail</text>
 </svg>
+          <div class="cine-hud" aria-hidden="true"><p class="cine-label"><span>House lights</span><span>The stage</span><span>Row A</span><span>Row B</span><span>Row C</span><span>Row D</span><span>Row E</span><span>Row F</span><span>Row G</span><span>Row H</span></p><i class="cine-progress"><b></b></i></div>
+          <p class="house-call" id="house-call"><a href="box-office.html">Pick your seats <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span>Row A is closest to the stage. Row H has the wheelchair spaces.</span></p>
           <figcaption class="sv-legend"><span><i></i>Sightlines to the stage</span><span>Side section, not to scale: the floor rises one step per row</span></figcaption>
         </figure>
         <div class="zone-card" aria-live="polite">

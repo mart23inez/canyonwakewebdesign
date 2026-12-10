@@ -2414,3 +2414,44 @@ body .notice { background: #2A3A30; color: #E9DEC4; border-bottom: 1px solid hsl
   background-size: 100% 18px, auto, auto, 760px 760px, auto, 900px 700px, 220px 220px, auto, auto;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat, repeat, no-repeat, no-repeat;
   background-blend-mode: normal, normal, normal, soft-light, normal, normal, normal, normal, normal; }
+
+/* ===================== VIDEO-SKILLS ROUND (2026-12-10) ===================== */
+/* the scrubbed table scene drives its own landing, so the CSS drop-in steps aside while it is active */
+.table-scene.cine .runner-items > *, .table-scene.cine .runner-items > * > * { animation-name: none !important; }
+.table-scene.cine .place-row .setting { will-change: transform, opacity; }
+/* sticky header answers the scroll without changing height (no layout shift): the brand tucks in, the shadow deepens */
+body .site-header .brand, body .site-header .wordmark { transform-origin: 0 50%; transition: transform .22s var(--ease); }
+html.is-scrolled body .site-header .wordmark { transform: scale(.88); }
+body .site-header { transition: box-shadow .22s var(--ease); }
+html.is-scrolled body .site-header { box-shadow: 0 1px 0 #0D1510, 0 12px 26px hsl(150 30% 4% / .45); }
+/* back to top: a small Talavera tile in a brass bezel; above the phone bar on phones */
+.to-top { position: fixed; right: clamp(14px, 2vw, 28px); bottom: clamp(18px, 2.4vw, 32px); z-index: 45; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; color: #F4EEE0; opacity: 0; visibility: hidden; transform: translateY(8px);
+  background: radial-gradient(circle at 36% 30%, hsl(0 0% 100% / .35), transparent 40%), radial-gradient(circle, #2F4C7E 0 54%, #F0E7D3 56% 62%, #2F4C7E 64% 70%, transparent 71%), radial-gradient(circle, #E2C27A, #8A6428);
+  box-shadow: 0 2px 2px rgb(0 0 0 / .3), 0 10px 18px -6px rgb(0 0 0 / .5);
+  transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s linear .2s, box-shadow .2s var(--ease); }
+.to-top.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s, box-shadow .2s var(--ease); }
+.to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .to-top:hover { box-shadow: 0 2px 2px rgb(0 0 0 / .3), 0 14px 24px -6px rgb(0 0 0 / .6), 0 0 0 3px hsl(40 70% 70% / .45); } }
+.to-top:focus-visible { outline: 3px solid #E2C27A; outline-offset: 3px; }
+@media (max-width: 760px) { .to-top { width: 44px; height: 44px; right: 12px; bottom: calc(56px + env(safe-area-inset-bottom, 0px) + 14px); } }
+/* ambient loops settle instead of running forever: the picado sways a few times, the ristras swing a few times, the tin glint passes twice */
+body .picado { animation-iteration-count: 6; }
+body .salsa .ristra { animation-iteration-count: 4; }
+body .hoja::after, body .fr--tin, body .plaque { animation-iteration-count: 2; }
+/* the hero button carries GSAP's magnetic transform; keep it out of other transform rules */
+#main .hero .btn { will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .to-top, .to-top.is-on { transition: none; transform: none; } }
+/* break-ui fixes: the swaying picado could poke 1px past the right edge on narrow screens; the back-to-top tile clears the phone bar */
+#main { overflow-x: clip; }
+@media (max-width: 760px) { .to-top { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); } }
+/* the guided tour: a large chapter caption in the left column under the sign, swapped through a clipped line, and a brass progress line under it */
+#main .teaser-grid.has-hud > div:first-child { position: relative; }
+.cine-hud { position: absolute; left: 0; right: 0; pointer-events: none; }
+.cine-ch { display: grid; overflow: hidden; margin: 0 0 26px; padding: 0; list-style: none; }
+.cine-ch li { grid-area: 1 / 1; display: block; }
+.cine-n { display: block; margin-bottom: 14px; font: 700 15px/1 var(--font-text); letter-spacing: .24em; color: #6E2C1F; }
+.cine-w { display: block; font: 400 clamp(50px, 4.7vw, 84px)/1.02 var(--display); color: #3A1A0E; text-transform: uppercase; white-space: nowrap; text-shadow: 0 2px 0 hsl(40 60% 85% / .45); }
+.cine-s { display: block; margin-top: 16px; max-width: 30ch; font: italic 400 clamp(19px, 1.45vw, 24px)/1.4 var(--font-text); color: var(--ink-2, #33291F); }
+.cine-line { height: 3px; background: hsl(25 40% 15% / .18); border-radius: 2px; overflow: hidden; }
+.cine-line i { display: block; height: 100%; background: linear-gradient(90deg, #8A6428, #E2C27A); transform-origin: 0 50%; transform: scaleX(0); }

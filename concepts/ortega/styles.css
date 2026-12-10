@@ -79,7 +79,9 @@
 
 *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 16px; background: var(--canvas); color-scheme: dark; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+/* reduced motion: no movement, but colour and opacity changes stay (short), so state changes still read */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-property: color, background-color, border-color, opacity, box-shadow, text-decoration-color !important; transition-duration: .15s !important; } }
+html.has-lenis { scroll-behavior: auto; }
 body { margin: 0; background: var(--canvas); color: var(--text); font: 400 1.125rem/1.58 var(--body); overflow-x: clip; padding-bottom: var(--dock-h); -webkit-font-smoothing: antialiased; }
 img, svg, canvas { display: block; max-width: 100%; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; }
@@ -222,9 +224,10 @@ em { font-style: normal; }
 .station { position: relative; z-index: 2; padding: 0 var(--gut) 34px; }
 .station-tile { position: absolute; z-index: -1; inset: -14px calc(var(--gut) - 22px) 62px calc(var(--gut) + 28px); background: var(--subway), linear-gradient(160deg, #F2F1ED, #CFCCC5); box-shadow: inset 1px 1px 0 #fff, 0 8px 0 #8E8A82, 0 30px 50px -20px rgb(0 0 0 / .8); }
 .station-plate { position: relative; display: flex; padding: 12px 12px 12px 26px; background: var(--brushed), linear-gradient(160deg, #3B372F, #1D1B16 70%); box-shadow: var(--bevel), inset 0 0 0 1px rgb(255 255 255 / .04), 0 10px 0 var(--side), 0 11px 0 rgb(255 255 255 / .06), 0 44px 60px -22px rgb(0 0 0 / .95); }
-.station-rail { position: absolute; left: 8px; top: 12px; bottom: 12px; width: 12px; background: var(--pole); background-size: 12px 45.25px; box-shadow: inset 2px 0 0 rgb(255 255 255 / .35), inset -3px 0 0 rgb(0 0 0 / .3); }
-@media (prefers-reduced-motion: no-preference) { .station-rail { animation: rail 6s linear infinite; } }
-@keyframes rail { to { background-position: 0 -45.25px; } }
+/* the rail turns with the scroll (motion.js), not on an endless loop; the stripe is taller than the rail so it can slide up */
+.station-rail { position: absolute; left: 8px; top: 12px; bottom: 12px; width: 12px; overflow: hidden; box-shadow: inset 2px 0 0 rgb(255 255 255 / .35), inset -3px 0 0 rgb(0 0 0 / .3); }
+.rail-stripe { position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 181px); z-index: -1; background: var(--pole); background-size: 100% 45.25px; }
+.station-rail { isolation: isolate; }
 .station-glass { position: relative; flex: 1; overflow: hidden; aspect-ratio: 740 / 583; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .8); }
 .station-photo { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; filter: saturate(.8) contrast(1.06); }
 .station-glass::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(125deg, rgb(255 255 255 / .12) 0, rgb(255 255 255 / .02) 26%, transparent 40%), radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(0 0 0 / .45) 100%); box-shadow: inset 0 0 40px rgb(0 0 0 / .5); }
@@ -678,3 +681,56 @@ html.is-locked { overflow: hidden; }
 .bio { font-size: clamp(1.02rem, .97rem + .2vw, 1.12rem); }
 .qa-a p { font-size: 1.08rem; }
 @media (max-width: 760px) { .bio { font-size: 1rem; } }
+
+/* ================================================================ VIDEO-SKILLS ROUND (2026-12-10) ================================================================ */
+/* the compact header: a solid bar that slides down once the full header has gone (wide screens); transform only */
+.os-mini { display: none; }
+@media (min-width: 961px) {
+  .os-mini { position: fixed; z-index: 55; top: 0; left: 0; right: 0; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; height: 62px; padding: 0 var(--gut); background: linear-gradient(180deg, #221F19, #12110D); box-shadow: 0 10px 24px -12px rgb(0 0 0 / .8); transform: translateY(-110%); transition: transform .26s cubic-bezier(.23, 1, .32, 1); }
+  .os-mini.is-on { transform: none; }
+  .os-mini-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 48px; font: 400 1.3rem/1 var(--display); color: var(--text); text-shadow: var(--shade); }
+  .os-mini-brand img { width: 34px; height: 34px; }
+  .os-mini-links { display: flex; justify-content: center; gap: 4px; }
+  .os-mini-links a, .os-mini-book { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font: 700 1rem/1 var(--label); letter-spacing: .05em; color: var(--text); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .45em; transition: text-decoration-color .2s; }
+  .os-mini-links a:hover, .os-mini-book { text-decoration-color: var(--red-text); }
+  .os-mini-book:hover { text-decoration-color: var(--text); }
+  .os-mini-stripe { position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; background: var(--pole); background-size: 45.25px 4px; }
+}
+
+/* back to the top: a small square key with the pole's red cap; above the phone bar on phones */
+.to-top { display: none; }
+.js .to-top { position: fixed; z-index: 58; right: max(16px, var(--gut)); bottom: 22px; display: grid; place-items: center; width: 50px; height: 50px; color: var(--text); background: linear-gradient(180deg, var(--raised-2), var(--raised)); box-shadow: var(--bevel), inset 0 3px 0 var(--cta), 0 4px 0 var(--side), 0 14px 20px -10px rgb(0 0 0 / .8); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s ease-out, transform .24s cubic-bezier(.23, 1, .32, 1), background .2s; }
+.js .to-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: linear-gradient(180deg, #48433A, #3A362E); }
+.to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: square; }
+@media (max-width: 760px) { .js .to-top { bottom: calc(var(--dock-h) + 14px); right: 14px; width: 46px; height: 46px; } }
+
+/* magnetic pull on the hero button: the translate property, so the key's press (transform) still works */
+.btn.is-magnetic { transition: background .2s, transform .12s var(--ease), box-shadow .12s var(--ease), translate .18s cubic-bezier(.23, 1, .32, 1); }
+
+/* cursor spotlight: a warm lamp light that catches the edges of the dark barber cards near the pointer (fine pointers only) */
+.barber::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; padding: 2px; opacity: 0; transition: opacity .3s ease-out;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgb(255 236 210 / .85), rgb(255 236 210 / .18) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.barber::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .3s ease-out; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 236 210 / .09), transparent 65%); }
+@media (hover: hover) and (pointer: fine) { .crew.is-lit .barber::after, .crew.is-lit .barber::before { opacity: 1; } }
+
+/* the pinned reel's rail: the pole turns with the scroll and names the chair you're passing (only while scrubbed) */
+.reel-rail { display: none; }
+.work.is-scrub .reel-rail { display: flex; align-items: center; gap: 18px; margin-top: -10px; margin-bottom: 18px; }
+.reel-pole { position: relative; flex: 1; height: 10px; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .5), 0 3px 0 var(--side); }
+.reel-pole i { position: absolute; inset: 0 -46px 0 0; background: var(--pole); background-size: 45.25px 10px; will-change: transform; }
+.reel-chair { flex: none; display: grid; gap: 6px; width: 15rem; }
+.reel-chair small { font: 700 .95rem/1 var(--label); letter-spacing: .08em; color: var(--red-text); }
+.reel-chair b { font: 400 clamp(2rem, 1.2rem + 1.6vw, 2.8rem)/1 var(--display); text-transform: uppercase; letter-spacing: .02em; color: var(--text); text-shadow: var(--shade); }
+.work.is-scrub .reel-rail { align-items: flex-end; gap: 28px; }
+.work.is-scrub .reel-pole { margin-bottom: 8px; }
+/* the progress line: how far along the four chairs you are (scaleX only) */
+.reel-progress { display: none; }
+.work.is-scrub .reel-progress { display: block; margin-bottom: 14px; }
+.reel-progress span { display: block; height: 3px; background: rgb(255 255 255 / .1); }
+.reel-progress i { display: block; height: 100%; background: var(--red-text); transform: scaleX(0); transform-origin: left; }
+/* while the scroll drives the reel there is nothing to play or step: the scroll is the control */
+.work.is-scrub .reel-ctl { display: none; }
+.work.is-scrub .reel-view { cursor: default; }
+img.is-broken { visibility: hidden; }

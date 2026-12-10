@@ -1,0 +1,173 @@
+/* Juniper House: motion layer (video-skills round)
+   - Lenis smooth scroll wired to GSAP ScrollTrigger (off under reduced motion; touch stays native)
+   - the cinematic moment: the house lights go down over the room
+   - sticky header that shrinks (transform only, solid), magnetic hero CTA, cursor spotlight, back-to-top
+   Rules (DESIGN.md / Emil): transform + opacity only, ease-out entrances, interruptible, nothing on constant controls. */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var fine = matchMedia('(hover: hover) and (pointer: fine)');
+  var hasGsap = window.gsap && window.ScrollTrigger;
+  var JH = window.JH = window.JH || {};
+
+  /* inner scrollers keep their own wheel */
+  $$('.sp-list').forEach(function (el) { el.setAttribute('data-lenis-prevent', ''); });
+
+  /* ---------------- Lenis + ScrollTrigger ---------------- */
+  var lenis = null;
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+  function startLenis() {
+    if (lenis || reduce.matches || !window.Lenis) return;
+    lenis = new Lenis({ lerp: 0.12, smoothWheel: true, anchors: false, autoRaf: false });
+    JH.lenis = lenis;
+    if (hasGsap) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(JH._lenisTick = function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      (function raf(t) { if (!lenis) return; lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+    }
+  }
+  function stopLenis() {
+    if (!lenis) return;
+    if (hasGsap && JH._lenisTick) gsap.ticker.remove(JH._lenisTick);
+    lenis.destroy(); lenis = null; JH.lenis = null;
+  }
+  startLenis();
+  reduce.addEventListener('change', function () { if (reduce.matches) stopLenis(); else startLenis(); });
+
+  /* ---------------- sticky header that shrinks: transform only, so nothing below moves ---------------- */
+  var hdr = $('.site-header');
+  if (hdr) {
+    var shrunk = false;
+    var onScroll = function () {
+      var y = window.scrollY || 0;
+      var want = y > 140;
+      if (want !== shrunk) { shrunk = want; hdr.classList.toggle('is-shrunk', want); }
+      if (toTop) toTop.classList.toggle('is-on', y > innerHeight * 2);
+    };
+    var toTop = null;
+    /* back-to-top: a small brass plaque, after about two screens; it sits above the phone bar */
+    toTop = document.createElement('a');
+    toTop.className = 'to-top'; toTop.href = '#top'; toTop.setAttribute('data-glide-top', '');
+    toTop.setAttribute('aria-label', 'Back to the top of the page');
+    toTop.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg><span>Top</span>';
+    document.body.appendChild(toTop);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------------- magnetic pull: the one primary CTA, fine pointers only, 6px max ---------------- */
+  var cta = $('#hero-cta');
+  if (cta && hasGsap) {
+    var mx = gsap.quickTo(cta, 'x', { duration: 0.3, ease: 'power3.out' });
+    var my = gsap.quickTo(cta, 'y', { duration: 0.3, ease: 'power3.out' });
+    var zone = cta.parentElement;
+    zone.addEventListener('pointermove', function (e) {
+      if (!fine.matches || reduce.matches || e.pointerType !== 'mouse') return;
+      var b = cta.getBoundingClientRect();
+      var dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2);
+      var d = Math.hypot(dx, dy), reach = Math.max(b.width, b.height) * 0.9;
+      if (d > reach) { mx(0); my(0); return; }
+      /* the pull grows toward the button's edge and eases off at its centre: at most 6px */
+      var pull = 6 * Math.min(1, d / (reach * 0.5)) * (1 - Math.max(0, d - reach * 0.5) / (reach * 0.5));
+      mx(dx / Math.max(d, 1) * pull);
+      my(dy / Math.max(d, 1) * pull);
+    });
+    zone.addEventListener('pointerleave', function () { mx(0); my(0); });
+  }
+
+  /* ---------------- cursor spotlight: lights the near edges of dark card sets ---------------- */
+  function spotlight(container, cardSel) {
+    if (!container) return;
+    var cards = function () { return $$(cardSel, container); };
+    var raf = 0, px = 0, py = 0;
+    var paint = function () {
+      raf = 0;
+      cards().forEach(function (c) {
+        if (!c.querySelector(':scope > .spot')) { var sp = document.createElement('span'); sp.className = 'spot'; sp.setAttribute('aria-hidden', 'true'); c.appendChild(sp); }
+        var b = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (px - b.left) + 'px');
+        c.style.setProperty('--my', (py - b.top) + 'px');
+      });
+    };
+    container.addEventListener('pointermove', function (e) {
+      if (!fine.matches || e.pointerType !== 'mouse') return;
+      px = e.clientX; py = e.clientY;
+      container.classList.add('is-spot');
+      if (!raf) raf = requestAnimationFrame(paint);
+    });
+    container.addEventListener('pointerleave', function () { container.classList.remove('is-spot'); });
+  }
+  spotlight($('#show-row'), '.show');
+  spotlight($('#cal-list'), '.cal-row');
+  spotlight($('.bo-grid'), '.map-card, .ticket');
+
+  /* ---------------- the cinematic moment: the house lights go down ---------------- */
+  var room = $('#room'), grid = room && $('.room-grid', room), dim = $('#house-dim'), svg = grid && $('.section-view svg', grid);
+  if (hasGsap && grid && dim && svg) {
+    var steps = $$('.sv-step', svg), letters = $$('.sv-row', svg), beams = $$('.sv-beams path', svg), pool = $('.sv-poolglow', svg);
+    var call = $('#house-call');
+    var mm = gsap.matchMedia();
+    mm.add({ wide: '(min-width: 700px) and (prefers-reduced-motion: no-preference)', narrow: '(max-width: 699px) and (prefers-reduced-motion: no-preference)' }, function (ctx) {
+      var hdrH = hdr ? hdr.getBoundingClientRect().height : 80;
+      /* pin only when the whole room fits under the header; otherwise scrub it as it passes */
+      room.classList.add('is-cine');
+      var pin = ctx.conditions.wide && grid.offsetHeight < innerHeight - hdrH - 24;
+      /* while pinned, both columns share one bottom edge and the room sits centred under the header */
+      room.classList.toggle('is-pinned', !!pin);
+      gsap.set(steps, { opacity: 0 });
+      gsap.set(letters, { opacity: 0.3 });
+      gsap.set(beams, { opacity: 0.2 });
+      gsap.set(pool, { opacity: 0.25 });
+      gsap.set(call, { opacity: 0, y: 10 });
+      var labels = $$('.cine-label span', grid), bar = $('.cine-progress b', grid);
+      /* chapter waypoints on the timeline: House lights, The stage, Row A ... Row H */
+      var marks = [0, 0.35].concat(steps.map(function (_, i) { return 1.0 + i * 0.2; }));
+      var cur = -1;
+      var chapter = function (t) {
+        var k = 0;
+        for (var i = 0; i < marks.length; i++) if (t >= marks[i] - 0.001) k = i;
+        if (k === cur) return;
+        if (labels[cur]) labels[cur].classList.toggle('is-on', false);
+        cur = k;
+        if (labels[k]) labels[k].classList.toggle('is-on', true);
+      };
+      var tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: pin
+          ? { trigger: grid, start: function () { return 'center ' + Math.round(hdrH + (innerHeight - hdrH) / 2) + 'px'; }, end: '+=' + Math.round(innerHeight * 1.2), pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true }
+          : { trigger: svg, start: 'top 80%', end: 'bottom 35%', scrub: true, invalidateOnRefresh: true },
+        onUpdate: function () { chapter(tl.time()); if (bar) bar.style.transform = 'scaleX(' + tl.progress().toFixed(4) + ')'; }
+      });
+      chapter(0);
+      /* 1. the house lights go down, 2. the stage lamps come up, 3. step lights row by row to H, 4. the call */
+      tl.to(dim, { opacity: 0.66, duration: 1 }, 0)
+        .to(beams, { opacity: 1, duration: 0.8 }, 0.35)
+        .to(pool, { opacity: 1, duration: 0.8 }, 0.35);
+      steps.forEach(function (s, i) {
+        tl.to([s, letters[i]], { opacity: 1, duration: 0.3 }, 1.0 + i * 0.2);
+      });
+      /* narrow screens: the drawing is wider than the phone, so the scene pans with the step lights to Row H */
+      var view = svg.closest('.section-view');
+      if (!pin && view) {
+        var maxPan = function () {
+          var cs = getComputedStyle(view), inner = view.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+          return Math.max(0, svg.getBoundingClientRect().width - inner);
+        };
+        if (maxPan() > 4) tl.fromTo(svg, { x: 0 }, { x: function () { return -maxPan(); }, duration: 1.6 }, 0.9);
+      }
+      tl.to(call, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, '>-0.05');
+      /* the lights come back up as the room leaves */
+      var up = gsap.fromTo(dim, { opacity: 0.66 }, {
+        opacity: 0, ease: 'none', immediateRender: false,
+        scrollTrigger: { start: function () { return tl.scrollTrigger.end; }, end: function () { return tl.scrollTrigger.end + innerHeight * 0.45; }, scrub: true, invalidateOnRefresh: true }
+      });
+      return function () { room.classList.toggle('is-cine', false); room.classList.toggle('is-pinned', false); up.kill(); };
+    });
+    /* fonts and Rive posters settle the layout late: re-measure once everything is in */
+    addEventListener('load', function () { ScrollTrigger.refresh(); });
+  }
+})();

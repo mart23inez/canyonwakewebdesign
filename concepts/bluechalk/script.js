@@ -76,8 +76,14 @@
       var done = $('#est-done'), status = $('#est-status');
       if (first) { done.hidden = true; status.textContent = 'A few things are missing. They are marked above.'; first.focus(); return; }
       status.textContent = '';
-      done.hidden = false; done.focus({ preventScroll: true });
-      if (window.RG) window.RG.glideTo(window.RG.yFor(done, 'center'));
+      var sb = form.querySelector('.btn-submit');
+      if (sb.getAttribute('aria-busy') === 'true') return;
+      sb.setAttribute('aria-busy', 'true'); status.classList.add('is-busy'); status.textContent = 'Sending…';
+      setTimeout(function () {
+        sb.removeAttribute('aria-busy'); status.classList.remove('is-busy'); status.textContent = '';
+        done.hidden = false; done.focus({ preventScroll: true });
+        if (window.RG) window.RG.glideTo(window.RG.yFor(done, 'center'));
+      }, 650);
     });
   }
 
@@ -106,7 +112,7 @@
         var before = fh.getBoundingClientRect().top;
         faq.classList.remove('is-all'); setUi();
         var diff = fh.getBoundingClientRect().top - before;
-        if (Math.abs(diff) > .5) window.scrollTo(0, window.scrollY + diff);
+        if (Math.abs(diff) > .5) { if (window.__lenis) window.__lenis.scrollTo(window.scrollY + diff, { immediate: true, force: true }); else window.scrollTo(0, window.scrollY + diff); }
         more.focus({ preventScroll: true });
         busy = false;
       };
@@ -174,6 +180,13 @@
     var from = window.scrollY, dist = y - from;
     if (Math.abs(dist) < 2 || reduceQ.matches) { window.scrollTo(0, y); if (done) done(); return; }
     var dur = durOverride || Math.max(700, Math.min(1100, 600 + Math.abs(dist) * 0.08)), t0 = null;
+    if (window.__lenis) {
+      /* Lenis owns the scroll: hand it the same curve and length. A wheel/touch/key takes over from it. */
+      var fired = false, fin = function () { if (!fired) { fired = true; if (done) done(); } };
+      window.__lenis.scrollTo(y, { duration: dur / 1000, easing: function (k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, force: true, onComplete: fin });
+      setTimeout(fin, dur + 400);
+      return;
+    }
     onCancel = cancelled || null;
     function step(t) {
       if (t0 === null) t0 = t;
