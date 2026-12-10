@@ -618,3 +618,107 @@ html { scroll-behavior: auto !important; }
 .site-header { background: #140f17; backdrop-filter: none; }
 @media (max-width: 699px) { .nav { background: #140f17; } }
 @media (max-width: 699px) { .faq-photo { display: none; } }
+
+/* =================================================================
+   Full-width pass (Derick: "very center focused"). Desktop/tablet only;
+   phones (< 700px) keep their own layout untouched.
+   ================================================================= */
+@media (min-width: 700px) {
+  :root { --maxw: 2000px; --gutter: clamp(20px, 3.5vw, 72px); }
+}
+@media (min-width: 981px) {
+  /* hero: copy anchored left, the photo runs off the right edge of the screen */
+  .hero { padding-top: clamp(28px, 3vw, 56px); }
+  .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-right: calc(var(--gutter) * -1); }
+  .hero-photo .frame { aspect-ratio: auto; width: 100%; height: min(82vh, 1000px); max-height: none; border-radius: 260px 0 0 var(--r); }
+  .hero h1 { font-size: clamp(64px, 7.4vw, 168px); }
+  .hero-lede { max-width: 40ch; font-size: clamp(18px, 1.35vw, 25px); }
+
+  /* section intros: headline left, the lede pushed to the right edge */
+  .sec-head { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+  .sec-head h2 { font-size: clamp(44px, 5vw, 104px); }
+
+  /* shows: the first night is the feature, the row fills the width */
+  .show-row { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .show-row .poster-art { height: clamp(280px, 21vw, 440px); }
+  .show-row .show:first-child .pa-name { font-size: clamp(40px, 3.2vw, 64px); }
+
+  /* the room: the side view bleeds off the left edge, the zone card holds the right */
+  .room-grid { grid-template-columns: minmax(0, 8fr) minmax(320px, 4fr); margin-left: calc(var(--gutter) * -1); }
+  .section-view { border-radius: 0 18px 18px 0; padding-left: calc(var(--gutter) + 10px); }
+
+  /* plan: chooser left, the set list spreads right and bleeds to the edge */
+  .plan-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .setlist ol { columns: 2 340px; column-gap: 48px; }
+  .setlist li { break-inside: avoid; }
+
+  /* FAQ: heading and photo own the left third; the questions take the rest */
+  .faq-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .faq-photo { max-width: none; }
+  .qa .a { max-width: 75ch; }
+
+  /* ask: copy left with the mic photo, form wide on the right */
+  .ask-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .ask-photo { width: 60%; }
+
+  /* box office: map and ticket share the full width */
+  .bo-head h1 { font-size: clamp(56px, 6.6vw, 150px); }
+  .bo-head-photo .head-photo { width: 62%; opacity: .5; }
+  .bo-grid { grid-template-columns: minmax(0, 1fr) clamp(340px, 25vw, 520px); }
+}
+@media (min-width: 1101px) {
+  .bo-aside { position: sticky; }
+}
+@media (min-width: 1280px) {
+  /* inside the map card: seats take the main area, the legend and notes sit in a side rail */
+  .map-view { display: grid; grid-template-columns: minmax(0, 1fr) clamp(180px, 13vw, 260px); grid-template-areas: "stage legend" "seats legend" "bar legend"; column-gap: clamp(20px, 2.4vw, 48px); align-items: start; }
+  .stage-edge { grid-area: stage; }
+  .seat-grid { grid-area: seats; }
+  .bar-edge { grid-area: bar; }
+  .legend { grid-area: legend; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 14px; margin-top: 0; padding: 18px; border-radius: 14px; background: rgba(244, 232, 214, .04); font-size: 14.5px; }
+  .seat { max-width: clamp(46px, 4.2vw, 84px); border-radius: 11px 11px 6px 6px; font-size: 15px; }
+  .seat-row { grid-template-columns: 26px repeat(6, minmax(0, 1fr)) clamp(10px, 1.6vw, 34px) repeat(6, minmax(0, 1fr)) 26px; }
+  .list-seats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .help-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .help-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .t-top h2 { font-size: clamp(30px, 2.2vw, 42px); }
+}
+@media (min-width: 1600px) {
+  .manners ul { gap: 20px clamp(40px, 4vw, 96px); }
+  .night { min-height: 96px; }
+  .nt-copy b { font-size: 18px; }
+}
+/* full-width pass, fix 1: bleeds anchored with the real side space, so copy stays on its left line */
+@media (min-width: 981px) {
+  :root { --edge: max(var(--gutter), calc((100vw - var(--maxw)) / 2)); }
+  .room, .plan { overflow-x: clip; }
+  .hero-grid { width: auto; margin-left: var(--edge); margin-right: 0; }
+  .room-grid { width: auto; margin-left: 0; margin-right: var(--edge); }
+  .section-view { padding-left: calc(var(--edge) + 10px); }
+  /* plan: the bar photo leaves the left column and becomes a right-edge bleed behind the set list */
+  .plan { position: relative; isolation: isolate; }
+  .plan::after { content: ""; position: absolute; z-index: -1; right: 0; top: 0; bottom: 0; width: 46%; background: url("images/bar.webp") 50% 60% / cover no-repeat; opacity: .42; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+  .plan-photo { display: none; }
+  .setlist ol { columns: auto; }
+  .setlist { max-width: 760px; }
+  .plan-grid { align-items: center; }
+}
+/* full-width pass, fix 2: the map's side rail carries a zone key on wide screens */
+.zone-key { display: none; }
+@media (min-width: 1280px) {
+  .map-view { grid-template-areas: "stage legend" "seats legend" "seats key" "bar key"; grid-template-rows: auto auto 1fr auto; }
+  .zone-key { grid-area: key; display: grid; gap: 16px; align-self: end; margin: 0; padding: 18px; border-radius: 14px; border: 1px solid var(--line-dark); }
+  .zone-key dt { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; color: var(--on-dark); }
+  .zone-key dd { margin: 4px 0 0 20px; font-size: 13.5px; line-height: 1.45; color: var(--on-dark-2); }
+  .zk { width: 12px; height: 12px; border-radius: 3px; }
+  .zk-front { background: #f3d39d; } .zk-middle { background: #e9b8c3; } .zk-back { background: #bfc8de; } .zk-access { background: #a8c09b; }
+  .legend { align-self: start; }
+}
+/* full-width pass, fix 3: the room grid lives inside .wrap, so it pulls left by the real side space */
+@media (min-width: 981px) {
+  .room-grid { width: auto; margin-left: calc((var(--edge) - var(--gutter) + var(--gutter)) * -1); margin-right: 0; }
+}
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .zone-key { display: none; }
+  .map-view { grid-template-areas: "stage legend" "seats legend" "bar legend"; grid-template-rows: auto; }
+}
