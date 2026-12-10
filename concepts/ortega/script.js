@@ -15,6 +15,9 @@
 //   [data-service] on an opener ("Book a shave") preselects a service.
 // - Round 7 (Derick): the reel is an auto-advancing slideshow again: it steps one photo every 3.2s, can be dragged, and
 //   pauses on hover, focus and drag. Under reduced motion it is a plain scroll row (native scrolling, no transforms).
+// - Round 8 (Derick): the reel has no buttons; it glides with momentum after a drag and pauses on hover, touch, drag and
+//   focus. The barber cards on phones are a plain swipe row. Booking is one step per screen with a Back key; picking
+//   an option moves on. "Any barber" shows the barber you'd get once a time is picked (sample logic).
 // - Video-skills round: page scrolls go through window.OrtegaScroll (Lenis, from motion.js) when it exists; the reel
 //   exposes window.OrtegaReel so motion.js can hold it and scrub it while the Work section is pinned.
 (function () {
@@ -66,32 +69,20 @@
     new IntersectionObserver(function (es) { dock.classList.toggle('is-away', es[0].isIntersecting); }, { threshold: 0.02 }).observe(hero);
   }
 
-  // ---------- meet the barbers on phones: one card at a time, "1 of 4", prev / next ----------
-  (function crew() {
-    var row = $('.crew'), prev = $('#crew-prev'), next = $('#crew-next'), count = $('#crew-count');
-    if (!row || !prev || !next) return;
-    var cards = $$('.barber', row);
-    var idx = function () { var w = cards[0].offsetWidth + (parseFloat(getComputedStyle(row).columnGap) || 0); return Math.max(0, Math.min(cards.length - 1, Math.round(row.scrollLeft / w))); };
-    var sync = function () { var i = idx(); count.textContent = (i + 1) + ' of ' + cards.length; prev.disabled = i === 0; next.disabled = i === cards.length - 1; };
-    var go = function (d) { var i = Math.max(0, Math.min(cards.length - 1, idx() + d)); row.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: smooth() }); };
-    prev.addEventListener('click', function () { go(-1); });
-    next.addEventListener('click', function () { go(1); });
-    var t; row.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(sync, 60); }, { passive: true });
-    sync();
-  })();
+  // ---------- meet the barbers on phones: a native swipe row with snapping (round 8: no buttons) ----------
 
   // ======================================================= THEIR WORK: the reel =======================================================
   (function reel() {
     var root = $('#reel'), view = $('#reel-view'), track = $('#reel-track');
     if (!root || !view || !track) return;
     var originals = $$('.shot', track);
-    var playBtn = $('#reel-play'), prevBtn = $('#reel-prev'), nextBtn = $('#reel-next'), workBook = $('#work-book');
+    var workBook = $('#work-book');
     var filters = $$('.work-filter [data-filter]');
     var status = document.createElement('p'); status.className = 'visually-hidden'; status.setAttribute('aria-live', 'polite'); root.appendChild(status);
     var INTERVAL = 3.2; // seconds each photo holds before the next slides in (round 7)
     var staticRow = reduce.matches; // reduced motion: a plain scroll row
     var idle = 0;
-    var offset = 0, setW = 1, playing = !reduce.matches, hover = false, focus = false, inView = true, drag = null, tween = null, last = 0, held = false;
+    var offset = 0, setW = 1, playing = !reduce.matches, hover = false, focus = false, touching = false, touchT = null, inView = true, drag = null, tween = null, glide = null, last = 0, held = false;
     root.classList.add(staticRow ? 'is-static' : 'is-live');
 
     function gapPx() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
@@ -124,10 +115,16 @@
     };
     function paint() { track.style.transform = 'translate3d(' + (-offset).toFixed(2) + 'px,0,0)'; }
     function norm() { offset = ((offset % setW) + setW) % setW; }
-    function running() { return playing && !held && !hover && !focus && !drag && !tween && inView && !document.hidden; }
+    function running() { return playing && !held && !hover && !focus && !touching && !drag && !tween && !glide && inView && !document.hidden; }
     function frame(t) {
       var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
-      if (tween) {
+      if (glide) {
+        // momentum after a drag: the reel keeps the finger's speed and slows smoothly, then settles on the nearest photo
+        var ms = dt * 1000;
+        offset -= glide.v * ms; norm(); paint();
+        glide.v *= Math.pow(0.94, ms / 16.7);
+        if (Math.abs(glide.v) < 0.12) { glide = null; settle(); }
+      } else if (tween) {
         var k = Math.min(1, (t - tween.t0) / tween.dur), e = 1 - Math.pow(1 - k, 3);
         offset = tween.from + (tween.to - tween.from) * e;
         if (k >= 1) { tween = null; norm(); }
@@ -137,15 +134,6 @@
       requestAnimationFrame(frame);
     }
     if (!staticRow) requestAnimationFrame(frame);
-
-    function setPlaying(v) {
-      playing = v;
-      root.classList.toggle('is-paused', !v);
-      playBtn.setAttribute('aria-pressed', String(!v));
-      playBtn.setAttribute('aria-label', v ? 'Pause the reel' : 'Play the reel');
-    }
-    setPlaying(playing);
-    playBtn.addEventListener('click', function () { setPlaying(!playing); });
 
     // step to the next or previous photo's left edge
     function step(dir) {
@@ -159,8 +147,20 @@
       if (reduce.matches) { offset = to; norm(); paint(); return; }
       tween = { from: cur, to: to, t0: performance.now(), dur: 650 };
     }
-    prevBtn.addEventListener('click', function () { step(-1); });
-    nextBtn.addEventListener('click', function () { step(1); });
+    // after a drag or a glide: ease to the nearest photo edge
+    function settle() {
+      var lefts = $$('.shot:not([hidden])', track).map(function (li) { return li.offsetLeft - track.firstElementChild.offsetLeft; }).concat([setW]);
+      var to = lefts.reduce(function (a, b) { return Math.abs(b - offset) < Math.abs(a - offset) ? b : a; });
+      if (Math.abs(to - offset) < 1) { offset = to; norm(); paint(); return; }
+      tween = { from: offset, to: to, t0: performance.now(), dur: 320 };
+    }
+    // keyboard: with the buttons gone, Left / Right on the focused reel step one photo
+    view.tabIndex = 0;
+    view.setAttribute('role', 'group');
+    view.setAttribute('aria-label', 'Style reference photos. Use the left and right arrow keys to move.');
+    view.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); glide = null; step(e.key === 'ArrowRight' ? 1 : -1); }
+    });
 
     // pause on hover and on focus (the reel and its controls)
     var bar = $('.work-bar');
@@ -168,31 +168,45 @@
       if (!el) return;
       el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
       el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
-      el.addEventListener('focusin', function () { focus = true; });
+      // keyboard focus holds the reel; a mouse or finger focusing it does not (it resumes after the hover or touch ends)
+      el.addEventListener('focusin', function (e) { focus = e.target.matches(':focus-visible'); });
       el.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget) && !(bar && bar.contains(e.relatedTarget))) focus = false; });
     });
+    // a touch anywhere on the reel holds it; it resumes a moment after the finger lifts
+    root.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { touching = true; clearTimeout(touchT); } });
+    var lift = function (e) { if (e.pointerType !== 'mouse') { clearTimeout(touchT); touchT = setTimeout(function () { touching = false; }, 2500); } };
+    root.addEventListener('pointerup', lift); root.addEventListener('pointercancel', lift);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }).observe(root);
 
-    // drag or swipe; a tap without a drag stops or restarts the reel
+    // drag or swipe: the track follows the finger 1:1; on release it glides with the finger's speed
     view.addEventListener('pointerdown', function (e) {
       if (e.button !== 0 || staticRow) return;
-      drag = { x: e.clientX, y: e.clientY, o: offset, moved: false, id: e.pointerId, type: e.pointerType };
-      tween = null;
+      drag = { x: e.clientX, y: e.clientY, o: offset, moved: false, id: e.pointerId, type: e.pointerType, s: [[performance.now(), e.clientX]] };
+      tween = null; glide = null;
     });
     view.addEventListener('pointermove', function (e) {
       if (!drag || e.pointerId !== drag.id) return;
       var dx = e.clientX - drag.x;
       if (!drag.moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) {
         drag.moved = true; root.classList.add('is-dragging');
+        drag.x = e.clientX; drag.o = offset; dx = 0; // no jump when the drag takes over
         try { view.setPointerCapture(e.pointerId); } catch (err) {}
       }
-      if (drag.moved) { offset = drag.o - dx; norm(); paint(); }
+      if (drag.moved) {
+        offset = drag.o - dx; norm(); paint();
+        drag.s.push([performance.now(), e.clientX]); if (drag.s.length > 6) drag.s.shift();
+      }
     });
     function endDrag(e) {
       if (!drag || (e && e.pointerId !== drag.id)) return;
       var d = drag; drag = null; root.classList.remove('is-dragging');
-      if (!d.moved && e && e.type === 'pointerup' && d.type !== 'mouse') setPlaying(!playing);
-      if (d.moved) { view.addEventListener('click', function stop(ev) { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true }); }
+      if (!d.moved) return;
+      view.addEventListener('click', function stop(ev) { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
+      // speed over the last ~80 ms of the drag, in px per ms
+      var now = performance.now(), sm = d.s.filter(function (q) { return now - q[0] < 90; });
+      var v = sm.length > 1 ? (sm[sm.length - 1][1] - sm[0][1]) / Math.max(8, sm[sm.length - 1][0] - sm[0][0]) : 0;
+      v = Math.max(-4, Math.min(4, v));
+      if (e && e.type === 'pointerup' && Math.abs(v) > 0.15 && !reduce.matches) glide = { v: v }; else settle();
     }
     view.addEventListener('pointerup', endDrag);
     view.addEventListener('pointercancel', endDrag);
@@ -226,7 +240,12 @@
     build();
   })();
 
-  // ---------- FAQ: most asked first, then "Four more questions" ----------
+  // ---------- the sample rota marks today's column (round 8); the rota itself is still a sample ----------
+  var dow = (new Date().getDay() + 6) % 7;
+  $$('.rota-t [data-dow="' + dow + '"]').forEach(function (c) { c.classList.add('is-today'); });
+  var todayTh = $('.rota-t thead [data-dow="' + dow + '"]'); if (todayTh) todayTh.setAttribute('aria-label', todayTh.textContent + ', today');
+
+  // ---------- FAQ: the first five, then "More questions" (round 8) ----------
   var more = $('#faq-more');
   if (more) {
     var extra = $$('.qa-more');
@@ -250,21 +269,32 @@
   var dayField = document.createElement('input'); dayField.type = 'hidden'; dayField.name = 'day'; form.appendChild(dayField);
   var val = function (n) { if (n === 'day') return dayField.value ? dayField : null; return form.querySelector('input[name="' + n + '"]:checked'); };
 
-  function lockAll() {
-    ORDER.forEach(function (k, i) { if (i) STEPS[k].classList.add('is-locked'); STEPS[k].classList.remove('is-open'); });
-    foot.classList.add('is-locked');
+  // ---------- round 8: one step per screen. Picking an option moves on; Back goes to the step before. ----------
+  var back = $('#bk-back'), cur = 0, advT = null, arrowKey = false;
+  function go(i, focusIt) {
+    clearTimeout(advT);
+    cur = Math.max(0, Math.min(ORDER.length - 1, i));
+    ORDER.forEach(function (k, n) { STEPS[k].hidden = n !== cur; STEPS[k].classList.toggle('is-open', n === cur); });
+    back.hidden = cur === 0;
+    dlg.classList.toggle('is-last', cur === ORDER.length - 1);
+    body.scrollTop = 0;
+    update();
+    if (focusIt !== false) focusStep();
   }
-  function unlock(key, scroll) {
-    var st = STEPS[key];
-    if (!st.classList.contains('is-locked')) return;
-    st.classList.remove('is-locked'); st.classList.add('is-open');
-    if (key === 'service') foot.classList.remove('is-locked');
-    if (scroll) requestAnimationFrame(function () {
-      var top = st.offsetTop - body.offsetTop - 12;
-      body.scrollTo({ top: top, behavior: smooth() });
-    });
+  function focusStep() {
+    var k = ORDER[cur], t;
+    if (k === 'barber') t = val('barber') || $('input[name="barber"]', form);
+    else if (k === 'service') t = val('service') || $('input[name="service"]', form);
+    else if (k === 'when') t = val('time') || $('input[name="day-pick"]:checked', grid) || $('#cal-grid input:not(:disabled)');
+    else t = $('#f-name');
+    if (t) t.focus({ preventScroll: true });
   }
-  lockAll();
+  back.addEventListener('click', function () { go(cur - 1); });
+  // move on a beat after a pick, so the pressed key is seen
+  function advance(from, wait) {
+    clearTimeout(advT);
+    advT = setTimeout(function () { if (ORDER[cur] === from) go(cur + 1); }, reduce.matches ? 120 : wait);
+  }
 
   // ---------- the calendar: this month and the next two; swipe or drag to change month ----------
   var grid = $('#cal-grid'), monthEl = $('#cal-month'), prevM = $('#cal-prev'), nextM = $('#cal-next'), calView = $('.cal-viewport');
@@ -378,66 +408,70 @@
     groups.innerHTML = ''; tabs.innerHTML = ''; tabBtns = []; panels = [];
     slots.classList.remove('is-ready'); slotsH.textContent = 'Pick a day to see times';
   }
-  function relock(key) { var st = STEPS[key]; st.classList.add('is-locked'); st.classList.remove('is-open', 'is-done'); }
-  function prompt(el, text) { if (text) { el.textContent = text; el.hidden = false; } else { el.hidden = true; el.textContent = ''; } }
+  // a changed earlier pick clears the picks that depend on it (no notice needed: you went Back to change it)
+  function clearFrom(key) {
+    if (key === 'service') { $$('input[name="service"]', form).forEach(function (i) { i.checked = false; }); lastService = null; }
+    clearWhen(); assign();
+  }
+
+  // ---------- "Any barber": once a day and time are picked, show who you'd get (sample logic from the sample rota) ----------
+  // Rota days run Monday to Sunday (1 = in), the same as the sample rota on the page.
+  var CHAIRS = [['Mateo', '0111110'], ['Jordan', '1101110'], ['Alex', '1011101'], ['Nico', '1110011']];
+  var assignEl = $('#bk-assign'), assigned = document.createElement('input');
+  assigned.type = 'hidden'; assigned.name = 'assigned_barber'; form.appendChild(assigned);
+  function assign() {
+    var b = val('barber'), d = val('day'), t = val('time');
+    if (!(b && b.value === 'Any barber' && d && t)) { assignEl.hidden = true; assignEl.innerHTML = ''; assigned.value = ''; return; }
+    var p = d.value.split('-'), wd = (new Date(+p[0], +p[1] - 1, +p[2]).getDay() + 6) % 7;
+    var free = CHAIRS.filter(function (c) { return c[1][wd] === '1'; });
+    var m = /(\d+):(\d+) (am|pm)/.exec(t.value), mins = (+m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2];
+    var who = free[(mins / 15 + +p[2]) % free.length][0];
+    assigned.value = who;
+    assignEl.innerHTML = '<span class="sample-tag">Sample</span> You\'d be with <b>' + who + '</b>, the first free chair at ' + t.value + '.';
+    assignEl.hidden = false;
+  }
 
   // ---------- the summary, the rail and the reveal ----------
   function update() {
     var b = val('barber'), s = val('service'), d = val('day'), t = val('time'), bits = [];
-    if (b) bits.push(b.value); if (s) bits.push(s.value);
+    if (b) bits.push(b.value === 'Any barber' && assigned.value ? 'Any barber (you\'d be with ' + assigned.value + ')' : b.value); if (s) bits.push(s.value);
     if (d) bits.push(d.dataset.label + (t ? ' at ' + t.value : ''));
     sum.textContent = bits.length ? bits.join(' · ') : 'Pick a barber to start';
     var state = { barber: !!b, service: !!s, when: !!(d && t), reach: false };
     ORDER.forEach(function (k) { STEPS[k].classList.toggle('is-done', state[k]); });
-    var firstOpen = ORDER.filter(function (k) { return !state[k]; })[0];
     $$('.bk-rail li', dlg).forEach(function (li) {
-      li.classList.toggle('is-done', !!state[li.dataset.rail]);
-      li.classList.toggle('is-on', li.dataset.rail === firstOpen);
+      var n = ORDER.indexOf(li.dataset.rail);
+      li.classList.toggle('is-done', n < cur && !!state[li.dataset.rail]);
+      li.classList.toggle('is-on', n === cur);
     });
   }
-  // Round 5 bug fix: picks are dependent. Changing the barber after later steps were picked clears the service,
-  // day and time and sends you back to step 2 with a prompt; changing the service clears the day and time
-  // and sends you back to step 3. Name, email and phone are kept (they don't depend on the barber).
-  var serviceRedo = $('#service-redo'), whenRedo = $('#when-redo'), lastBarber = null, lastService = null;
-  var first = function (v) { return v.split(' ')[0]; };
-  function scrollToStep(key) {
-    requestAnimationFrame(function () { body.scrollTo({ top: STEPS[key].offsetTop - body.offsetTop - 12, behavior: smooth() }); });
-  }
-  function barberChanged(newVal) {
-    var prev = lastBarber; lastBarber = newVal;
-    $('#barber-err').hidden = true;
-    var later = val('service') || val('day') || val('time');
-    if (prev && prev !== newVal && later) {
-      $$('input[name="service"]', form).forEach(function (i) { i.checked = false; });
-      lastService = null; clearWhen();
-      relock('when'); relock('reach');
-      prompt(whenRedo, '');
-      prompt(serviceRedo, 'You changed the barber to ' + (newVal === 'Any barber' ? 'any barber' : first(newVal)) + ', so your service, day and time were cleared. Choose a service, then pick a day and time again.');
-      unlock('service', false); scrollToStep('service');
-      return true;
-    }
-    unlock('service', true);
-    if (val('service')) unlock('when', false);
-    return false;
-  }
-  function serviceChanged(newVal) {
-    var prev = lastService; lastService = newVal;
-    $('#service-err').hidden = true; prompt(serviceRedo, '');
-    if (prev && prev !== newVal && (val('day') || val('time'))) {
-      clearWhen(); relock('reach');
-      prompt(whenRedo, 'You changed the service to ' + newVal.toLowerCase() + ', so the day and time were cleared. Pick them again.');
-      scrollToStep('when');
-      return;
-    }
-    unlock('when', true);
-  }
+  var lastBarber = null, lastService = null;
   form.addEventListener('change', function (e) {
     var n = e.target.name;
-    if (n === 'barber') barberChanged(e.target.value);
-    if (n === 'service') serviceChanged(e.target.value);
-    if (n === 'day-pick') { picked = e.target.value; dayField.value = picked; dayField.dataset.label = e.target.dataset.label; renderSlots(e.target); requestAnimationFrame(function () { if (window.matchMedia('(max-width: 760px)').matches) slots.scrollIntoView({ behavior: smooth(), block: 'nearest' }); }); }
-    if (n === 'time') { $('#when-err').hidden = true; prompt(whenRedo, ''); markTabs(); unlock('reach', true); }
+    if (n === 'barber') { $('#barber-err').hidden = true; if (lastBarber && lastBarber !== e.target.value) clearFrom('service'); lastBarber = e.target.value; assign(); }
+    if (n === 'service') { $('#service-err').hidden = true; if (lastService && lastService !== e.target.value) clearFrom('when'); lastService = e.target.value; }
+    if (n === 'day-pick') { picked = e.target.value; dayField.value = picked; dayField.dataset.label = e.target.dataset.label; renderSlots(e.target); assign(); requestAnimationFrame(function () { if (window.matchMedia('(max-width: 760px)').matches) slots.scrollIntoView({ behavior: smooth(), block: 'nearest' }); }); }
+    if (n === 'time') { $('#when-err').hidden = true; markTabs(); assign(); if (!assignEl.hidden) assignEl.scrollIntoView({ behavior: smooth(), block: 'nearest' }); }
     update();
+  });
+  // a click (or Space) on a barber, a service or a time moves on, even when it was already chosen (after Back).
+  // Arrow keys only move the selection inside the group; Enter moves on.
+  form.addEventListener('keydown', function (e) {
+    if (/^Arrow/.test(e.key)) arrowKey = true;
+    if (e.key === 'Enter' && ORDER[cur] !== 'reach') {
+      e.preventDefault();
+      var k = ORDER[cur], ok = k === 'barber' ? val('barber') : k === 'service' ? val('service') : (val('day') && val('time'));
+      if (ok) go(cur + 1);
+    }
+  });
+  form.addEventListener('keyup', function () { arrowKey = false; });
+  form.addEventListener('pointerdown', function () { arrowKey = false; });
+  form.addEventListener('click', function (e) {
+    var i = e.target;
+    if (!(i instanceof HTMLInputElement) || i.type !== 'radio' || arrowKey) return;
+    if (i.name === 'barber') advance('barber', 260);
+    else if (i.name === 'service') advance('service', 260);
+    else if (i.name === 'time') advance('when', val('barber') && val('barber').value === 'Any barber' ? 1400 : 600);
   });
   form.addEventListener('input', function (e) {
     var f = e.target.closest('.field'); if (!f) return;
@@ -446,25 +480,24 @@
 
   function reset() {
     form.reset(); viewM = new Date(minM); renderMonth(0); clearWhen();
-    lastBarber = null; lastService = null; prompt(serviceRedo, ''); prompt(whenRedo, '');
+    lastBarber = null; lastService = null; assign();
     $$('.field', form).forEach(function (f) { f.classList.remove('is-bad'); });
     $$('.step > .err', form).forEach(function (p) { p.hidden = true; });
-    lockAll(); update();
+    go(0, false);
   }
-  // open(barber key, opener, service value): a barber card preselects its barber; "Book a shave" preselects the service.
-  // A preselected barber that differs from an earlier, half-finished pick goes through the same reset as a manual change.
+  // open(barber key, opener, service value): a barber card preselects its barber and opens on the service step;
+  // "Book a shave" preselects the service. Opened plainly, the pop-up comes back to the step you left.
   function open(barber, from, service) {
     opener = from || document.activeElement;
     if (!done.hidden) reset();
     form.hidden = false; done.hidden = true;
-    if (barber) { var r = form.querySelector('input[name="barber"][data-key="' + barber + '"]'); if (r && !r.checked) { r.checked = true; barberChanged(r.value); } }
-    if (service) { var sv = form.querySelector('input[name="service"][value="' + service + '"]'); if (sv && !sv.checked) { sv.checked = true; if (val('barber')) serviceChanged(sv.value); else lastService = sv.value; } }
-    update();
+    var start = barber || service ? 0 : cur;
+    if (barber) { var r = form.querySelector('input[name="barber"][data-key="' + barber + '"]'); if (r) { if (lastBarber && lastBarber !== r.value) clearFrom('service'); r.checked = true; lastBarber = r.value; start = 1; } }
+    if (service) { var sv = form.querySelector('input[name="service"][value="' + service + '"]'); if (sv) { if (lastService && lastService !== sv.value) clearFrom('when'); sv.checked = true; lastService = sv.value; if (val('barber')) start = 2; } }
+    assign();
     document.documentElement.classList.add('is-locked');
     dlg.showModal();
-    body.scrollTop = 0;
-    var first = barber ? (val('service') || $('input[name="service"]', form)) : (val('barber') || $('input[name="barber"]', form));
-    if (first) first.focus({ preventScroll: true });
+    go(start);
   }
   function shut() { if (dlg.open) dlg.close(); }
   dlg.addEventListener('close', function () {
@@ -494,6 +527,8 @@
     else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
 
+  go(0, false);
+
   $$('[data-book]').forEach(function (b) {
     b.addEventListener('click', function (e) { e.preventDefault(); open(b.dataset.book || null, b, b.dataset.service || null); });
   });
@@ -505,19 +540,17 @@
     e.preventDefault();
     var bad = null;
     var mark = function (sel, on, msg) { var i = $(sel), f = i.closest('.field'); f.classList.toggle('is-bad', on); if (msg) $('.err', f).textContent = msg; if (on) { i.setAttribute('aria-invalid', 'true'); bad = bad || i; } else i.removeAttribute('aria-invalid'); };
-    if (!val('barber')) { $('#barber-err').hidden = false; bad = bad || $('input[name="barber"]', form); }
-    if (!val('service')) { unlock('service'); $('#service-err').hidden = false; bad = bad || $('input[name="service"]', form); }
-    if (!val('day') || !val('time')) { unlock('when'); $('#when-err').hidden = false; bad = bad || val('day') && $('input[name="time"]', form) || $('#cal-grid input:not(:disabled)'); }
-    unlock('reach');
+    var missing = !val('barber') ? 0 : !val('service') ? 1 : (!val('day') || !val('time')) ? 2 : -1;
+    if (missing >= 0) { go(missing); $(['#barber-err', '#service-err', '#when-err'][missing]).hidden = false; return; }
     mark('#f-name', !$('#f-name').value.trim());
     var em = $('#f-email').value.trim();
     if (!em) mark('#f-email', true, 'Add an email so the shop can confirm.');
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) mark('#f-email', true, 'Check the email address.');
     else mark('#f-email', false);
-    if (bad) { (bad.closest('.step') || bad).scrollIntoView({ behavior: smooth(), block: 'center' }); bad.focus({ preventScroll: true }); return; }
+    if (bad) { bad.scrollIntoView({ behavior: smooth(), block: 'center' }); bad.focus({ preventScroll: true }); return; }
     var b = val('barber').value, d = val('day').dataset.label, t = val('time').value;
-    $('#bk-done-p').textContent = 'In the real site this goes to the shop, and they confirm ' + (b === 'Any barber' ? 'your barber and time' : 'your time with ' + b.split(' ')[0]) + ' for ' + d + ' at ' + t + ' by email. This concept sends nothing.';
+    $('#bk-done-p').textContent = 'In the real site this goes to the shop, and they confirm ' + (b === 'Any barber' ? 'your time with ' + (assigned.value || 'the first free barber') + ' (the first free chair)' : 'your time with ' + b.split(' ')[0]) + ' for ' + d + ' at ' + t + ' by email. This concept sends nothing.';
     $$('.bk-rail li', dlg).forEach(function (li) { li.classList.add('is-done'); li.classList.remove('is-on'); });
-    form.hidden = true; done.hidden = false; done.focus();
+    form.hidden = true; done.hidden = false; back.hidden = true; done.focus();
   });
 })();

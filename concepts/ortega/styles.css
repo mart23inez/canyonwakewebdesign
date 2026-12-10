@@ -952,3 +952,174 @@ img.is-broken { visibility: hidden; }
 @media (max-width: 760px) { .os-nav .os-nav-book { display: none; } }
 /* r7 fix: every card stacks "Book with" over "See styles", pinned to the card bottom */
 .b-act { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 0; }
+
+/* ================================================================ ROUND 8 (Derick's review, 2026-12-10) ================================================================ */
+
+/* 7. phone hero: the Ortega Street photo is the background behind the headline, graded dark for contrast.
+      The framed mirror stays on desktop and tablet (it is the hero's signature there). */
+@media (max-width: 760px) {
+  .hero { display: block; }
+  .hero-copy { padding-top: 34px; padding-bottom: 58px; }
+  .station { position: absolute; inset: 0; z-index: 0; padding: 0; pointer-events: none; }
+  .station-plate { position: absolute; inset: 0; display: block; padding: 0; background: none; box-shadow: none; }
+  .station-plate::before, .station-plate .screw, .station-name, .station-sheen { display: none; }
+  .station-glass { position: absolute; inset: 0; aspect-ratio: auto; box-shadow: none; }
+  .station-glass picture { display: block; height: 100%; }
+  .station-photo { object-position: 64% 18%; filter: saturate(.75) contrast(1.05) brightness(.8); }
+  .station-glass::after { background: linear-gradient(180deg, rgb(15 14 11 / .62) 0%, rgb(15 14 11 / .78) 34%, rgb(15 14 11 / .9) 62%, rgb(15 14 11 / .97) 100%), linear-gradient(90deg, rgb(15 14 11 / .55), transparent 70%); }
+  .station .photo-note { position: absolute; left: var(--gut); right: var(--gut); bottom: 16px; margin: 0; z-index: 3; color: #B9B4AB; }
+  .hero::after { display: none; }
+  .hero .chrome-line { text-shadow: .014em .014em 0 #14120F, .03em .03em 0 #B83A43, .045em .045em 0 #A8323A, .06em .06em 0 #8E2930, .075em .075em 0 #6B2026, .09em .09em 0 #4A1C1F, .105em .11em 0 #0B0A08, 0 .1em .5em rgb(0 0 0 / .7); }
+  .proof { background: rgb(24 22 17 / .82); }
+}
+
+/* 8. barber cards on phones: a plain thumb-swipe row (native momentum, snaps to each card); no buttons */
+@media (max-width: 760px) {
+  .barber { scroll-snap-stop: normal; }
+  .crew { scroll-behavior: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* 1 / 9. who's in: bigger, and the week grid is the main thing. A wide porcelain board: the sign, title and key on top,
+      then full-width day columns with tall In / Off tiles, a colour chip per chair, today's column marked in red. */
+.rota { max-width: 1180px; margin: clamp(48px, 5vw, 84px) auto 0; padding: clamp(22px, 2.6vw, 40px) clamp(18px, 3vw, 48px) clamp(24px, 2.6vw, 40px); text-align: left; }
+.rota-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; justify-items: start; align-items: center; gap: 6px 20px; margin-bottom: clamp(16px, 2vw, 26px); }
+.rota-sign { width: 104px; height: 97px; margin: -12px -6px -12px -10px; }
+.rota-h { font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.8rem); }
+.rota-sub { margin-top: 8px; font-size: .92rem; }
+.rota-key { margin: 0; justify-self: end; gap: 8px; }
+.rota-key .k-today { margin-left: 10px; box-shadow: inset 0 0 0 2px var(--red-on-tile); }
+.rota-t { border-spacing: 8px; margin: 0 -8px; width: calc(100% + 16px); }
+.rota-t thead th:first-child { width: clamp(140px, 14vw, 200px); }
+.rota-t thead th { padding: 4px 0 10px; font: 700 .9rem/1 var(--label); letter-spacing: .16em; color: var(--on-tile); }
+.rota-t thead abbr { text-decoration: none; }
+.rota-t tbody th { text-align: left; padding-right: 10px; font: 400 clamp(1.15rem, .9rem + .7vw, 1.55rem)/1 var(--display); color: var(--on-tile); white-space: nowrap; }
+.rota-t tbody th b { display: inline-block; margin-right: 8px; font: 700 .72rem/1 var(--label); letter-spacing: .1em; color: var(--on-tile-muted); vertical-align: 3px; }
+.rt-chip { display: inline-block; width: 10px; height: 26px; margin-right: 12px; vertical-align: -5px; background: var(--tag); box-shadow: 0 2px 0 rgb(0 0 0 / .25); }
+.r-mateo { --tag: var(--cta); } .r-jordan { --tag: #4F7BA8; } .r-alex { --tag: #A9A59D; } .r-nico { --tag: #2F7A62; }
+.rota-t td { height: clamp(48px, 4.4vw, 64px); font: 700 .78rem/1 var(--label); letter-spacing: .16em; }
+.rota-t td.in { background: linear-gradient(180deg, #1A4C3F, var(--forest)); color: #E4F1EB; box-shadow: inset 1px 1px 0 rgb(255 255 255 / .2), 0 4px 0 #04140F; }
+.rota-t td.off { color: #8A857C; background: repeating-linear-gradient(135deg, rgb(26 24 19 / .07) 0 2px, transparent 2px 8px); box-shadow: inset 0 0 0 1px rgb(26 24 19 / .16); }
+.rota-t .is-today { position: relative; }
+.rota-t thead th.is-today { color: var(--red-on-tile); }
+.rota-t thead th.is-today::after { content: "Today"; display: block; margin-top: 5px; font-size: .58rem; letter-spacing: .18em; }
+.rota-t td.is-today { outline: 2px solid var(--red-on-tile); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .rota { padding: 18px 12px 18px; margin-inline: calc(var(--gut) * -.5); }
+  .rota-head { grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; }
+  .rota-sign { width: 70px; height: 65px; margin: -6px -4px -6px -6px; }
+  .rota-h { font-size: 1.45rem; }
+  .rota-sub { font-size: .8rem; margin-top: 4px; }
+  .rota-key { grid-column: 1 / -1; justify-self: start; margin-top: 6px; }
+  .rota-t { border-spacing: 3px; margin: 0 -3px; width: calc(100% + 6px); }
+  .rota-t thead th:first-child { width: 64px; }
+  .rota-t thead th { font-size: .62rem; letter-spacing: .04em; padding-bottom: 6px; }
+  .rota-t thead th.is-today::after { font-size: .44rem; letter-spacing: .06em; margin-top: 3px; }
+  .rota-t tbody th { font-size: .86rem; padding-right: 2px; }
+  .rota-t tbody th b { display: none; }
+  .rt-chip { width: 5px; height: 18px; margin-right: 5px; vertical-align: -3px; }
+  .rota-t td { height: 44px; font-size: .52rem; letter-spacing: .04em; }
+  .rota-t td.is-today { outline-width: 2px; outline-offset: 1px; }
+}
+
+/* 2. services section removed; the booking chips no longer carry price slots */
+.chip-price { display: none; }
+
+/* 3. visit: the plate sits low in the chairs photo, not in the middle of the band */
+@media (min-width: 1000px) {
+  .bleed-in { align-items: start; }
+  .plate { align-self: end; margin-top: clamp(120px, 11vw, 190px); }
+  .bleed { padding-bottom: clamp(44px, 4vw, 64px); }
+  .bleed-media { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 92%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 92%, transparent 100%); }
+}
+/* 11. the plate's corner screws never touch the text */
+.plate .s1 { left: 9px; top: 9px; } .plate .s2 { right: 9px; top: 9px; } .plate .s3 { left: 9px; bottom: 9px; } .plate .s4 { right: 9px; bottom: 9px; }
+.plate { padding: 26px 30px 26px; }
+@media (min-width: 1000px) { .plate { padding: 28px 34px 26px; } }
+
+/* 4 / 12. questions: one centred column, compressed; the first five show, then "More questions" */
+.faq > .wrap { display: block; }
+.faq-head { position: static; display: grid; justify-items: center; text-align: center; gap: 10px; max-width: 46rem; margin: 0 auto clamp(24px, 3vw, 36px); }
+.faq-head .eyebrow { justify-content: center; }
+.faq-head .lede { max-width: 34rem; }
+.faq-head .tlink { margin-top: 0; }
+.qa-cols { max-width: 860px; margin: 0 auto; }
+.js .qa-more:not(.is-shown) { display: none; }
+.faq-more { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px auto 0; min-height: 50px; padding: 10px 28px; border: 0; cursor: pointer;
+  background: linear-gradient(180deg, #FBFAF8, var(--tile-2)); color: var(--on-tile); font: 700 .86rem/1 var(--label); letter-spacing: .16em; text-transform: uppercase;
+  box-shadow: var(--bevel-light), inset 0 0 0 1px rgb(26 24 19 / .12), 0 4px 0 var(--tile-side), 0 14px 22px -16px rgb(26 24 19 / .6); transition: background-color .2s, box-shadow .2s; }
+.faq-more[hidden] { display: none; }
+.faq-more span { color: var(--red-on-tile); }
+.faq-more:hover { background: linear-gradient(180deg, #fff, #EDEBE6); }
+.faq-more:active { transform: translateY(4px); box-shadow: var(--bevel-light), inset 0 0 0 1px rgb(26 24 19 / .12), 0 0 0 var(--tile-side); }
+.faq-more:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { .qa-more.is-new { animation: step-in .25s var(--ease) both; } }
+
+/* 10. their work: no control buttons; the reel itself takes focus for the arrow keys */
+.reel-view:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.work-bar { justify-content: flex-start; }
+
+/* 5 / 13. booking: one step per screen with a Back key; the sheet sizes to the step and feels lighter on phones */
+.step[hidden] { display: none !important; }
+.bk:not(.is-last) #bk-submit { display: none; }
+.bk-body { gap: 0; }
+.bk-back { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 40px; margin: -8px 0 6px -6px; padding: 4px 10px 4px 4px; border: 0; background: none; cursor: pointer;
+  font: 700 .74rem/1 var(--label); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+.bk-back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.bk-back:hover { color: var(--text); }
+.bk-back:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.bk-back[hidden] { display: none; }
+.bk-assign { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 16px; padding: 12px 14px; background: rgb(52 80 110 / .2); box-shadow: inset 4px 0 0 #4F7BA8, inset 0 0 0 1px rgb(120 160 200 / .25); font-size: .95rem; line-height: 1.4; color: var(--text); }
+.bk-assign[hidden] { display: none; }
+.bk-assign b { font: 400 1.1rem/1 var(--display); }
+.bk-assign .sample-tag { color: #B9C6D4; }
+.bk-assign .sample-tag::before { background: #4F7BA8; }
+@media (max-width: 760px) {
+  .bk-in { height: auto; max-height: calc(100dvh - 12px); }
+  .bk-head { padding: 10px 10px 0 14px; gap: 4px 10px; }
+  .bk-kicker { display: none; }
+  .bk-head h2 { margin-top: 0; font-size: 1.3rem; }
+  .bk-clippers { width: 46px; }
+  .bk-x { width: 42px; height: 42px; }
+  .bk-rail { padding: 2px 0 10px; }
+  .bk-rail li { padding-top: 9px; }
+  .bk-body { flex: 0 1 auto; padding: 16px 14px 18px; }
+  .step legend { margin-bottom: 12px; font-size: 1.2rem; }
+  .step .n { width: 28px; height: 28px; }
+  .pick-barbers { gap: 8px; }
+  .pick-barbers span { padding: 10px; }
+  .pick-chips { gap: 8px; }
+  .pick-chips span { min-height: 44px; padding: 8px 14px; }
+  .bk-foot { padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
+  .bk:not(.is-last) .bk-foot { padding-block: 10px calc(10px + env(safe-area-inset-bottom)); }
+}
+/* 320px phones: the four nav words still fit on one line */
+@media (max-width: 360px) { .os-nav { padding-inline: 8px; } .os-nav a { padding-inline: 3px; font-size: .66rem; letter-spacing: .02em; } }
+/* r8 screenshot pass */
+.rota { display: block; }
+.rota-head > div { min-width: 0; }
+.bk-assign { display: block; }
+.bk-assign .sample-tag { margin-right: 8px; vertical-align: 2px; }
+@media (max-width: 760px) {
+  .rota-t thead th:first-child { width: 74px; }
+  .rota-t tbody th { font-size: .76rem; }
+  .rt-chip { width: 4px; height: 16px; margin-right: 4px; }
+  .station-photo { object-position: 70% 12%; filter: saturate(.8) contrast(1.05) brightness(.95); }
+  .station-glass::after { background: linear-gradient(180deg, rgb(15 14 11 / .4) 0%, rgb(15 14 11 / .62) 30%, rgb(15 14 11 / .84) 58%, rgb(15 14 11 / .96) 100%), linear-gradient(90deg, rgb(15 14 11 / .5), transparent 75%); }
+  .bk-head h2 { font-size: 1.18rem; line-height: .98; }
+}
+@media (max-width: 360px) { .os-bar-in { grid-template-columns: minmax(0, 1fr) auto; } .os-brand { min-width: 0; } .os-word b { font-size: 1.22rem; } .os-word small, .os-word span { letter-spacing: .12em; } }
+@media (max-width: 760px) {
+  .station-photo { object-position: 72% 20%; filter: saturate(.85) contrast(1.06) brightness(1.05); }
+  .station-glass::after { background: linear-gradient(180deg, rgb(15 14 11 / .3) 0%, rgb(15 14 11 / .5) 32%, rgb(15 14 11 / .74) 58%, rgb(15 14 11 / .94) 100%), linear-gradient(90deg, rgb(15 14 11 / .45), transparent 70%); }
+}
+/* r8 tweak: the phone hero photo reads as a photo. Brighter grade; the shade sits behind the text (left) and at the foot, the barber on the right stays clear */
+@media (max-width: 760px) {
+  .station-photo { object-position: 74% 22%; filter: saturate(.95) contrast(1.08) brightness(1.45); }
+  .station-glass::after { background: linear-gradient(90deg, rgb(15 14 11 / .72) 0%, rgb(15 14 11 / .5) 55%, rgb(15 14 11 / .12) 100%), linear-gradient(180deg, transparent 55%, rgb(15 14 11 / .9) 100%); }
+  .hero-lede, .hero-kicker { text-shadow: 0 1px 2px rgb(0 0 0 / .9), 0 0 14px rgb(0 0 0 / .75); }
+}
+@media (max-width: 760px) {
+  /* a soft scrim only behind the headline and lede, so the lamps behind them don't cost contrast; the barber below stays bright */
+  .hero-copy::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 520px; pointer-events: none;
+    background: linear-gradient(180deg, rgb(15 14 11 / .45) 0%, rgb(15 14 11 / .62) 40%, rgb(15 14 11 / .55) 62%, transparent 100%); }
+}

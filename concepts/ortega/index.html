@@ -14,14 +14,14 @@
 <link rel="preload" href="images/hero-shop-mobile.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=39">
+<link rel="stylesheet" href="styles.css?v=44">
 <!-- GSAP 3.15.1 + ScrollTrigger (GreenSock standard licence) and Lenis 1.3 (MIT): local copies in vendor/, no CDN -->
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="vendor/lenis.min.js"></script>
-<script defer src="script.js?v=24"></script>
-<script defer src="motion.js?v=5"></script>
-<script defer src="rive/rive-pieces.js?v=24"></script>
+<script defer src="script.js?v=26"></script>
+<script defer src="motion.js?v=6"></script>
+<script defer src="rive/rive-pieces.js?v=25"></script>
 </head>
 <body class="os os-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -83,7 +83,6 @@
       <span class="screw s1" aria-hidden="true"></span><span class="screw s2" aria-hidden="true"></span><span class="screw s3" aria-hidden="true"></span><span class="screw s4" aria-hidden="true"></span>
       <div class="station-glass">
         <picture>
-          <source media="(max-width: 760px)" srcset="images/hero-shop-mobile.webp" width="740" height="583">
           <img class="station-photo" src="images/hero-shop.webp" width="933" height="1400" alt="A barber brushing off a client's neck after a cut, in a lamp-lit barbershop" fetchpriority="high">
         </picture>
         <span class="station-sheen" aria-hidden="true"></span>
@@ -148,51 +147,28 @@
         </div>
       </article>
     </div>
-    <div class="crew-ctl" aria-label="Barbers" role="group"><button type="button" class="rc" id="crew-prev" aria-label="Previous barber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p class="crew-count" id="crew-count" aria-live="polite">1 of 4</p><button type="button" class="rc" id="crew-next" aria-label="Next barber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <p class="photo-note photo-note-dark">The shop is fictional, so every portrait is a labelled stand-in. Each barber's own photo replaces it at launch.</p>
 
-    <!-- WHO'S IN: a sample weekly rota (layout only), with the Rive sign. Compact and centred (Derick, r7). -->
+    <!-- WHO'S IN: a sample weekly rota (layout only). Round 8: bigger; the days and the In / Off grid are the main thing. -->
     <div class="rota" data-rv-host>
       <div class="rota-head">
         <span class="rota-sign rv" data-rv="Sign" aria-hidden="true"><img class="rv-poster" src="rive/poster-sign.svg" width="160" height="150" alt=""><canvas></canvas></span>
-        <h3 class="rota-h">Who's in this week</h3>
-        <p class="rota-sub"><span class="launch">Sample rota</span> Layout only. The shop's real days and hours go in at launch.</p>
+        <div>
+          <h3 class="rota-h">Who's in this week</h3>
+          <p class="rota-sub"><span class="launch">Sample rota</span> Layout only. The shop's real days and hours go in at launch.</p>
+        </div>
+        <p class="rota-key" aria-hidden="true"><span class="k-in"></span>In <span class="k-off"></span>Off <span class="k-today"></span>Today</p>
       </div>
       <table class="rota-t">
         <caption class="visually-hidden">Sample weekly rota, for layout only: which chair is in on which day</caption>
-        <thead><tr><th scope="col"><span class="visually-hidden">Barber</span></th><th scope="col">M</th><th scope="col">T</th><th scope="col">W</th><th scope="col">T</th><th scope="col">F</th><th scope="col">S</th><th scope="col">S</th></tr></thead>
+        <thead><tr><th scope="col"><span class="visually-hidden">Barber</span></th><th scope="col" data-dow="0"><abbr title="Monday">Mon</abbr></th><th scope="col" data-dow="1"><abbr title="Tuesday">Tue</abbr></th><th scope="col" data-dow="2"><abbr title="Wednesday">Wed</abbr></th><th scope="col" data-dow="3"><abbr title="Thursday">Thu</abbr></th><th scope="col" data-dow="4"><abbr title="Friday">Fri</abbr></th><th scope="col" data-dow="5"><abbr title="Saturday">Sat</abbr></th><th scope="col" data-dow="6"><abbr title="Sunday">Sun</abbr></th></tr></thead>
         <tbody>
-          <tr><th scope="row"><b>01</b>Mateo</th><td class="off"><span class="visually-hidden">Mon: </span>Off</td><td class="in"><span class="visually-hidden">Tue: </span>In</td><td class="in"><span class="visually-hidden">Wed: </span>In</td><td class="in"><span class="visually-hidden">Thu: </span>In</td><td class="in"><span class="visually-hidden">Fri: </span>In</td><td class="in"><span class="visually-hidden">Sat: </span>In</td><td class="off"><span class="visually-hidden">Sun: </span>Off</td></tr>
-          <tr><th scope="row"><b>02</b>Jordan</th><td class="in"><span class="visually-hidden">Mon: </span>In</td><td class="in"><span class="visually-hidden">Tue: </span>In</td><td class="off"><span class="visually-hidden">Wed: </span>Off</td><td class="in"><span class="visually-hidden">Thu: </span>In</td><td class="in"><span class="visually-hidden">Fri: </span>In</td><td class="in"><span class="visually-hidden">Sat: </span>In</td><td class="off"><span class="visually-hidden">Sun: </span>Off</td></tr>
-          <tr><th scope="row"><b>03</b>Alex</th><td class="in"><span class="visually-hidden">Mon: </span>In</td><td class="off"><span class="visually-hidden">Tue: </span>Off</td><td class="in"><span class="visually-hidden">Wed: </span>In</td><td class="in"><span class="visually-hidden">Thu: </span>In</td><td class="in"><span class="visually-hidden">Fri: </span>In</td><td class="off"><span class="visually-hidden">Sat: </span>Off</td><td class="in"><span class="visually-hidden">Sun: </span>In</td></tr>
-          <tr><th scope="row"><b>04</b>Nico</th><td class="in"><span class="visually-hidden">Mon: </span>In</td><td class="in"><span class="visually-hidden">Tue: </span>In</td><td class="in"><span class="visually-hidden">Wed: </span>In</td><td class="off"><span class="visually-hidden">Thu: </span>Off</td><td class="off"><span class="visually-hidden">Fri: </span>Off</td><td class="in"><span class="visually-hidden">Sat: </span>In</td><td class="in"><span class="visually-hidden">Sun: </span>In</td></tr>
+          <tr class="r-mateo"><th scope="row"><i class="rt-chip" aria-hidden="true"></i><b>01</b><span>Mateo</span></th><td class="off" data-dow="0"><span class="visually-hidden">Monday: </span><span class="rt-v">Off</span></td><td class="in" data-dow="1"><span class="visually-hidden">Tuesday: </span><span class="rt-v">In</span></td><td class="in" data-dow="2"><span class="visually-hidden">Wednesday: </span><span class="rt-v">In</span></td><td class="in" data-dow="3"><span class="visually-hidden">Thursday: </span><span class="rt-v">In</span></td><td class="in" data-dow="4"><span class="visually-hidden">Friday: </span><span class="rt-v">In</span></td><td class="in" data-dow="5"><span class="visually-hidden">Saturday: </span><span class="rt-v">In</span></td><td class="off" data-dow="6"><span class="visually-hidden">Sunday: </span><span class="rt-v">Off</span></td></tr>
+          <tr class="r-jordan"><th scope="row"><i class="rt-chip" aria-hidden="true"></i><b>02</b><span>Jordan</span></th><td class="in" data-dow="0"><span class="visually-hidden">Monday: </span><span class="rt-v">In</span></td><td class="in" data-dow="1"><span class="visually-hidden">Tuesday: </span><span class="rt-v">In</span></td><td class="off" data-dow="2"><span class="visually-hidden">Wednesday: </span><span class="rt-v">Off</span></td><td class="in" data-dow="3"><span class="visually-hidden">Thursday: </span><span class="rt-v">In</span></td><td class="in" data-dow="4"><span class="visually-hidden">Friday: </span><span class="rt-v">In</span></td><td class="in" data-dow="5"><span class="visually-hidden">Saturday: </span><span class="rt-v">In</span></td><td class="off" data-dow="6"><span class="visually-hidden">Sunday: </span><span class="rt-v">Off</span></td></tr>
+          <tr class="r-alex"><th scope="row"><i class="rt-chip" aria-hidden="true"></i><b>03</b><span>Alex</span></th><td class="in" data-dow="0"><span class="visually-hidden">Monday: </span><span class="rt-v">In</span></td><td class="off" data-dow="1"><span class="visually-hidden">Tuesday: </span><span class="rt-v">Off</span></td><td class="in" data-dow="2"><span class="visually-hidden">Wednesday: </span><span class="rt-v">In</span></td><td class="in" data-dow="3"><span class="visually-hidden">Thursday: </span><span class="rt-v">In</span></td><td class="in" data-dow="4"><span class="visually-hidden">Friday: </span><span class="rt-v">In</span></td><td class="off" data-dow="5"><span class="visually-hidden">Saturday: </span><span class="rt-v">Off</span></td><td class="in" data-dow="6"><span class="visually-hidden">Sunday: </span><span class="rt-v">In</span></td></tr>
+          <tr class="r-nico"><th scope="row"><i class="rt-chip" aria-hidden="true"></i><b>04</b><span>Nico</span></th><td class="in" data-dow="0"><span class="visually-hidden">Monday: </span><span class="rt-v">In</span></td><td class="in" data-dow="1"><span class="visually-hidden">Tuesday: </span><span class="rt-v">In</span></td><td class="in" data-dow="2"><span class="visually-hidden">Wednesday: </span><span class="rt-v">In</span></td><td class="off" data-dow="3"><span class="visually-hidden">Thursday: </span><span class="rt-v">Off</span></td><td class="off" data-dow="4"><span class="visually-hidden">Friday: </span><span class="rt-v">Off</span></td><td class="in" data-dow="5"><span class="visually-hidden">Saturday: </span><span class="rt-v">In</span></td><td class="in" data-dow="6"><span class="visually-hidden">Sunday: </span><span class="rt-v">In</span></td></tr>
         </tbody>
       </table>
-      <p class="rota-key" aria-hidden="true"><span class="k-in"></span>In <span class="k-off"></span>Off</p>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES: the shop's price board. Prices are honest "added at launch" slots (Derick, round 6): never real numbers. -->
-<section class="board" id="services" aria-labelledby="board-title">
-  <div class="wrap board-in">
-    <header class="board-head">
-      <p class="eyebrow">On the board</p>
-      <h2 id="board-title" class="sec-h">Services</h2>
-      <p class="lede">Every chair does all six. Each barber sets their own prices, and the shop's price list goes on this board at launch.</p>
-      <button class="tlink" type="button" data-book>Book a time</button>
-    </header>
-    <div class="price-board">
-      <span class="screw s1" aria-hidden="true"></span><span class="screw s2" aria-hidden="true"></span><span class="screw s3" aria-hidden="true"></span><span class="screw s4" aria-hidden="true"></span>
-      <p class="pb-top"><span class="pb-title">Price list</span><span class="launch">Prices added at launch</span></p>
-      <ul class="pb-list">
-        <li><span class="pb-name">Haircut<small>Any cut, clipper or scissor</small></span><span class="pb-dots" aria-hidden="true"></span><span class="pb-price" aria-label="Price added at launch"><small>From</small>$<i></i></span></li>
-        <li><span class="pb-name">Haircut and beard<small>The cut, with the beard blended in</small></span><span class="pb-dots" aria-hidden="true"></span><span class="pb-price" aria-label="Price added at launch"><small>From</small>$<i></i></span></li>
-        <li><span class="pb-name">Beard only<small>Shape, line and trim</small></span><span class="pb-dots" aria-hidden="true"></span><span class="pb-price" aria-label="Price added at launch"><small>From</small>$<i></i></span></li>
-        <li><span class="pb-name">Kids' cut<small>Patient chairs for first haircuts</small></span><span class="pb-dots" aria-hidden="true"></span><span class="pb-price" aria-label="Price added at launch"><small>From</small>$<i></i></span></li>
-        <li><span class="pb-name">Hot-towel shave<small>Straight razor after a hot towel</small></span><span class="pb-dots" aria-hidden="true"></span><span class="pb-price" aria-label="Price added at launch"><small>From</small>$<i></i></span></li>
-        <li><span class="pb-name">Line-up or tidy<small>Edges and neckline between cuts</small></span><span class="pb-dots" aria-hidden="true"></span><span class="pb-price" aria-label="Price added at launch"><small>From</small>$<i></i></span></li>
-      </ul>
     </div>
   </div>
 </section>
@@ -204,7 +180,7 @@
         <p class="eyebrow">From the chairs</p>
         <h2 id="work-title" class="sec-h">Their work</h2>
       </div>
-      <p class="lede">Style references for the cuts each barber specializes in. They're stock photos, not the barbers' own work. The reel moves on by itself; drag it, or pick a barber.</p>
+      <p class="lede">Style references for the cuts each barber specializes in. They're stock photos, not the barbers' own work. The reel moves on by itself. Drag or swipe it, or pick a barber.</p>
     </header>
     <div class="work-bar">
       <div class="work-filter" role="group" aria-label="Show work by">
@@ -213,11 +189,6 @@
         <button type="button" data-filter="jordan" aria-pressed="false">Jordan</button>
         <button type="button" data-filter="alex" aria-pressed="false">Alex</button>
         <button type="button" data-filter="nico" aria-pressed="false">Nico</button>
-      </div>
-      <div class="reel-ctl">
-        <button type="button" class="rc" id="reel-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="rc rc-play" id="reel-play" aria-label="Pause the reel" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
-        <button type="button" class="rc" id="reel-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
   </div>
@@ -315,7 +286,7 @@
   </div>
 </section>
 
-<!-- QUESTIONS: straight answers. The heading on the left, one compact list on the right (r7: no uneven columns, no idle razor) -->
+<!-- QUESTIONS: straight answers. Round 8: one centred column; the first five, then "More questions" -->
 <section class="faq" id="questions" aria-labelledby="faq-title">
   <div class="wrap">
     <header class="faq-head">
@@ -337,16 +308,17 @@
         <details class="qa"><summary><span class="qa-n">04</span><h3>Do you cut kids' hair?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
           <div class="qa-a"><p>Yes. Choose "Kids' cut" when you book. If it's a first haircut, tell the barber when you sit down so nobody rushes it.</p></div></details>
         <details class="qa"><summary><span class="qa-n">05</span><h3>What does a cut cost?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
-          <div class="qa-a"><p>Each barber sets their own prices. They go on the <a href="#services">price board</a> at launch, and the shop tells you the price when it confirms your booking.</p></div></details>
-        <details class="qa"><summary><span class="qa-n">06</span><h3>Does a haircut include a beard trim?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
+          <div class="qa-a"><p>Each barber sets their own prices for their own services. The shop tells you the price when it confirms your booking.</p></div></details>
+        <details class="qa qa-more"><summary><span class="qa-n">06</span><h3>Does a haircut include a beard trim?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
           <div class="qa-a"><p>No, it's its own service. Book "Haircut and beard" so there's time for both.</p></div></details>
-        <details class="qa"><summary><span class="qa-n">07</span><h3>What if I'm running late?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
+        <details class="qa qa-more"><summary><span class="qa-n">07</span><h3>What if I'm running late?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
           <div class="qa-a"><p>Call the shop as soon as you can. If there isn't time before the next client, the desk moves you to the next free slot.</p></div></details>
-        <details class="qa"><summary><span class="qa-n">08</span><h3>How do I cancel or move a booking?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
+        <details class="qa qa-more"><summary><span class="qa-n">08</span><h3>How do I cancel or move a booking?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
           <div class="qa-a"><p>Call or reply to your confirmation. The shop's cancellation policy goes here at launch.</p></div></details>
-        <details class="qa"><summary><span class="qa-n">09</span><h3>How do I pay?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
+        <details class="qa qa-more"><summary><span class="qa-n">09</span><h3>How do I pay?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
           <div class="qa-a"><p>At the register after your cut. The payment methods the shop accepts go here at launch.</p></div></details>
       </div>
+      <button type="button" class="faq-more" id="faq-more" aria-expanded="false" hidden>More questions <span aria-hidden="true">+4</span></button>
     </div>
   </div>
 </section>
@@ -405,7 +377,7 @@
   <a href="#book" class="dock-book" data-book><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9 3v4m6-4v4"/></svg><span>Book</span></a>
 </nav>
 
-<!-- BOOKING POP-UP: one step at a time; each step appears once the one before it is answered -->
+<!-- BOOKING POP-UP: one step per screen (round 8). Picking an option moves on; Back returns. -->
 <dialog class="bk" id="book" aria-labelledby="bk-title" data-lenis-prevent>
   <div class="bk-in">
     <header class="bk-head" data-rv-host>
@@ -417,6 +389,7 @@
     <form class="bk-form" id="book-form" action="FORM_ENDPOINT" method="post" novalidate>
       <input type="hidden" name="kind" value="Booking request">
       <div class="bk-body" id="bk-body">
+        <button type="button" class="bk-back" id="bk-back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
         <fieldset class="step" id="st-barber">
           <legend><span class="n">1</span>Choose a barber</legend>
           <div class="pick pick-barbers">
@@ -428,22 +401,20 @@
           </div>
           <p class="err" id="barber-err" hidden>Choose a barber, or "Any barber".</p>
         </fieldset>
-        <fieldset class="step is-locked" id="st-service">
+        <fieldset class="step" id="st-service">
           <legend><span class="n">2</span>Choose a service</legend>
-          <p class="redo" id="service-redo" role="status" hidden></p>
           <div class="pick pick-chips">
-            <label><input type="radio" name="service" value="Haircut"><span>Haircut<small class="chip-price" aria-label="price added at launch">From $<i></i></small></span></label>
-            <label><input type="radio" name="service" value="Haircut and beard"><span>Haircut and beard<small class="chip-price" aria-label="price added at launch">From $<i></i></small></span></label>
-            <label><input type="radio" name="service" value="Beard only"><span>Beard only<small class="chip-price" aria-label="price added at launch">From $<i></i></small></span></label>
-            <label><input type="radio" name="service" value="Kids' cut"><span>Kids' cut<small class="chip-price" aria-label="price added at launch">From $<i></i></small></span></label>
-            <label><input type="radio" name="service" value="Hot-towel shave"><span>Hot-towel shave<small class="chip-price" aria-label="price added at launch">From $<i></i></small></span></label>
-            <label><input type="radio" name="service" value="Line-up / tidy"><span>Line-up or tidy<small class="chip-price" aria-label="price added at launch">From $<i></i></small></span></label>
+            <label><input type="radio" name="service" value="Haircut"><span>Haircut</span></label>
+            <label><input type="radio" name="service" value="Haircut and beard"><span>Haircut and beard</span></label>
+            <label><input type="radio" name="service" value="Beard only"><span>Beard only</span></label>
+            <label><input type="radio" name="service" value="Kids' cut"><span>Kids' cut</span></label>
+            <label><input type="radio" name="service" value="Hot-towel shave"><span>Hot-towel shave</span></label>
+            <label><input type="radio" name="service" value="Line-up / tidy"><span>Line-up or tidy</span></label>
           </div>
           <p class="err" id="service-err" hidden>Choose a service.</p>
         </fieldset>
-        <fieldset class="step is-locked" id="st-when">
+        <fieldset class="step" id="st-when">
           <legend><span class="n">3</span>Pick a day and time</legend>
-          <p class="redo" id="when-redo" role="status" hidden></p>
           <div class="when">
             <div class="cal" id="cal">
               <div class="cal-head">
@@ -461,10 +432,11 @@
               <p class="slots-empty" id="slots-empty">The times for that day show here, in three short lists: morning, midday and afternoon.</p>
             </div>
           </div>
+          <p class="bk-assign" id="bk-assign" role="status" hidden></p>
           <p class="hint">Illustrative times. The shop's real hours and open slots replace these at launch. Swipe or drag the calendar to change month.</p>
           <p class="err" id="when-err" hidden>Pick a day and a time.</p>
         </fieldset>
-        <fieldset class="step is-locked" id="st-reach">
+        <fieldset class="step" id="st-reach">
           <legend><span class="n">4</span>Where to reach you</legend>
           <div class="reach">
             <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name"><span class="err">Add your name.</span></div>
