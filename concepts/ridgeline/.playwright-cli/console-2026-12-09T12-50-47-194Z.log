@@ -1,3 +1,0 @@
-[     113ms] [WARNING] [Rive: state-machines-param] The `stateMachines` parameter is deprecated: please use `stateMachine` with a single state machine name instead.
-To suppress this warning, set Rive.suppressDeprecationWarnings = ["state-machines-param"] @ http://127.0.0.1:8778/rive/vendor/rive.js:6890
-[     317ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:8778/favicon.ico:1
