@@ -244,6 +244,20 @@
   var dow = (new Date().getDay() + 6) % 7;
   $$('.rota-t [data-dow="' + dow + '"]').forEach(function (c) { c.classList.add('is-today'); });
   var todayTh = $('.rota-t thead [data-dow="' + dow + '"]'); if (todayTh) todayTh.setAttribute('aria-label', todayTh.textContent + ', today');
+  // round 9: one soft band behind the whole of today's column (no per-tile borders); placed from the column's real size
+  var band = $('.rota-today'), rotaEl = $('.rota'), rotaT = $('.rota-t');
+  function placeBand() {
+    if (!band || !todayTh) return;
+    var r = rotaEl.getBoundingClientRect(), th = todayTh.getBoundingClientRect(), tb = rotaT.getBoundingClientRect();
+    var pad = window.matchMedia('(max-width: 760px)').matches ? 3 : 6;
+    band.style.left = (th.left - r.left - pad) + 'px'; band.style.width = (th.width + pad * 2) + 'px';
+    band.style.top = (th.top - r.top - pad) + 'px'; band.style.height = (tb.bottom - th.top + pad) + 'px';
+    band.classList.add('is-on');
+  }
+  placeBand();
+  window.addEventListener('resize', placeBand);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeBand);
+  window.addEventListener('load', placeBand);
 
   // ---------- FAQ: the first five (three on phones, under 768px), then "More questions" ----------
   var more = $('#faq-more');
@@ -272,12 +286,27 @@
 
   // ---------- round 8: one step per screen. Picking an option moves on; Back goes to the step before. ----------
   var back = $('#bk-back'), cur = 0, advT = null, arrowKey = false;
+  // ---------- round 9: step 4 opens with a "Your barber" block (the picked barber, or the one "Any barber" assigned) ----------
+  var WHO = { Mateo: ['Mateo Ruiz', 'MR', 'mateo'], Jordan: ['Jordan Ellis', 'JE', 'jordan'], Alex: ['Alex Rivera', 'AR', 'alex'], Nico: ['Nico Bautista', 'NB', 'nico'] };
+  function showWho() {
+    var box = $('#bk-who'), b = val('barber'), s = val('service'), d = val('day'), t = val('time');
+    if (!b || !d || !t) { box.hidden = true; return; }
+    var any = b.value === 'Any barber', first = any ? assigned.value : b.value.split(' ')[0], w = WHO[first];
+    if (!w) { box.hidden = true; return; }
+    box.className = 'bk-who who-' + w[2];
+    $('#bk-who-tile').textContent = w[1];
+    $('#bk-who-sample').hidden = !any;
+    $('#bk-who-name').innerHTML = any ? 'You\'d be with <b>' + w[0] + '</b>' : 'You\'re booked with <b>' + w[0] + '</b>';
+    $('#bk-who-when').textContent = (any ? 'First free chair at ' : '') + t.value + ', ' + d.dataset.label + (s ? ' · ' + s.value : '');
+    box.hidden = false;
+  }
   function go(i, focusIt) {
     clearTimeout(advT);
     cur = Math.max(0, Math.min(ORDER.length - 1, i));
     ORDER.forEach(function (k, n) { STEPS[k].hidden = n !== cur; STEPS[k].classList.toggle('is-open', n === cur); });
     back.hidden = cur === 0;
     dlg.classList.toggle('is-last', cur === ORDER.length - 1);
+    if (ORDER[cur] === 'reach') showWho();
     body.scrollTop = 0;
     update();
     if (focusIt !== false) focusStep();

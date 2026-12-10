@@ -14,12 +14,12 @@
 <link rel="preload" href="images/hero-shop-mobile.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=46">
+<link rel="stylesheet" href="styles.css?v=48">
 <!-- GSAP 3.15.1 + ScrollTrigger (GreenSock standard licence) and Lenis 1.3 (MIT): local copies in vendor/, no CDN -->
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="vendor/lenis.min.js"></script>
-<script defer src="script.js?v=27"></script>
+<script defer src="script.js?v=28"></script>
 <script defer src="motion.js?v=6"></script>
 <script defer src="rive/rive-pieces.js?v=25"></script>
 </head>
@@ -159,6 +159,7 @@
         </div>
         <p class="rota-key" aria-hidden="true"><span class="k-in"></span>In <span class="k-off"></span>Off <span class="k-today"></span>Today</p>
       </div>
+      <span class="rota-today" aria-hidden="true"></span>
       <table class="rota-t">
         <caption class="visually-hidden">Sample weekly rota, for layout only: which chair is in on which day</caption>
         <thead><tr><th scope="col"><span class="visually-hidden">Barber</span></th><th scope="col" data-dow="0"><abbr title="Monday">Mon</abbr></th><th scope="col" data-dow="1"><abbr title="Tuesday">Tue</abbr></th><th scope="col" data-dow="2"><abbr title="Wednesday">Wed</abbr></th><th scope="col" data-dow="3"><abbr title="Thursday">Thu</abbr></th><th scope="col" data-dow="4"><abbr title="Friday">Fri</abbr></th><th scope="col" data-dow="5"><abbr title="Saturday">Sat</abbr></th><th scope="col" data-dow="6"><abbr title="Sunday">Sun</abbr></th></tr></thead>
@@ -438,6 +439,14 @@
         </fieldset>
         <fieldset class="step" id="st-reach">
           <legend><span class="n">4</span>Where to reach you</legend>
+          <div class="bk-who" id="bk-who" aria-live="polite" hidden>
+            <span class="bk-who-tile" id="bk-who-tile" aria-hidden="true"></span>
+            <div class="bk-who-txt">
+              <p class="bk-who-k">Your barber <span class="sample-tag" id="bk-who-sample" hidden>Sample</span></p>
+              <p class="bk-who-name" id="bk-who-name"></p>
+              <p class="bk-who-when" id="bk-who-when"></p>
+            </div>
+          </div>
           <div class="reach">
             <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name"><span class="err">Add your name.</span></div>
             <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email"><span class="err">Add an email so the shop can confirm.</span></div>

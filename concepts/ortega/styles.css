@@ -1141,3 +1141,51 @@ img.is-broken { visibility: hidden; }
 }
 /* phone FAQ heading: one column (eyebrow, title, lede, link) */
 .faq-head { grid-template-columns: minmax(0, 1fr); }
+
+/* ================================================================ ROUND 9 (Derick, 2026-12-10) ================================================================ */
+/* 1. today's column: one soft rounded band behind the whole column, "Today" under the day; no per-tile borders */
+.rota { position: relative; }
+.rota-t { position: relative; z-index: 1; }
+.rota-t td.is-today { outline: 0; }
+.rota-today { position: absolute; z-index: 0; display: none; border-radius: 10px; pointer-events: none;
+  background: linear-gradient(180deg, rgb(168 50 58 / .16), rgb(168 50 58 / .08)); box-shadow: inset 0 0 0 1.5px rgb(168 50 58 / .45), 0 10px 26px -14px rgb(168 50 58 / .5); }
+.rota-today.is-on { display: block; }
+.rota-key .k-today { box-shadow: none; background: rgb(168 50 58 / .2); border-radius: 3px; outline: 1.5px solid rgb(168 50 58 / .45); outline-offset: -1.5px; }
+@media (max-width: 760px) { .rota-today { border-radius: 7px; } }
+
+/* 2. the plate sits lower in the chairs photo (desktop) */
+@media (min-width: 1000px) { .plate { margin-top: clamp(170px, 15vw, 250px); } }
+
+/* 3. the booking card: centred in the viewport on every screen, a squarer proportion, margins all round on phones */
+.bk[open] { place-items: center; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+.bk-in { width: 100%; height: auto; max-height: 100%;
+  box-shadow: inset 0 0 0 1px var(--border), 0 10px 0 var(--side), 0 11px 0 rgb(255 255 255 / .05), 0 60px 90px -30px rgb(0 0 0 / .95); }
+@media (min-width: 761px) {
+  .bk[open] { padding: 24px; place-items: center; }
+  .bk-in { width: min(780px, calc(100vw - 48px)); max-height: min(calc(100dvh - 48px), 900px); }
+  .pick-barbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pick-barbers span { grid-template-columns: 54px 1fr; justify-items: start; text-align: left; padding: 14px; }
+  .pick-barbers i { grid-row: 1 / 3; }
+  .pick-any { grid-column: 1 / -1; }
+  .when { grid-template-columns: 300px minmax(0, 1fr); gap: 16px; }
+  .reach { grid-template-columns: 1fr 1fr; }
+  .reach .field:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .bk-in { max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+}
+
+/* 4. step 4: "Your barber", the picked or assigned barber with their colour, time, day and service */
+.bk-who { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; margin-bottom: 20px; padding: 16px 18px;
+  background: linear-gradient(180deg, var(--raised-2), var(--raised)); box-shadow: var(--bevel), inset 4px 0 0 var(--tag), 0 4px 0 var(--side); }
+.bk-who[hidden] { display: none; }
+.who-mateo { --tag: var(--cta); } .who-jordan { --tag: #4F7BA8; } .who-alex { --tag: #A9A59D; } .who-nico { --tag: #2F7A62; }
+.bk-who-tile { display: grid; place-items: center; width: 58px; height: 58px; margin-left: 4px; font: 700 1.1rem/1 var(--body); letter-spacing: .04em; color: #fff;
+  background: linear-gradient(160deg, #2A2721, #12110D); box-shadow: inset 0 0 0 2px var(--tag), 0 3px 0 var(--side); }
+.bk-who-k { display: flex; align-items: center; gap: 10px; font: 700 .66rem/1 var(--label); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.bk-who-k .sample-tag { letter-spacing: .12em; }
+.bk-who-name { margin-top: 6px; font-size: 1rem; color: #D2CEC7; }
+.bk-who-name b { font: 400 1.45rem/1.05 var(--display); color: var(--text); }
+.bk-who-when { margin-top: 6px; font-size: .9rem; line-height: 1.4; color: var(--muted); }
+@media (max-width: 760px) { .bk-who { gap: 12px; padding: 12px 14px; margin-bottom: 14px; } .bk-who-tile { width: 48px; height: 48px; font-size: .95rem; } .bk-who-name b { font-size: 1.2rem; } }
+.bk-who .sample-tag[hidden] { display: none; }
