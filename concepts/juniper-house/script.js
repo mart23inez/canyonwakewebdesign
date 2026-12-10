@@ -143,14 +143,14 @@
 
   /* ---------------- the room explorer ---------------- */
   var ZONES = {
-    front: { h: 'Front', rows: 'Rows A to C', link: 'See open seats in the front',
+    front: { h: 'Front', rows: 'Rows A to C', link: 'Find rows A to C on the seat map',
       d: [['Sound', 'Mostly straight off the stage: you hear the instruments before the speakers.'], ['You see', 'Hands on the keys and the looks between players.'], ['Suits', 'Listeners who came for one musician in particular.']] },
-    middle: { h: 'Middle', rows: 'Rows D to F', link: 'See open seats in the middle',
+    middle: { h: 'Middle', rows: 'Rows D to F', link: 'Find rows D to F on the seat map',
       d: [['Sound', 'The most even mix in the room: stage and speakers arrive together.'], ['You see', 'The whole band in one look, without turning your head.'], ['Suits', 'First visits, and anyone who wants the balanced version.']] },
-    back: { h: 'Back', rows: 'Rows G and H', link: 'See open seats at the back',
+    back: { h: 'Back', rows: 'Rows G and H', link: 'Find rows G and H on the seat map',
       d: [['Sound', 'Fuller and roomier, with more of the room in it.'], ['You see', 'The stage over the rows ahead, with the light on the band.'], ['Suits', 'Late arrivals and anyone who likes a little space.']] },
-    access: { h: 'Access', rows: 'Row H, seats 1, 2, 11 and 12', link: 'See the step-free spaces',
-      d: [['Spaces', 'Two wheelchair spaces at the ends of row H.'], ['Beside', 'Each one has a companion seat right next to it.'], ['On the map', 'Marked W and C, with a "Step-free" filter.']] },
+    access: { h: 'Access', rows: 'Row H, seats 1, 2, 11 and 12', link: 'Find the wheelchair spaces on the map',
+      d: [['Spaces', 'Two wheelchair spaces at the ends of row H.'], ['Beside', 'Each one has a companion seat right next to it.'], ['On the map', 'Marked W and C, in the step-free back row.']] },
     bar: { h: 'Bar rail', rows: 'Standing rail at the back', link: 'Ask the box office about the bar',
       d: [['Sound', 'Further from the stage, so it carries the room as well as the band.'], ['You see', 'The whole room and the stage beyond it.'], ['Note', 'Bar details and whether the rail is ticketed are added at launch.']] }
   };
@@ -193,7 +193,7 @@
       ['Message the box office', 'Say how many of you there are and which night.'],
       ['Ask for one row', 'Twelve seats a row, so most groups fit side by side.']] },
     access: { t: 'a step-free night', foot: 'Ask about anything else you need.', s: [
-      ['Use the "Step-free" filter', 'It shows only the wheelchair and companion seats.'],
+      ['Look for W and C', 'On the seat map, in row H, the step-free row.'],
       ['Row H, at the ends', 'Seats 1 and 12 are wheelchair spaces; 2 and 11 sit beside them.'],
       ['Tell the box office', 'Mention any other needs in the hold request.']] }
   };

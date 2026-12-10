@@ -10,10 +10,10 @@
 <link rel="preload" href="fonts/bodoni-moda-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=16">
-<script src="script.js?v=16" defer></script>
-<script src="box-office.js?v=16" defer></script>
-<script src="rive/rive-pieces.js?v=16" defer></script>
+<link rel="stylesheet" href="styles.css?v=21">
+<script src="script.js?v=21" defer></script>
+<script src="box-office.js?v=21" defer></script>
+<script src="rive/rive-pieces.js?v=21" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,13 +63,7 @@
     <div class="wrap bo-grid">
       <div class="map-card" id="seat-map">
         <div class="map-tools">
-          <div class="chips" role="group" aria-label="Show seats in">
-            <button type="button" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" data-filter="front" aria-pressed="false">Front</button>
-            <button type="button" data-filter="middle" aria-pressed="false">Middle</button>
-            <button type="button" data-filter="back" aria-pressed="false">Back</button>
-            <button type="button" data-filter="access" aria-pressed="false">Step-free</button>
-          </div>
+          <p class="map-title">One room, 96 seats. <span>Tap any open seat.</span></p>
           <div class="tools-r">
             <button type="button" class="tool-btn" id="find-two"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Find 2 together</button>
             <div class="view-toggle" role="group" aria-label="View">
@@ -81,6 +75,7 @@
 
         <div class="map-view" id="map-view">
           <div class="stage-edge" aria-hidden="true"><span>Stage</span></div>
+          <p class="rake-cue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>The floor steps down toward the stage, one step per row</p>
           <div class="seat-grid" id="seat-grid" role="grid" aria-label="Seats, row A nearest the stage" aria-describedby="seat-help"></div>
           <p class="vh" id="seat-help">Use the arrow keys to move between seats and Enter or Space to choose one.</p>
           <div class="bar-edge" aria-hidden="true"><span>Bar rail</span></div>
@@ -88,15 +83,10 @@
             <li><i class="lg lg-open"></i>Open</li>
             <li><i class="lg lg-mine">✓</i>Yours</li>
             <li><i class="lg lg-taken">×</i>Taken</li>
-            <li><i class="lg lg-w">W</i>Wheelchair space</li>
+            <li><i class="lg lg-w">W</i>Wheelchair space (ADA)</li>
             <li><i class="lg lg-c">C</i>Companion seat</li>
+            <li class="lg-steps"><i class="lg lg-step"></i>Each band is one step</li>
           </ul>
-          <dl class="zone-key" aria-label="How each part of the room sounds">
-            <div><dt><i class="zk zk-front"></i>Front · A–C</dt><dd>You hear the instruments before the speakers.</dd></div>
-            <div><dt><i class="zk zk-middle"></i>Middle · D–F</dt><dd>The most even mix in the room.</dd></div>
-            <div><dt><i class="zk zk-back"></i>Back · G–H</dt><dd>Fuller and roomier, with the whole band in view.</dd></div>
-            <div><dt><i class="zk zk-access"></i>Step-free · H</dt><dd>Wheelchair spaces at the row ends, companions beside.</dd></div>
-          </dl>
         </div>
 
         <div class="list-view" id="list-view" hidden>
