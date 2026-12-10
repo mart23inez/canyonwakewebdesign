@@ -182,9 +182,9 @@ button { cursor: pointer; }
 .mirror .photo-note { color: var(--on-green-2); }
 @media (min-width: 761px) {
   .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
-  .mirror { padding: clamp(36px, 4vw, 72px) 0 clamp(70px, 7vw, 130px) 0; align-self: stretch; display: flex; flex-direction: column; }
-  .mirror-frame { flex: 1; display: flex; min-height: 480px; max-height: 800px; border-radius: 999px 0 0 22px; padding: 12px 0 12px 12px; }
-  .mirror-glass { flex: 1; aspect-ratio: auto; border-radius: 999px 0 0 14px; }
+  .mirror { padding: clamp(36px, 4vw, 72px) var(--gut) clamp(70px, 7vw, 130px) 0; align-self: stretch; display: flex; flex-direction: column; }
+  .mirror-frame { flex: 1; display: flex; min-height: 480px; max-height: 800px; border-radius: 999px 999px 22px 22px; padding: 12px; }
+  .mirror-glass { flex: 1; aspect-ratio: auto; border-radius: 999px 999px 14px 14px; }
   .mirror .photo-note { padding-left: 8px; }
 }
 @media (max-width: 760px) {
@@ -517,11 +517,6 @@ html.is-locked { overflow: hidden; }
   .prose { grid-column: content; }
   .bleed-left { grid-column: full-start / content-end; }
   .bleed-right { grid-column: content-start / full-end; }
-  /* edges, alternating: visit card off the left, barbers' band full, the work row off the right, FAQ counter off the left, pole off the right */
-  .visit-card { margin-left: calc(var(--gut) * -1); border-radius: 0 10px 10px 0; padding-left: calc(var(--gut) + 6px); }
-  .visit-card::after { border-radius: 0; }
-  .work-grid { margin-right: calc(var(--gut) * -1); }
-  .work-grid .shot:last-child { border-radius: 8px 0 0 8px; }
-  .counter { margin-left: calc(var(--gut) * -1); border-radius: 0 12px 12px 0; padding-left: calc(var(--gut) + 4px); }
+  /* Amendment: framed photos and cards keep the gutter; only backgrounds, textures and bands run to the edge
+     (hero wall, barbers' green band, work band, the shop-floor photo, FAQ tiles, close band, footer). */
 }
-@media (min-width: 900px) { .pole { margin-right: calc(var(--gut) * -1 + clamp(10px, 4vw, 90px)); } }
