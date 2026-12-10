@@ -1212,3 +1212,9 @@ img.is-broken { visibility: hidden; }
 .bk:not(.is-last) .bk-foot { display: none; }
 @media (max-width: 760px) { .bk-foot .btn { flex: 1 1 auto; justify-content: center; } }
 @media (min-width: 961px) { .os-mini-links { align-self: stretch; align-items: center; } .os-mini-links a, .os-mini-links .os-mini-book { align-items: center; min-height: 44px; } }
+
+/* r10b: keep the underline on the word only, not the 05 number */
+.os-mini-links a, .os-mini-links .os-mini-book { text-decoration: none !important; }
+.os-mini-links .os-nav-w { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .55em; text-decoration-color: transparent; transition: text-decoration-color .2s; }
+.os-mini-links a:hover .os-nav-w, .os-mini-links .os-mini-book .os-nav-w { text-decoration-color: var(--red-text); }
+.os-mini-links .os-mini-book:hover .os-nav-w { text-decoration-color: var(--text); }
