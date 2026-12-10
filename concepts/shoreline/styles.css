@@ -2616,3 +2616,17 @@ details[open] > summary > .fq-x::after { transform: rotate(0deg); }
 .faq-sec .faq-head { display: block; margin-bottom: 0; }
 @media (max-width: 900px) { .faq-sec .faq-head p { max-width: 36rem; } }
 @media (max-width: 760px) { .getting-here, #walk { scroll-margin-top: calc(var(--header-h) + 14px); } }
+/* FAQ, desktop (round 16c): a centred menu board on the wall, heading and note centred above it.
+   Phones (900px and down) are unchanged. */
+@media (min-width: 901px) {
+  .faq-wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(1.75rem, 2.6vw, 2.5rem); }
+  .faq-sec .faq-head { text-align: center; max-width: 40rem; }
+  .faq-sec .faq-head h2 { margin-inline: auto; }
+  .faq-sec .faq-head p { margin-inline: auto; max-width: 34rem; border-left: 0; padding-left: 0; }
+  .faq-sec .faq-head p::before { display: none; }
+  .faq-board { width: 100%; max-width: 880px; }
+  /* two brass screws, as if the board hangs on the wall */
+  .faq-board::before, .faq-board::after { content: ""; position: absolute; top: 13px; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F3DDB5, #A57B45 70%); box-shadow: 0 1px 1px #0009; }
+  .faq-board::before { left: 13px; }
+  .faq-board::after { right: 13px; }
+}
