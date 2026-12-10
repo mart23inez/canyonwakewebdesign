@@ -32,7 +32,7 @@
   --brass-ink: #7A5A1F;    /* brass text on light, 5.6:1 */
   --display: "Big Shoulders Display", "BSD fallback", "Arial Narrow", sans-serif;
   --text: "Literata", Georgia, "Times New Roman", serif;
-  --gut: clamp(18px, 4.2vw, 64px);
+  --gut: clamp(18px, 3.5vw, 72px);
   --pad: clamp(64px, 8vw, 132px);
   --ease: cubic-bezier(.22, .8, .24, 1);
   --dock-h: 0px;
@@ -51,7 +51,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-skip-ink: auto
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--ox); outline-offset: 3px; border-radius: 4px; }
-.wrap { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: var(--gut); }
+.wrap { width: 100%; max-width: 2000px; margin-inline: auto; padding-inline: var(--gut); }
 .muted { color: var(--ink-2); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -70,7 +70,7 @@ button { cursor: pointer; }
 
 /* ---------- header (not sticky: the phone dock carries the actions) ---------- */
 .os-bar { position: relative; z-index: 20; background: var(--porcelain); }
-.os-bar-in { max-width: 1400px; margin-inline: auto; padding: 14px var(--gut); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px 28px; }
+.os-bar-in { max-width: 2000px; margin-inline: auto; padding: 14px var(--gut); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px 28px; }
 .os-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 48px; }
 .os-logo { width: 54px; height: 54px; flex: none; }
 .os-word b { display: block; font: 800 1.7rem/.9 var(--display); text-transform: uppercase; letter-spacing: .02em; }
@@ -136,8 +136,10 @@ button { cursor: pointer; }
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(112deg, transparent 0 38%, rgb(255 255 255 / .035) 38% 46%, transparent 46% 52%, rgb(255 255 255 / .025) 52% 55%, transparent 55%), radial-gradient(120% 80% at 0% 0%, #22342c 0, transparent 60%); }
 .hero-glass { position: relative; padding: clamp(34px, 4.6vw, 80px) var(--gut) clamp(30px, 4vw, 64px); max-width: 900px; }
-@media (min-width: 761px) { .gilt { font-size: clamp(3.4rem, 6.2vw, 7.6rem); } }
 .gilt { font: 900 clamp(3.1rem, 1.2rem + 7.6vw, 7.6rem)/.86 var(--display); text-transform: uppercase; letter-spacing: .005em; }
+/* "NEIGHBORHOOD" is 5.64em wide: size the lettering to the column so it never runs under the mirror */
+.hero-glass { container-type: inline-size; }
+.hero .gilt { font-size: min(11rem, 16.8cqi); }
 .gilt-line { display: block; background: linear-gradient(180deg, #FFF3C9 0%, var(--brass-hi) 30%, var(--brass) 58%, #8C6A2C 76%, #E5C47C 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 rgb(10 14 12 / .9)) drop-shadow(0 0 1px rgb(10 14 12 / .9)); padding-bottom: .02em; }
 .gilt-town { font-family: var(--text); font-style: italic; font-weight: 700; text-transform: none; letter-spacing: -.02em; font-size: .78em; line-height: 1.05; margin-top: .06em; }
 @media (prefers-reduced-motion: no-preference) {
@@ -166,7 +168,6 @@ button { cursor: pointer; }
   .mirror { padding: clamp(34px, 5vw, 80px) var(--gut) clamp(28px, 4vw, 56px) 0; align-self: stretch; display: flex; flex-direction: column; }
   .mirror-frame { aspect-ratio: auto; flex: 1; min-height: 440px; max-height: 760px; border-radius: 999px 999px 18px 18px; }
 }
-@media (min-width: 1500px) { .hero-glass { padding-left: max(var(--gut), calc((100vw - 1400px) / 2 + var(--gut))); max-width: none; } .mirror { padding-right: max(var(--gut), calc((100vw - 1400px) / 2 + var(--gut))); } }
 @media (max-width: 760px) {
   .hero-glass { padding-top: 26px; padding-bottom: 24px; }
   .hero-lede { margin-top: 16px; font-size: 1.02rem; }
@@ -383,7 +384,6 @@ button { cursor: pointer; }
 .bleed-h { font: 900 clamp(3rem, 1.8rem + 5.6vw, 7.4rem)/.86 var(--display); text-transform: uppercase; }
 .bleed-panel p:not(.photo-note) { margin-top: 16px; font-size: 1.12rem; max-width: 30rem; }
 .bleed .photo-note { color: #c9d3cd; }
-@media (min-width: 1500px) { .bleed-panel { padding-left: max(var(--gut), calc((100vw - 1400px) / 2 + var(--gut))); } }
 
 /* ---------- FAQ: take-a-number tickets ---------- */
 .faq { padding: var(--pad) 0; }
@@ -562,3 +562,46 @@ button { cursor: pointer; }
   .days { margin-inline: 0; padding-inline: 2px; -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
 }
 .foot .muted { color: #93A39B; }
+
+/* ==========================================================================
+   Full width (Derick, 2026-12-09: "very center focused"). Desktop and tablet only; phones unchanged.
+   Content runs to ~93vw (capped at 2000px), headlines anchor left, photos and tools fill the other side.
+   ========================================================================== */
+@media (min-width: 761px) {
+  .hero-glass { max-width: none; }
+  .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  /* the mirror runs off the right edge of the screen */
+  .mirror { padding-right: 0; }
+  .mirror-frame { border-right: 0; border-radius: 999px 0 0 18px; box-shadow: 0 0 0 7px var(--green-2), 0 30px 60px -30px #000; }
+  .mirror .photo-note { padding-right: var(--gut); }
+}
+@media (min-width: 1300px) {
+  .visit-in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .facts { grid-template-columns: repeat(4, 1fr); }
+  .fact { padding-right: 28px; }
+}
+@media (min-width: 1600px) { .cut-list { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 2200px) { .cut-list { grid-template-columns: repeat(6, 1fr); } }
+@media (min-width: 1000px) {
+  /* barbers: the three chairs sit beside the heading, the photo pair runs to the right edge */
+  .barbers .sec-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pair { margin-right: calc(var(--gut) * -1); grid-template-columns: 7fr 5fr; }
+  .pair-b { border-radius: 8px 0 0 8px; }
+  .faq-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .dispenser { width: min(360px, 82%); margin-top: 40px; }
+  .tickets { grid-template-columns: 1fr 1fr; align-items: start; }
+  .card-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .svc-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .board { margin-right: calc(var(--gut) * -1); border-radius: 6px 0 0 6px; box-shadow: 0 0 0 10px #5b4320, 0 40px 70px -40px #000; clip-path: inset(-12px 0 -80px -12px); }
+  .bleed-panel { max-width: 46rem; }
+  .close-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .book-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+  .book-hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 48px; }
+  .book-hero .lede { margin-top: 0; }
+}
+@media (min-width: 1600px) {
+  .card-tool { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; }
+  .cut-card { padding: 34px 34px 26px 40px; }
+}
+@media (min-width: 1300px) { .chair-plate { aspect-ratio: 16 / 10; } .chairs { gap: 28px; } }
+@media (min-width: 1000px) { .book-grid > aside { position: sticky; top: 24px; align-self: start; } }
