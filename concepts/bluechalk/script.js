@@ -152,7 +152,8 @@
       himg = null;
       var d = defaultLight(); L.x = d.x; L.y = d.y; L.z = d.z;
       /* calmer relief behind the headline: lower gain, and on wide screens the left side fades further */
-      L.gain = 1.5; L.lo = .86; L.calm = phone ? [.7, 0, 1] : [.4, .22, .68];
+      /* the sample sits in its own pane of the sheet now, so it can carry full relief */
+      L.gain = 1.9; L.lo = .84; L.calm = null;
       himg = TEX.shade(hctx, hs, L, base);
     }
     function frame() {
@@ -218,6 +219,46 @@
     });
     $('.svc-list', layers).addEventListener('mouseleave', function () { var o = svcs.filter(function (s) { return $('.svc-b', s).getAttribute('aria-expanded') === 'true'; })[0]; openSvc(o || null); });
     openSvc(svcs[0]);
+    /* first item opens, but the drawing starts undimmed so the full build reads */
+    layers.removeAttribute('data-on'); lx.forEach(function (g) { g.classList.remove('is-on'); });
+  }
+
+  /* =========================================================
+     A-501 SECTION CUT: the joint builds one layer at a time as the drawing travels up the screen.
+     Nothing is pinned; the layers simply arrive in order. On phones the sheet zooms to the joint.
+     ========================================================= */
+  var asSvg = $('#as-svg');
+  if (asSvg && layers) {
+    var vbFull = asSvg.getAttribute('viewBox'), vbPhone = asSvg.getAttribute('data-vb-phone');
+    var phoneQ = window.matchMedia('(max-width: 699px)');
+    var setVb = function () { asSvg.setAttribute('viewBox', phoneQ.matches ? vbPhone : vbFull); };
+    setVb(); phoneQ.addEventListener('change', setVb);
+    var asL = $$('.lx-l', asSvg), asN = $('#as-n'), asName = $('#as-name');
+    var NAMES = ['Studs', 'Board', 'Tape', 'Three coats', 'Texture', 'Primer & paint'];
+    var built = -1;
+    var setBuilt = function (n) {
+      if (n === built) return; built = n;
+      asL.forEach(function (g, i) { g.classList.toggle('is-b', i < n); });
+      layers.classList.toggle('is-built', n >= asL.length);
+      asN.textContent = n; asName.textContent = n ? NAMES[n - 1] : 'Scroll to build';
+    };
+    if (reduceQ.matches || !('IntersectionObserver' in window)) setBuilt(asL.length);
+    else {
+      var asTick = 0;
+      var measure = function () {
+        asTick = 0;
+        var r = asSvg.getBoundingClientRect(), vh = window.innerHeight;
+        /* 0 when the drawing's top reaches 85% down the screen, 1 when its middle passes 35% */
+        var p = (vh * .85 - r.top) / Math.max(1, vh * .5 + r.height * .5);
+        p = Math.max(0, Math.min(1, p));
+        if (built >= asL.length) return;
+        setBuilt(Math.max(built, Math.min(asL.length, Math.floor(p * (asL.length + .6)))));
+      };
+      setBuilt(0);
+      window.addEventListener('scroll', function () { if (!asTick) asTick = requestAnimationFrame(measure); }, { passive: true });
+      window.addEventListener('resize', measure);
+      measure();
+    }
   }
 
   /* =========================================================
