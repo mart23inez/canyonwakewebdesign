@@ -49,7 +49,7 @@
     SHOWS.push({ key: a.slug + '-' + (off + 1), name: a.name, genre: a.genre, look: a.look, offset: off, time: d === -1 ? '7:30 PM' : a.time, desc: a.desc, taken: ids });
   });
   SHOWS.sort(function (a, b) { return a.offset - b.offset; });
-  SHOWS.forEach(function (s) { s.date = dateFor(s.offset); });
+  SHOWS.forEach(function (s) { s.date = dateFor(s.offset); s.days = toFri + s.offset; s.rel = s.days === 0 ? 'Tonight' : s.days === 1 ? 'Tomorrow' : 'Next night'; });
   window.JH = { shows: SHOWS, reduce: reduce };
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -98,6 +98,19 @@
     syncNav();
   }
 
+  /* ---------------- tonight: the next sample night, where people choose ---------------- */
+  var tn = $('#tonight');
+  if (tn) {
+    var t0 = SHOWS[0];
+    tn.href = 'box-office.html?show=' + t0.key;
+    tn.innerHTML = '<span class="tn-stamp">' + esc(t0.rel) + '</span>' +
+      '<span class="tn-copy"><small>' + esc(t0.date.full) + ' · set ' + esc(t0.time) + ' · sample</small><b>' + esc(t0.name) + '</b><span>' + esc(t0.desc) + '</span></span>' +
+      '<span class="tn-open"><b>' + (96 - t0.taken.length) + '</b> of 96 seats open</span>' +
+      '<span class="tn-go">Choose seats for ' + (t0.days === 0 ? 'tonight' : 'this night') + ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+    tn.setAttribute('aria-label', t0.rel + ': ' + t0.name + ', ' + t0.date.full + ', set ' + t0.time + '. ' + (96 - t0.taken.length) + ' of 96 seats open. Choose seats');
+    tn.hidden = false;
+  }
+
   var fShow = $('#f-show');
   if (fShow) SHOWS.slice(0, 12).forEach(function (s) { var o = document.createElement('option'); o.value = s.key; o.textContent = s.name + ', ' + s.date.short + ' ' + s.date.month + ' ' + s.date.num; fShow.appendChild(o); });
 
@@ -106,7 +119,7 @@
   if (nx) {
     var s0 = SHOWS[0];
     nx.href = 'box-office.html?show=' + s0.key;
-    nx.innerHTML = '<i class="hn-lamp" aria-hidden="true"></i><span><small>Next night · sample</small><b>' + esc(s0.date.short + ' ' + s0.date.month + ' ' + s0.date.num) + ' · ' + esc(s0.name) + '</b></span>';
+    nx.innerHTML = '<i class="hn-lamp" aria-hidden="true"></i><span><small>' + esc(s0.rel) + ' · sample</small><b>' + esc(s0.date.short + ' ' + s0.date.month + ' ' + s0.date.num) + ' · ' + esc(s0.name) + '</b></span>';
     nx.setAttribute('aria-label', 'Next sample night: ' + s0.name + ', ' + s0.date.full + ', set ' + s0.time + '. Choose seats');
   }
 
@@ -251,7 +264,7 @@
       ['Message the box office', 'Say how many of you there are and which night.'],
       ['Ask for one row', 'Twelve seats a row, so most groups fit side by side.']] },
     access: { t: 'a step-free night', foot: 'Ask about anything else you need.', s: [
-      ['Look for W and C', 'On the seat map, in row H, the step-free row.'],
+      ['Look for the wheelchair symbol and C', 'On the seat map, in row H, the step-free row.'],
       ['Row H, at the ends', 'Seats 1 and 12 are wheelchair spaces; 2 and 11 sit beside them.'],
       ['Tell the box office', 'Mention any other needs in the hold request.']] }
   };

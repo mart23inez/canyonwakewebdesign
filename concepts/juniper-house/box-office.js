@@ -22,7 +22,7 @@
   var params = new URLSearchParams(location.search);
   var show = JH.shows.filter(function (s) { return s.key === params.get('show'); })[0] || JH.shows[0];
   // links from the home page's room explorer arrive with ?zone=: those rows are pointed out, the seats keep one colour
-  var ZONE_ROWS = { front: [0, 2, 'Rows A to C are the three nearest the stage.'], middle: [3, 5, 'Rows D to F are the middle of the room.'], back: [6, 7, 'Rows G and H are the top two steps, nearest the bar rail.'], access: [7, 7, 'Row H has the wheelchair spaces (W) and companion seats (C).'] };
+  var ZONE_ROWS = { front: [0, 2, 'Rows A to C are the three nearest the stage.'], middle: [3, 5, 'Rows D to F are the middle of the room.'], back: [6, 7, 'Rows G and H are the top two steps, nearest the bar rail.'], access: [7, 7, 'Row H has the wheelchair spaces (H1, H12) and companion seats (H2, H11).'] };
   var zoneHint = ZONE_ROWS[params.get('zone')] || null;
   var phone = window.matchMedia('(max-width: 699px)').matches;
   var cart = [], cursor = 0, view = phone && !zoneHint ? 'list' : 'map', rowsShown = 3;
@@ -36,17 +36,20 @@
   var spBtn = $('#sp-btn'), spPanel = $('#sp-panel'), spList = $('#sp-list'), look = 'all';
   function dateChip(s) { return '<span class="nt-date ' + s.look + '"><b>' + s.date.num + '</b>' + esc(s.date.month) + '</span>'; }
   function renderPicker() {
-    spBtn.innerHTML = dateChip(show) + '<span class="sp-copy"><small>' + esc(show.date.full) + ' · set ' + esc(show.time) + '</small><b>' + esc(show.name) + '</b><span>' + esc(show.genre) + ' · ' + openCount(show) + ' of 96 seats open</span></span><svg class="sp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    spBtn.innerHTML = dateChip(show) + '<span class="sp-copy">' + (show.days < 2 ? '<em class="sp-stamp">' + esc(show.rel) + '</em>' : '') + '<small>' + esc(show.date.full) + ' · set ' + esc(show.time) + '</small><b>' + esc(show.name) + '</b><span>' + esc(show.genre) + ' · ' + openCount(show) + ' of 96 seats open</span></span><svg class="sp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     spBtn.setAttribute('aria-label', 'Night: ' + show.name + ', ' + show.date.full + ', set ' + show.time + '. Choose another night');
     var k = JH.shows.indexOf(show);
     $('#sp-prev').disabled = k === 0; $('#sp-next').disabled = k === JH.shows.length - 1;
-    var list = JH.shows.filter(function (s) { return look === 'all' || s.look === look; }), month = '';
-    spList.innerHTML = list.map(function (s) {
-      var head = '';
-      if (s.date.monthLong !== month) { month = s.date.monthLong; head = '<li class="sp-month" role="presentation">' + esc(month) + '</li>'; }
-      var on = s === show;
-      return head + '<li role="option" class="sp-opt" tabindex="-1" data-show="' + s.key + '" aria-selected="' + on + '">' + dateChip(s) +
-        '<span class="sp-o-copy"><b>' + esc(s.name) + '</b><small>' + esc(s.date.short) + ' · set ' + esc(s.time) + ' · ' + esc(s.genre.toLowerCase()) + '</small></span><span class="sp-open">' + openCount(s) + ' open</span></li>';
+    var list = JH.shows.filter(function (s) { return look === 'all' || s.look === look; }), weeks = [], wk = null;
+    list.forEach(function (s) { var w = Math.floor((s.offset + 1) / 7); if (!wk || wk.w !== w) { wk = { w: w, items: [] }; weeks.push(wk); } wk.items.push(s); });
+    spList.innerHTML = weeks.map(function (g) {
+      var f = g.items[0];
+      var lab = g.w === 0 ? 'This week' : g.w === 1 ? 'Next week' : 'Week of ' + f.date.month + ' ' + f.date.num;
+      return '<li class="sp-week" role="group" aria-label="' + esc(lab) + '"><p class="sp-wk" aria-hidden="true">' + esc(lab) + '</p><ul class="sp-days" role="presentation">' + g.items.map(function (s) {
+        var on = s === show, col = { Thu: 1, Fri: 2, Sat: 3 }[s.date.short] || 'auto';
+        return '<li role="option" class="sp-opt" style="--col:' + col + '" tabindex="-1" data-show="' + s.key + '" aria-selected="' + on + '">' + dateChip(s) +
+          '<span class="sp-o-copy">' + (s.days < 2 ? '<em class="sp-stamp">' + esc(s.rel) + '</em>' : '') + '<b>' + esc(s.name) + '</b><small>' + esc(s.date.short) + ' · set ' + esc(s.time) + ' · ' + esc(s.genre.toLowerCase()) + '</small><span class="sp-open">' + openCount(s) + ' of 96 open</span></span></li>';
+      }).join('') + '</ul></li>';
     }).join('');
     var last = JH.shows[JH.shows.length - 1];
     $('#sp-count').textContent = JH.shows.length + ' sample nights, through ' + last.date.month + ' ' + last.date.num + '. The real calendar is added at launch.';
@@ -61,7 +64,7 @@
   spList.addEventListener('click', function (e) { var o = e.target.closest('.sp-opt'); if (o) { pickShow(o.dataset.show); closePicker(true); } });
   spList.addEventListener('keydown', function (e) {
     var opts = [].slice.call(spList.querySelectorAll('.sp-opt')), k = opts.indexOf(document.activeElement);
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); var nx = opts[Math.max(0, Math.min(opts.length - 1, k + (e.key === 'ArrowDown' ? 1 : -1)))]; if (nx) nx.focus(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var nx = opts[Math.max(0, Math.min(opts.length - 1, k + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1)))]; if (nx) nx.focus(); }
     else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); opts[e.key === 'Home' ? 0 : opts.length - 1].focus(); }
     else if ((e.key === 'Enter' || e.key === ' ') && k > -1) { e.preventDefault(); pickShow(opts[k].dataset.show); closePicker(true); }
   });
@@ -109,7 +112,7 @@
     seats.forEach(function (s) {
       var b = btns[s.i], t = taken(s), m = mine(s);
       b.className = 'seat' + (t ? ' is-taken' : '') + (m ? ' is-mine' : '') + (s.kind ? ' is-' + s.kind.toLowerCase() : '');
-      if (m) b.textContent = '✓'; else if (t) b.textContent = '×'; else if (s.kind === 'W') b.innerHTML = WC; else b.textContent = s.kind || '';
+      b.innerHTML = '<span class="sl">' + ROWS[s.r] + s.n + '</span>' + (m ? '<i class="mk">✓</i>' : t ? '<i class="mk">×</i>' : s.kind === 'W' ? '<i class="mk mk-w">' + WC + '</i>' : s.kind === 'C' ? '<i class="mk">C</i>' : '');
       b.setAttribute('aria-label', 'Row ' + ROWS[s.r] + ' seat ' + s.n + (s.kind ? ', ' + kindName(s) : '') + (t ? ', taken' : m ? ', yours' : ', open'));
       b.setAttribute('aria-pressed', String(m));
       b.setAttribute('aria-disabled', String(t));
@@ -166,7 +169,7 @@
     cursor = best[0].i;
     syncAll();
     note('Found ' + best[0].id + ' and ' + best[1].id + ': side by side in the ' + rowWhere(best[0].r) + '.');
-    $$('.seat.is-mine').forEach(function (b) { b.classList.add('is-found'); setTimeout(function () { b.classList.remove('is-found'); }, 1300); });
+    $$('#seat-grid .seat.is-mine').forEach(function (b) { b.classList.add('is-found'); setTimeout(function () { b.classList.remove('is-found'); }, 1300); });
   }
   $('#find-two').addEventListener('click', function () {
     var best = bestPair(pairsIn(null));
