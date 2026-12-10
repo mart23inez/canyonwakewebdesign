@@ -1,0 +1,4 @@
+Self-hosted Google Fonts, downloaded 2026-12-09 (latin and latin-ext subsets only).
+- Alfa Slab One (JM Sole), SIL Open Font License 1.1: https://fonts.google.com/specimen/Alfa+Slab+One/license
+- Rosario (Omnibus-Type), SIL Open Font License 1.1: https://fonts.google.com/specimen/Rosario/license
+Declarations: fonts.css in this folder.
