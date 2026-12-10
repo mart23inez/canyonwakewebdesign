@@ -11,14 +11,14 @@
 <link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=65">
-<script src="script.js?v=65" defer></script>
+<link rel="stylesheet" href="styles.css?v=66">
+<script src="script.js?v=66" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="box-office.js?v=65" defer></script>
-<script src="motion.js?v=65" defer></script>
-<script src="rive/rive-pieces.js?v=65" defer></script>
+<script src="box-office.js?v=66" defer></script>
+<script src="motion.js?v=66" defer></script>
+<script src="rive/rive-pieces.js?v=66" defer></script>
 </head>
 <body>
 <div class="safe-top" aria-hidden="true"></div>
@@ -94,13 +94,20 @@
         <div class="map-tools">
           <p class="map-title">One room, 96 seats. <span>Tap any open seat.</span></p>
           <div class="tools-r">
-            <button type="button" class="tool-btn" id="find-two"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Find 2 together</button>
             <div class="view-toggle" role="group" aria-label="View">
               <button type="button" data-view="map" aria-pressed="true">Map</button>
               <button type="button" data-view="list" aria-pressed="false">List</button>
             </div>
             <button type="button" class="tool-btn key-btn" id="key-btn" aria-expanded="false" aria-controls="key-pop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><path d="M13 16.5h7"/></svg>Key</button>
+            <button type="button" class="tool-btn filter-btn" id="filter-btn" aria-expanded="false" aria-controls="list-filters" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter<span class="f-n"></span></button>
           </div>
+        <div class="key-pop filter-pop" id="list-filters" role="dialog" aria-label="Filter the seat list" hidden>
+          <button type="button" class="pop-x" aria-label="Close the filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <p class="key-h">Filter</p>
+          <label class="lh-field" for="list-row">Row <select id="list-row"><option value="all">All rows</option></select></label>
+          <label class="lh-check"><input type="checkbox" id="list-access"> Wheelchair and companion seats only</label>
+          <label class="lh-check"><input type="checkbox" id="list-pairs"> Only rows with 2 together</label>
+        </div>
         <div class="key-pop" id="key-pop" role="dialog" aria-label="Seat map key" hidden>
           <button type="button" class="pop-x" aria-label="Close the key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="legend" role="group" aria-labelledby="key-h">
@@ -128,14 +135,6 @@
         <div class="list-view" id="list-view" hidden>
           <p class="list-purpose">The same seats as the map, written out row by row. Handy with a screen reader, a keyboard or a small screen, and quick for finding seats together.</p>
           <ul class="list-summary" id="list-summary" role="list"></ul>
-          <div class="list-head">
-            <label class="lh-field" for="list-row">Row <select id="list-row"><option value="all">All rows</option></select></label>
-            <button type="button" class="tool-btn filter-btn" id="filter-btn" aria-expanded="false" aria-controls="list-filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter<span class="f-n"></span></button>
-            <div class="list-filters" id="list-filters">
-              <label class="lh-check"><input type="checkbox" id="list-access"> Wheelchair and companion seats only</label>
-              <label class="lh-check"><input type="checkbox" id="list-pairs"> Only rows with 2 together</label>
-            </div>
-          </div>
           <div class="list-rows" id="list-rows" data-lenis-prevent></div>
           <p id="list-count" class="list-count" role="status"></p>
           <button type="button" class="more-btn" id="list-more" aria-controls="list-rows" hidden>Show all rows</button>
@@ -167,7 +166,7 @@
             <div class="t-rake" id="t-rake"><span>Stage</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </div>
           <ol class="t-seats" id="t-seats" role="list"></ol>
-          <p class="t-empty" id="t-empty">No seats yet. Tap an open seat on the map, or use "Find 2 together".</p>
+          <p class="t-empty" id="t-empty">No seats yet. Tap an open seat on the map, or use the list.</p>
           <dl class="t-facts">
             <div><dt>Seats</dt><dd id="t-count">0 of 4</dd></div>
             <div><dt>Ticket prices</dt><dd>Added at launch</dd></div>
@@ -203,7 +202,7 @@
           <li><i class="hl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h5v-4h5v-4h5V7h3"/></svg></i><b>The floor is raked.</b><span>Each row sits one step above the row in front, so the view stays clear.</span></li>
           <li><i class="hl-ico" aria-hidden="true">W</i><b>Step-free spaces are in row H.</b><span>Seats 1 and 12 are wheelchair spaces, with companion seats 2 and 11 beside them.</span></li>
           <li><i class="hl-ico" aria-hidden="true">4</i><b>Up to four seats per hold.</b><span>For a bigger group, say so in the note and the box office will help.</span></li>
-          <li><i class="hl-ico" aria-hidden="true">2</i><b>Seats together.</b><span>"Find 2 together" picks the best open pair for the night you chose.</span></li>
+          <li><i class="hl-ico" aria-hidden="true">2</i><b>Seats together.</b><span>In List view, Filter shows only the rows with 2 open seats side by side.</span></li>
           <li><i class="hl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></i><b>Holds are confirmed by email.</b><span>The box office replies to the address you give.</span></li>
           <li><i class="hl-ico" aria-hidden="true">0</i><b>Nothing is charged online.</b><span>Ticket prices and how to pay are added at launch.</span></li>
         </ul>

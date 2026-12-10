@@ -270,7 +270,7 @@
       ['Ask for a hold', 'Send the seats to the box office. Nothing is charged online.']] },
     date: { t: 'a night out for two', foot: 'Bar and menu details: added at launch.', s: [
       ['Pick a quieter set', 'The acoustic nights suit talking between songs.'],
-      ['Find 2 together', 'The seat map picks the best open pair for you.'],
+      ['Two side by side', 'In List view, Filter shows rows with 2 open together.'],
       ['Middle rows', 'D to F give the most even sound in the room.'],
       ['Hold, then relax', 'The box office confirms by email.']] },
     group: { t: 'bringing a group', foot: 'Group bookings go through the box office.', s: [
@@ -366,4 +366,46 @@
     var rio = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); rio.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     ins.forEach(function (el) { rio.observe(el); });
   } else ins.forEach(function (el) { el.classList.add('is-in'); });
+})();
+
+/* round 12: the set-list handwriting rests ON the ruled lines.
+   Every line box is one rule tall, so only the baseline inside the box differs by font size.
+   We measure each baseline (layout offsets, so the note's tilt doesn't matter), put a rule under
+   the heading's baseline, and nudge each other line onto the nearest rule. */
+(function () {
+  var sl = document.getElementById('setlist');
+  if (!sl) return;
+  function baseOf(el) {
+    var m = document.createElement('i');
+    m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.insertBefore(m, el.firstChild);
+    var y = m.offsetHeight, n = m;
+    while (n && n !== sl) { y += n.offsetTop; n = n.offsetParent; }
+    el.removeChild(m);
+    return y;
+  }
+  function align() {
+    var rule = parseFloat(getComputedStyle(sl).getPropertyValue('--rule')) || 40;
+    var h3 = sl.querySelector('h3'); if (!h3) return;
+    var parts = [].slice.call(sl.querySelectorAll('li, li > span, .sl-foot'));
+    parts.forEach(function (p) { p.style.top = ''; });
+    var line = baseOf(h3) + 2;              /* the rule sits just under the heading's letters */
+    sl.style.setProperty('--rule-y', (((line - rule + 1) % rule) + rule) % rule + 'px');
+    function snap(base) { return line + Math.round((base + 2 - line) / rule) * rule - 2 - base; }
+    [].slice.call(sl.querySelectorAll('li')).forEach(function (li) {
+      var b = li.querySelector('b'), s = li.querySelector('span');
+      var sb = b ? snap(baseOf(b)) : 0;
+      li.style.top = sb.toFixed(1) + 'px';
+      if (s) s.style.top = snap(baseOf(s)).toFixed(1) + 'px';
+    });
+    var f = sl.querySelector('.sl-foot');
+    if (f) f.style.top = snap(baseOf(f)).toFixed(1) + 'px';
+    sl.classList.add('is-ruled');
+  }
+  window.JHalignSetlist = align;
+  new MutationObserver(function () { requestAnimationFrame(align); }).observe(sl, { childList: true });
+  addEventListener('resize', function () { requestAnimationFrame(align); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+  addEventListener('load', align);
+  align();
 })();

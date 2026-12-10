@@ -229,7 +229,7 @@
     note('Found ' + best[0].id + ' and ' + best[1].id + ': side by side in the ' + rowWhere(best[0].r) + '.');
     $$('#seat-grid .seat.is-mine').forEach(function (b) { b.classList.add('is-found'); setTimeout(function () { b.classList.remove('is-found'); }, 1300); });
   }
-  $('#find-two').addEventListener('click', function () {
+  if ($('#find-two')) $('#find-two').addEventListener('click', function () {
     var best = bestPair(pairsIn(null));
     if (!best) { note('There are no two open seats side by side on this night. Try another night, or ask the box office.'); return; }
     takePair(best);
@@ -372,7 +372,7 @@
     var set = function (open) { panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
     btn.addEventListener('click', function (e) { e.stopPropagation(); set(panel.hidden); });
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); set(false); btn.focus(); } });
-    btn.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); set(false); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); set(false); btn.focus(); } });
     document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) set(false); });
     var x = panel.querySelector('.pop-x'); if (x) x.addEventListener('click', function () { set(false); btn.focus(); });
   }
@@ -382,9 +382,11 @@
   /* phones: the two tick boxes sit behind one "Filter" button */
   var fBtn = $('#filter-btn'), fPanel = $('#list-filters');
   if (fBtn && fPanel) {
-    fBtn.addEventListener('click', function () { var open = !fPanel.classList.contains('is-open'); fPanel.classList.toggle('is-open', open); fBtn.setAttribute('aria-expanded', String(open)); });
-    var fSync = function () { var n = [listAccess, listPairs].filter(function (c) { return c.checked; }).length; fBtn.querySelector('.f-n').textContent = n ? ' (' + n + ')' : ''; };
-    [listAccess, listPairs].forEach(function (c) { c.addEventListener('change', fSync); }); fSync();
+    /* Filter sits beside Map / List / Key; from the map it switches to the list first */
+    fBtn.addEventListener('click', function () { if ($('#list-view').hidden) $('.view-toggle [data-view="list"]').click(); });
+    pop(fBtn, fPanel);
+    var fSync = function () { var n = [listAccess, listPairs].filter(function (c) { return c.checked; }).length + (listRow.value !== 'all' ? 1 : 0); fBtn.querySelector('.f-n').textContent = n ? ' (' + n + ')' : ''; };
+    [listAccess, listPairs, listRow].forEach(function (c) { c.addEventListener('change', fSync); }); fSync();
   }
   /* "Calendar" in the menu opens the night picker in place */
   function calHash() {

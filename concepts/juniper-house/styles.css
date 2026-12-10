@@ -2365,3 +2365,24 @@ html { background: #0b080d; }
 }
 .hero-lede { margin-top: clamp(54px, 4.4vw, 76px); }
 @media (max-width: 699px) { .hero-lede { margin-top: 42px; } }
+
+/* ---------- round 12 ---------- */
+/* 2. Filter lives beside Map / List / Key on every screen; the row choice and tick boxes sit in its popover */
+.filter-btn { display: inline-flex !important; }
+.filter-pop { width: min(340px, calc(100vw - 2 * var(--gutter))); padding: 14px 16px 16px; display: grid; gap: 12px; }
+.filter-pop[hidden] { display: none; }
+.filter-pop .key-h { margin: 0; }
+.filter-pop .lh-field { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+.filter-pop select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid rgba(241, 227, 200, .16); border-radius: 2px; background: rgba(8, 5, 10, .6); color: var(--text); }
+.filter-pop select option { background: #1a1020; }
+.filter-pop .lh-check { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+@media (max-width: 699px) {
+  .tools-r { flex-wrap: nowrap; }
+  .tools-r .tool-btn { padding-inline: 12px; }
+}
+
+/* 1. set list: lines are placed by script.js so every baseline rests on a rule */
+.setlist { background-position: 0 var(--rule-y, 0px), 0 0; }
+.setlist li, .setlist li > span, .setlist .sl-foot { position: relative; top: 0; }
+.setlist li { align-items: start; }
+.setlist li b { top: 0; }
