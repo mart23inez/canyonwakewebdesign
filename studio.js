@@ -121,7 +121,7 @@ function markTried(el) { el.closest('.cw-spec').classList.add('is-tried'); }
  const load = () => {
   const l = document.createElement('link');
   l.rel = 'stylesheet';
-  l.href = 'https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Bitter:ital,wght@0,500;0,700;1,500&family=Just+Another+Hand&family=Caprasimo&family=Commissioner:wght@400;600;700&family=Young+Serif&family=Alegreya+Sans:wght@400;500;700&family=Alegreya+Sans+SC:wght@700&display=swap';
+  l.href = 'fonts/minis.css';
   document.head.append(l);
  };
  if (document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', () => setTimeout(load, 300));

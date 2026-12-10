@@ -1,0 +1,4 @@
+Self-hosted Google Fonts (downloaded 2026-12-09, latin and latin-ext subsets only).
+Each family keeps its original open licence (SIL Open Font License 1.1, or Apache 2.0 for some families).
+The licence text for each family is at https://fonts.google.com/specimen/<Family-Name>/license
+Families: see the @font-face comments in gfonts.css / minis.css in this folder.
