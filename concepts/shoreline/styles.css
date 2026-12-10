@@ -2373,7 +2373,7 @@ main { overflow-x: clip; }
   .film.is-swipe::-webkit-scrollbar { display: none; }
   .film.is-swipe .frame { scroll-snap-align: start; }
   .film.is-swipe .film-track { transform: none !important; animation: none !important; }
-  .film-sec .film-toggle { display: none; }
+  .film-sec .film-toggle { min-height: 44px; }
   /* the footer's "Getting here" repeats the bottom bar and the page links on a phone */
   .foot-grid > div:nth-child(3) { display: none; }
   .foot-grid { grid-template-columns: 1fr; }
@@ -2630,3 +2630,25 @@ details[open] > summary > .fq-x::after { transform: rotate(0deg); }
   .faq-board::before { left: 13px; }
   .faq-board::after { right: 13px; }
 }
+
+/* ======================================================================
+   17. Motion polish (round 17): page transitions. The header (and the
+   phone bar) stay put; the page underneath fades and drifts up a touch.
+   Progressive: browsers without cross-document View Transitions just
+   navigate. Off under reduced motion.
+   ====================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out .22s cubic-bezier(.4, 0, 1, 1) both; }
+  ::view-transition-new(root) { animation: vt-in .4s cubic-bezier(.2, .7, .2, 1) .14s both; }
+  ::view-transition-old(site-header) { display: none; }
+  ::view-transition-new(site-header) { animation: none; }
+  ::view-transition-group(site-header) { animation: none; }
+  ::view-transition-old(util-bar) { display: none; }
+  ::view-transition-new(util-bar), ::view-transition-group(util-bar) { animation: none; }
+}
+@media (max-width: 760px) { .util { view-transition-name: util-bar; } }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+/* the page heading takes focus after the logo glide; no ring for mouse users */
+main h1[tabindex="-1"]:focus:not(:focus-visible), [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }

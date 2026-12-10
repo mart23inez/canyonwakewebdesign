@@ -7,6 +7,45 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
+  /* Round 17: one eased scroll for every in-page move (anchors, logo, folded sections, FAQ).
+     ~800 ms ease-in-out, offset for the sticky header (and the menu's chip row), recomputed each
+     frame so late layout can't make it miss. Any wheel, touch or key stops it. Instant under
+     reduced motion. */
+  var glideRaf = 0;
+  function stickyOffset() {
+    var h = $('[data-header]'), off = (h ? h.offsetHeight : 70) + 16;
+    var cn = $('.cat-nav');
+    if (cn && getComputedStyle(cn).position === 'sticky' && cn.offsetHeight) off += cn.offsetHeight;
+    return off;
+  }
+  function glideY(el) {
+    if (el === 0) return 0;
+    var sm = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    return Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - Math.max(stickyOffset(), sm)));
+  }
+  function stopGlide() { if (glideRaf) cancelAnimationFrame(glideRaf); glideRaf = 0; }
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function (e) { if (glideRaf && !(ev === 'keydown' && e.key === 'Tab')) stopGlide(); }, { passive: true }); });
+  function glide(el, opts) {
+    opts = opts || {};
+    stopGlide();
+    var y0 = window.scrollY, done = function () {
+      if (opts.focus && el && el.focus) {
+        if (!el.matches('a, button, input, select, textarea, summary, [tabindex]')) el.setAttribute('tabindex', '-1');
+        el.focus({ preventScroll: true });
+      }
+      if (opts.then) opts.then();
+    };
+    if (reduce.matches) { window.scrollTo({ top: glideY(el), behavior: 'instant' }); done(); return; }
+    var dist = Math.abs(glideY(el) - y0), dur = Math.max(450, Math.min(1000, 500 + dist / 6)), t0 = 0;
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    (function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), y1 = glideY(el);
+      window.scrollTo({ top: y0 + (y1 - y0) * ease(k), behavior: 'instant' });
+      if (k < 1) glideRaf = requestAnimationFrame(step); else { glideRaf = 0; done(); }
+    })(performance.now());
+  }
+
   /* Header: hairline after scroll, turns dark over dark bands. Util bar hides over the order form. */
   var header = $('[data-header]');
   var darks = $$('[data-dark]');
@@ -76,10 +115,15 @@
     var track = $('.film-track', film);
     $$('img', track).forEach(function (i) { i.loading = 'eager'; i.draggable = false; });
     /* Round 12: on phones the strip is a plain swipe row (native scroll, snap), not a moving belt */
+    /* Round 17: the strip glides by itself on every width (left to right), time-based, sub-pixel
+       translate3d. It eases to a stop on hover, touch or keyboard focus and eases back afterwards;
+       a finger or mouse drag moves it directly and hands its speed back to the glide.
+       Reduced motion: no glide; phones get the plain swipe row, wider screens a scrollable strip. */
     var phoneFilm = window.matchMedia('(max-width: 760px)').matches;
-    var moving = !reduce.matches && !phoneFilm;
-    if (phoneFilm) { film.classList.add('is-swipe'); var hint = $('[data-film-hint]'); if (hint) hint.textContent = 'Swipe or drag the strip for more.'; }
+    var moving = !reduce.matches;
+    if (!moving && phoneFilm) { film.classList.add('is-swipe'); var hint = $('[data-film-hint]'); if (hint) hint.textContent = 'Swipe or drag the strip for more.'; }
     var x = 0, half = 0, speed = 0, last = 0, userPaused = false, focusPaused = false, dragging = false, visible = true;
+    var hoverPaused = false, touchHold = 0, vel = 0, dragV = 0, lastMoveX = 0, lastMoveT = 0;
     var startX = 0, startOff = 0, startScroll = 0, moved = 0;
     if (moving) {
       $$('.frame', track).forEach(function (f) { var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('img', c).forEach(function (i) { i.alt = ''; i.draggable = false; }); track.appendChild(c); });
@@ -91,11 +135,16 @@
     function tick(t) {
       if (!last) last = t;
       var dt = Math.min(64, t - last); last = t;
-      if (!userPaused && !focusPaused && !dragging && visible && !document.hidden) { x = wrapX(x + speed * dt / 1000); paint(); }
+      if (!dragging && visible && !document.hidden) {
+        var held = userPaused || focusPaused || hoverPaused || (touchHold && t < touchHold);
+        var target = held ? 0 : speed / 1000;                    /* px per ms */
+        vel += (target - vel) * Math.min(1, dt / (held ? 220 : 650)); /* ease to a stop, ease back */
+        if (Math.abs(vel) > .0005) { x = wrapX(x + vel * dt); paint(); }
+      }
       requestAnimationFrame(tick);
     }
     if (moving) {
-      measure(); x = -half / 2; paint();
+      measure(); x = -half / 2; vel = speed / 1000; paint();
       window.addEventListener('resize', function () { var p = half ? x / half : -.5; measure(); x = wrapX(p * half); paint(); });
       window.addEventListener('load', function () { var p = half ? x / half : -.5; measure(); x = wrapX(p * half); paint(); });
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(film);
@@ -103,18 +152,20 @@
     }
     film.addEventListener('pointerdown', function (e) {
       if (e.button !== 0 || (!moving && phoneFilm)) return; /* phones: the swipe-row helper below handles it */
-      dragging = true; moved = 0; startX = e.clientX; startOff = x; startScroll = film.scrollLeft;
+      dragging = true; moved = 0; startX = lastMoveX = e.clientX; lastMoveT = performance.now(); dragV = 0; startOff = x; startScroll = film.scrollLeft;
       film.classList.add('is-dragging');
       try { film.setPointerCapture(e.pointerId); } catch (err) {}
     });
     film.addEventListener('pointermove', function (e) {
       if (!dragging) return;
       var dx = e.clientX - startX; moved = Math.max(moved, Math.abs(dx));
+      var nowT = performance.now(); if (nowT > lastMoveT) { dragV = .7 * ((e.clientX - lastMoveX) / (nowT - lastMoveT)) + .3 * dragV; lastMoveX = e.clientX; lastMoveT = nowT; }
       if (moving) { x = wrapX(startOff + dx); paint(); } else { film.scrollLeft = startScroll - dx; }
     });
     function endDrag(e) {
       if (!dragging) return;
       dragging = false; last = 0; film.classList.remove('is-dragging');
+      if (moving) { vel = Math.max(-2, Math.min(2, dragV)); if (e.pointerType !== 'mouse') touchHold = performance.now() + 1600; }
       try { film.releasePointerCapture(e.pointerId); } catch (err) {}
     }
     film.addEventListener('dragstart', function (e) { e.preventDefault(); });
@@ -128,7 +179,11 @@
       if (moving) { x = wrapX(x + step); paint(); } else { film.scrollLeft -= step; }
     });
     film.addEventListener('focus', function () { if (film.matches(':focus-visible')) focusPaused = true; });
-    film.addEventListener('blur', function () { focusPaused = false; last = 0; });
+    film.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hoverPaused = true; });
+    film.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hoverPaused = false; });
+    film.addEventListener('touchstart', function () { touchHold = performance.now() + 60000; }, { passive: true });
+    film.addEventListener('touchend', function () { touchHold = performance.now() + 1600; }, { passive: true });
+    film.addEventListener('blur', function () { focusPaused = false; });
     if (toggle) toggle.addEventListener('click', function () {
       userPaused = toggle.getAttribute('aria-pressed') !== 'true';
       toggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
@@ -216,7 +271,7 @@
       o.classList.toggle('is-shut', !on);
       var t = $('.board-toggle', o); if (t) t.setAttribute('aria-expanded', on ? 'true' : 'false');
     });
-    if (scroll) bd.scrollIntoView({ block: 'start' });
+    if (scroll) glide(bd);
     spy();
   }
   function foldMenu(on) {
@@ -379,7 +434,7 @@
     var searching = false;
     function openSec(s, scroll) {
       secs.forEach(function (o) { o.open = o === s; });
-      if (scroll) s.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' });
+      if (scroll) glide(s);
     }
     secs.forEach(function (s) {
       s.addEventListener('toggle', function () {
@@ -686,7 +741,7 @@
       card.hidden = open;
       if (open) {
         window.dispatchEvent(new Event('resize'));
-        if (scroll) (scroll === true ? (bleedSec || walkSec) : scroll).scrollIntoView({ block: 'start' });
+        if (scroll) glide(scroll === true ? (bleedSec || walkSec) : scroll, { focus: scroll !== true });
       }
     }
     vfBtn.addEventListener('click', function () { foldVisit(true, true); });
@@ -701,6 +756,41 @@
     });
     window.addEventListener('hashchange', function () { var t = hashInside(location.hash); if (t && doc.classList.contains('visit-folded')) foldVisit(true, t); });
   }
+
+  /* Round 17: every same-page link glides (after the page's own handlers had their say) */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank') return;
+    var url; try { url = new URL(a.href, location.href); } catch (err) { return; }
+    if (url.origin !== location.origin || url.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) return;
+    if (a.classList.contains('wordmark') || url.search !== location.search) return;
+    if (!url.hash || url.hash === '#') return;
+    var t = null; try { t = document.getElementById(decodeURIComponent(url.hash.slice(1))); } catch (err) {}
+    if (!t || !t.getClientRects().length) return;
+    e.preventDefault();
+    if (location.hash !== url.hash) history.pushState(null, '', url.hash);
+    glide(t, { focus: true });
+  });
+
+  /* Round 17: the logo. On Home it glides to the top and puts focus on the page heading;
+     on other pages it is a plain link home (with the page transition). Enter works the same. */
+  var mark = $('.site-header .wordmark');
+  if (mark) mark.addEventListener('click', function (e) {
+    var url; try { url = new URL(mark.href, location.href); } catch (err) { return; }
+    if (e.metaKey || e.ctrlKey || e.shiftKey || url.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) return;
+    e.preventDefault();
+    if (location.hash) history.pushState(null, '', location.pathname + location.search);
+    var h1 = $('main h1');
+    glide(0, { then: function () { if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); } } });
+  });
+
+  /* Round 17: closing "More questions" brings the FAQ heading back into view if it has gone above */
+  var faqMore = $('.faq-more'), faqSec = $('#faq');
+  if (faqMore && faqSec) faqMore.addEventListener('toggle', function () {
+    if (faqMore.open) return;
+    var head = $('.faq-head', faqSec) || faqSec;
+    if (head.getBoundingClientRect().top < stickyOffset() - 4) glide(head);
+  });
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);

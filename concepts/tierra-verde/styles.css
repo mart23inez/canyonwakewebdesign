@@ -1601,3 +1601,17 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; user-select:
    from first paint; once Rive is live it is clipped to just the wordmark, so only the emblem and the line animate. */
 .rive-logo img, .rive-logo.is-live img { visibility: visible !important; z-index: 1; transition: none; }
 .rive-logo.is-live img { clip-path: inset(28% 6% 27% 36%); }
+
+/* =================================================================
+   ROUND 17: motion and navigation polish
+   ================================================================= */
+/* in-page links glide by script (eased, header offset); native smooth scrolling would fight it */
+html, html:focus-within { scroll-behavior: auto !important; }
+/* the active service row eases in and out a touch slower, so a change never snaps */
+.svc::before { transition: opacity .5s cubic-bezier(.4, 0, .2, 1); }
+.svc h3, .svc-ico, .svc-ico svg { transition: color .45s var(--ease), background-color .45s var(--ease), box-shadow .45s var(--ease), stroke .45s var(--ease); }
+/* palette hand-off confirms in place */
+.pal-send.is-sent { opacity: .75; }
+.pal-send-note b { color: #3e5a2c; font-weight: 700; }
+/* phone: one way to call, the bottom bar; the header keeps the logo only */
+@media (max-width: 699px) { .site-header .call { display: none; } }

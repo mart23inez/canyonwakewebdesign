@@ -35,7 +35,8 @@
   function goToForm(focusEl) {
     var target = focusEl || nameField;
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    if (window.RG) window.RG.glideTo(window.RG.yFor(target, 'center'));
+    else target.scrollIntoView({ block: 'center' });
   }
   $$('[data-go-form]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); goToForm(); history.replaceState(null, '', '#request'); });
@@ -301,6 +302,7 @@
     if (announce) queueSettle();
     lastService = s.service;
   }
+  picker.addEventListener('change', function () { var ok = $('#clip-ok'); if (ok.classList.contains('is-on')) ok.textContent = 'Changed since clipping. Clip again to update.'; });
   picker.addEventListener('change', function (e) {
     if (e.target.name === 'vehicle') {
       setVehicle(e.target.getAttribute('data-veh'), true);
@@ -345,7 +347,10 @@
     nextB.firstChild.nodeValue = step === qs.length - 1 ? 'See my tag' : 'Next question';
     if (moveFocus) {
       qs[step].focus({ preventScroll: true });
-      if (stepHead.getBoundingClientRect().top < header.offsetHeight + 60) stepHead.scrollIntoView({ block: 'start' });
+      var hr = stepHead.getBoundingClientRect(), off = window.RG ? window.RG.headerOffset() : header.offsetHeight + 12;
+      if (hr.top < off || hr.top > window.innerHeight * .45) {
+        if (window.RG) window.RG.glideTo(hr.top + window.scrollY - off - 8); else stepHead.scrollIntoView({ block: 'start' });
+      }
     }
   }
   function setStepper() {
@@ -357,7 +362,7 @@
   prevB.addEventListener('click', function () { showStep(step - 1, true); });
   nextB.addEventListener('click', function () {
     if (step < qs.length - 1) { showStep(step + 1, true); return; }
-    $('#tag-card-anchor').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (window.RG) window.RG.glideTo(window.RG.yFor($('#tag-card-anchor'))); else $('#tag-card-anchor').scrollIntoView({ block: 'start' });
     $('#clip-tag').focus({ preventScroll: true });
   });
   if (stepMq.addEventListener) stepMq.addEventListener('change', setStepper); else if (stepMq.addListener) stepMq.addListener(setStepper);
@@ -415,11 +420,14 @@
     setTag(text, s.service);
     if (!reduce) { slotCard.classList.remove('is-new'); void slotCard.offsetWidth; slotCard.classList.add('is-new'); clearTimeout(clipT); clipT = setTimeout(function () { slotCard.classList.remove('is-new'); }, 800); }
     setErr('f-msg', '');
-    goToForm(msg);
+    var ok = $('#clip-ok');
+    ok.textContent = 'Clipped to your request ✓';
+    ok.classList.remove('is-on'); void ok.offsetWidth; ok.classList.add('is-on');
     $('#form-status').textContent = 'Service tag clipped to the job box.';
   });
   removeBtn.addEventListener('click', function () {
     setTag('', '');
+    var ok = $('#clip-ok'); ok.textContent = ''; ok.classList.remove('is-on');
     $('#form-status').textContent = 'Service tag removed.';
     msg.focus();
   });
@@ -464,6 +472,7 @@
       if (on) { p.setAttribute('pathLength', '1'); if (user && !reduce) { void p.getBoundingClientRect(); p.classList.add('draw'); } }
       else p.removeAttribute('pathLength');
     });
+    var tnOk = note.querySelector('.tn-ok'); if (tnOk && user) { tnOk.textContent = ''; tnOk.classList.remove('is-on'); }
     tn.name.textContent = name; tn.drive.textContent = d.drive; tn.route.textContent = d.route; tn['drive-note'].textContent = d.dw; tn['lot-note'].textContent = d.lot;
     tn.miles.textContent = d.mi ? d.mi + ' mi' : 'Start'; tn.go.textContent = name;
     if (tn.stats) { var mins = /roughly (\d+) minutes/.exec(d.drive); tn.stats.textContent = d.mi ? (mins ? 'About ' + mins[1] + ' min' : '') + ' · ' + d.mi + ' mi from Menifee' : 'The starting point'; }
@@ -483,8 +492,12 @@
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var v = a.getAttribute('data-fill-town');
-      if (v) { townField.value = v; setErr('f-town', ''); }
-      goToForm(townField);
+      if (!v) { goToForm(townField); return; }
+      townField.value = v; setErr('f-town', '');
+      var ok = a.parentNode.querySelector('.tn-ok');
+      if (!ok) { ok = document.createElement('p'); ok.className = 'tn-ok'; ok.setAttribute('role', 'status'); a.insertAdjacentElement('afterend', ok); }
+      ok.textContent = v + ' added to your request ✓';
+      ok.classList.remove('is-on'); void ok.offsetWidth; ok.classList.add('is-on');
     });
   });
 
@@ -654,6 +667,7 @@
       more.firstChild.nodeValue = open ? 'Fewer questions ' : 'More questions ';
       more.querySelector('span').hidden = open;
       if (open) { var first = faq.querySelector('.ans-x summary'); if (first) first.focus({ preventScroll: true }); }
+      else if (window.RG) { var h = document.getElementById('faq-title'); window.RG.glideTo(window.RG.yFor(h)); }
     });
   }
 
@@ -706,9 +720,7 @@
    Round 12 (phone only, under 700px): swipe rows that also work with a mouse.
    - drag(row): mouse/pen drag-to-scroll with momentum (touch keeps the browser's own scrolling and momentum);
      a drag never fires the click underneath it.
-   - glide(row): the gallery drifts slowly on its own as a seamless loop (the tiles are cloned once, the clones
-     are inert and hidden from screen readers). It pauses on hover, touch and keyboard focus, and only runs while
-     on screen. Under reduced motion it never moves on its own.
+   - the gallery glide (round 15: marquee(), a transform-based loop below) replaced the round 12 scrollLeft glide.
    ========================================================= */
 (function () {
   var phone = window.matchMedia('(max-width: 699px)');
@@ -756,7 +768,12 @@
     row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
 
-  function glide(row, speed) {
+  /* Round 15: the gallery glide is a transform, not scrollLeft. One rAF loop moves the rail with a time-based,
+     sub-pixel translate3d on its own GPU layer, so it never steps a pixel at a time. The tiles are cloned once for a
+     seamless loop. Drag by finger or mouse (with momentum); vertical touch moves stay with the page (pan-y).
+     Pauses on hover, keyboard focus and for 2.5 s after a touch or drag; arrow keys nudge it; only runs on screen;
+     static under reduced motion. Desktop (700px and up) keeps the normal grid: no transform, clones hidden. */
+  function marquee(row, speed) {
     var items = [].slice.call(row.children);
     if (!items.length) return;
     items.forEach(function (li) {
@@ -769,42 +786,75 @@
       row.appendChild(c);
     });
     var first = items[0], firstClone = row.children[items.length];
-    var pos = 0, paused = 0, onScreen = false, last = 0, hover = false, focus = false;
-    function loopW() { return firstClone.offsetLeft - first.offsetLeft; }
-    row._sync = function () {
-      var w = loopW();
-      if (w > 0) {
-        if (row.scrollLeft >= w) row.scrollLeft -= w;
-        else if (row.scrollLeft <= 0 && row._touched) row.scrollLeft += w;
-      }
-      pos = row.scrollLeft;
-    };
-    row.addEventListener('scroll', function () { if (Math.abs(row.scrollLeft - pos) > 2) row._sync(); }, { passive: true });
+    var x = 0, w = 0, v = 0, last = 0, onScreen = false, hover = false, focus = false, touched = 0;
+    var drag = null, moved = false;
+    function measure() { w = firstClone.offsetLeft - first.offsetLeft; }
+    function apply() {
+      if (!phone.matches) { row.style.transform = ''; return; }
+      if (w > 0) x = ((x % w) + w) % w;
+      row.style.transform = 'translate3d(' + (-x).toFixed(3) + 'px,0,0)';
+    }
+    row._x = function () { return x; };
+    measure();
+    window.addEventListener('resize', function () { measure(); apply(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     row.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
     row.addEventListener('pointerleave', function () { hover = false; });
-    row.addEventListener('touchstart', function () { row._touched = Date.now(); }, { passive: true });
     row.addEventListener('focusin', function () { focus = true; });
     row.addEventListener('focusout', function () { focus = false; });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }, { threshold: 0.2 }).observe(row);
-    else onScreen = true;
-    function tick(now) {
-      var dt = last ? Math.min(50, now - last) : 0; last = now;
-      var idle = !hover && !focus && !row.classList.contains('is-dragging') && Date.now() - (row._touched || 0) > 2500;
-      if (phone.matches && !reduce.matches && onScreen && idle && !document.hidden) {
-        pos += speed * dt / 1000;
-        var w = loopW();
-        if (w > 0 && pos >= w) pos -= w;
-        row.scrollLeft = pos;
+    row.addEventListener('dragstart', function (e) { if (phone.matches) e.preventDefault(); });
+    row.addEventListener('keydown', function (e) {
+      if (!phone.matches) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); v = (e.key === 'ArrowRight' ? 1 : -1) * 1.4; touched = performance.now(); }
+    });
+    row.addEventListener('pointerdown', function (e) {
+      if (!phone.matches || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, s0: x, lx: e.clientX, lt: e.timeStamp, on: false, mouse: e.pointerType !== 'touch' };
+      v = 0; moved = false; touched = performance.now();
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (!drag.on) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+        drag.on = true; moved = true; row.classList.add('is-dragging');
       }
-      requestAnimationFrame(tick);
+      if (drag.mouse) e.preventDefault();
+      x = drag.s0 - dx;
+      var dt = Math.max(1, e.timeStamp - drag.lt);
+      v = Math.max(-2.5, Math.min(2.5, 0.8 * ((drag.lx - e.clientX) / dt) + 0.2 * v));
+      drag.lx = e.clientX; drag.lt = e.timeStamp; touched = performance.now();
+      apply();
+    }, { passive: false });
+    function end(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      if (!drag.on) v = 0;
+      drag = null; row.classList.remove('is-dragging'); touched = performance.now();
     }
-    requestAnimationFrame(tick);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) row.classList.add('is-in'); /* the wide rail never reaches the page's 16% reveal threshold */ }, { threshold: 0 }).observe(row);
+    else onScreen = true;
+    (function tick(now) {
+      var dt = last ? Math.min(50, now - last) : 0; last = now;
+      if (phone.matches && !drag) {
+        if (Math.abs(v) > 0.01) {
+          x += v * dt; v *= Math.pow(0.94, dt / 16); if (Math.abs(v) <= 0.01) v = 0;
+          apply();
+        } else if (!reduce.matches && onScreen && !hover && !focus && !document.hidden && now - touched > 2500) {
+          x += speed * dt / 1000;
+          apply();
+        }
+      } else if (!phone.matches && row.style.transform) apply();
+      requestAnimationFrame(tick);
+    })(performance.now());
   }
 
   var sr = document.querySelector('.sr-tabs');
   if (sr) drag(sr);
   var kit = document.querySelector('.kit-rail');
-  if (kit) { glide(kit, 16); drag(kit); }
+  if (kit) marquee(kit, 30);
 })();
 
 /* =========================================================
@@ -857,4 +907,66 @@
   }
   window.addEventListener('pointerup', end);
   window.addEventListener('pointercancel', function (e) { if (st && e.pointerId === st.id) { st = null; room.classList.remove('is-swiping'); setX(0, true); } });
+})();
+
+/* =========================================================
+   Round 15: one eased scroll for the whole page.
+   glideTo(y): rAF, easeInOutCubic, 700-1000 ms by distance; instant under reduced motion. A wheel, touch or key
+   press from the reader cancels it. Every in-page link (#...) uses it with the sticky-header offset, then moves
+   focus to the target without a second jump. The logo glides to the top and focuses the header.
+   ========================================================= */
+(function () {
+  var reduceQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var raf = 0;
+  function cancel() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, cancel, { passive: true }); });
+  function headerOffset() {
+    var h = document.querySelector('.site-header');
+    return (h ? h.getBoundingClientRect().height : 0) + 12;
+  }
+  function glideTo(y, done) {
+    cancel();
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    y = Math.max(0, Math.min(max, Math.round(y)));
+    var from = window.scrollY, dist = y - from;
+    if (reduceQ.matches || Math.abs(dist) < 2) { window.scrollTo(0, y); if (done) done(); return; }
+    var dur = Math.max(700, Math.min(1000, 600 + Math.abs(dist) * 0.08)), t0 = null;
+    raf = requestAnimationFrame(function step(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      window.scrollTo(0, from + dist * e);
+      if (k < 1) raf = requestAnimationFrame(step); else { raf = 0; if (done) done(); }
+    });
+  }
+  function yFor(el, mode) {
+    var r = el.getBoundingClientRect(), top = r.top + window.scrollY;
+    if (mode === 'center') return top - Math.max(headerOffset(), (window.innerHeight - r.height) / 2);
+    return top - headerOffset();
+  }
+  function focusQuiet(el) {
+    if (!el) return;
+    if (!el.matches('a[href], button, input, select, textarea, [tabindex]')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  }
+  window.RG = { glideTo: glideTo, yFor: yFor, focusQuiet: focusQuiet, headerOffset: headerOffset };
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    if (id === 'top') {
+      e.preventDefault();
+      glideTo(0, function () { focusQuiet(document.getElementById('top')); });
+      history.replaceState(null, '', location.pathname + location.search);
+      return;
+    }
+    var t = document.getElementById(id);
+    if (!t) return;
+    e.preventDefault();
+    glideTo(yFor(t), function () { focusQuiet(t); });
+    history.replaceState(null, '', '#' + id);
+  });
 })();

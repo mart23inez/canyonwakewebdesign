@@ -148,14 +148,37 @@
     if (reduce) { fill(); return; }
     pcap.classList.add('is-out'); capT = setTimeout(fill, 180);
   }
+  // round 17: while the page is scrolling, the pointer sweeping over rows does not count as hover,
+  // and hover needs a short intent delay, so a fast scroll never ripples the highlight through every row
+  var pageScrolling = false, scrollQuietT = 0, hoverSvcT = 0;
+  window.addEventListener('scroll', function () { pageScrolling = true; clearTimeout(scrollQuietT); scrollQuietT = setTimeout(function () { pageScrolling = false; }, 160); }, { passive: true });
   svcs.forEach(function (s, i) {
     s.addEventListener('click', function () { setSvc(i); });
-    s.addEventListener('mouseenter', function () { setSvc(i); });
+    s.addEventListener('mouseenter', function () { clearTimeout(hoverSvcT); if (pageScrolling) return; hoverSvcT = setTimeout(function () { if (!pageScrolling) setSvc(i); }, 90); });
+    s.addEventListener('mouseleave', function () { clearTimeout(hoverSvcT); });
     s.addEventListener('focus', function () { setSvc(i); });
   });
-  if (svcs.length && 'IntersectionObserver' in window && window.matchMedia('(hover: none)').matches) {
-    var so = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) setSvc(svcs.indexOf(en.target)); }); }, { rootMargin: '-45% 0px -45% 0px' });
-    svcs.forEach(function (s) { so.observe(s); });
+  // touch screens: the row nearest a reading line (42% down) becomes active, but only once scrolling
+  // settles (or the same row has led for 220 ms), and a new row must be clearly closer (hysteresis)
+  if (svcs.length && window.matchMedia('(hover: none)').matches) {
+    var svcList = $('.svc-list'), lead = -1, leadSince = 0, svcSettleT = 0, svcTick = false;
+    var pickSvc = function () {
+      var line = innerHeight * 0.42, best = -1, bestD = Infinity, curD = Infinity;
+      var lr = svcList.getBoundingClientRect();
+      if (lr.bottom < 0 || lr.top > innerHeight) return -1;
+      svcs.forEach(function (s, j) { var r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - line); if (d < bestD) { bestD = d; best = j; } if (j === svcOn) curD = d; });
+      return (best !== svcOn && curD - bestD < 36) ? svcOn : best;
+    };
+    var svcFrame = function () {
+      svcTick = false;
+      var c = pickSvc(); if (c < 0) return;
+      var now = performance.now();
+      if (c !== lead) { lead = c; leadSince = now; }
+      else if (c !== svcOn && now - leadSince > 220) setSvc(c);
+      clearTimeout(svcSettleT);
+      svcSettleT = setTimeout(function () { var k = pickSvc(); if (k >= 0) setSvc(k); }, 140);
+    };
+    window.addEventListener('scroll', function () { if (!svcTick) { svcTick = true; requestAnimationFrame(svcFrame); } }, { passive: true });
   }
 
   /* =================================================================
@@ -641,8 +664,13 @@
 
   /* ---------- hand-off to the form ---------- */
   $('#tray-send').addEventListener('click', function (e) {
-    if (!tagged.length) { e.preventDefault(); return; }
+    e.preventDefault();
+    if (!tagged.length) return;
     clipped = true; syncAttach();
+    // round 17: confirm here instead of jumping down the page; the palette waits in the form
+    var note = $('#pal-send-note'), btn = $('#tray-send');
+    if (note) note.innerHTML = '<b>Added to your quote request &#10003;</b> It is waiting in the form below. Nothing is sent yet.';
+    btn.classList.add('is-sent');
   });
   $('#pal-remove').addEventListener('click', function () { clipped = false; syncAttach(); $('#f-msg').focus(); });
   var pd = $('#pal-date'); if (pd) pd.textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -908,4 +936,69 @@
     rvEls.forEach(function (n) { io.observe(n); });
   } else rvEls.forEach(function (n) { n.classList.add('in'); });
   }
+})();
+
+/* =================================================================
+   ROUND 17: eased in-page scrolling. Every same-page link glides (700-1000 ms, ease-in-out, offset for the
+   sticky header), moves focus to its target, and jumps instantly under reduced motion. "Fewer" collapses
+   glide back to their section if it has scrolled above the screen.
+   ================================================================= */
+(function () {
+  var reduceQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var header = document.querySelector('.site-header');
+  var raf = 0, stopUser = null;
+  function offset() { return (header ? header.getBoundingClientRect().height : 0) + 16; }
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function cancel() { if (raf) cancelAnimationFrame(raf); raf = 0; if (stopUser) { ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, stopUser); }); stopUser = null; } }
+  function glideTo(y, done) {
+    cancel();
+    var max = document.documentElement.scrollHeight - innerHeight;
+    y = Math.max(0, Math.min(max, Math.round(y)));
+    var from = window.scrollY, dist = y - from;
+    if (Math.abs(dist) < 2 || reduceQ.matches) { window.scrollTo(0, y); if (done) done(); return; }
+    var dur = Math.max(700, Math.min(1000, 600 + Math.abs(dist) * 0.08)), t0 = performance.now();
+    stopUser = function () { cancel(); };
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stopUser, { passive: true }); });
+    var step = function (now) {
+      var t = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, from + dist * ease(t));
+      if (t < 1) raf = requestAnimationFrame(step); else { cancel(); if (done) done(); }
+    };
+    raf = requestAnimationFrame(step);
+  }
+  function focusEl(el) {
+    if (!el) return;
+    if (!el.matches('a[href], button, input, select, textarea, summary, [tabindex]')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  }
+  window.tvGlideTo = glideTo;
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    var top = id === 'top' ? 0 : target.getBoundingClientRect().top + window.scrollY - offset();
+    if (history.pushState) history.pushState(null, '', id === 'top' ? location.pathname + location.search : '#' + id);
+    glideTo(top, function () { focusEl(id === 'top' ? document.querySelector('.plate') : target); });
+  });
+
+  // collapses: recentre on the section when it has gone above the screen
+  function recentre(btn, sectionSel) {
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (btn.getAttribute('aria-expanded') === 'true') return; // it just opened
+      requestAnimationFrame(function () {
+        var sec = document.querySelector(sectionSel); if (!sec) return;
+        var r = sec.getBoundingClientRect();
+        if (r.top < offset() || r.top > innerHeight * .6) glideTo(r.top + window.scrollY - offset(), function () { btn.focus({ preventScroll: true }); });
+      });
+    });
+  }
+  recentre(document.querySelector('.q-more-btn'), '#questions .faq-grid');
+  recentre(document.querySelector('.cmp-more'), '.compare');
 })();
