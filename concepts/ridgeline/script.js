@@ -368,7 +368,16 @@
   if (stepMq.addEventListener) stepMq.addEventListener('change', setStepper); else if (stepMq.addListener) stepMq.addListener(setStepper);
   setStepper();
   var peek = $('.tag-peek');
-  if (peek && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { peek.classList.toggle('is-away', es[0].isIntersecting); }, { threshold: .2 }).observe(swingEl);
+  /* Round 18: the summary bar is shown whenever the step builder is on screen (between the header and the bottom
+     bar) and hidden once the steps have left the screen, above or below */
+  if (peek && 'IntersectionObserver' in window) {
+    var seen = { steps: true }, pickerEl = $('#picker');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen.steps = e.isIntersecting; });
+      peek.classList.toggle('is-away', !seen.steps);
+    }, { threshold: 0, rootMargin: '-' + Math.round(($('.site-header') || peek).offsetHeight) + 'px 0px -' + Math.round(($('.utility') || peek).offsetHeight) + 'px 0px' });
+    if (pickerEl) io.observe(pickerEl);
+  }
 
   /* Service panels preset the tag */
   var presets = {

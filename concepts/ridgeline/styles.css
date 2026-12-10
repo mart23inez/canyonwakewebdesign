@@ -1765,3 +1765,15 @@ html { scroll-behavior: auto; }
   .spec li::before { width: 8px; height: 4px; border-width: 2px; }
   .sr-panel .text-link { margin-top: 8px; font-size: .9375rem; }
 }
+
+/* =====================================================================
+   ROUND 18
+   ===================================================================== */
+/* phones: the small "Your tag" summary bar stays pinned under the header while the step builder is on screen.
+   Round 16 made it position: relative to stop the widget following the scroll, so it scrolled away with the top
+   of the grid. Only this bar is sticky again; the builder and the tag stay anchored. It is sticky inside
+   .tag-grid, so it stops at the end of the tag section, and script.js hides it once the steps have left the
+   screen. The top value is divided by the grid's zoom (.88) so it lands 8px under the header. */
+@media (max-width: 699px) {
+  .tag-peek { position: sticky; top: calc((var(--header-h) + 8px) / .88); z-index: 6; box-shadow: 0 6px 18px rgb(0 0 0 / .28); }
+}
