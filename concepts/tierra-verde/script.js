@@ -513,6 +513,13 @@
       '<button type="button" class="ptag-btn" data-tag="' + p.id + '" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">' + PLUS + '</svg><span>Tag it</span><span class="vh"> ' + esc(p.name) + '</span></button></li>';
   }).join('');
   function tagEl(id) { return $('.ptag[data-id="' + id + '"]', list); }
+  // round 19: the short phone palette, a swipe row of six favourites from the same list (no tagging, no plan)
+  var psRow = $('#ps-row');
+  if (psRow) psRow.innerHTML = plants.slice(0, 6).map(function (p) {
+    var wtxt = p.wl === 1 ? 'Very low water' : 'Low water';
+    return '<li class="ps-card"><img src="' + esc(p.img) + '" width="420" height="336" loading="lazy" alt="">' +
+      '<p class="ps-name">' + esc(p.name) + '</p><p class="ps-meta">' + drops(p.wl) + '<span>' + wtxt + '</span></p></li>';
+  }).join('');
   function syncTags() {
     plants.forEach(function (p) {
       var t = tagEl(p.id), k = tagged.indexOf(p.id), on = k > -1, b = $('.ptag-btn', t);

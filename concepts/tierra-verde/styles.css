@@ -1651,3 +1651,23 @@ html, html:focus-within { scroll-behavior: auto !important; }
   .towns-panel .tc-big { background: color-mix(in srgb, var(--tc) 7%, color-mix(in srgb, var(--tc-paper) 55%, #fff)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 24%, transparent), 0 6px 18px -12px rgba(28, 36, 24, .35); }
 }
 .town-card .tc-fine, .town-card .tc-photo, .towns-panel .tc-label { color: #434c40; }
+
+/* =================================================================
+   ROUND 19: a short plant palette on phones (a swipe row; the builder stays desktop-only)
+   ================================================================= */
+.pal-short { display: none; }
+@media (max-width: 699px) {
+  #plants { display: block; padding-block: var(--sec); }
+  #plants .studio { display: none; }
+  .pal-short { display: block; }
+  .ps-title { font-size: clamp(28px, 8vw, 34px); line-height: 1.1; color: var(--on-dark); }
+  .ps-lede { margin-top: 10px; font-size: 16px; line-height: 1.5; color: rgba(233, 234, 223, .82); }
+  .ps-row { display: flex; gap: 12px; margin: var(--head-gap) calc(var(--gutter) * -1) 0; padding: 2px var(--gutter) 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ps-row::-webkit-scrollbar { display: none; }
+  .ps-card { flex: 0 0 148px; scroll-snap-align: start; padding: 6px 6px 10px; border-radius: 12px; background: #f3efe2; color: var(--ink); box-shadow: 0 10px 22px -14px rgba(0, 0, 0, .6); }
+  .ps-card img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 8px; background: #d9d6c8; }
+  .ps-name { margin: 8px 4px 0; font: 400 16px/1.2 var(--f-display); }
+  .ps-meta { display: flex; align-items: center; gap: 6px; margin: 6px 4px 0; font-size: 13px; color: #3f4a3d; }
+  .ps-note { margin-top: 14px; font-size: 14px; line-height: 1.45; color: rgba(233, 234, 223, .78); }
+}
+@media (max-width: 699px) { .ps-card { flex-basis: clamp(124px, 40vw, 156px); } .ps-meta { font-size: 12.5px; gap: 5px; } }
