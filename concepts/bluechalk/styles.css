@@ -714,3 +714,11 @@ main > section + section.dark { box-shadow: inset 0 1px 0 rgb(255 255 255 / .09)
 .rv-tool { width: 104px; height: 104px; margin: 0 0 22px; }
 .rv-tool > canvas, .rv-tool > .rv-poster { inset: -24%; width: 148%; height: 148%; }
 @media (max-width: 699px) { .rv-tool { width: 88px; height: 88px; } }
+
+/* round 6b: texture samples and patch checks are photos now */
+.tex-guide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; margin-bottom: 12px; }
+.tex-guide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.tex-note { max-width: 52rem; }
+.tex-note b { color: #F1EEE7; font-style: normal; }
+.ex img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: cover; border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 2px 0 rgb(0 0 0 / .3), 0 30px 50px -30px rgb(0 0 0 / .8); }
+@media (max-width: 699px) { .tex-guide { grid-template-columns: 1fr 1fr; gap: 10px; } .tex-guide b { font-size: 1.1rem; padding-inline: 10px; } .tex-guide span { font-size: .8125rem; padding-inline: 10px; } }
