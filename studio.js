@@ -270,7 +270,73 @@ function markTried(el) { el.closest('.cw-spec').classList.add('is-tried'); }
   markTried(box); render(on ? id : null);
  });
  render();
+
+ // Drag a plant card onto the plan (mouse, pen or finger). Dropping tags it exactly like "Tag it",
+ // which stays the keyboard and screen-reader path. On touch the card is touch-action: pan-y, so a
+ // vertical swipe still scrolls the page; a mostly sideways or diagonal move, or a press-and-hold
+ // (350 ms), picks the card up. While a card is held, touchmove is cancelled so the page stays put.
+ const sheet = box.querySelector('.tv-sheet');
+ const HOLD_MS = 350, START_PX = 8;
+ let drag = null, justDragged = false;
+ const overSheet = (x, y) => { const r = sheet.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+ function place(d, x, y) {
+  d.ghost.style.transform = 'translate(' + (x - d.dx) + 'px,' + (y - d.dy) + 'px) rotate(-3deg) scale(1.04)';
+  sheet.classList.toggle('is-target', overSheet(x, y));
+ }
+ function lift(d) {
+  d.active = true;
+  clearTimeout(d.hold);
+  const r = d.card.getBoundingClientRect();
+  const g = d.card.cloneNode(true);
+  g.classList.add('tv-ghost'); g.removeAttribute('data-plant'); g.setAttribute('aria-hidden', 'true');
+  g.querySelectorAll('button').forEach(b => { b.tabIndex = -1; });
+  g.style.width = r.width + 'px';
+  d.dx = d.x0 - r.left; d.dy = d.y0 - r.top;
+  document.body.append(g); d.ghost = g; // body, not box: the .mm container would contain a fixed child
+  d.card.classList.add('is-lifted');
+  box.classList.add('is-dragging');
+  try { d.card.setPointerCapture(d.id); } catch (err) {}
+  place(d, d.x, d.y);
+ }
+ function end(d, dropped) {
+  clearTimeout(d.hold);
+  if (d.active) {
+   d.ghost.remove();
+   d.card.classList.remove('is-lifted');
+   box.classList.remove('is-dragging');
+   sheet.classList.remove('is-target');
+   const b = d.card.querySelector('.tv-btn');
+   if (dropped && b.getAttribute('aria-pressed') !== 'true') b.click();
+   // swallow the click the browser fires after a drag that ends over a card
+   justDragged = true; setTimeout(() => { justDragged = false; }, 0);
+  }
+  drag = null;
+ }
+ box.querySelectorAll('.tv-ptag').forEach(card => {
+  card.addEventListener('dragstart', e => e.preventDefault());
+  card.addEventListener('pointerdown', e => {
+   if (drag || (e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('.tv-btn')) return;
+   const d = drag = { card, id: e.pointerId, type: e.pointerType, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, active: false };
+   if (e.pointerType !== 'mouse') d.hold = setTimeout(() => { if (drag === d && !d.active) lift(d); }, HOLD_MS);
+  });
+ });
+ addEventListener('pointermove', e => {
+  const d = drag; if (!d || e.pointerId !== d.id) return;
+  d.x = e.clientX; d.y = e.clientY;
+  if (!d.active) {
+   const mx = Math.abs(d.x - d.x0), my = Math.abs(d.y - d.y0);
+   if (Math.max(mx, my) < START_PX) return;
+   // mouse: any direction; touch and pen: only a sideways or diagonal move (a vertical one is a page scroll)
+   if (d.type === 'mouse' || mx >= my * .6) lift(d); else { end(d, false); return; }
+  }
+  place(d, d.x, d.y);
+ });
+ addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) end(drag, overSheet(e.clientX, e.clientY)); });
+ addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) end(drag, false); });
+ box.querySelector('.tv-rack').addEventListener('touchmove', e => { if (drag && drag.active && e.cancelable) e.preventDefault(); }, { passive: false });
+ box.querySelector('.tv-rack').addEventListener('click', e => { if (justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
 })();
+
 
 // Phone and tablet: the three cards sit in a swipe row, one at a time. The switch above jumps
 // to a card; swiping updates the switch.
