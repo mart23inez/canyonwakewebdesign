@@ -218,3 +218,52 @@
     if (est) setTimeout(function () { glideTo(yFor(est), function () { focusQuiet(est); }, 1100); }, reduceQ.matches ? 0 : 450);
   }
 })();
+
+/* round 7: damage chips write into the one open message box; phone-bar Call/Text explain the launch placeholder */
+(function () {
+  var msg = document.getElementById('f-msg');
+  var chips = document.querySelectorAll('.dmg .chip');
+  if (msg && chips.length) {
+    var PRE = 'Where: ';
+    var sync = function () {
+      var on = [];
+      chips.forEach(function (c) { if (c.getAttribute('aria-pressed') === 'true') on.push(c.textContent); });
+      var lines = msg.value.split('\n');
+      var rest = lines[0].indexOf(PRE) === 0 ? lines.slice(1).join('\n') : msg.value;
+      msg.value = on.length ? PRE + on.join(', ') + '\n' + rest : rest;
+      msg.dispatchEvent(new Event('input'));
+    };
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'));
+        sync();
+      });
+    });
+  }
+  var note = null, timer = 0;
+  document.querySelectorAll('[data-ph]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!note) {
+        note = document.createElement('p');
+        note.className = 'ph-note';
+        note.setAttribute('role', 'status');
+        document.body.appendChild(note);
+      }
+      note.textContent = (a.getAttribute('data-ph') === 'text' ? 'Texting' : 'Calling') + ' goes live at launch, once the real number is added. The estimate form works now.';
+      note.classList.add('is-on');
+      clearTimeout(timer);
+      timer = setTimeout(function () { note.classList.remove('is-on'); }, 4200);
+    });
+  });
+})();
+
+/* round 7 QA: the phone bar never covers the hero CTA. It steps aside while a hero button is on screen. */
+(function () {
+  var ut = document.querySelector('.utility');
+  var cta = document.querySelector('.hero .btn, .page-hero .btn');
+  if (!ut || !cta || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) {
+    ut.classList.toggle('is-hero', es[0].isIntersecting);
+  }, { rootMargin: '0px 0px 0px 0px' }).observe(cta);
+})();

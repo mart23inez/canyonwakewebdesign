@@ -11,9 +11,9 @@
 <link rel="preload" href="fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="styles.css?v=67">
-<script src="script.js?v=67" defer></script>
-<script src="rive/rive-pieces.js?v=67" defer></script>
+<link rel="stylesheet" href="styles.css?v=75">
+<script src="script.js?v=75" defer></script>
+<script src="rive/rive-pieces.js?v=75" defer></script>
 </head>
 <body class="page-sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@
   <div class="wrap topbar-row">
     <p><b>Free written estimates</b> from a visit or a few photos</p>
     <p class="tb-towns">Lake Elsinore &middot; Wildomar &middot; Murrieta &middot; Temecula &middot; Menifee &middot; Canyon Lake</p>
-    <p>CSLB licence no. <em>added at launch</em></p>
+    <p>CSLB licence # <em>added at launch</em> <a class="tb-cslb" href="https://www.cslb.ca.gov/onlineservices/checklicenseII/checklicense.aspx" target="_blank" rel="noopener">Check a licence<span class="vh"> on the CSLB site (opens in a new tab)</span></a></p>
   </div>
 </div>
 
@@ -51,6 +51,7 @@
 <main id="main">
   <section class="page-hero about-hero" aria-labelledby="ph-title">
     <img class="page-hero-img" src="images/pro-taping-1600.webp" srcset="images/pro-taping-800.webp 800w, images/pro-taping-1600.webp 1600w" sizes="100vw" width="1600" height="600" alt="Two finishers taping and coating the seams of a new room.">
+    <p class="hero-cap"><span class="cap-l">Stand-in photo: finishers taping the seams of a new room. Not a Bluechalk job.</span><span class="cap-s">Stand-in photo, not a Bluechalk job</span></p>
     <div class="wrap page-hero-in">
       <p class="kicker">About Bluechalk</p>
       <h1 id="ph-title" class="page-h">The repair you <span>never notice again.</span></h1>
@@ -194,9 +195,9 @@
       <p>Drywall repair and texture matching for homes from Lake Elsinore to Temecula. Free written estimates; floors covered and dust cleaned up on every job.</p>
     </div>
     <div class="foot-col">
-      <p class="foot-k">Contact</p>
+      <p class="foot-k" id="contact-info">Contact</p>
       <ul role="list">
-        <li>Phone: <em>added at launch</em></li>
+        <li>Phone &amp; text: <em>added at launch</em></li>
         <li>Email: <em>added at launch</em></li>
         <li>Hours: <em>added at launch</em></li>
         <li><a href="index.html#estimate" data-contact>Free estimate form</a></li>
@@ -205,7 +206,7 @@
     <div class="foot-col">
       <p class="foot-k">Licence &amp; reviews</p>
       <ul role="list">
-        <li>CSLB licence no.: <em>added at launch</em></li>
+        <li>CSLB licence #: <em>added at launch</em> (<a href="https://www.cslb.ca.gov/onlineservices/checklicenseII/checklicense.aspx" target="_blank" rel="noopener">check any licence<span class="vh"> on the CSLB site, opens in a new tab</span></a>)</li>
         <li>Insurance: <em>added at launch</em></li>
         <li>Google reviews: <em>count added at launch</em></li>
         <li><a class="foot-review" href="#write">Write a review</a></li>
@@ -228,8 +229,8 @@
 </footer>
 
 <nav class="utility" aria-label="Quick links">
-  <a href="tel:PHONE_PLACEHOLDER">Call</a>
-  <a href="sms:PHONE_PLACEHOLDER">Text</a>
+  <a href="#contact-info" data-ph="call" title="Phone number added at launch">Call</a>
+  <a href="#contact-info" data-ph="text" title="Text number added at launch">Text</a>
   <a href="index.html#estimate" data-contact class="ut-main">Free estimate</a>
 </nav>
 </body>

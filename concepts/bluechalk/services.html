@@ -11,9 +11,9 @@
 <link rel="preload" href="fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="styles.css?v=67">
-<script src="script.js?v=67" defer></script>
-<script src="rive/rive-pieces.js?v=67" defer></script>
+<link rel="stylesheet" href="styles.css?v=75">
+<script src="script.js?v=75" defer></script>
+<script src="rive/rive-pieces.js?v=75" defer></script>
 </head>
 <body class="page-sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@
   <div class="wrap topbar-row">
     <p><b>Free written estimates</b> from a visit or a few photos</p>
     <p class="tb-towns">Lake Elsinore &middot; Wildomar &middot; Murrieta &middot; Temecula &middot; Menifee &middot; Canyon Lake</p>
-    <p>CSLB licence no. <em>added at launch</em></p>
+    <p>CSLB licence # <em>added at launch</em> <a class="tb-cslb" href="https://www.cslb.ca.gov/onlineservices/checklicenseII/checklicense.aspx" target="_blank" rel="noopener">Check a licence<span class="vh"> on the CSLB site (opens in a new tab)</span></a></p>
   </div>
 </div>
 
@@ -51,6 +51,7 @@
 <main id="main">
   <section class="page-hero" aria-labelledby="ph-title">
     <img class="page-hero-img" src="images/tools-wide-1600.webp" srcset="images/tools-wide-800.webp 800w, images/tools-wide-1600.webp 1600w" sizes="100vw" width="1600" height="978" alt="A roll of joint tape and taping knives resting on cut pieces of drywall.">
+    <p class="hero-cap"><span class="cap-l">Stand-in photo: joint tape and taping knives on drywall offcuts. Not a Bluechalk job.</span><span class="cap-s">Stand-in photo, not a Bluechalk job</span></p>
     <div class="wrap page-hero-in">
       <p class="kicker">Services &amp; service area</p>
       <h1 id="ph-title" class="page-h">Every kind of wall damage, <span>one finish: invisible.</span></h1>
@@ -129,7 +130,7 @@
       <ul class="tex-guide" role="list" aria-label="Common wall textures">
         <li><img src="images/tex-knockdown-640.webp" width="640" height="440" alt="Close-up of a knockdown-textured ceiling." loading="lazy"><b>Knockdown</b><span>Splatters of compound flattened with a wide knife while wet, leaving flat islands.</span></li>
         <li><img src="images/tex-skiptrowel-640.webp" width="640" height="440" alt="Hand-troweled strokes of joint compound on a wall." loading="lazy"><b>Skip trowel</b><span>Compound skipped across the wall by hand, leaving broad, overlapping strokes.</span></li>
-        <li><img src="images/tex-smooth-640.webp" width="640" height="440" alt="A smooth, matte plaster surface." loading="lazy"><b>Smooth</b><span>A thin skim over the whole surface: no texture, just a flat, even finish.</span></li>
+        <li><img src="images/tex-smooth-640.webp" width="640" height="440" alt="A smooth, matte plaster surface." loading="lazy"><b>Smooth (Level 5)</b><span>A full skim coat over the whole wall, for rooms with harsh or raking light. No texture, just flat.</span></li>
         <li><img src="images/tex-popcorn-640.webp" width="640" height="440" alt="Close-up of a popcorn ceiling." loading="lazy"><b>Popcorn</b><span>Sprayed acoustic texture on ceilings. Patched to match, or removed after a test.</span></li>
       </ul>
       <p class="tex-note"><b>Orange peel</b>, the most common wall finish here (fine, even bumps, sprayed on), isn't pictured yet: no free photo of it was clear enough. Photos are credited stand-ins, not Bluechalk jobs; close-ups from Bluechalk's own work replace them at launch.</p>
@@ -300,9 +301,9 @@
       <p>Drywall repair and texture matching for homes from Lake Elsinore to Temecula. Free written estimates; floors covered and dust cleaned up on every job.</p>
     </div>
     <div class="foot-col">
-      <p class="foot-k">Contact</p>
+      <p class="foot-k" id="contact-info">Contact</p>
       <ul role="list">
-        <li>Phone: <em>added at launch</em></li>
+        <li>Phone &amp; text: <em>added at launch</em></li>
         <li>Email: <em>added at launch</em></li>
         <li>Hours: <em>added at launch</em></li>
         <li><a href="index.html#estimate" data-contact>Free estimate form</a></li>
@@ -311,7 +312,7 @@
     <div class="foot-col">
       <p class="foot-k">Licence &amp; reviews</p>
       <ul role="list">
-        <li>CSLB licence no.: <em>added at launch</em></li>
+        <li>CSLB licence #: <em>added at launch</em> (<a href="https://www.cslb.ca.gov/onlineservices/checklicenseII/checklicense.aspx" target="_blank" rel="noopener">check any licence<span class="vh"> on the CSLB site, opens in a new tab</span></a>)</li>
         <li>Insurance: <em>added at launch</em></li>
         <li>Google reviews: <em>count added at launch</em></li>
         <li><a class="foot-review" href="about.html#write">Write a review</a></li>
@@ -334,8 +335,8 @@
 </footer>
 
 <nav class="utility" aria-label="Quick links">
-  <a href="tel:PHONE_PLACEHOLDER">Call</a>
-  <a href="sms:PHONE_PLACEHOLDER">Text</a>
+  <a href="#contact-info" data-ph="call" title="Phone number added at launch">Call</a>
+  <a href="#contact-info" data-ph="text" title="Text number added at launch">Text</a>
   <a href="index.html#estimate" data-contact class="ut-main">Free estimate</a>
 </nav>
 </body>
