@@ -661,7 +661,7 @@ dragRow(document.querySelector('.cw-specimens'));
   e.preventDefault();
   const top = Math.max(0, sheet.getBoundingClientRect().top + scrollY - stuckHeight() - 12);
   const smooth = live() && Math.abs(top - scrollY) > 4;
-  history.pushState(null, '', '#contact');
+  history.pushState(null, '', '#request-form');
   const land = () => { if (first) first.focus({ preventScroll: true }); };
   if (!smooth) { scrollTo({ top, behavior: 'auto' }); land(); return; }
   let done = false, t = 0;
@@ -671,5 +671,21 @@ dragRow(document.querySelector('.cw-specimens'));
   t = setTimeout(() => finish(true), 2500);
   scrollTo({ top, behavior: 'smooth' });
  };
- document.querySelectorAll('a[href="#contact"], a[href="#mockup-form"]').forEach(a => a.addEventListener('click', go));
+ document.querySelectorAll('a[href="#request-form"], a[href="#contact"], a[href="#mockup-form"]').forEach(a => a.addEventListener('click', go));
+ // Opened straight at #request-form (a shared link): the browser's own glide aims at where the card was when
+ // it started, and content above settles a little during it, so once that glide ends, ease the last few
+ // pixels to the right spot (unless the visitor has scrolled by hand).
+ if (location.hash === '#request-form') {
+  let touched = false; const mark = () => { touched = true; };
+  ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, mark, { once: true, passive: true }));
+  const target = () => Math.max(0, sheet.getBoundingClientRect().top + scrollY - stuckHeight() - 12);
+  const settle = () => {
+   if (touched) return;
+   const top = target();
+   if (Math.abs(top - scrollY) > 3) scrollTo({ top, behavior: live() ? 'smooth' : 'instant' });
+  };
+  let n = 0;
+  const onEnd = () => { settle(); if (++n >= 2) removeEventListener('scrollend', onEnd); };
+  addEventListener('scrollend', onEnd);
+ }
 })();

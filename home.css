@@ -1946,3 +1946,19 @@ html { scroll-padding-top: 76px; }
   .cw .cw-links .cw-nav-ask { padding-inline: .7rem; font-size: .8rem; }
 }
 .cw-bar.cw-measure, .cw-bar.cw-measure *, .cw-bar.cw-measure *::before, .cw-bar.cw-measure *::after { transition: none !important; }
+
+/* ==========================================================================
+   Round 10
+   ========================================================================== */
+/* Derick's card: a finished monogram fills the portrait slot until a real photo arrives. To swap, put an
+   <img> where the <svg class="cw-mono"> is (see the comment in index.html); the img rule below already covers it. */
+.cw .cw-portrait > svg, .cw .cw-portrait > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.cw .cw-portrait-mono::before, .cw .cw-portrait-mono::after { display: none; }
+.cw .cw-portrait-mono { background: #132a22; border-color: #d9fa8838; }
+.cw-mono-d { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 600; font-size: 112px; fill: #d9fa88; letter-spacing: -.02em; }
+
+/* Every "Free mockup" link points at #request-form (the form card), so even without the script the page lands
+   on the card with its top just under the full-height header (scroll-padding-top plus this margin); the
+   script's glide measures the compact header instead. */
+#request-form { scroll-margin-top: 24px; }
+@media (max-width: 760px) { #request-form { scroll-margin-top: 22px; } }
