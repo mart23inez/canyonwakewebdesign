@@ -14,8 +14,8 @@
 <link rel="preload" href="images/hero-shop-mobile.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=53">
-<!-- GSAP 3.15.1 + ScrollTrigger (GreenSock standard licence) and Lenis 1.3 (MIT): local copies in vendor/, no CDN -->
+<link rel="stylesheet" href="styles.css?v=57">
+<!-- GSAP 3.15.1 + ScrollTrigger (GreenSock standard license) and Lenis 1.3 (MIT): local copies in vendor/, no CDN -->
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="vendor/lenis.min.js"></script>
@@ -44,7 +44,7 @@
       <!-- Placeholder: no number exists yet, so this is not a tel: link. It points to the visit note that says so. -->
       <a class="os-call" href="#shop-contact" aria-label="Call the shop: the phone number is added at launch">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
-        <span><b>Call the shop</b><span class="launch">Number added at launch</span></span>
+        <span><b>Call<span class="os-call-x"> the shop</span></b><span class="launch">Number added at launch</span></span>
       </a>
     </div>
   </div>
@@ -56,7 +56,7 @@
 <nav class="os-mini" id="os-mini" aria-label="Sections" inert>
   <a class="os-mini-brand" href="#top" data-top><img src="rive/ortega-mark.svg" width="34" height="34" alt=""><span>Ortega Street</span></a>
   <span class="os-mini-links"><a href="#barbers"><span class="os-nav-n" aria-hidden="true">01</span><span class="os-nav-w">Barbers</span></a><a href="#work"><span class="os-nav-n" aria-hidden="true">02</span><span class="os-nav-w">Their work</span></a><a href="#visit"><span class="os-nav-n" aria-hidden="true">03</span><span class="os-nav-w">Visit</span></a><a href="#questions"><span class="os-nav-n" aria-hidden="true">04</span><span class="os-nav-w">Questions</span></a><a href="#book" class="os-mini-book" data-book><span class="os-nav-n" aria-hidden="true">05</span><span class="os-nav-w">Book</span></a></span>
-  <a class="os-mini-call" href="#shop-contact" aria-label="Call the shop: the phone number is added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span><b>Call the shop</b><small>Number added at launch</small></span></a>
+  <a class="os-mini-call" href="#shop-contact" aria-label="Call the shop: the phone number is added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span><b>Call<span class="os-call-x"> the shop</span></b><small>Number added at launch</small></span></a>
   <span class="os-mini-stripe" aria-hidden="true"></span>
 </nav>
 
@@ -68,7 +68,7 @@
   <div class="hero-copy">
     <p class="hero-kicker"><span class="pole-dot" aria-hidden="true"></span>Four chairs · Walk-ins welcome</p>
     <h1 id="hero-title" class="chrome"><span class="chrome-line">Neighborhood barbers in</span> <span class="chrome-line"><span class="pole-u">Lake Elsinore</span></span></h1>
-    <p class="hero-lede">Four barbers who each know a different kind of hair. Find yours below, then book a time in a minute, or walk in when a chair is free.</p>
+    <p class="hero-lede">Four barbers, every kind of hair. Each one has a specialty, so find yours below, then book a time in a minute, or walk in when a chair is free.</p>
     <div class="hero-act">
       <button class="btn" type="button" data-book>Book a cut <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button>
       <button class="tlink" type="button" data-book data-service="Hot-towel shave">Book a shave</button>
@@ -109,7 +109,7 @@
           <p class="known">Fades · Line-ups · Beards</p>
           <h3>Mateo Ruiz</h3>
           <p class="bio">Works fast and clean: skin and low fades with a sharp edge, line-ups that follow your hairline, and beards blended into the fade so there's no step where they meet.</p>
-          <ul class="hair" aria-label="Mateo specialises in"><li>Straight</li><li>Wavy</li><li>Coily</li><li>Beards</li></ul>
+          <ul class="hair" aria-label="Mateo specializes in"><li>Straight</li><li>Wavy</li><li>Coily</li><li>Beards</li></ul>
           <div class="b-act"><button class="sel" type="button" data-book="mateo">Book with Mateo</button><a class="see" href="#work" data-work="mateo">See his styles</a></div>
         </div>
       </article>
@@ -120,7 +120,7 @@
           <p class="known">Curls · Longer hair · Scissors</p>
           <h3>Jordan Ellis</h3>
           <p class="bio">Cuts curls and longer hair by hand, shaping it the way it actually sits rather than flattening it. Good company for anyone growing their hair out, and patient with first haircuts.</p>
-          <ul class="hair" aria-label="Jordan specialises in"><li>Curly</li><li>Long hair</li><li>Wavy</li><li>Kids</li></ul>
+          <ul class="hair" aria-label="Jordan specializes in"><li>Curly</li><li>Long hair</li><li>Wavy</li><li>Kids</li></ul>
           <div class="b-act"><button class="sel" type="button" data-book="jordan">Book with Jordan</button><a class="see" href="#work" data-work="jordan">See their styles</a></div>
         </div>
       </article>
@@ -131,7 +131,7 @@
           <p class="known">Classics · Tapers · Shaves</p>
           <h3>Alex Rivera</h3>
           <p class="bio">Does the classics: soft tapers, side parts and short crops that still look right three weeks later, plus the hot-towel straight-razor shave.</p>
-          <ul class="hair" aria-label="Alex specialises in"><li>Straight</li><li>Wavy</li><li>Shaves</li></ul>
+          <ul class="hair" aria-label="Alex specializes in"><li>Straight</li><li>Wavy</li><li>Shaves</li></ul>
           <div class="b-act"><button class="sel" type="button" data-book="alex">Book with Alex</button><a class="see" href="#work" data-work="alex">See their styles</a></div>
         </div>
       </article>
@@ -142,7 +142,7 @@
           <p class="known">Coily hair · Waves · Kids</p>
           <h3>Nico Bautista</h3>
           <p class="bio">Takes his time with coily and tightly curled hair, waves and low tapers that keep their shape. Kids get the same care and no rush.</p>
-          <ul class="hair" aria-label="Nico specialises in"><li>Coily</li><li>Curly</li><li>Kids</li></ul>
+          <ul class="hair" aria-label="Nico specializes in"><li>Coily</li><li>Curly</li><li>Kids</li></ul>
           <div class="b-act"><button class="sel" type="button" data-book="nico">Book with Nico</button><a class="see" href="#work" data-work="nico">See his styles</a></div>
         </div>
       </article>
@@ -162,7 +162,7 @@
       <span class="rota-today" aria-hidden="true"></span>
       <table class="rota-t">
         <caption class="visually-hidden">Sample weekly rota, for layout only: which chair is in on which day</caption>
-        <thead><tr><th scope="col"><span class="visually-hidden">Barber</span></th><th scope="col" data-dow="0"><abbr title="Monday">Mon</abbr></th><th scope="col" data-dow="1"><abbr title="Tuesday">Tue</abbr></th><th scope="col" data-dow="2"><abbr title="Wednesday">Wed</abbr></th><th scope="col" data-dow="3"><abbr title="Thursday">Thu</abbr></th><th scope="col" data-dow="4"><abbr title="Friday">Fri</abbr></th><th scope="col" data-dow="5"><abbr title="Saturday">Sat</abbr></th><th scope="col" data-dow="6"><abbr title="Sunday">Sun</abbr></th></tr></thead>
+        <thead><tr><th scope="col"><span class="visually-hidden">Barber</span></th><th scope="col" data-dow="0"><abbr title="Monday">Mo<span class="d-x">n</span></abbr></th><th scope="col" data-dow="1"><abbr title="Tuesday">Tu<span class="d-x">e</span></abbr></th><th scope="col" data-dow="2"><abbr title="Wednesday">We<span class="d-x">d</span></abbr></th><th scope="col" data-dow="3"><abbr title="Thursday">Th<span class="d-x">u</span></abbr></th><th scope="col" data-dow="4"><abbr title="Friday">Fr<span class="d-x">i</span></abbr></th><th scope="col" data-dow="5"><abbr title="Saturday">Sa<span class="d-x">t</span></abbr></th><th scope="col" data-dow="6"><abbr title="Sunday">Su<span class="d-x">n</span></abbr></th></tr></thead>
         <tbody>
           <tr class="r-mateo"><th scope="row"><i class="rt-chip" aria-hidden="true"></i><b>01</b><span>Mateo</span></th><td class="off" data-dow="0"><span class="visually-hidden">Monday: </span><span class="rt-v">Off</span></td><td class="in" data-dow="1"><span class="visually-hidden">Tuesday: </span><span class="rt-v">In</span></td><td class="in" data-dow="2"><span class="visually-hidden">Wednesday: </span><span class="rt-v">In</span></td><td class="in" data-dow="3"><span class="visually-hidden">Thursday: </span><span class="rt-v">In</span></td><td class="in" data-dow="4"><span class="visually-hidden">Friday: </span><span class="rt-v">In</span></td><td class="in" data-dow="5"><span class="visually-hidden">Saturday: </span><span class="rt-v">In</span></td><td class="off" data-dow="6"><span class="visually-hidden">Sunday: </span><span class="rt-v">Off</span></td></tr>
           <tr class="r-jordan"><th scope="row"><i class="rt-chip" aria-hidden="true"></i><b>02</b><span>Jordan</span></th><td class="in" data-dow="0"><span class="visually-hidden">Monday: </span><span class="rt-v">In</span></td><td class="in" data-dow="1"><span class="visually-hidden">Tuesday: </span><span class="rt-v">In</span></td><td class="off" data-dow="2"><span class="visually-hidden">Wednesday: </span><span class="rt-v">Off</span></td><td class="in" data-dow="3"><span class="visually-hidden">Thursday: </span><span class="rt-v">In</span></td><td class="in" data-dow="4"><span class="visually-hidden">Friday: </span><span class="rt-v">In</span></td><td class="in" data-dow="5"><span class="visually-hidden">Saturday: </span><span class="rt-v">In</span></td><td class="off" data-dow="6"><span class="visually-hidden">Sunday: </span><span class="rt-v">Off</span></td></tr>
@@ -351,7 +351,7 @@
       <summary>Photo and font credits</summary>
       <ul>
         <li>Hero, the shop at work: André Reis on Unsplash (Unsplash License)</li>
-        <li>Stand-in barber portraits: Ej Agumbay and Alexandre Saraiva Carniato on Pexels (Pexels License); Abstral Official and mehdi pezhvak on Unsplash (Unsplash License). Cropped and colour-graded; none of them is an Ortega Street barber</li>
+        <li>Stand-in barber portraits: Ej Agumbay and Alexandre Saraiva Carniato on Pexels (Pexels License); Abstral Official and mehdi pezhvak on Unsplash (Unsplash License). Cropped and color-graded; none of them is an Ortega Street barber</li>
         <li>On Pexels (Pexels License): <a href="https://www.pexels.com/photo/7518733/">beard trim</a> by Pavel Danilyuk; <a href="https://www.pexels.com/photo/7697401/">first haircut</a> by RDNE Stock project; <a href="https://www.pexels.com/photo/37764947/">shop with green chairs</a>, <a href="https://www.pexels.com/photo/33448216/">clipper fade</a> and <a href="https://www.pexels.com/photo/8867486/">straight-razor shave</a>, photographers named on each linked page</li>
         <li>Skin fade: Langanis Studio on Unsplash</li>
         <li>Short classic cut: Max Bvp on Unsplash</li>
@@ -360,7 +360,7 @@
         <li>Barbers' work, CC0: line-up by Nick Demou, textured top, longer hair by Matt Moloney, and scissor cut by Candace McDaniel, all on StockSnap; side part on rawpixel</li>
         <li>360 waves: <a href="https://commons.wikimedia.org/wiki/File:360_wave_process_hair_waves.jpg">"360 wave process hair waves"</a> by 360WaveProcess, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, cropped and resized</li>
                 <li>Fonts: Ultra by Astigmatic (Apache License 2.0) and Libre Franklin by Impallari Type (SIL Open Font License)</li>
-                <li>Motion: GSAP 3.15.1 with ScrollTrigger (GreenSock standard no-charge licence, vendor/GSAP-LICENSE.md) and Lenis 1.3 by darkroom.engineering (MIT, vendor/LENIS-LICENSE)</li>
+                <li>Motion: GSAP 3.15.1 with ScrollTrigger (GreenSock standard no-charge license, vendor/GSAP-LICENSE.md) and Lenis 1.3 by darkroom.engineering (MIT, vendor/LENIS-LICENSE)</li>
         <li>Animations: drawn for this concept and built with Rive (runtime: @rive-app/canvas-lite, MIT)</li>
       </ul>
     </details>

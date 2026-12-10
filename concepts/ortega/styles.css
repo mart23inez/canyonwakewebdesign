@@ -1223,3 +1223,37 @@ img.is-broken { visibility: hidden; }
 .os-nav .os-nav-w { position: relative; }
 .os-nav .os-nav-w::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 2px; background-color: transparent; transition: background-color .2s; }
 .os-nav a:hover .os-nav-w::after, .os-nav a:focus-visible .os-nav-w::after, .os-nav .os-nav-book .os-nav-w::after { background-color: var(--red-text); }
+/* r11 (outside review): the full header and the compact bar fit every laptop width with nothing clipped.
+   1280-1399: tighter nav. 961-1279: no 0x numbers, and the call block becomes the phone key plus "Call". The wordmark never wraps. */
+@media (min-width: 761px) {
+  .os-word b, .os-word small, .os-word > span { white-space: nowrap; }
+}
+@media (min-width: 961px) and (max-width: 1499px) {
+  .os-bar-in { column-gap: 20px; }
+  .os-nav { gap: 0; }
+  .os-nav a { padding-inline: 10px; font-size: .9rem; letter-spacing: .1em; }
+  .os-call { gap: 10px; }
+}
+@media (min-width: 961px) and (max-width: 1279px) {
+  .os-nav .os-nav-n, .os-mini-links .os-nav-n { display: none; }
+  .os-nav a { padding-inline: 9px; font-size: .84rem; letter-spacing: .08em; }
+  .os-call-x, .os-call .launch, .os-mini-call small { display: none; }
+  .os-call b { margin-bottom: 0; }
+  .os-mini-links a { padding-inline: 8px; }
+}
+@media (min-width: 961px) and (max-width: 1499px) {
+  .os-nav a { padding-inline: 8px; letter-spacing: .08em; }
+  .os-call .launch { font-size: .56rem; letter-spacing: .08em; padding-inline: 5px; }
+}
+@media (min-width: 961px) and (max-width: 1279px) { .os-call { gap: 10px; } .os-call > span { display: block; } }
+@media (min-width: 961px) and (max-width: 1279px) { .os-call b { display: block; } }
+/* r11: the rota at 320-360px: two-letter days, and the tiles carry In / Off by colour and hatching (the words stay for screen readers) */
+@media (max-width: 360px) {
+  .rota { margin-inline: 0; padding-inline: 10px; }
+  .rota-t .d-x { display: none; }
+  .rota-t thead th { font-size: .64rem; letter-spacing: .02em; }
+  .rota-t thead th:first-child { width: 62px; }
+  .rota-t td { height: 40px; }
+  .rota-t .rt-v { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .rota-key { font-size: .62rem; }
+}
