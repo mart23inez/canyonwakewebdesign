@@ -213,11 +213,16 @@
       var name = $('h3', li).textContent;
       if (kind !== 'beard') {
         var c = { fade: p[0], start: nearest(GUARD_MM, +p[1]), sides: p[2], top: p[3], finish: p[4], neck: p[5], extras: [] };
-        var svg = el('svg', { 'class': 'mini', viewBox: '0 0 240 54', role: 'img', 'aria-label': 'Length from neckline to front: ' + describe(c) });
+        // the mini chart stretches to fill a taller card (non-scaling strokes keep the lines crisp)
+        var svg = el('svg', { 'class': 'mini', viewBox: '0 0 240 54', preserveAspectRatio: 'none', role: 'img', 'aria-label': 'Length from neckline to front: ' + describe(c) });
+        [0.27, 0.55, 0.8].forEach(function (x) { el('line', { 'class': 'tick', x1: 240 * x, x2: 240 * x, y1: 0, y2: 50 }, svg); });
         el('line', { 'class': 'base', x1: 0, x2: 240, y1: 50, y2: 50 }, svg);
         var mp = chartPaths(c, 0, 240, 50, 44);
         el('path', { 'class': 'area', d: mp.area }, svg); el('path', { 'class': 'edge', d: mp.edge }, svg);
         body.insertBefore(svg, $('.ask', body));
+        var axis = document.createElement('p'); axis.className = 'mini-axis'; axis.setAttribute('aria-hidden', 'true');
+        axis.innerHTML = '<span>Neck</span><span>Sides</span><span>Top</span><span>Front</span>';
+        body.insertBefore(axis, $('.ask', body));
       }
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'use-cut';
