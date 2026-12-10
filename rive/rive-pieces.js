@@ -1,4 +1,4 @@
-// Canyon Wake's Rive pieces: the logo mark, the wake under "Lake Elsinore." and three
+// Canyon Wake's Rive pieces: the logo mark (Derick's emblem since 2026-12-09, round 11), the wake under "Lake Elsinore." and three
 // moneymaker icons (tag, cup, palette), all artboards of rive/canyonwake.riv.
 // Source: canyonwake-rive/scene.rml (kept outside the repo, in Derick's notes folder).
 // Runtime: @rive-app/canvas-lite 2.58.0, self-hosted in rive/vendor (MIT licence, Rive Inc.).
@@ -30,7 +30,7 @@
     return runtimeP;
   }
   function riv() {
-    if (!bufferP) bufferP = fetch('rive/canyonwake.riv').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); });
+    if (!bufferP) bufferP = fetch('rive/canyonwake.riv?v=r11').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); });
     return bufferP;
   }
   function sizeCanvas(p) {

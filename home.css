@@ -1962,3 +1962,13 @@ html { scroll-padding-top: 76px; }
    script's glide measures the compact header instead. */
 #request-form { scroll-margin-top: 24px; }
 @media (max-width: 760px) { #request-form { scroll-margin-top: 22px; } }
+
+/* ==========================================================================
+   Round 11: Derick's emblem is the site mark (header Rive logo, favicon, footer, monogram card)
+   ========================================================================== */
+/* The emblem sits on its own deep-forest tile (as on his social profiles). A faint lime hairline and a soft
+   drop keep the tile from melting into the forest header. */
+.cw-brand .rv-logo { border-radius: 22%; box-shadow: 0 0 0 1px #e8f99a26, 0 6px 14px -8px #000c; }
+.cw-brand .rv-logo > canvas, .cw-brand .rv-logo > svg { border-radius: inherit; }
+.cw-footer .cw-brand img { border-radius: 20%; box-shadow: 0 0 0 1px #e8f99a26; }
+
