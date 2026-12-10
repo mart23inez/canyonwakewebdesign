@@ -2678,3 +2678,181 @@ body .fr.fr--wood, body .fr.fr--mesq, body .fr.fr--ebon { box-shadow: 0 0 0 1px 
 #main .s-bowl--wait::after { inset: 9px; background: radial-gradient(circle at 50% 40%, #4A3A30, #241C18); z-index: 0; }
 #main .s-bowl--wait svg { position: relative; z-index: 1; width: 64%; height: 64%; }
 #main .heat-dot svg { display: block; width: 100%; height: 100%; border-radius: 50%; background: #2E2622; }
+
+/* ================= ROUND 7 (Derick, 2026-12-10) ================= */
+/* items 12 + 22: the table always fits its column. The chairs and pans used to be fixed-width flex items, so a catering
+   headcount (more chairs) or more pans set a min-content width wider than the column and the table spilled off to the right.
+   Now the column can't grow past its track, the chairs shrink to fit their row, and the pans/dishes wrap onto more rows. */
+.order-grid > *, .table-side, .table-side .table-scene, .table-scene .table-top, .table-scene .cloth, .table-scene .runner, .table-scene .runner-items, .table-scene .place-row { min-width: 0; max-width: 100%; }
+.table-scene .place-row { justify-content: space-evenly; gap: 2px; }
+.table-scene .place-row .seat { flex: 0 1 58px; min-width: 14px; }
+.table-scene .place-row .seat svg { width: 100%; height: auto; }
+.table-scene .runner-items { flex-wrap: wrap; justify-content: center; }
+.table-scene .runner-items > .pan { flex: 0 1 132px; min-width: 92px; width: auto; }
+.table-scene .runner-items > .ti { flex-shrink: 1; }
+.table-side, body .table-side { grid-template-columns: minmax(0, 1fr); } .table-side .ts-body { min-width: 0; max-width: 100%; }
+/* item 2: the loose chiles/limes deco is retired; the garnish now sits in the runner flow beside the dishes */
+body .table-scene .deco--chiles { display: none; }
+.table-scene .ti--garnish { width: 104px; height: 70px; filter: none; }
+.table-scene .ti--garnish svg { width: 100%; height: 100%; overflow: visible; }
+@media (max-width: 760px) { .table-scene .ti--garnish { width: 78px; height: 54px; } }
+/* item 14: the orange flash was the cross-document view transition blending a snapshot of the menu (pink wall, brown wood)
+   into the half-painted order page (terracotta table floor). The header still carries over; the page itself swaps in one step. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: none; display: none; }
+  ::view-transition-new(root) { animation: none; }
+}
+/* items 1, 9, 11, 24, 29: the silver moulding is retired. Ornate frames are warm painted copper (hojalata) */
+body .fr.fr--tin { border-image-source: url("tex/svg/r7-copper.svg"); }
+body .fr.fr--tin::after { box-shadow: inset 2px 3px 7px hsl(25 50% 8% / .55), inset 0 0 0 1px hsl(25 50% 10% / .45); }
+/* the three ways: three different frames: carved walnut (dine in), copper hojalata (pickup), laid Talavera tile (catering) */
+#main .ways3 .gal-slide:nth-child(1) .way-pics.fr { border: 26px solid transparent; border-image: var(--r5-f-walnut) 40 stretch; }
+#main .ways3 .gal-slide:nth-child(2) .way-pics.fr { border: 26px solid transparent; border-image: url("tex/svg/r7-copper.svg") 44 round; }
+#main .ways3 .gal-slide:nth-child(3) .way-pics.fr { border: 24px solid transparent; border-image: var(--r5-f-tile) 40 round; }
+#main .ways3 .gal-slide:nth-child(1) .way-pics.fr::after { box-shadow: inset 0 0 0 1px #3A240E, inset 0 0 0 3px #C9A253, inset 0 0 0 4px #7A5A22, inset 3px 5px 9px hsl(25 50% 6% / .5); }
+@media (max-width: 760px) { #main .ways3 .gal-slide .way-pics.fr { border-width: 16px; } }
+
+/* item 3: the salsa list and the card sit as one balanced pair; the list is centred against the card's height */
+@media (min-width: 1081px) {
+  #main .salsa-grid { align-items: center; max-width: 1240px; margin-inline: auto; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); }
+  #main .salsa-grid .heat { align-self: center; }
+}
+/* item 26: on phones the salsas are a compact row of six thumbnails first, the card right under it */
+@media (max-width: 760px) {
+  #main .salsa-card { order: 1; position: relative; top: auto; }
+  #main .salsa-grid { gap: 14px; }
+  #main .salsa-grid .heat { order: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; position: sticky; top: var(--hdr-vis, 90px); z-index: 4; }
+  #main .salsa-grid .heat li { margin: 0; min-width: 0; }
+  #main .heat-btn, #main .heat-btn[aria-pressed="true"] { display: grid; justify-items: center; align-content: start; gap: 4px; width: 100%; min-height: 0; height: 100%; padding: 6px 2px 6px; border-radius: 4px; text-align: center; transform: none; }
+  #main .heat-btn .heat-dot { width: 40px; height: 40px; margin: 0; flex: none; }
+  #main .heat-btn .heat-dot img { width: 40px; height: 40px; }
+  #main .heat-btn .heat-name { font-size: 11px; line-height: 1.12; letter-spacing: 0; overflow-wrap: anywhere; }
+  #main .heat-btn .heat-name small, #main .heat-btn .heat-lv { display: none; }
+  #main .heat-btn[aria-pressed="true"] { box-shadow: inset 0 -4px 0 var(--sc), inset 0 0 0 1px hsl(30 30% 40% / .25), 0 8px 14px -8px rgb(0 0 0 / .6); }
+  #main .heat-btn[aria-pressed="true"]::after { display: none; }
+  #main .salsa .heat-scale { display: none; }
+}
+
+/* item 23: on phones the hero photo frame clears the papel picado that hangs under the header */
+@media (max-width: 760px) { #main .hero-photo { margin-top: 46px; } }
+
+/* item 7: two more sample slips fill the wall's upper corners beside the sign (desktop); on smaller screens they join the row */
+@media (min-width: 1081px) {
+  #main #resenas .wrap { position: relative; }
+  #main #resenas .cordel { position: static; }
+  #main #resenas .cordel::before { top: auto; }
+  #main #resenas .sec-head--stack { max-width: min(640px, 48vw); margin-inline: auto; }
+  #main .comanda--corner { position: absolute; top: -6px; width: clamp(200px, 17vw, 250px); z-index: 2; }
+  #main .comanda--l { left: 0; transform: rotate(-2deg); }
+  #main .comanda--r { right: 0; transform: rotate(1.6deg); }
+  #main .comanda--corner .pin { top: -10px; }
+}
+@media (max-width: 1080px) { #main .comandas { cursor: grab; } }
+@media (max-width: 760px) { #main .comandas { touch-action: pan-x pan-y; } }
+
+/* item 10: the menu (side list + board) is one centred column group, not a board pushed right of a far-left list */
+@media (min-width: 1081px) {
+  #main .menu-layout { grid-template-columns: 240px minmax(0, 880px); justify-content: center; column-gap: clamp(28px, 2.6vw, 44px); }
+  #main .menu-body { min-width: 0; }
+  #main .mcat { max-width: 880px; margin-inline: 0; }
+  #main .cat-nav { margin-left: 0; }
+}
+/* item 30: the phone category rail runs edge to edge, faded at both ends */
+@media (max-width: 1080px) {
+  #main .cat-nav { margin-inline: calc(50% - 50vw); width: 100vw; top: var(--hdr-vis, 90px); }
+  #main .cat-nav ul { border-radius: 0; padding-inline: 30px; scroll-padding-inline: 30px; }
+  #main .cat-nav::before, #main .cat-nav::after { content: ""; position: absolute; top: 0; bottom: 0; width: 34px; z-index: 2; pointer-events: none; border-radius: 0; }
+  #main .cat-nav::before { left: 0; background: linear-gradient(270deg, hsl(25 45% 14% / 0), #3A2616 78%); }
+  #main .cat-nav::after { right: 0; width: 34px; background: linear-gradient(90deg, hsl(25 45% 14% / 0), #3A2616 78%); }
+  #main .cat-nav.is-end::after { opacity: 1; }
+}
+/* item 28: "How to read the menu" on phones: three compact columns */
+@media (max-width: 760px) {
+  #main .legend { padding: 12px 14px 10px; margin-top: 16px; }
+  #main .legend-h { font-size: 11.5px; margin-bottom: 8px; }
+  #main .legend ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  #main .legend li { grid-template-columns: minmax(0, 1fr); gap: 4px; font-size: 12px; line-height: 1.35; }
+  #main .legend li b { font-size: 13px; margin-bottom: 1px; }
+  #main .legend .lg-ico { width: 24px; height: 24px; }
+}
+
+/* item 32: the phone's sticky "Your table" bar starts under the header's tile band */
+@media (max-width: 1080px) { #main .table-side.is-compact, body .table-side.is-compact { top: var(--hdr-vis, 90px); } }
+/* item 31: "Send it to the kitchen" lands clear of the header (and, on phones, the sticky table bar) */
+#send { scroll-margin-top: calc(var(--hdr-vis, 90px) + 16px); }
+
+/* item 16: the dining photo runs from the sign's top down to the card's foot */
+@media (min-width: 1081px) {
+  #main .visit-hero-grid { align-items: stretch; }
+  #main .visit-tall.fr { align-self: stretch; display: block; height: auto; margin-bottom: 34px; }
+  #main .visit-tall.fr > img { aspect-ratio: auto; height: 100%; width: 100%; max-height: none; object-fit: cover; }
+}
+/* items 17, 33: a tighter info card; Hours is now one more row, with the same icon, heading and indent */
+#main .glass-card { padding: clamp(8px, 1vw, 14px) clamp(12px, 1.3vw, 18px); border-width: 12px; }
+#main .glass-card .fact { padding: 10px 0; gap: 12px; }
+#main .glass-card .fact dd { margin: 0; }
+#main .glass-card .fact--hours dd .ph { display: block; }
+@media (max-width: 760px) { #main .glass-card .fact { padding: 9px 0; } }
+
+/* items 19, 36: the digit sits in the optical centre of its blue box (cap height trimmed, not the font's line box) */
+#main .tile-n { line-height: 1; text-box: trim-both cap alphabetic; padding: 0; font-variant-numeric: lining-nums tabular-nums; }
+
+/* item 37: five questions, then "More questions" */
+#main .faq-more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 4px; padding: 10px 16px; border: 1.5px dashed hsl(25 40% 30% / .45); border-radius: 3px; background: hsl(40 50% 94% / .7); color: #6E2C1F; font: 700 16px/1.2 var(--font-text); cursor: pointer; transition: background-color .2s, box-shadow .2s; }
+#main .faq-more:hover { background: hsl(40 60% 97%); box-shadow: 0 6px 12px -8px hsl(25 40% 10% / .6); }
+#main .faq-more small { font-weight: 500; color: var(--ink-2); }
+#main .faq-q[hidden] { display: none; }
+@media (min-width: 1081px) {
+  #main #resenas .sec-head--stack { min-height: 250px; display: flex; flex-direction: column; justify-content: center; margin-bottom: 18px; }
+  #main .comanda--corner { top: 0; }
+}
+/* item 26 fix: the old list grid columns are reset so each thumbnail button is one column */
+@media (max-width: 760px) {
+  #main .heat-btn, #main .heat-btn[aria-pressed="true"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; }
+  #main .heat-btn .heat-name { display: block; width: 100%; writing-mode: horizontal-tb; white-space: normal; text-align: center; font-family: var(--font-text); font-weight: 700; }
+  #main .salsa-grid .heat { padding: 6px; margin-inline: -6px; background: hsl(150 25% 10% / .92); border-radius: 4px; box-shadow: 0 10px 16px -10px rgb(0 0 0 / .7); }
+}
+@media (max-width: 760px) { #main .hero-photo { margin-top: 58px; } }
+
+/* item 25: on phones the headcount stays stuck at the top while a scaled-down table shows right under it,
+   so moving the slider and seeing what 30 people gets happen on one screen */
+@media (max-width: 760px) {
+  #main .teaser-grid { display: flex; flex-direction: column; gap: 0; }
+  #main .teaser-grid > div:first-child { display: contents; }
+  #main .teaser .sign { order: 1; } #main .teaser .lede { order: 2; }
+  #main .teaser .count-box { order: 3; position: sticky; top: var(--hdr-vis, 90px); z-index: 6; margin: 16px 0 10px; padding: 10px 14px 8px; box-shadow: 0 12px 18px -10px rgb(0 0 0 / .55); }
+  #main .teaser .count-box label { font-size: 15px; }
+  #main .teaser .count-box output { font-size: 34px; }
+  #main .teaser .table-scene { order: 4; zoom: .58; margin: 0; }
+  #main .teaser .teaser-sum { order: 5; margin: 14px 0 8px; }
+  #main .teaser #t-link { order: 6; align-self: flex-start; }
+}
+@media (max-width: 359px) {
+  #main .salsa-grid .heat { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #main .heat-btn, #main .heat-btn[aria-pressed="true"] { grid-template-columns: 30px minmax(0, 1fr); grid-template-rows: auto; align-items: center; justify-items: start; text-align: left; padding: 4px; }
+  #main .heat-btn .heat-dot, #main .heat-btn .heat-dot img { width: 30px; height: 30px; }
+  #main .heat-btn .heat-name { text-align: left; overflow-wrap: normal; font-size: 11px; }
+}
+/* item 34: on phones each niche's cream panel holds all of its text with real margins */
+@media (max-width: 760px) {
+  #main .expect article.niche { align-items: stretch; }
+  #main .niche-body { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 12px 14px 14px; border-radius: 3px; min-width: 0; }
+  #main .niche-body h3 { margin: 0 0 4px; }
+  #main .niche-body p { margin: 0; }
+}
+/* item 35: less dead wall between "In a hurry" and the frame below it on phones */
+@media (max-width: 760px) {
+  #main .expect-sec.sec { padding-bottom: 22px; }
+  #main > section.expect-sec + section.story.sec { padding-top: calc(26px + var(--edge, 0px)); }
+}
+#main .faq-more { background: var(--r5-paper); }
+/* item 9: the menu header's copy column fills its half: the legend and lede run to the photo collage, the gap closes */
+@media (min-width: 1081px) {
+  #main .page-hero-grid:has(.ph-trio) { column-gap: clamp(32px, 3vw, 52px); align-items: center; }
+  #main .page-hero-grid:has(.ph-trio) .legend { max-width: none; }
+  #main .page-hero-grid:has(.ph-trio) .lede { max-width: 60ch; }
+  #main .page-hero-grid:has(.ph-trio) .legend li { font-size: 15px; }
+}
+/* item 6: the redrawn ingredients beside the bowl are shown bigger, so the chile, tomato, tomatillo and habanero read at a glance */
+#main .salsa-art .s-ing { right: -34px; top: 34%; width: 66%; max-width: 150px; }
+@media (max-width: 760px) { #main .salsa-art .s-ing { width: 90px; max-width: 90px; top: 52px; } }

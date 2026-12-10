@@ -10,6 +10,19 @@
     return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   }
   var ready = null;
+  // round 7 (item 21, Menu/Order lag): canvas-lite builds a hidden high-performance WebGL2 context the moment it loads,
+  // only to draw image meshes. This .riv has none (all vector), and that context cost ~1 s of main thread on a cold load
+  // (and can wake a laptop's discrete GPU). The runtime's own fallback ("No WebGL support. Image mesh will not be drawn.")
+  // is used instead: only that exact hidden-context request is declined; every other getContext call is untouched.
+  (function () {
+    var gc = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, opts) {
+      if ((type === 'webgl2' || type === 'webgl') && opts && opts.renderViaOffscreenBackBuffer && opts.powerPreference === 'high-performance' && !this.isConnected) return null;
+      return gc.apply(this, arguments);
+    };
+    var log = console.log;
+    console.log = function (m) { if (m === 'No WebGL support. Image mesh will not be drawn.') return; return log.apply(console, arguments); };
+  })();
   function runtime() {
     if (!ready) ready = Promise.all([loadScript('rive/vendor/rive.js'), fetch('rive/mesa.riv').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); })])
       .then(function (out) { rive.RuntimeLoader.setWasmUrl('rive/vendor/rive.wasm'); return out[1]; });
@@ -59,5 +72,9 @@
       });
     }
   }
-  boxes.forEach(start);
+  // round 7 (item 21): the runtime (570 KB JS + 920 KB wasm) waits until the page has loaded and the browser is idle,
+  // so it never competes with the first paint or the first scroll; the SVG posters show until then
+  function go() { boxes.forEach(start); }
+  function idle() { (window.requestIdleCallback || function (f) { setTimeout(f, 600); })(go, { timeout: 2500 }); }
+  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
 })();

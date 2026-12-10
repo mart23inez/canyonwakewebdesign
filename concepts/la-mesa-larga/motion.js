@@ -10,7 +10,10 @@
   var lenis = null;
 
   /* ---------- 1. smooth scroll: wheel and trackpad only (touch keeps native scrolling) ---------- */
-  if (window.Lenis && hasGsap && !reduce.matches) {
+  /* round 7 (item 21): Menu and Order scroll natively. Smoothing trails the wheel on purpose (lerp), and on these two
+     long, picture-heavy pages that trailing read as lag; they have no pinned scene that needs it. Home keeps it. */
+  var nativeScroll = !!document.querySelector('.menu-layout, .order-sec');
+  if (window.Lenis && hasGsap && !reduce.matches && !nativeScroll) {
     gsap.registerPlugin(ScrollTrigger);
     var hdr = document.querySelector('.site-header');
     lenis = new Lenis({

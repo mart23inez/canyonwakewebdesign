@@ -107,20 +107,50 @@
     row.addEventListener('wheel', stop, { passive: true });
   }
   var phone = window.matchMedia('(max-width: 760px)'), tablet = window.matchMedia('(max-width: 1080px)');
-  /* Home: three ways. Three fixed cards; only the photos inside them cross-fade (CSS), and the button pauses that.
-     With reduced motion the photos stand still and the button is hidden. */
+  /* Home: three ways. Three fixed cards; only the photos inside them cross-fade (CSS).
+     Derick's carousel rule (round 7): no pause button. The fade holds itself while a pointer is over the cards,
+     while anything inside has focus, and for a few seconds after a touch; reduced motion keeps the photos still. */
   var gal = $('[data-gal]');
   if (gal) {
-    var gBtn = $('[data-gal-pause]', gal), gLbl = $('[data-gal-label]', gal);
-    if (reduce.matches) gBtn.hidden = true; else gal.classList.add('is-fading');
-    gBtn.addEventListener('click', function () {
-      var on = gal.classList.toggle('is-paused');
-      gBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      gLbl.textContent = on ? 'Play the photos' : 'Pause the photos';
-    });
+    if (!reduce.matches) gal.classList.add('is-fading');
+    var holdT = 0, hold = function (on) { clearTimeout(holdT); gal.classList.toggle('is-paused', on); };
+    gal.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') hold(true); });
+    gal.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch' && !gal.contains(document.activeElement)) hold(false); });
+    gal.addEventListener('focusin', function () { hold(true); });
+    gal.addEventListener('focusout', function () { setTimeout(function () { if (!gal.contains(document.activeElement) && !gal.matches(':hover')) hold(false); }, 0); });
+    gal.addEventListener('touchstart', function () { hold(true); holdT = setTimeout(function () { hold(false); }, 5000); }, { passive: true });
   }
-  swipeRow($('.dishes-grid'), phone);
+  /* Derick's carousel rule: any row that scrolls drags with a mouse (with momentum) as well as a thumb */
+  swipeRow($('.dishes-grid'), { matches: true });
   swipeRow($('.cat-nav .cat-list'), tablet);
+  /* round 7 (item 27): the review slips drag with a mouse whenever they scroll; a thumb keeps native swiping */
+  swipeRow($('.comandas'), { matches: true });
+
+  /* round 7 (items 30, 32): sticky bars sit under the header's real painted edge (logo wrap + tile band), not a guessed height */
+  (function () {
+    var hdr = $('.site-header'); if (!hdr) return;
+    var set = function () { document.documentElement.style.setProperty('--hdr-vis', Math.round(hdr.getBoundingClientRect().height + 12) + 'px'); };
+    set(); window.addEventListener('resize', set, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(set).observe(hdr);
+  })();
+
+  /* round 7 (item 37): the FAQ shows five questions, then a button opens the rest */
+  (function () {
+    var list = $('.faq-list'); if (!list) return;
+    var qs = $$('.faq-q', list); if (qs.length <= 5) return;
+    var rest = qs.slice(5);
+    rest.forEach(function (q) { q.hidden = true; });
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'faq-more'; b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = 'More questions <small>(' + rest.length + ' more)</small>';
+    list.appendChild(b);
+    b.addEventListener('click', function () {
+      rest.forEach(function (q) { q.hidden = false; });
+      b.hidden = true; b.setAttribute('aria-expanded', 'true');
+      var f = rest[0].querySelector('summary'); if (f) f.focus({ preventScroll: true });
+    });
+    if (location.hash && rest.some(function (q) { return q.id && '#' + q.id === location.hash; })) b.click();
+  })();
   var catList = $('.cat-nav .cat-list');
   if (catList) {
     var catEnd = function () { catList.parentNode.classList.toggle('is-end', catList.scrollLeft + catList.clientWidth >= catList.scrollWidth - 4); };
@@ -253,7 +283,7 @@
     if (it.kind === 'pan') return '<div class="pan' + (it.full ? ' pan--full' : '') + (it.stack ? ' pan--stack' : '') + '"><span class="lbl"><b>' + esc(it.name) + '</b><i>' + esc(it.amt) + '</i></span></div>';
     var art = it.art || FOOD_BY_NAME[it.name];
     if (it.kind === 'basket') return '<div class="ti ti--food ti--basket">' + food(FOOD_BY_NAME[it.name] || 'corn') + '<span class="lbl">' + esc(it.name) + ' &middot; ' + esc(it.amt) + '</span></div>';
-    if (it.kind !== 'pan' && art) return '<div class="ti ti--food ti--' + it.kind + '">' + food(art) + '<span class="lbl">' + esc(it.kind === 'tub' ? (it.name.split(' ')[0] === 'Onion' ? 'Onion' : it.name.replace(/^Salsa (\w)/, function (m, c) { return c.toUpperCase(); })) : it.name) + (it.kind === 'tub' ? '' : (it.kind === 'plate' ? ' ' : ' &middot; ') + esc(it.amt)) + '</span></div>';
+    if (it.kind !== 'pan' && art) return '<div class="ti ti--food ti--' + it.kind + '">' + food(art) + '<span class="lbl">' + esc(it.kind === 'tub' ? (it.name.split(' ')[0] === 'Onion' ? 'Onion' : it.name) : it.name) + (it.kind === 'tub' ? '' : (it.kind === 'plate' ? ' ' : ' &middot; ') + esc(it.amt)) + '</span></div>';
     if (it.kind === 'tub') return '<div class="ti ti--molca" style="--c:' + c + '">' + use('ts-molca') + '<span class="lbl">' + esc(it.name.split(' ')[0] === 'Onion' ? 'Onion' : it.name.replace('Salsa ', '')) + '</span></div>';
     if (it.kind === 'jug') return '<div class="ti ti--jug" style="--c:' + c + '">' + use('ts-jug') + '<span class="lbl">' + esc(it.name) + ' &middot; ' + esc(it.amt) + '</span></div>';
     return '<div class="ti ti--dessert" style="--c:' + c + '">' + use('ts-dessert') + '<span class="lbl">' + esc(it.name) + ' ' + esc(it.amt) + '</span></div>';
@@ -263,7 +293,8 @@
     var box = $('.runner-items', el), old = prev || [];
     if (!items.length) box.innerHTML = '<p class="runner-empty">The table is empty. Pick a few things and they land here.</p>';
     else {
-      box.innerHTML = items.map(itemHTML).join('');
+      /* round 7: the chiles and limes are one more thing on the cloth, in the flow beside the dishes, so they can never float at the runner's edge */
+      box.innerHTML = items.map(itemHTML).join('') + '<div class="ti ti--garnish" aria-hidden="true" style="animation:none">' + food('garnish') + '</div>';
       /* only the new arrivals drop in; what was already there stays still */
       $$('.runner-items > *', el).forEach(function (n, i) { if (old.indexOf(key[i]) !== -1 || reduce.matches) n.style.animation = 'none'; else n.style.animationDelay = Math.min(6, i) * 0 + 'ms'; });
     }
@@ -294,7 +325,7 @@
   var SALSA = [
     ['Pico de gallo', 'Fresh tomato, onion and cilantro', 'Chopped with lime and a little jalapeño. More crunch than heat, so it goes on everything.', 'Carne asada, fish tacos, chips', 'Mild'],
     ['Salsa verde', 'Roasted tomatillo and green chile', 'Tart and bright, with garlic and cilantro. The everyday salsa for pork and eggs.', 'Carnitas, chilaquiles, huevos rancheros', 'Mild to medium'],
-    ['Salsa de aguacate', 'Tomatillo blended with avocado', 'Smooth and cool, with a slow green-chile warmth behind it.', 'Al pastor, quesadillas, chips', 'Mild to medium'],
+    ['Aguacate', 'Tomatillo blended with avocado', 'Smooth and cool, with a slow green-chile warmth behind it.', 'Al pastor, quesadillas, chips', 'Mild to medium'],
     ['Salsa roja', 'Guajillo chile and tomato', 'Dried chiles toasted and blended with tomato and garlic. Smoky and rounded.', 'Enchiladas, tacos, eggs', 'Medium'],
     ['Chile de árbol', 'Toasted árbol chiles and garlic', 'Thin, red and sharp. A few drops go a long way.', 'Birria, al pastor, pozole', 'Hot'],
     ['Habanero', 'Habanero, onion and lime', 'Bright and fruity, then very hot. For the person who asks for the hottest one.', 'Fish tacos, cochinita, the brave', 'Hottest']
@@ -353,11 +384,14 @@
       $('[data-menu-empty]').hidden = !!s.lines.length;
       $('[data-menu-field]').value = s.lines.map(function (l) { return l.q + ' x ' + l.name; }).join('; ');
     };
+    var picked = function (s) { return ['mains', 'sides', 'extras', 'drinks', 'dessert'].some(function (f) { return s[f].length; }) || !!s.tortillas; };
     var paintSummary = function (s) {
       var chip = function (label, field, value) {
         return '<li class="chip">' + esc(label) + '<button type="button" class="x" data-uncheck="' + esc(field) + '" data-val="' + esc(value) + '" aria-label="Remove ' + esc(label) + '"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></li>';
       };
-      var h = '<li class="chip chip--lock">' + s.people + ' people &middot; ' + (s.mode === 'catering' ? 'catering' : 'family meal') + '</li>';
+      /* round 7: the "N people · family meal/catering" chip only shows once a family-meal or catering pick is on the table;
+         an order of menu dishes alone is just those dishes */
+      var h = picked(s) ? '<li class="chip chip--lock">' + s.people + ' people &middot; ' + (s.mode === 'catering' ? 'catering' : 'family meal') + '</li>' : '';
       ['mains', 'sides', 'extras', 'drinks', 'dessert'].forEach(function (f) { s[f].forEach(function (v) { h += chip(v, f, v); }); });
       if (s.tortillas) h += '<li class="chip chip--lock">' + esc(s.tortillas) + ' tortillas</li>';
       s.lines.forEach(function (l) { h += chip(l.name + ' ×' + l.q, 'line', l.id); });
@@ -369,7 +403,8 @@
       $('[data-people-hint]').textContent = s.mode === 'catering' ? 'Catering: 10 to 150' : 'Family meals: 2 to 12';
       $('[data-people-note]').textContent = s.mode === 'catering' ? 'Pans are split across the meats you pick.' : 'Each tray is sized for your whole group.';
       var cnt = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
-      $('[data-table-line]').innerHTML = [s.people + ' people', cnt(s.mains.length, 'main', 'mains'), cnt(s.sides.length, 'side', 'sides')].join(' &middot; ') + '<span class="ts-mode"> &middot; ' + (s.mode === 'catering' ? 'catering' : 'family meal') + '</span>';
+      if (!picked(s) && s.lines.length) $('[data-table-line]').innerHTML = cnt(s.lines.length, 'dish', 'dishes') + ' from the menu';
+      else $('[data-table-line]').innerHTML = [s.people + ' people', cnt(s.mains.length, 'main', 'mains'), cnt(s.sides.length, 'side', 'sides')].join(' &middot; ') + '<span class="ts-mode"> &middot; ' + (s.mode === 'catering' ? 'catering' : 'family meal') + '</span>';
       var before = liveKey ? liveKey.length : 0;
       liveKey = renderTable(live, s, firstPaint ? null : liveKey);
       if (!firstPaint && liveKey.length !== before) document.dispatchEvent(new CustomEvent('mesa:pan', { detail: { up: liveKey.length > before } }));
@@ -463,7 +498,7 @@
       if (bad) { status.textContent = 'A couple of things are missing; they are marked above.'; var b = document.getElementById(bad); glide(b, { then: function () { b.focus({ preventScroll: true }); } }); return; }
       status.textContent = '';
       $('[data-sent-email]').textContent = $('#f-email').value.trim();
-      $('[data-sent-list]').innerHTML = '<li><b>' + s.people + ' people, ' + (s.mode === 'catering' ? 'catering' : 'family meal') + '</b>, ' + esc(dateIn.value) + ($('#f-time').value ? ' at ' + esc($('#f-time').value) : '') + '</li>' + items.map(function (i) { return '<li>' + esc(i.name) + ': ' + esc(i.amt) + '</li>'; }).join('');
+      $('[data-sent-list]').innerHTML = '<li><b>' + (picked(s) ? s.people + ' people, ' + (s.mode === 'catering' ? 'catering' : 'family meal') : 'Dishes from the menu') + '</b>, ' + esc(dateIn.value) + ($('#f-time').value ? ' at ' + esc($('#f-time').value) : '') + '</li>' + items.map(function (i) { return '<li>' + esc(i.name) + ': ' + esc(i.amt) + '</li>'; }).join('');
       panel.hidden = true; sent.hidden = false; $('.side-jump').hidden = true;
       glide(sent, { focus: true });
     });
@@ -475,6 +510,15 @@
     window.addEventListener('storage', paint);
     paint();
     if (location.hash === '#table' && q.get('mode')) setTimeout(function () { window.scrollTo({ top: glideY($('#table')), behavior: 'instant' }); }, 0);
+    /* round 7 (item 31): the bottom bar's Order lands on "Send it to the kitchen", re-measured once the table has drawn
+       (the drawn table above it changes height) and clear of the phone's sticky "Your table" bar */
+    if (location.hash === '#send') {
+      var toSend = function () {
+        var bar = $('.table-side.is-compact'), extra = bar ? bar.getBoundingClientRect().height + 10 : 0;
+        window.scrollTo({ top: Math.max(0, glideY(sendBox) - extra), behavior: 'instant' });
+      };
+      setTimeout(toSend, 0); window.addEventListener('load', function () { setTimeout(toSend, 60); });
+    }
   }
 
   /* ---------- every same-page link glides; the logo glides home ---------- */
