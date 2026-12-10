@@ -10,9 +10,9 @@
 <link rel="preload" href="fonts/bodoni-moda-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=39">
-<script src="script.js?v=39" defer></script>
-<script src="rive/rive-pieces.js?v=39" defer></script>
+<link rel="stylesheet" href="styles.css?v=44">
+<script src="script.js?v=44" defer></script>
+<script src="rive/rive-pieces.js?v=44" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,11 +32,10 @@
     </a>
     <nav class="nav" aria-label="Main">
       <ul role="list">
-        <li><a href="index.html#shows">Shows</a></li>
-        <li><a href="index.html#room">The room</a></li>
-        <li><a href="index.html#plan">Plan</a></li>
-        <li><a href="index.html#faq">FAQ</a></li>
-        <li><a href="box-office.html">Seats</a></li>
+        <li><a href="index.html#tonight" data-nav="tonight">Tonight</a></li>
+        <li><a href="box-office.html#calendar" data-nav="calendar">Calendar</a></li>
+        <li><a href="index.html#private" data-nav="private">Private events</a></li>
+        <li><a href="index.html#visit" data-nav="visit">Visit</a></li>
       </ul>
     </nav>
     <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night · sample</small><b>See the calendar</b></span></a>
@@ -83,9 +82,10 @@
   </div>
 </footer>
 
-<nav class="mbar is-away" id="mbar" aria-label="Quick contact">
-  <a href="index.html#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask the box office</a>
-  <a href="box-office.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M4 11h16v5H4zM6 16v4M18 16v4"/></svg>Pick seats</a>
+<nav class="mbar mbar-tix is-away" id="mbar" aria-label="Tickets and box office">
+  <a class="mb-next" id="mb-next" href="box-office.html"><span class="mb-copy"><small>Next night · sample</small><b>See the calendar</b></span><span class="mb-go">Choose seats</span></a>
+  <a class="mb-util" href="index.html#ask" data-no-number="call" aria-label="Call the box office: the number is added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>
+  <a class="mb-util" href="index.html#ask" data-no-number="text" aria-label="Text the box office: texting is set up at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>Text</span></a>
 </nav>
 </body>
 </html>

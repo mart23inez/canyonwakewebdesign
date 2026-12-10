@@ -12,9 +12,9 @@
 <link rel="preload" href="images/stage-tall-720.webp" as="image" media="(max-width: 699px)">
 <link rel="preload" href="images/stage-tall.webp" as="image" media="(min-width: 700px)">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=39">
-<script src="script.js?v=39" defer></script>
-<script src="rive/rive-pieces.js?v=39" defer></script>
+<link rel="stylesheet" href="styles.css?v=44">
+<script src="script.js?v=44" defer></script>
+<script src="rive/rive-pieces.js?v=44" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,11 +34,10 @@
     </a>
     <nav class="nav" aria-label="Main">
       <ul role="list">
-        <li><a href="#shows">Shows</a></li>
-        <li><a href="#room">The room</a></li>
-        <li><a href="#plan">Plan</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="box-office.html">Seats</a></li>
+        <li><a href="#tonight" data-nav="tonight">Tonight</a></li>
+        <li><a href="box-office.html#calendar" data-nav="calendar">Calendar</a></li>
+        <li><a href="#private" data-nav="private">Private events</a></li>
+        <li><a href="#visit" data-nav="visit">Visit</a></li>
       </ul>
     </nav>
     <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night · sample</small><b>See the calendar</b></span></a>
@@ -52,12 +51,13 @@
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="kicker">Live music · Inland Southern California</p>
+        <p class="hero-eyebrow" data-rv-host><span class="rv rv-lamp" data-rv="Lamp" aria-hidden="true"><svg class="poster" viewBox="0 0 40 40"><defs><radialGradient id="lp-halo"><stop offset="0" stop-color="#f6c172" stop-opacity=".65"/><stop offset="1" stop-color="#f0b45c" stop-opacity="0"/></radialGradient></defs><circle cx="20" cy="20" r="18" fill="url(#lp-halo)"/><rect x="11.5" y="11.5" width="17" height="17" fill="#22121c" stroke="#f0b45c" stroke-width="1.4"/><circle cx="20" cy="20" r="5.5" fill="#f6c172"/><circle cx="20" cy="20" r="1.5" fill="#fff"/></svg><canvas></canvas></span><span id="hero-date">Live music · Lake Elsinore</span></p>
+        <p class="hero-next" id="hero-next"><span class="hx-k">Sample nights, Thursday to Saturday</span><b>See the calendar</b></p>
         <h1 id="hero-h"><span class="line">Close enough</span> <span class="line">to <em>feel it.</em></span></h1>
-        <p class="hero-lede">A 96-seat listening room for live jazz, acoustic sets and indie soul. Pick your night, then pick exactly where you sit.</p>
+        <p class="hero-lede">A 96-seat listening room in Lake Elsinore for live jazz, acoustic sets and indie soul. Pick your night, then pick exactly where you sit.</p>
         <div class="hero-actions">
-          <a class="btn" href="box-office.html" id="hero-cta">Pick your seats <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="tlink" href="#shows">See what's on</a>
+          <a class="btn" href="box-office.html" id="hero-cta">Choose seats <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="hero-proof"><b>Reviews</b><span>added at launch</span><small>96 numbered seats · nothing charged online</small></p>
         </div>
         <dl class="hero-facts">
           <div><dt class="vh">Seats</dt><dd><b>96</b>seats, 8 rows</dd></div>
@@ -79,7 +79,7 @@
           </span>
           <p><b>A room built to listen</b>Phones down, ears up.</p>
         </div>
-        <figcaption><span>Illustrative stock photo, not the venue.</span></figcaption>
+        <figcaption><span>Stand-in photo: a band under red and violet stage light. Not the venue or its players.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -98,6 +98,11 @@
       <div class="show-row" id="show-row" role="list" aria-label="Sample shows">
         <!-- filled by script.js from the same sample data the box office uses; this fallback shows without JS -->
         <article class="show" role="listitem"><div class="poster-art pa-jazz"><p class="pa-day"><span>Friday</span><span>7:30 PM</span></p><div><h3 class="pa-name">The Blue Hour Quartet</h3><p class="pa-sub">late-night jazz</p></div></div><div class="show-body"><p class="show-d">Brush drums, warm bass and a horn line that hangs in the room.</p><a class="tlink" href="box-office.html?show=blue">Choose seats for this night</a></div></article>
+      </div>
+      <div class="cal-wrap" id="cal-wrap" hidden>
+        <div class="cal-head"><h3 class="cal-h">The next nights</h3><p>Every set is seated. Ticket prices are added at launch.</p></div>
+        <ol class="cal-list" id="cal-list" role="list"></ol>
+        <a class="tlink cal-all" href="box-office.html#calendar">See all sample nights on the calendar</a>
       </div>
     </div>
   </section>
@@ -231,7 +236,7 @@
 <text class="sv-lab" x="278" y="290">Rows A–C</text>
 <text class="sv-lab" x="434" y="290">Rows D–F</text>
 <text class="sv-lab" x="564" y="290">Rows G–H</text>
-<text class="sv-lab" x="692" y="290">The bar</text>
+<text class="sv-lab" x="692" y="290">The Rail</text>
 </svg>
           <figcaption class="sv-legend"><span><i></i>Sightlines to the stage</span><span>Side section, not to scale: the floor rises one step per row</span></figcaption>
         </figure>
@@ -258,6 +263,18 @@
           <a class="tlink" id="zone-link" href="box-office.html?zone=front">Find rows A to C on the seat map</a>
         </div>
       </div>
+      <aside class="the-rail" aria-labelledby="rail-h">
+        <p class="rail-mark" id="rail-h"><span>the</span> Rail</p>
+        <div class="rail-copy">
+          <p class="rail-sub">The bar at the back of the room</p>
+          <p>Drinks before the set and between songs. When the band plays, the Rail goes quiet with everyone else.</p>
+        </div>
+        <ul class="rail-facts" role="list">
+          <li><b>21+</b><span>to drink, ID at the bar</span></li>
+          <li><b>Drink list</b><span>added at launch</span></li>
+          <li><b>Bar hours</b><span>added at launch</span></li>
+        </ul>
+      </aside>
     </div>
   </section>
 
@@ -306,9 +323,9 @@
 
   <!-- ===================== FAQ ===================== -->
   <section class="faq paper" id="faq" aria-labelledby="faq-h">
-    <div class="wrap faq-grid">
+    <div class="wrap faq-grid" id="visit">
       <div class="faq-side">
-        <p class="kicker">Questions</p>
+        <p class="kicker">Visit</p>
         <h2 id="faq-h">Before you <em>come.</em></h2>
         <p>The ones people ask most are first. Anything else, ask the box office below.</p>
       </div>
@@ -372,6 +389,7 @@
           <p class="kicker">Box office</p>
           <h2 id="ask-h">Ask us <em>anything.</em></h2>
           <p>Group nights, access needs, a song you hope they'll play. A person at the box office reads every message.</p>
+          <p class="ask-private" id="private"><b>Private events.</b> The room can be booked for a private night or a group. Tell us the date, how many of you and what you have in mind.</p>
         </div>
         <ol class="ask-steps" role="list">
           <li><b>1</b><span><strong>Write to us</strong>Only your name and email are needed.</span></li>
@@ -420,9 +438,10 @@
   </div>
 </footer>
 
-<nav class="mbar is-away" id="mbar" aria-label="Quick contact">
-  <a href="#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask the box office</a>
-  <a href="box-office.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M4 11h16v5H4zM6 16v4M18 16v4"/></svg>Pick seats</a>
+<nav class="mbar mbar-tix is-away" id="mbar" aria-label="Tickets and box office">
+  <a class="mb-next" id="mb-next" href="box-office.html"><span class="mb-copy"><small>Next night · sample</small><b>See the calendar</b></span><span class="mb-go">Choose seats</span></a>
+  <a class="mb-util" href="#ask" data-no-number="call" aria-label="Call the box office: the number is added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>
+  <a class="mb-util" href="#ask" data-no-number="text" aria-label="Text the box office: texting is set up at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>Text</span></a>
 </nav>
 </body>
 </html>

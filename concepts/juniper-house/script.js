@@ -67,6 +67,7 @@
         '<div><h3 class="pa-name">' + esc(s.name) + '</h3><p class="pa-sub">' + esc(s.genre.toLowerCase()) + '</p></div></div>' +
         '<div class="show-body"><p class="show-meta"><span>' + ICO.cal + esc(s.date.month + ' ' + s.date.num) + '</span><span class="sample-tag">Sample</span><span>' + ICO.clock + 'Set starts ' + esc(s.time) + '</span></p>' +
         '<p class="show-d">' + esc(s.desc) + '</p>' +
+        '<p class="price-slot"><b>Tickets</b><span>price added at launch</span></p>' +
         '<div class="seat-gauge"><div class="bar" aria-hidden="true"><i style="--open:' + Math.round(open / 96 * 100) + '%"></i></div><small>' + open + ' of 96 seats open in this sample</small></div>' +
         '<a class="tlink show-link" href="box-office.html?show=' + s.key + '">Choose seats for ' + esc(s.name) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>';
     }).join('');
@@ -96,6 +97,33 @@
       row.scrollTo({ left: cards[k].offsetLeft - row.offsetLeft - parseFloat(getComputedStyle(row).scrollPaddingLeft || 0), behavior: reduce.matches ? 'auto' : 'smooth' });
     });
     syncNav();
+  }
+
+  /* ---------------- the hero leads with the next night ---------------- */
+  var n0 = SHOWS[0], hd = $('#hero-date'), hn = $('#hero-next'), hc = $('#hero-cta');
+  if (hd && hn) {
+    hd.textContent = n0.rel + ' · ' + n0.date.full + ' · sample';
+    hn.innerHTML = '<span class="hx-k">' + (n0.days === 0 ? 'On stage tonight' : 'The next night') + '</span><b>' + esc(n0.name) + '</b>' +
+      '<span class="hx-meta"><span>' + esc(n0.genre) + '</span><span>Set ' + esc(n0.time) + '</span><span>' + (96 - n0.taken.length) + ' of 96 seats open</span><span>Tickets: price added at launch</span></span>';
+    if (hc) { hc.href = 'box-office.html?show=' + n0.key; hc.firstChild.textContent = (n0.days === 0 ? 'Choose seats for tonight ' : 'Choose seats '); }
+  }
+  if (window.JHRive) JHRive.set('Lamp', n0.days === 0);
+  var mbn = $('#mb-next');
+  if (mbn) {
+    mbn.href = 'box-office.html?show=' + n0.key;
+    mbn.querySelector('.mb-copy').innerHTML = '<small>' + esc(n0.rel) + ' · ' + esc(n0.date.short + ' ' + n0.date.month + ' ' + n0.date.num) + ' · ' + esc(n0.time) + '</small><b>' + esc(n0.name) + '</b>';
+    mbn.setAttribute('aria-label', n0.rel + ': ' + n0.name + ', set ' + n0.time + '. Choose seats');
+  }
+  var cl = $('#cal-list');
+  if (cl) {
+    cl.innerHTML = SHOWS.slice(0, 6).map(function (s) {
+      return '<li class="cal-row" data-show="' + s.key + '"><span class="cal-date ' + s.look + '"><small>' + esc(s.date.short) + '</small><b>' + s.date.num + '</b><small>' + esc(s.date.month) + '</small></span>' +
+        '<span class="cal-what">' + (s.days < 2 ? '<em class="sp-stamp">' + esc(s.rel) + '</em>' : '') + '<b>' + esc(s.name) + '</b><span class="cal-genre">' + esc(s.genre) + '</span></span>' +
+        '<span class="cal-when">Set ' + esc(s.time) + '<small>' + (96 - s.taken.length) + ' of 96 open</small></span>' +
+        '<span class="cal-price"><b>Tickets</b><small>price added at launch</small></span>' +
+        '<a class="cal-go" href="box-office.html?show=' + s.key + '" aria-label="Choose seats for ' + esc(s.name) + ', ' + esc(s.date.full) + '">Seats <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>';
+    }).join('');
+    $('#cal-wrap').hidden = false;
   }
 
   /* ---------------- tonight: the next sample night, where people choose ---------------- */
@@ -176,12 +204,13 @@
       e.preventDefault();
       var tip = $('#jh-tip');
       if (!tip) { tip = document.createElement('p'); tip.id = 'jh-tip'; tip.className = 'jh-tip'; tip.setAttribute('role', 'status'); document.body.appendChild(tip); }
-      tip.textContent = 'The box office number is added at launch. For now, use the message form.';
+      var kind = a.getAttribute('data-no-number'), href = a.getAttribute('href') || '#ask';
+      tip.innerHTML = (kind === 'text' ? 'Texting the box office is set up at launch.' : 'The box office number is added at launch.') + ' For now, <a href="' + href + '">write to the box office</a>.';
       var r = a.getBoundingClientRect();
       tip.style.left = Math.max(12, Math.min(r.left + r.width / 2 - 150, innerWidth - 312)) + 'px';
       tip.style.top = (r.top > innerHeight / 2 ? r.top - 76 : r.bottom + 10) + 'px';
       tip.classList.add('is-on');
-      clearTimeout(tip._t); tip._t = setTimeout(function () { tip.classList.remove('is-on'); }, 3200);
+      clearTimeout(tip._t); tip._t = setTimeout(function () { tip.classList.remove('is-on'); }, 5200);
     });
   });
 
@@ -205,10 +234,12 @@
     var secIO = new IntersectionObserver(function (es) {
       es.forEach(function (en) {
         if (!en.isIntersecting) return;
-        navLinks.forEach(function (a) { a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id); if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'true'); });
+        navLinks.forEach(function (a) { var on = NAV_SEC[a.dataset.nav] === en.target.id; a.toggleAttribute('aria-current', on); if (on) a.setAttribute('aria-current', 'true'); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    navLinks.forEach(function (a) { var s = document.getElementById(a.getAttribute('href').slice(1)); if (s) secIO.observe(s); });
+    // task links point inside sections: mark the section each belongs to, and nothing while the room or plan is in view
+    var NAV_SEC = { tonight: 'shows', private: 'ask', visit: 'faq' };
+    $$('main > section[id]').forEach(function (s) { secIO.observe(s); });
   }
 
   /* ---------------- the room explorer ---------------- */

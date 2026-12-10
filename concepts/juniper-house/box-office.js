@@ -307,5 +307,18 @@
   }
   if (view === 'list') { $$('.view-toggle button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.view === 'list')); }); $('#map-view').hidden = true; $('#list-view').hidden = false; }
   renderPicker(); syncAll();
+  /* "Calendar" in the menu opens the night picker in place */
+  function calHash() {
+    if (location.hash !== '#calendar') return;
+    openPicker();
+    var sp = $('#show-picker');
+    if (sp && JH.glideTo) JH.glideTo(sp.getBoundingClientRect().top + scrollY - JH.offset());
+  }
+  addEventListener('hashchange', calHash);
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest('a[href$="#calendar"]');
+    if (l && location.hash === '#calendar') { e.preventDefault(); calHash(); }
+  });
+  calHash();
   if (zoneHint) note(zoneHint[2] + ' Their row letters are lit on the map.');
 })();
