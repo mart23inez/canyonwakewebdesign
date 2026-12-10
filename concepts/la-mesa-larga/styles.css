@@ -2856,3 +2856,77 @@ body .fr.fr--tin::after { box-shadow: inset 2px 3px 7px hsl(25 50% 8% / .55), in
 /* item 6: the redrawn ingredients beside the bowl are shown bigger, so the chile, tomato, tomatillo and habanero read at a glance */
 #main .salsa-art .s-ing { right: -34px; top: 34%; width: 66%; max-width: 150px; }
 @media (max-width: 760px) { #main .salsa-art .s-ing { width: 90px; max-width: 90px; top: 52px; } }
+
+/* ================= ROUND 8 (Derick, 2026-12-10) ================= */
+/* item 8: drawings are standalone SVG files in <img> (WebKit paints their gradients); these mirror the old svg sizing */
+img.fd { display: block; max-width: none; }
+.ti img.fd { width: 100%; height: 100%; }
+#main .pick .sw--ill img.fd { width: 122%; height: 122%; margin: -11%; }
+.table-scene .ti--garnish img.fd { width: 100%; height: 100%; }
+#main .salsa-art img.s-ing { height: auto; }
+
+/* item 4: the two corner slips sit in toward the sign and match the row's ticket size (JS measures --slip-w/--slip-h) */
+@media (min-width: 1081px) {
+  #main .comanda--corner { width: var(--slip-w, 252px); }
+  #main .comanda--l { left: clamp(24px, 5vw, 110px); }
+  #main .comanda--r { right: clamp(24px, 5vw, 110px); }
+  #main #resenas .sec-head--stack { max-width: min(560px, 40vw); }
+  #main .comanda figure { min-height: var(--slip-h, 0px); display: flex; flex-direction: column; box-sizing: border-box; }
+  #main .comanda .c-label { margin-top: auto; }
+  #main .comanda figcaption { margin-bottom: 10px; }
+}
+/* item 5: the centred menu group is about 12% wider (side list 240 → 270, board 880 → 990) */
+@media (min-width: 1081px) {
+  #main .menu-layout { grid-template-columns: 270px minmax(0, 990px); }
+  #main .mcat { max-width: 990px; }
+}
+/* item 6: phones drop the table drawing from "Feeding twenty": headcount, a plain summary and the link; nothing sticks */
+@media (max-width: 760px) {
+  #main .teaser .table-scene { display: none; }
+  #main .teaser .count-box { position: static; box-shadow: none; margin: 18px 0 12px; }
+  #main .teaser .teaser-sum { margin-top: 4px; }
+}
+/* item 7: the phone salsa card is a little tighter */
+@media (max-width: 760px) {
+  #main .salsa-card .salsa-swap h3 { font-size: 30px; margin-bottom: 2px; }
+  #main .salsa-card .s-no { margin-bottom: 4px; font-size: 12px; }
+  #main .salsa-card .gl { font-size: 15px; }
+  #main .salsa-card .s-desc { font-size: 15.5px; line-height: 1.5; margin: 10px 0 12px; }
+  #main .salsa-card .s-facts { margin: 10px 0; gap: 8px 14px; }
+  #main .salsa-card .s-facts dd { font-size: 14px; line-height: 1.4; }
+  #main .salsa-card .s-try { margin-top: 10px; }
+}
+/* item 9: no scrollbar line under the review row while it scrolls */
+#main .comandas { scrollbar-width: none; -ms-overflow-style: none; }
+#main .comandas::-webkit-scrollbar { display: none; width: 0; height: 0; }
+/* item 10: "The menu" sign is centred on phones */
+@media (max-width: 760px) {
+  #main .page-hero-grid:has(.ph-trio) > div:first-child { display: flex; flex-direction: column; align-items: center; }
+  #main .page-hero-grid:has(.ph-trio) .sign { margin-inline: auto; }
+  #main .page-hero-grid:has(.ph-trio) .lede { align-self: stretch; }
+}
+/* item 11: "How to read the menu" opens as a sheet on phones (popover); wider screens keep it in place */
+.legend-btn, .legend-x { display: none; }
+@media (min-width: 761px) {
+  #main .legend[popover] { display: block; position: static; inset: auto; width: auto; height: auto; margin: 22px 0 0; overflow: visible; color: inherit; border: 0; }
+}
+@media (max-width: 760px) {
+  #main .legend-btn { display: inline-flex; align-items: center; gap: 8px; align-self: center; min-height: 44px; margin-top: 14px; padding: 0 16px 0 12px; border: 1.5px solid hsl(25 40% 25% / .45); border-radius: 22px; background: var(--r5-paper); color: #6E2C1F; font: 700 15px/1 var(--font-text); cursor: pointer; box-shadow: 0 4px 10px -6px hsl(25 40% 10% / .6); transition: background-color .2s, box-shadow .2s; }
+  #main .legend-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  #main .legend[popover] { position: fixed; inset: auto 12px calc(76px + env(safe-area-inset-bottom, 0px)) 12px; width: auto; max-height: 70vh; overflow: auto; margin: 0; border: 0; z-index: 60; box-shadow: 0 24px 50px -10px rgb(0 0 0 / .65); }
+  #main .legend[popover]::backdrop { background: hsl(25 40% 8% / .45); }
+  #main .legend-x { display: grid; place-items: center; position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: #6E2C1F; cursor: pointer; }
+  #main .legend-x svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; fill: none; }
+}
+/* safe areas (iPhone notch, home indicator): the sticky header and the bottom bar pad themselves */
+.site-header { padding-top: env(safe-area-inset-top, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+@media (max-width: 760px) {
+  body .util { padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+  .footer { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}
+/* item 12: an opened phone table bar is position: relative, so its sticky "top" offset was pushing it 78px down over
+   "The usual family table". Open, it sits in the flow with no offset. */
+@media (max-width: 1080px) { #main .table-side.is-compact.is-open, body .table-side.is-compact.is-open { top: 0; } }
+/* item 1: the chiles-and-limes garnish is drawn in more detail, so it gets room to show it */
+.table-scene .ti--garnish { width: 150px; height: 100px; }
+@media (max-width: 760px) { .table-scene .ti--garnish { width: 104px; height: 70px; } }

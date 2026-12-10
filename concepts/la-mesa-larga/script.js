@@ -125,6 +125,23 @@
   swipeRow($('.cat-nav .cat-list'), tablet);
   /* round 7 (item 27): the review slips drag with a mouse whenever they scroll; a thumb keeps native swiping */
   swipeRow($('.comandas'), { matches: true });
+  /* round 8 (item 4): every sample slip, the two corner ones included, is one ticket size: the width of a slip in the
+     row and the height of the tallest slip, measured from the real text so nothing is cut */
+  (function () {
+    var row = $('.comandas'); if (!row) return;
+    var wide = window.matchMedia('(min-width: 1081px)');
+    var fit = function () {
+      var root = $('#resenas');
+      root.style.removeProperty('--slip-h'); root.style.removeProperty('--slip-w');
+      if (!wide.matches) return;
+      var row5 = $$('.comanda:not(.comanda--corner)', row), all = $$('.comanda figure', row);
+      var h = Math.max.apply(null, all.map(function (f) { return f.offsetHeight; }));
+      root.style.setProperty('--slip-h', h + 'px');
+      if (row5[0]) root.style.setProperty('--slip-w', row5[0].offsetWidth + 'px');
+    };
+    fit(); window.addEventListener('resize', fit, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
 
   /* round 7 (items 30, 32): sticky bars sit under the header's real painted edge (logo wrap + tile band), not a guessed height */
   (function () {
@@ -137,8 +154,9 @@
   /* round 7 (item 37): the FAQ shows five questions, then a button opens the rest */
   (function () {
     var list = $('.faq-list'); if (!list) return;
-    var qs = $$('.faq-q', list); if (qs.length <= 5) return;
-    var rest = qs.slice(5);
+    var show = window.matchMedia('(max-width: 760px)').matches ? 3 : 5;  /* round 8: three on phones (Derick's rule, all sites) */
+    var qs = $$('.faq-q', list); if (qs.length <= show) return;
+    var rest = qs.slice(show);
     rest.forEach(function (q) { q.hidden = true; });
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'faq-more'; b.setAttribute('aria-expanded', 'false');
@@ -247,7 +265,8 @@
   var FOOD_BY_NAME = {"Carne asada":"asada","Pollo asado":"pollo","Al pastor":"pastor","Carnitas":"carnitas","Birria":"birria","Chile verde":"verde","Enchiladas rojas":"enchiladas","Rajas con queso":"rajas","Arroz rojo":"arroz","Frijoles refritos":"refritos","Frijoles de la olla":"olla","Elote":"elote","Nopales":"nopales","Chips y guacamole":"chips","Corn":"corn","Flour":"flour","Corn & flour":"both","Pico de gallo":"pico","Salsa verde":"xverde","Salsa roja":"roja","Chile de árbol":"arbol","Guacamole":"guac","Crema":"crema","Onion and cilantro":"cebolla","Limes":"limes","Horchata":"horchata","Jamaica":"jamaica","Tamarindo":"tamarindo","Churros":"churros","Flan":"flan","Arroz con leche":"arrozleche","Tres leches":"tres"};
   var FOOD_BY_LINE = {"tacos-al-pastor":"pastor","tacos-carne-asada":"tacos-asada","tacos-carnitas":"tacos-carnitas","tacos-pollo-asado":"tacos-pollo","tacos-birria":"birria","tacos-pescado":"tacos-pescado","tacos-rajas-con-queso":"tacos-rajas","tacos-nopales":"tacos-nopales","platos-enchiladas-rojas":"enchiladas","platos-enchiladas-verdes":"enchiladas-verdes","platos-fajitas":"fajitas","platos-chile-relleno":"relleno","platos-carne-asada-plate":"asada-plate","platos-mole-poblano":"mole","platos-chile-verde":"verde","platos-burrito-mojado":"mojado","antojitos-guacamole-y-totopos":"chips","antojitos-nachos":"nachos","antojitos-quesadilla":"quesadilla","antojitos-elote":"elote","antojitos-tostadas-de-tinga":"tostadas","antojitos-queso-fundido":"fundido","caldos-pozole-rojo":"pozole","caldos-caldo-de-res":"res","caldos-sopa-de-tortilla":"sopa-tortilla","caldos-caldo-de-pollo":"caldo-pollo","desayunos-chilaquiles":"chilaquiles","desayunos-huevos-rancheros":"rancheros","desayunos-machaca-con-huevo":"machaca","desayunos-breakfast-burrito":"b-burrito","bebidas-horchata":"g-horchata","bebidas-jamaica":"g-jamaica","bebidas-tamarindo":"g-tamarindo","bebidas-agua-de-pepino":"g-pepino","bebidas-cafe-de-olla":"cafe","bebidas-champurrado":"champurrado","postres-churros":"churros","postres-flan":"flan","postres-arroz-con-leche":"arrozleche","postres-pastel-tres-leches":"tres"};
   var FOOD_V = (function () { var l = document.querySelector('link[href*="styles.css"]'); return l ? (l.getAttribute('href').split('v=')[1] || '') : ''; })();
-  function food(key, cls) { return '<svg class="' + (cls || 'fd') + '" viewBox="0 0 100 100" aria-hidden="true"><use href="food.svg?v=' + FOOD_V + '#fd-' + key + '"/></svg>'; }
+  /* round 8: standalone SVG files via <img> (Safari does not paint gradients from an external <use> sprite) */
+  function food(key, cls) { return '<img class="' + (cls || 'fd') + '" src="food/' + key + '.svg?v=' + FOOD_V + '" alt="" width="100" height="100" decoding="async">'; }
   var SWATCH = {
     'Carne asada': '#6B3A22', 'Pollo asado': '#C9873A', 'Al pastor': '#B8461F', 'Carnitas': '#A8723E', 'Birria': '#7E2416', 'Chile verde': '#5E7A2C', 'Enchiladas rojas': '#8A3829', 'Rajas con queso': '#8FA548',
     'Pico de gallo': '#B0553F', 'Salsa verde': '#778A4E', 'Salsa roja': '#8A3829', 'Chile de árbol': '#6E2C1F', 'Guacamole': '#93A86A', 'Crema': '#ECE3CE', 'Onion and cilantro': '#E1E8D2', 'Limes': '#869E55',
