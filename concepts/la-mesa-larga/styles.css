@@ -2952,3 +2952,12 @@ img.fd { display: block; max-width: none; }
   #main .expect article.niche { border-radius: 20px; padding: 12px; column-gap: 12px; box-sizing: border-box; }
   #main .expect article.niche::before { border-radius: 20px 20px 0 0; }
 }
+
+/* round 9b: iOS Safari date/time fields. WebKit gives them an intrinsic min-width (the time box ran off the right edge) and
+   shows no hint when empty. Strip the native chrome, let them shrink, and keep the value left-aligned. */
+.dt { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.dt input[type="date"], .dt input[type="time"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; min-height: 52px; line-height: 1.3; }
+.dt input::-webkit-date-and-time-value { text-align: left; min-height: 1.3em; }
+.dt input::-webkit-datetime-edit { padding: 0; }
+@media (max-width: 760px) { .dt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 360px) { .dt { grid-template-columns: minmax(0, 1fr); } }
