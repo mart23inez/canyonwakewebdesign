@@ -104,7 +104,7 @@
       };
       if (open) {
         faq.classList.add('is-all'); setUi();
-        var first = $('.ans-x summary', faq); if (first) first.focus({ preventScroll: true });
+        var first = window.innerWidth < 768 ? faq.querySelectorAll('#answers > details')[3] : faq.querySelector('.ans-x'); first = first && first.querySelector('summary'); if (first) first.focus({ preventScroll: true });
         return;
       }
       var fh = $('#faq-title');
