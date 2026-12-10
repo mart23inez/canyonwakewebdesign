@@ -32,7 +32,7 @@
   --brass-ink: #7A5A1F;    /* brass text on light, 5.6:1 */
   --display: "Big Shoulders Display", "BSD fallback", "Arial Narrow", sans-serif;
   --text: "Literata", Georgia, "Times New Roman", serif;
-  --gut: clamp(18px, 3.5vw, 72px);
+  --gut: clamp(18px, 3vw, 56px);
   --pad: clamp(64px, 8vw, 132px);
   --ease: cubic-bezier(.22, .8, .24, 1);
   --dock-h: 0px;
@@ -70,7 +70,7 @@ button { cursor: pointer; }
 
 /* ---------- header (not sticky: the phone dock carries the actions) ---------- */
 .os-bar { position: relative; z-index: 20; background: var(--porcelain); }
-.os-bar-in { max-width: 2000px; margin-inline: auto; padding: 14px var(--gut); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px 28px; }
+.os-bar-in { max-width: none; margin-inline: auto; padding: 14px var(--gut); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px 28px; }
 .os-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 48px; }
 .os-logo { width: 54px; height: 54px; flex: none; }
 .os-word b { display: block; font: 800 1.7rem/.9 var(--display); text-transform: uppercase; letter-spacing: .02em; }
@@ -223,7 +223,6 @@ button { cursor: pointer; }
 .use-cut svg { width: 18px; height: 18px; fill: none; stroke: var(--ox); stroke-width: 2; stroke-linecap: round; }
 .use-cut:hover { color: var(--ox); }
 .cuts-note { margin-top: 22px; font-style: italic; font-size: .85rem; color: var(--ink-2); }
-@media (min-width: 1100px) { .cut-list { grid-template-columns: repeat(4, 1fr); } }
 /* photo cuts sit wide (photo beside the words) so every row keeps an even height */
 @media (min-width: 900px) {
   .cut-list { grid-auto-flow: dense; }
@@ -580,8 +579,6 @@ button { cursor: pointer; }
   .facts { grid-template-columns: repeat(4, 1fr); }
   .fact { padding-right: 28px; }
 }
-@media (min-width: 1600px) { .cut-list { grid-template-columns: repeat(5, 1fr); } }
-@media (min-width: 2200px) { .cut-list { grid-template-columns: repeat(6, 1fr); } }
 @media (min-width: 1000px) {
   /* barbers: the three chairs sit beside the heading, the photo pair runs to the right edge */
   .barbers .sec-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
@@ -605,3 +602,44 @@ button { cursor: pointer; }
 }
 @media (min-width: 1300px) { .chair-plate { aspect-ratio: 16 / 10; } .chairs { gap: 28px; } }
 @media (min-width: 1000px) { .book-grid > aside { position: sticky; top: 24px; align-self: start; } }
+
+/* ==========================================================================
+   Breakout grid (LAYOUT-WIDTH-RULE.md). Desktop and tablet only; phones keep the block .wrap.
+   Each section is a named-line grid. The default track is feature (viewport minus the gutter, no px cap);
+   only reading text carries a measure, on the text element itself. Every section touches an edge.
+   ========================================================================== */
+@media (min-width: 761px) {
+  :root { --content: min(100% - 2 * var(--gut), 1500px); }
+  main > :is(section, div):has(> .wrap), .foot {
+    display: grid;
+    grid-template-columns:
+      [full-start] var(--gut)
+      [feature-start] minmax(0, 1fr)
+      [content-start] var(--content) [content-end]
+      minmax(0, 1fr) [feature-end]
+      var(--gut) [full-end];
+  }
+  main > :is(section, div):has(> .wrap) > *, .foot > * { grid-column: full; }
+  main > :is(section, div):has(> .wrap) > .wrap, .foot > .wrap { grid-column: feature; width: auto; max-width: none; margin: 0; padding-inline: 0; }
+  .prose { grid-column: content; }
+  .bleed-left { grid-column: full-start / content-end; }
+  .bleed-right { grid-column: content-start / full-end; }
+
+  /* edges: alternate right and left so no section reads as a centred island */
+  .facts { margin-right: calc(var(--gut) * -1); padding-right: var(--gut); }                       /* visit: right */
+  .cuts .sec-head { margin-left: calc(var(--gut) * -1); padding: 0 0 clamp(22px, 2vw, 32px) var(--gut); border-bottom: 2px solid var(--ink); } /* cuts: left */
+  /* card: the green band itself runs edge to edge */
+  .faq-side::before { content: ""; position: absolute; z-index: -1; top: -28px; bottom: -28px; left: calc(var(--gut) * -1); right: -24px; background: var(--porcelain-2); border-radius: 0 10px 10px 0; } /* faq: left */
+  .faq-side { isolation: isolate; padding-right: 8px; }
+  .book-side { margin-right: calc(var(--gut) * -1); }
+  .book-side > :first-child { border-radius: 10px 0 0 10px; }                                       /* book: right */
+  .book-side > :not(:first-child) { margin-right: var(--gut); }
+
+  /* light bands carry a faint tile texture so the full width is designed, not empty */
+  :is(.visit-strip, .cuts, .faq, .book-main) { background-image: radial-gradient(rgb(22 32 28 / .07) 1px, transparent 1.4px); background-size: 22px 22px; }
+  .barbers { background-image: repeating-linear-gradient(90deg, rgb(22 32 28 / .035) 0 1px, transparent 1px 44px); }
+  .services { background-image: repeating-linear-gradient(-45deg, rgb(91 67 32 / .045) 0 1px, transparent 1px 18px); }
+}
+@media (min-width: 1000px) {
+  .cut-list { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+}
