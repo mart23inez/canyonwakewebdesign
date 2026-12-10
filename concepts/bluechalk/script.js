@@ -129,12 +129,19 @@
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mb.getAttribute('aria-expanded') === 'true') { setMenu(false); mb.focus(); } });
   }
-  if ('IntersectionObserver' in window) {
+  /* soft fade-in: headings, leads and cards settle in as they scroll into view. A safety timer shows everything
+     after a few seconds anyway, so nothing stays hidden (print, capture tools, slow observers). */
+  $$('.lede, .svc-lead, .pts li, .ways li, .town-list li, .check-list li, .seq li, .area-list li, .tex-guide li, .deep, .faq-list, .est-sheet, .trust li').forEach(function (el, i) {
+    if (!el.hasAttribute('data-fade')) { el.setAttribute('data-fade', ''); }
+  });
+  var revealAll = function () { $$('[data-rise], [data-fade]').forEach(function (el) { el.classList.add('is-in'); }); };
+  if ('IntersectionObserver' in window && !reduceQ.matches) {
     var rio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } });
-    }, { threshold: .2 });
-    $$('[data-rise]').forEach(function (el) { rio.observe(el); });
-  } else $$('[data-rise]').forEach(function (el) { el.classList.add('is-in'); });
+    }, { threshold: .12, rootMargin: '0px 0px -4% 0px' });
+    $$('[data-rise], [data-fade]').forEach(function (el) { rio.observe(el); });
+    setTimeout(revealAll, 4000);
+  } else revealAll();
 
   var ut = $('.utility');
   if (ut && window.visualViewport) {

@@ -11,9 +11,9 @@
 <link rel="preload" href="fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="styles.css?v=42">
-<script src="script.js?v=42" defer></script>
-<script src="rive/rive-pieces.js?v=42" defer></script>
+<link rel="stylesheet" href="styles.css?v=64">
+<script src="script.js?v=64" defer></script>
+<script src="rive/rive-pieces.js?v=64" defer></script>
 </head>
 <body class="page-sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,7 @@
 <header class="site-header" id="top">
   <div class="wrap header-row">
     <a class="brand" href="index.html" aria-label="Bluechalk Drywall, home" data-rv-host>
-      <span class="rv rv-logo" data-rv="Logo" aria-hidden="true"><svg class="rv-poster" viewBox="0 0 56 56" focusable="false"><rect x="4" y="4" width="48" height="48" fill="#1C2329"/><rect x="9.5" y="9.5" width="37" height="37" fill="#F4F2EE"/><path d="M9.5 33.5 46.5 22.5" stroke="#1D5BD6" stroke-width="3.2"/><rect x="7" y="31" width="5" height="5" fill="#1C2329"/><rect x="44" y="20" width="5" height="5" fill="#1C2329"/><rect x="10" y="12" width="9" height="5" fill="#1D5BD6"/></svg><canvas></canvas></span>
+      <span class="rv rv-logo" data-rv="Logo" aria-hidden="true"><img class="rv-poster" src="rive/poster-logo.png" alt="" width="112" height="112"><canvas></canvas></span>
       <span class="brand-name">Bluechalk<small>Drywall repair<span class="bn-x"> &amp; texture</span></small></span>
     </a>
     <button class="menu-b" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-i" aria-hidden="true"></span>Menu</button>
@@ -50,7 +50,7 @@
 
 <main id="main">
   <section class="page-hero" aria-labelledby="ph-title">
-    <img class="page-hero-img" src="images/pro-taping-1600.webp" srcset="images/pro-taping-800.webp 800w, images/pro-taping-1600.webp 1600w" sizes="100vw" width="1600" height="600" alt="A drywall finisher in a hard hat runs joint compound along a taped seam.">
+    <img class="page-hero-img" src="images/tools-wide-1600.webp" srcset="images/tools-wide-800.webp 800w, images/tools-wide-1600.webp 1600w" sizes="100vw" width="1600" height="978" alt="A roll of joint tape and taping knives resting on cut pieces of drywall.">
     <div class="wrap page-hero-in">
       <p class="kicker">Services &amp; service area</p>
       <h1 id="ph-title" class="page-h">Every kind of wall damage, <span>one finish: invisible.</span></h1>
@@ -72,10 +72,10 @@
   <section class="svc svc-a plaster" id="holes" aria-labelledby="s1">
     <div class="wrap">
       <div class="svc-top">
-        <figure class="svc-ph"><img src="images/home-tools-1600.webp" srcset="images/home-tools-800.webp 800w, images/home-tools-1600.webp 1600w" sizes="(min-width: 1000px) 50vw, 100vw" width="1600" height="600" alt="Taping knives, a roll of mesh tape and a mud pan resting on a cut piece of drywall." loading="lazy"></figure>
+        <figure class="svc-ph"><img src="images/taping-close-1200.webp" width="1100" height="825" alt="A finisher in a hard hat runs joint compound down a taped seam with a broad knife." loading="lazy"><figcaption class="ph-cap">Stand-in photo, not a Bluechalk job</figcaption></figure>
         <div class="svc-tx">
           <p class="svc-n">01</p>
-          <h2 id="s1" class="sec-h">Holes, dents &amp; cracks</h2>
+          <h2 id="s1" class="sec-h" data-fade>Holes, dents &amp; cracks</h2>
           <p class="svc-lead">Door-handle holes, moving-day dents, popped screws and cracks over doors and windows. Each one is cut back to solid board, built up in thin coats and sanded flat, so it disappears under the same light you'll see it in.</p>
         </div>
       </div>
@@ -122,19 +122,18 @@
       <div class="svc-top svc-top-b">
         <div class="svc-tx">
           <p class="svc-n">02</p>
-          <h2 id="s2" class="sec-h on-dark">Texture matching</h2>
+          <h2 id="s2" class="sec-h on-dark" data-fade>Texture matching</h2>
           <p class="svc-lead on-dark">A smooth patch in a textured wall shows from across the room, worst of all in low afternoon sun. The texture is read with a light held flat to the wall, tried on scrap board, then feathered past the patch so nobody can find the line.</p>
         </div>
-        <figure class="svc-ph svc-ph-sm"><img src="images/hero-spray-1000.webp" width="1000" height="604" alt="Texture being sprayed onto a ceiling from a hopper gun, with the room sealed in plastic." loading="lazy"></figure>
       </div>
       <ul class="tex-guide" role="list" aria-label="Common wall textures">
-        <li><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><filter id="t-op" x="0" y="0"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="3"/><feDiffuseLighting lighting-color="#F2EEE6" surfaceScale="2.4"><feDistantLight azimuth="200" elevation="38"/></feDiffuseLighting></filter><rect width="160" height="110" filter="url(#t-op)"/></svg><b>Orange peel</b><span>Fine, even bumps sprayed on, like the skin of an orange.</span></li>
-        <li><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><filter id="t-kd" x="0" y="0"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="8"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 0 0 1 1"/></feComponentTransfer><feGaussianBlur stdDeviation=".9"/><feDiffuseLighting lighting-color="#F2EEE6" surfaceScale="3"><feDistantLight azimuth="200" elevation="40"/></feDiffuseLighting></filter><rect width="160" height="110" filter="url(#t-kd)"/></svg><b>Knockdown</b><span>Splatters of compound flattened with a wide knife while wet, leaving flat islands.</span></li>
-        <li><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><filter id="t-sk" x="0" y="0"><feTurbulence type="fractalNoise" baseFrequency=".018 .07" numOctaves="3" seed="5"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 0 1 1 0"/></feComponentTransfer><feGaussianBlur stdDeviation=".8"/><feDiffuseLighting lighting-color="#F2EEE6" surfaceScale="2.6"><feDistantLight azimuth="200" elevation="40"/></feDiffuseLighting></filter><rect width="160" height="110" filter="url(#t-sk)"/></svg><b>Skip trowel</b><span>Compound skipped across the wall by hand, leaving broad, overlapping strokes.</span></li>
-        <li><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><filter id="t-sm" x="0" y="0"><feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves="2" seed="2"/><feDiffuseLighting lighting-color="#F2EEE6" surfaceScale=".8"><feDistantLight azimuth="200" elevation="45"/></feDiffuseLighting></filter><rect width="160" height="110" filter="url(#t-sm)"/></svg><b>Smooth</b><span>A thin skim over the whole surface: no texture, just a flat, even finish.</span></li>
-        <li><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><filter id="t-pc" x="0" y="0"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="9"/><feDiffuseLighting lighting-color="#F2EEE6" surfaceScale="5"><feDistantLight azimuth="200" elevation="35"/></feDiffuseLighting></filter><rect width="160" height="110" filter="url(#t-pc)"/></svg><b>Popcorn</b><span>Sprayed acoustic texture on ceilings. Patched to match, or removed after a test.</span></li>
+        <li><svg viewBox="0 0 320 220" aria-hidden="true" focusable="false"><defs><filter id="t-op" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="3" seed="3" result="n"/><feDiffuseLighting in="n" lighting-color="#F2EDE3" surfaceScale="2.6" diffuseConstant="1.05" result="d"><feDistantLight azimuth="225" elevation="36"/></feDiffuseLighting><feSpecularLighting in="n" lighting-color="#FFFFFF" surfaceScale="2.6" specularConstant=".32" specularExponent="18" result="s"><feDistantLight azimuth="225" elevation="44"/></feSpecularLighting><feComposite in="s" in2="d" operator="arithmetic" k1="0" k2=".55" k3="1" k4="0"/></filter><linearGradient id="gop-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8EA" stop-opacity=".28"/><stop offset=".5" stop-color="#FFF8EA" stop-opacity="0"/><stop offset="1" stop-color="#17232D" stop-opacity=".2"/></linearGradient><radialGradient id="gop-v" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#17232D" stop-opacity="0"/><stop offset="1" stop-color="#17232D" stop-opacity=".22"/></radialGradient></defs><rect width="320" height="220" filter="url(#t-op)"/><rect width="320" height="220" fill="url(#gop-r)"/><rect width="320" height="220" fill="url(#gop-v)"/></svg><b>Orange peel</b><span>Fine, even bumps sprayed on, like the skin of an orange.</span></li>
+        <li><svg viewBox="0 0 320 220" aria-hidden="true" focusable="false"><defs><filter id="t-kd" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="8" result="n"/><feComponentTransfer in="n" result="n"><feFuncA type="discrete" tableValues="0 0 0 1 1"/></feComponentTransfer><feGaussianBlur in="n" stdDeviation="1.1" result="n"/><feDiffuseLighting in="n" lighting-color="#F2EDE3" surfaceScale="2.4" diffuseConstant="1.05" result="d"><feDistantLight azimuth="225" elevation="36"/></feDiffuseLighting><feSpecularLighting in="n" lighting-color="#FFFFFF" surfaceScale="2.4" specularConstant=".32" specularExponent="18" result="s"><feDistantLight azimuth="225" elevation="44"/></feSpecularLighting><feComposite in="s" in2="d" operator="arithmetic" k1="0" k2=".55" k3="1" k4="0"/></filter><linearGradient id="gkd-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8EA" stop-opacity=".28"/><stop offset=".5" stop-color="#FFF8EA" stop-opacity="0"/><stop offset="1" stop-color="#17232D" stop-opacity=".2"/></linearGradient><radialGradient id="gkd-v" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#17232D" stop-opacity="0"/><stop offset="1" stop-color="#17232D" stop-opacity=".22"/></radialGradient></defs><rect width="320" height="220" filter="url(#t-kd)"/><rect width="320" height="220" fill="url(#gkd-r)"/><rect width="320" height="220" fill="url(#gkd-v)"/></svg><b>Knockdown</b><span>Splatters of compound flattened with a wide knife while wet, leaving flat islands.</span></li>
+        <li><svg viewBox="0 0 320 220" aria-hidden="true" focusable="false"><defs><filter id="t-sk" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .045" numOctaves="3" seed="5" result="n"/><feComponentTransfer in="n" result="n"><feFuncA type="discrete" tableValues="0 0 1 1 0"/></feComponentTransfer><feGaussianBlur in="n" stdDeviation="1" result="n"/><feDiffuseLighting in="n" lighting-color="#F2EDE3" surfaceScale="1.8" diffuseConstant="1.05" result="d"><feDistantLight azimuth="225" elevation="36"/></feDiffuseLighting><feSpecularLighting in="n" lighting-color="#FFFFFF" surfaceScale="1.8" specularConstant=".32" specularExponent="18" result="s"><feDistantLight azimuth="225" elevation="44"/></feSpecularLighting><feComposite in="s" in2="d" operator="arithmetic" k1="0" k2=".55" k3="1" k4="0"/></filter><linearGradient id="gsk-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8EA" stop-opacity=".28"/><stop offset=".5" stop-color="#FFF8EA" stop-opacity="0"/><stop offset="1" stop-color="#17232D" stop-opacity=".2"/></linearGradient><radialGradient id="gsk-v" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#17232D" stop-opacity="0"/><stop offset="1" stop-color="#17232D" stop-opacity=".22"/></radialGradient></defs><rect width="320" height="220" filter="url(#t-sk)"/><rect width="320" height="220" fill="url(#gsk-r)"/><rect width="320" height="220" fill="url(#gsk-v)"/></svg><b>Skip trowel</b><span>Compound skipped across the wall by hand, leaving broad, overlapping strokes.</span></li>
+        <li><svg viewBox="0 0 320 220" aria-hidden="true" focusable="false"><defs><filter id="t-sm" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".005" numOctaves="2" seed="2" result="n"/><feDiffuseLighting in="n" lighting-color="#F2EDE3" surfaceScale="1" diffuseConstant="1.05" result="d"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting><feSpecularLighting in="n" lighting-color="#FFFFFF" surfaceScale="1" specularConstant=".32" specularExponent="18" result="s"><feDistantLight azimuth="225" elevation="56"/></feSpecularLighting><feComposite in="s" in2="d" operator="arithmetic" k1="0" k2=".55" k3="1" k4="0"/></filter><linearGradient id="gsm-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8EA" stop-opacity=".28"/><stop offset=".5" stop-color="#FFF8EA" stop-opacity="0"/><stop offset="1" stop-color="#17232D" stop-opacity=".2"/></linearGradient><radialGradient id="gsm-v" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#17232D" stop-opacity="0"/><stop offset="1" stop-color="#17232D" stop-opacity=".22"/></radialGradient></defs><rect width="320" height="220" filter="url(#t-sm)"/><rect width="320" height="220" fill="url(#gsm-r)"/><rect width="320" height="220" fill="url(#gsm-v)"/></svg><b>Smooth</b><span>A thin skim over the whole surface: no texture, just a flat, even finish.</span></li>
+        <li><svg viewBox="0 0 320 220" aria-hidden="true" focusable="false"><defs><filter id="t-pc" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="4" seed="9" result="n"/><feDiffuseLighting in="n" lighting-color="#F2EDE3" surfaceScale="6.5" diffuseConstant="1.05" result="d"><feDistantLight azimuth="225" elevation="30"/></feDiffuseLighting><feSpecularLighting in="n" lighting-color="#FFFFFF" surfaceScale="6.5" specularConstant=".32" specularExponent="18" result="s"><feDistantLight azimuth="225" elevation="38"/></feSpecularLighting><feComposite in="s" in2="d" operator="arithmetic" k1="0" k2=".55" k3="1" k4="0"/></filter><linearGradient id="gpc-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8EA" stop-opacity=".28"/><stop offset=".5" stop-color="#FFF8EA" stop-opacity="0"/><stop offset="1" stop-color="#17232D" stop-opacity=".2"/></linearGradient><radialGradient id="gpc-v" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#17232D" stop-opacity="0"/><stop offset="1" stop-color="#17232D" stop-opacity=".22"/></radialGradient></defs><rect width="320" height="220" filter="url(#t-pc)"/><rect width="320" height="220" fill="url(#gpc-r)"/><rect width="320" height="220" fill="url(#gpc-v)"/></svg><b>Popcorn</b><span>Sprayed acoustic texture on ceilings. Patched to match, or removed after a test.</span></li>
       </ul>
-      <p class="tex-note">Texture samples are drawn illustrations for comparison, not photos.</p>
+      <p class="tex-note">Rendered samples for comparison. Close-up photos of real walls replace them at launch.</p>
       <ol class="pts pts-dark" role="list">
         <li><b>Read with a light held flat</b><span>A flashlight laid against the wall shows the true size and spacing of the texture.</span></li>
         <li><b>Tried on scrap board first</b><span>The mix and the sprayer or knife are set, then compared with the wall side by side.</span></li>
@@ -177,7 +176,7 @@
       <div class="svc-split">
         <div class="svc-tx">
           <p class="svc-n">03</p>
-          <h2 id="s3" class="sec-h">Ceilings &amp; water damage</h2>
+          <h2 id="s3" class="sec-h" data-fade>Ceilings &amp; water damage</h2>
           <p class="svc-lead">Ceiling stains usually start somewhere else: a slow leak upstairs, a roof leak after a storm, a line in the attic. Once the leak is fixed and dry, soft or stained board is cut back and replaced, never painted over.</p>
           <ol class="pts pts-col" role="list">
             <li><b>Leak fixed first</b><span>By the right trade, and the area left to dry out.</span></li>
@@ -185,14 +184,7 @@
             <li><b>Stain-blocking primer</b><span>So the old ring can't bleed back through the paint.</span></li>
           </ol>
         </div>
-        <figure class="svc-ph svc-draw">
-          <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><radialGradient id="stain" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9B7A45" stop-opacity=".45"/><stop offset=".7" stop-color="#9B7A45" stop-opacity=".2"/><stop offset="1" stop-color="#9B7A45" stop-opacity="0"/></radialGradient><linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1EDE6"/><stop offset="1" stop-color="#DED8CD"/></linearGradient><filter id="ceil-t" x="0" y="0"><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="2" seed="4"/><feDiffuseLighting lighting-color="#fff" surfaceScale="1.6"><feDistantLight azimuth="270" elevation="30"/></feDiffuseLighting></filter></defs>
-            <rect width="640" height="420" fill="url(#ceil)"/><rect width="640" height="300" filter="url(#ceil-t)" opacity=".28" style="mix-blend-mode:multiply"/><path d="M0 300 640 250V420H0z" fill="#CFC8BB"/><path d="M0 300 640 250" stroke="#ACA394" stroke-width="2"/>
-            <ellipse cx="300" cy="140" rx="170" ry="80" fill="url(#stain)"/><path d="M160 136c40-50 120-70 200-50s110 60 90 90" fill="none" stroke="#8E6E3D" stroke-opacity=".5" stroke-width="3" stroke-dasharray="10 5 3 5"/>
-            <path d="M210 90h190v110H210z" fill="none" stroke="#2557C0" stroke-width="3" stroke-dasharray="12 8"/><text x="214" y="80" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#2557C0" letter-spacing="1.5">CUT BACK TO SOUND BOARD</text>
-          </svg>
-          <figcaption>Illustration: a leak stain, with the cut-back line marked.</figcaption>
-        </figure>
+        <figure class="svc-ph svc-ph-tall"><img src="images/ceiling-spray-1200.webp" width="1200" height="900" alt="A finisher in a protective suit sprays texture onto a repaired ceiling, with the room sealed in plastic." loading="lazy"><figcaption class="ph-cap">Stand-in photo, not a Bluechalk job</figcaption></figure>
       </div>
       <details class="deep">
         <summary><span>Full process, prep &amp; cleanup</span><small>Typical situations, every step, popcorn ceilings</small></summary>
@@ -228,14 +220,14 @@
 
   <!-- 04: unframed photo strip on top, then summary and points side by side -->
   <section class="svc svc-d dark" id="rooms" aria-labelledby="s4">
-    <img class="svc-strip" src="images/board-seam-1600.webp" width="1600" height="1200" alt="Two sheets of new drywall meeting at a tapered seam, screwed off and ready for tape." loading="lazy">
     <div class="wrap">
       <div class="svc-d-grid">
         <div class="svc-tx">
           <p class="svc-n">04</p>
-          <h2 id="s4" class="sec-h on-dark">Rooms &amp; remodels</h2>
+          <h2 id="s4" class="sec-h on-dark" data-fade>Rooms &amp; remodels</h2>
           <p class="svc-lead on-dark">Garage conversions, a new wall to split a room, or walls opened up by other trades during a remodel. Board is hung to keep seams off the corners of doors and windows, then taped, finished and textured to match the house.</p>
         </div>
+        <figure class="svc-ph svc-ph-d"><img src="images/taping-scaffold-1200.webp" width="1200" height="900" alt="A finisher on a scaffold tapes the seams of a new room." loading="lazy"><figcaption class="ph-cap">Stand-in photo, not a Bluechalk job</figcaption></figure>
         <ol class="pts pts-col pts-dark" role="list">
           <li><b>Seams off the corners</b><span>Joints are kept away from door and window corners, where cracks start.</span></li>
           <li><b>Bead on outside corners</b><span>Metal or paper-faced bead keeps them straight and takes knocks.</span></li>
@@ -279,7 +271,7 @@
     <div class="wrap areas-grid">
       <div class="areas-tx">
         <p class="kicker kicker-ink">Service area</p>
-        <h2 id="areas-title" class="sec-h">Lake Elsinore to Temecula</h2>
+        <h2 id="areas-title" class="sec-h" data-fade>Lake Elsinore to Temecula</h2>
         <p class="lede">Southwest Riverside County: along the I-15 from Lake Elsinore down through Wildomar and Murrieta to Temecula, and across to Canyon Lake and Menifee. Just outside the shaded area? Ask anyway.</p>
         <ul class="area-list" role="list">
           <li data-town="lake-elsinore"><b>Lake Elsinore</b><span>East shore of the lake, off the I-15</span></li>
@@ -336,7 +328,7 @@
     </div>
     <div class="foot-col foot-wide">
       <p class="foot-k">Credits &amp; concept</p>
-      <p>Photos are stand-ins, replaced by Bluechalk's own work at launch (cropped; brand marks cropped out or blurred): &ldquo;Drywall Repair Portland Oregon Cascade&rdquo; by Carl Nurmi, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; &ldquo;Drywall and tools&rdquo; by Timothyjosephwood, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; &ldquo;Taping gypsum board seams&hellip;&rdquo; by MTA Capital Construction Mega Projects, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Gib board aka plasterboard tapered edges 01&rdquo; by Panamitsu, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; all via Wikimedia Commons. Type: Big Shoulders Display and Inter (SIL Open Font License). Texture samples, example illustrations, the ceiling drawing, the map and the icons were made for this concept and are labelled as examples.</p>
+      <p>Photos are stand-ins, replaced by Bluechalk's own work at launch (cropped; brand marks and a coloured tool handle cropped out or blurred): &ldquo;Drywall Repair Portland Oregon Cascade&rdquo; by Carl Nurmi, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; &ldquo;Drywall and tools&rdquo; by Timothyjosephwood, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; &ldquo;Taping gypsum board seams&hellip;&rdquo; by MTA Capital Construction Mega Projects, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; all via Wikimedia Commons. Type: Big Shoulders Display and Inter (SIL Open Font License). The texture samples, the patch-check illustrations, the map, the logo and the icons were made for this concept and are labelled as illustrations.</p>
       <p>Bluechalk Drywall is fictional. Licence, insurance, contact details, reviews and prices are placeholders, added at launch.</p>
     </div>
   </div>

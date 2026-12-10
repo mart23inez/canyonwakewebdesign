@@ -12,9 +12,9 @@
 <link rel="preload" href="fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="styles.css?v=42">
-<script src="script.js?v=42" defer></script>
-<script src="rive/rive-pieces.js?v=42" defer></script>
+<link rel="stylesheet" href="styles.css?v=64">
+<script src="script.js?v=64" defer></script>
+<script src="rive/rive-pieces.js?v=64" defer></script>
 </head>
 <body class="page-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +34,7 @@
 <header class="site-header" id="top">
   <div class="wrap header-row">
     <a class="brand" href="#top" aria-label="Bluechalk Drywall, back to top" data-rv-host>
-      <span class="rv rv-logo" data-rv="Logo" aria-hidden="true"><svg class="rv-poster" viewBox="0 0 56 56" focusable="false"><rect x="4" y="4" width="48" height="48" fill="#1C2329"/><rect x="9.5" y="9.5" width="37" height="37" fill="#F4F2EE"/><path d="M9.5 33.5 46.5 22.5" stroke="#1D5BD6" stroke-width="3.2"/><rect x="7" y="31" width="5" height="5" fill="#1C2329"/><rect x="44" y="20" width="5" height="5" fill="#1C2329"/><rect x="10" y="12" width="9" height="5" fill="#1D5BD6"/></svg><canvas></canvas></span>
+      <span class="rv rv-logo" data-rv="Logo" aria-hidden="true"><img class="rv-poster" src="rive/poster-logo.png" alt="" width="112" height="112"><canvas></canvas></span>
       <span class="brand-name">Bluechalk<small>Drywall repair<span class="bn-x"> &amp; texture</span></small></span>
     </a>
     <button class="menu-b" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-i" aria-hidden="true"></span>Menu</button>
@@ -85,7 +85,7 @@
     <p class="emboss" aria-hidden="true">Patched.</p>
     <div class="wrap">
       <div class="sec-head split">
-        <h2 id="fix-title" class="sec-h">What Bluechalk fixes</h2>
+        <h2 id="fix-title" class="sec-h" data-fade>What Bluechalk fixes</h2>
         <p class="lede">Most calls start with one bad spot: a hole behind a door, a crack over a window, a ring on the ceiling. The job is to make that spot match the rest of the wall, under the same light, then leave the room as if nobody was there.</p>
       </div>
       <ul class="cards" role="list">
@@ -119,14 +119,36 @@
     </div>
   </section>
 
-  <!-- 4. REVIEWS: one honest note until real Google reviews exist -->
-  <section class="rev-note-s" id="neighbours" aria-labelledby="rev-title">
+  <!-- 4. REVIEWS: sample reviews, each labelled fictional; real Google reviews replace them at launch -->
+  <section class="reviews-s" id="neighbours" aria-labelledby="rev-title">
     <div class="wrap">
-      <div class="rev-note">
-        <h2 id="rev-title" class="rn-h">What neighbours say</h2>
-        <p>Bluechalk's Google reviews are shown here at launch, quoted word for word. None are written for this concept.</p>
-        <a class="text-link" href="about.html#check">Meanwhile: how every patch is checked</a>
+      <div class="sec-head split">
+        <h2 id="rev-title" class="sec-h" data-fade>What neighbours say</h2>
+        <p class="lede" data-fade>These are <b>sample reviews written for this concept</b>, so you can see how the section looks. At launch they are replaced by Bluechalk's real Google reviews, word for word.</p>
       </div>
+      <ul class="rv-cards" role="list">
+        <li class="rv-card" data-fade style="--d:0.00s">
+          <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
+          <blockquote><p>Our son's door handle went straight through the hallway wall. You honestly can't tell where the hole was now, even with the hall light on.</p></blockquote>
+          <p class="rv-who"><span class="rv-in" aria-hidden="true">M</span><span><b>Maria</b>Lake Elsinore</span></p>
+        </li>
+        <li class="rv-card" data-fade style="--d:0.06s">
+          <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
+          <blockquote><p>They matched our knockdown on the first try and covered everything in plastic. The only sign they'd been here was a clean floor.</p></blockquote>
+          <p class="rv-who"><span class="rv-in" aria-hidden="true">D</span><span><b>Dave</b>Murrieta</span></p>
+        </li>
+        <li class="rv-card" data-fade style="--d:0.12s">
+          <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
+          <blockquote><p>Water stain on the bedroom ceiling after a roof leak. They cut out the soft board, replaced it, and the texture blends right in.</p></blockquote>
+          <p class="rv-who"><span class="rv-in" aria-hidden="true">P</span><span><b>Priya</b>Temecula</span></p>
+        </li>
+        <li class="rv-card" data-fade style="--d:0.18s">
+          <p class="rv-tag">Sample review &middot; fictional, for this concept</p>
+          <blockquote><p>We got a clear written estimate from two photos, and they explained why the crack over our slider kept coming back.</p></blockquote>
+          <p class="rv-who"><span class="rv-in" aria-hidden="true">T</span><span><b>Tom</b>Wildomar</span></p>
+        </li>
+      </ul>
+      <p class="rv-more"><a class="text-link" href="about.html#reviews">More on the About page</a></p>
     </div>
   </section>
 
@@ -134,7 +156,7 @@
   <section class="town dark" id="around" aria-labelledby="com-title">
     <div class="wrap town-grid">
       <div class="town-tx">
-        <h2 id="com-title" class="sec-h on-dark">Around town</h2>
+        <h2 id="com-title" class="sec-h on-dark" data-fade>Around town</h2>
         <p class="lede on-dark">Bluechalk works in homes across six towns in southwest Riverside County, from the lake down the I-15 to Temecula. Just outside them? Ask anyway.</p>
         <a class="text-link on-dark" href="services.html#areas">See the service area map</a>
       </div>
@@ -153,7 +175,7 @@
   <section class="faq plaster-board" id="questions" aria-labelledby="faq-title">
     <div class="wrap faq-grid">
       <div class="faq-head">
-        <h2 id="faq-title" class="sec-h">Questions</h2>
+        <h2 id="faq-title" class="sec-h" data-fade>Questions</h2>
         <p class="lede">The ones people ask most, in short. Anything else, ask in your estimate request and you'll get a straight answer.</p>
       </div>
       <div class="faq-list" id="answers">
@@ -162,13 +184,16 @@
         <details class="ans"><summary>How long does a repair take?</summary><p>Compound has to dry between coats, so most patches take a few short visits rather than one long one. Nail pops and small cracks can often be done in fewer. The plan for your job is written into the estimate.</p></details>
         <details class="ans"><summary>Will it be dusty?</summary><p>Some sanding dust is unavoidable, so floors and furniture near the work are covered in plastic and the area is vacuumed before Bluechalk leaves.</p></details>
         <details class="ans"><summary>Can you fix water damage?</summary><p>Once the leak is fixed and the area is dry, the damaged board is cut back to sound material and replaced. Wet board is never patched over.</p></details>
-        <details class="ans ans-x"><summary>Is popcorn ceiling removal safe?</summary><p>Ceiling texture applied before the mid-1980s can contain asbestos, so it's tested first. Removal only goes ahead once the result is back clear.</p></details>
-        <details class="ans ans-x"><summary>Do I need to move furniture?</summary><p>Clear about three feet in front of the wall if you can. Anything heavy can stay and gets covered.</p></details>
-        <details class="ans ans-x"><summary>Do you paint afterwards?</summary><p>Say so in your request. Whether painting is offered is confirmed at launch; repairs are left ready for paint either way.</p></details>
-        <details class="ans ans-x"><summary>What should I send with my request?</summary><p>Two photos help most: one close up with a flashlight held flat to the wall, and one from across the room. Say which room it's in and whether it's a wall or a ceiling.</p></details>
-        <details class="ans ans-x"><summary>Will the patch show after painting?</summary><p>A flat, textured and primed patch disappears under paint that matches the wall. If the old paint has faded, painting the whole wall corner to corner is what hides it best.</p></details>
+        <details class="ans"><summary>Is popcorn ceiling removal safe?</summary><p>Ceiling texture applied before the mid-1980s can contain asbestos, so it's tested first. Removal only goes ahead once the result is back clear.</p></details>
+        <details class="ans"><summary>Do I need to move furniture?</summary><p>Clear about three feet in front of the wall if you can. Anything heavy can stay and gets covered.</p></details>
+        <details class="ans"><summary>Do you paint afterwards?</summary><p>Say so in your request. Whether painting is offered is confirmed at launch; repairs are left ready for paint either way.</p></details>
+        <details class="ans"><summary>What should I send with my request?</summary><p>Two photos help most: one close up with a flashlight held flat to the wall, and one from across the room. Say which room it's in and whether it's a wall or a ceiling.</p></details>
+        <details class="ans"><summary>Will the patch show after painting?</summary><p>A flat, textured and primed patch disappears under paint that matches the wall. If the old paint has faded, painting the whole wall corner to corner is what hides it best.</p></details>
         <details class="ans ans-x"><summary>Do I need to be home?</summary><p>Someone needs to let Bluechalk in on the first visit. After that, many people leave a key or a code.</p></details>
-        <button class="faq-more" type="button" aria-expanded="false" aria-controls="answers" hidden>More questions <span>(6)</span></button>
+        <details class="ans ans-x"><summary>Can you fix a crack that keeps coming back?</summary><p>Usually. A crack that's only filled tends to return, so it's opened up, taped across and finished in thin coats. If the house is still moving a lot, that's explained at the estimate.</p></details>
+        <details class="ans ans-x"><summary>Do you take away the old board and debris?</summary><p>Yes. Offcuts, old board and plastic are bagged and hauled away, and the area is vacuumed before Bluechalk leaves.</p></details>
+        <details class="ans ans-x"><summary>Do you do whole rooms and garage conversions?</summary><p>Yes: hanging, taping, finishing and texture for whole rooms, garage conversions and remodels, fitted around the other trades.</p></details>
+        <button class="faq-more" type="button" aria-expanded="false" aria-controls="answers" hidden>More questions <span>(4)</span></button>
       </div>
     </div>
   </section>
@@ -177,7 +202,7 @@
   <section class="estimate dark" id="estimate" aria-labelledby="est-title" tabindex="-1">
     <div class="wrap est-grid">
       <div class="est-head">
-        <h2 id="est-title" class="sec-h on-dark">Get a free estimate</h2>
+        <h2 id="est-title" class="sec-h on-dark" data-fade>Get a free estimate</h2>
         <p class="lede on-dark">Tell Bluechalk what happened and where. Photos help most: one close up and one from across the room.</p>
         <ol class="est-next" role="list">
           <li><span aria-hidden="true">1</span><p><b>A reply by email or text,</b> usually with a question or two about size and texture.</p></li>
@@ -266,7 +291,7 @@
     </div>
     <div class="foot-col foot-wide">
       <p class="foot-k">Credits &amp; concept</p>
-      <p>Photos are stand-ins, replaced by Bluechalk's own work at launch (cropped; brand marks cropped out or blurred): &ldquo;Drywall Repair Portland Oregon Cascade&rdquo; by Carl Nurmi, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; &ldquo;Drywall and tools&rdquo; by Timothyjosephwood, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; &ldquo;Taping gypsum board seams&hellip;&rdquo; by MTA Capital Construction Mega Projects, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; &ldquo;Gib board aka plasterboard tapered edges 01&rdquo; by Panamitsu, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; all via Wikimedia Commons. Type: Big Shoulders Display and Inter (SIL Open Font License). Texture samples, example illustrations, the ceiling drawing, the map and the icons were made for this concept and are labelled as examples.</p>
+      <p>Photos are stand-ins, replaced by Bluechalk's own work at launch (cropped; brand marks and a coloured tool handle cropped out or blurred): &ldquo;Drywall Repair Portland Oregon Cascade&rdquo; by Carl Nurmi, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; &ldquo;Drywall and tools&rdquo; by Timothyjosephwood, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; &ldquo;Taping gypsum board seams&hellip;&rdquo; by MTA Capital Construction Mega Projects, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; all via Wikimedia Commons. Type: Big Shoulders Display and Inter (SIL Open Font License). The texture samples, the patch-check illustrations, the map, the logo and the icons were made for this concept and are labelled as illustrations.</p>
       <p>Bluechalk Drywall is fictional. Licence, insurance, contact details, reviews and prices are placeholders, added at launch.</p>
     </div>
   </div>
