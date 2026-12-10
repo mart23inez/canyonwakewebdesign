@@ -1123,3 +1123,21 @@ img.is-broken { visibility: hidden; }
   .hero-copy::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 520px; pointer-events: none;
     background: linear-gradient(180deg, rgb(15 14 11 / .45) 0%, rgb(15 14 11 / .62) 40%, rgb(15 14 11 / .55) 62%, transparent 100%); }
 }
+
+/* Derick, site-wide: phones (under 768px) show 3 questions before "More questions"; desktop and tablet keep 5 */
+.faq-more .n-phone { display: none; }
+@media (max-width: 767px) {
+  .js .qa-more-phone:not(.is-shown) { display: none; }
+  .faq-more .n-desk { display: none; }
+  .faq-more .n-phone { display: inline; }
+}
+/* Derick, site-wide: iPhone safe areas (viewport-fit=cover). The fixed bars reach the screen edges and keep their content clear
+   of the home indicator, the Dynamic Island and the rounded corners in landscape. */
+@media (max-width: 760px) {
+  .dock { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+}
+@media (min-width: 961px) {
+  .os-mini { height: calc(62px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); padding-left: max(var(--gut), env(safe-area-inset-left)); padding-right: max(var(--gut), env(safe-area-inset-right)); }
+}
+/* phone FAQ heading: one column (eyebrow, title, lede, link) */
+.faq-head { grid-template-columns: minmax(0, 1fr); }

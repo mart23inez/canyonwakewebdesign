@@ -245,15 +245,16 @@
   $$('.rota-t [data-dow="' + dow + '"]').forEach(function (c) { c.classList.add('is-today'); });
   var todayTh = $('.rota-t thead [data-dow="' + dow + '"]'); if (todayTh) todayTh.setAttribute('aria-label', todayTh.textContent + ', today');
 
-  // ---------- FAQ: the first five, then "More questions" (round 8) ----------
+  // ---------- FAQ: the first five (three on phones, under 768px), then "More questions" ----------
   var more = $('#faq-more');
   if (more) {
-    var extra = $$('.qa-more');
+    var extra = $$('.qa-more, .qa-more-phone');
     more.hidden = false;
     more.addEventListener('click', function () {
+      var firstHidden = extra.filter(function (d) { return !d.getClientRects().length; })[0];
       extra.forEach(function (d, i) { d.classList.add('is-shown', 'is-new'); d.style.animationDelay = (i * 50) + 'ms'; });
       more.setAttribute('aria-expanded', 'true'); more.hidden = true;
-      var s = $('summary', extra[0]); if (s) s.focus({ preventScroll: true });
+      var s = firstHidden && $('summary', firstHidden); if (s) s.focus({ preventScroll: true });
     });
   }
 
