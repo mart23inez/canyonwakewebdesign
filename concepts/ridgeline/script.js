@@ -404,7 +404,15 @@
   var slotEmpty = $('#slot-empty'), slotTag = $('#slot-tag'), slotCard = $('#slot-card'), slotSvc = $('[data-slot-service]');
   var tagField = $('#f-tag'), jtEmpty = $('#jt-empty'), jtOn = $('#jt-on'), jtText = $('#jt-text'), removeBtn = $('#remove-tag');
   var clipT = 0;
+  /* Round 19: the phone bottom bar's third slot says "Service tag" until a tag is clipped, then "Request" and glides
+     to the form; removing the tag turns it back */
+  var utTag = $('.utility a[href="#tag"]');
+  if (utTag) utTag.addEventListener('click', function (e) {
+    if (!tagField.value) return;
+    e.preventDefault(); goToForm(); history.replaceState(null, '', '#request');
+  });
   function setTag(text, service) {
+    if (utTag) { utTag.textContent = text ? 'Request' : 'Service tag'; utTag.setAttribute('href', text ? '#request' : '#tag'); }
     tagField.value = text;
     jtText.textContent = text;
     jtEmpty.hidden = !!text; jtOn.hidden = !text; removeBtn.hidden = !text;
@@ -434,6 +442,22 @@
     ok.classList.remove('is-on'); void ok.offsetWidth; ok.classList.add('is-on');
     $('#form-status').textContent = 'Service tag clipped to the job box.';
   });
+  /* Round 19: the phone bottom bar steps aside while the on-screen keyboard is up, so it never sits over a field.
+     Keyboard = the visual viewport has shrunk well below the window (iOS Safari and Chrome 108+ on Android both
+     shrink it). Browsers without visualViewport fall back to "a text field has focus on a touch screen". */
+  var ut = $('.utility');
+  if (ut) {
+    var typeField = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=submit]), textarea, select';
+    var coarse = window.matchMedia('(pointer: coarse)');
+    var kb = function () {
+      var vv = window.visualViewport, a = document.activeElement;
+      var shrunk = vv ? vv.height * vv.scale < window.innerHeight - 150 : false;
+      ut.classList.toggle('is-kb', vv ? shrunk : !!(a && a.matches && a.matches(typeField) && coarse.matches));
+    };
+    document.addEventListener('focusin', kb);
+    document.addEventListener('focusout', function () { setTimeout(kb, 60); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', kb);
+  }
   removeBtn.addEventListener('click', function () {
     setTag('', '');
     var ok = $('#clip-ok'); ok.textContent = ''; ok.classList.remove('is-on');

@@ -1671,3 +1671,17 @@ html, html:focus-within { scroll-behavior: auto !important; }
   .ps-note { margin-top: 14px; font-size: 14px; line-height: 1.45; color: rgba(233, 234, 223, .78); }
 }
 @media (max-width: 699px) { .ps-card { flex-basis: clamp(124px, 40vw, 156px); } .ps-meta { font-size: 12.5px; gap: 5px; } }
+
+/* =================================================================
+   ROUND 20: "Plants" in the phone nav, pointing at the short plant row
+   ================================================================= */
+.nl-short { display: none; }
+@media (max-width: 699px) {
+  .nav li:has(> a[href="#plants"]) { display: list-item; }
+  .nl-long { display: none; }
+  .nl-short { display: inline; }
+  /* five links share the row evenly; type steps down a little on narrow phones so it never scrolls */
+  .nav ul { justify-content: space-between; gap: 6px; }
+  .nav a { font-size: clamp(13px, 3.85vw, 15px); letter-spacing: .03em; }
+}
+@media (max-width: 699px) { .site-footer li:has(> a[href="#plants"]) { display: list-item; } }

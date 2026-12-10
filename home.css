@@ -1917,3 +1917,32 @@ html { scroll-padding-top: 76px; }
   .cw .cw-derick .process-intro { margin-top: .2rem; }
   .cw-derick-meta { margin-bottom: .9rem; padding-top: .85rem; }
 }
+
+/* ==========================================================================
+   Round 9
+   ========================================================================== */
+/* Hero headline: visible from the very first paint and never hidden afterwards. The lines no longer
+   rise out of a clipped box (that hid the h1 when the script started the animation after first paint);
+   only the decoration (the wake underline, the stage) animates. */
+.cw-motion .cw-hero .cw-line > span, .cw-motion .cw-hero .cw-town .cw-line > span { animation: none; }
+.cw-hero .cw-line { overflow: visible; }
+
+/* Phone nav: the four links spread across the full row, each at least 44 x 44, with even space between
+   them. The tagline is the same full line at every phone width; the compact stuck bar keeps 44px links. */
+@media (max-width: 760px) {
+  .cw-nav { row-gap: 0; }
+  .cw-links a:not(.cw-nav-ask) { order: 3; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-right: 0; padding-inline: .15rem; font-size: .86rem; }
+  .cw-nav::before { order: 2; flex-basis: 100%; height: 0; content: ""; }
+  .cw-links a:not(.cw-nav-ask):nth-child(1) { margin-left: -.15rem; }
+  .cw-nav { justify-content: space-between; }
+  .cw-bar.is-stuck .cw-links a:not(.cw-nav-ask) { min-height: 44px; }
+}
+@media (max-width: 374px) {
+  .cw-word small { font-size: .56rem; line-height: 1.25; letter-spacing: .12em; }
+  .cw-word-town { display: block; }
+  .cw-word-dot { display: none; }
+  .cw-brand { margin-right: .5rem; }
+  .cw-links a:not(.cw-nav-ask) { font-size: .82rem; }
+  .cw .cw-links .cw-nav-ask { padding-inline: .7rem; font-size: .8rem; }
+}
+.cw-bar.cw-measure, .cw-bar.cw-measure *, .cw-bar.cw-measure *::before, .cw-bar.cw-measure *::after { transition: none !important; }

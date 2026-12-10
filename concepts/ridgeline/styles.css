@@ -1777,3 +1777,11 @@ html { scroll-behavior: auto; }
 @media (max-width: 699px) {
   .tag-peek { position: sticky; top: calc((var(--header-h) + 8px) / .88); z-index: 6; box-shadow: 0 6px 18px rgb(0 0 0 / .28); }
 }
+
+/* =====================================================================
+   ROUND 19
+   ===================================================================== */
+/* phone bottom bar hides while the keyboard is open (script.js adds .is-kb) */
+.utility { transition: transform .22s var(--swing), visibility 0s; }
+.utility.is-kb { transform: translateY(110%); visibility: hidden; transition: transform .22s var(--swing), visibility 0s .22s; }
+/* the hero's mirrored headline echo is gone from the markup; .hero-reflection rules above are unused */

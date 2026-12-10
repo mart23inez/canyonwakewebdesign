@@ -190,7 +190,7 @@
   var U = 'https://images.unsplash.com/photo-', Q = '?auto=format&fit=crop&w=420&h=336&q=66', L = 'images/plants/';
   var plants = [
     { id: 'agave', name: 'Foxtail agave', bot: 'Agave attenuata', type: 'Succulent', img: L + 'agave.webp', water: 'Low', size: '3–4 ft across', w: 3.5, wl: 2, sz: 'm', fl: 0, row: 'mid', sym: 'agave', wash: '#a9c2a3', frost: true, spines: false },
-    { id: 'deergrass', name: 'Deer grass', bot: 'Muhlenbergia rigens', type: 'Grass', img: L + 'deer-grass.jpg', size: '3–4 ft', w: 4, wl: 2, sz: 'm', fl: 0, row: 'back', sym: 'grass', wash: '#d3cc96' },
+    { id: 'deergrass', name: 'Deer grass', bot: 'Muhlenbergia rigens', type: 'Grass', img: L + 'deer-grass.webp', size: '3–4 ft', w: 4, wl: 2, sz: 'm', fl: 0, row: 'back', sym: 'grass', wash: '#d3cc96' },
     { id: 'autumnsage', name: 'Autumn sage', bot: 'Salvia greggii', type: 'Shrub', img: L + 'autumn-sage.jpg', size: '2–3 ft', w: 2.5, wl: 2, sz: 'm', fl: 1, row: 'front', sym: 'shrub', wash: '#a9bf98', dot: '#c8283c' },
     { id: 'barrel', name: 'Golden barrel', bot: 'Echinocactus grusonii', type: 'Cactus', img: L + 'barrel.webp', size: '2–3 ft, slowly', w: 2.5, wl: 1, sz: 'm', fl: 0, row: 'front', sym: 'barrel', wash: '#dcc77e', spines: true },
     { id: 'spoon', name: 'Desert spoon', bot: 'Dasylirion wheeleri', type: 'Succulent', img: L + 'desert-spoon.jpg', size: '4–5 ft across', w: 4.5, wl: 1, sz: 'm', fl: 0, row: 'back', sym: 'spoon', wash: '#b9cbc6', spines: true },

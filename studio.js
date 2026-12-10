@@ -636,3 +636,40 @@ dragRow(document.querySelector('.cw-specimens'));
   t = setTimeout(() => { on = false; shield.classList.remove('is-on'); }, 160);
  }, { passive: true });
 })();
+
+// Round 9: every "free mockup" link (and the goal links) glides straight to the form card, its top just
+// under the sticky header, and then puts the cursor in the first field without moving the page again.
+// The plan and goal links still prefill the form through their own listeners above.
+(() => {
+ const sheet = document.querySelector('.cw-sheet') || form, bar = document.querySelector('.cw-bar');
+ if (!form || !sheet) return;
+ const first = form.elements.name;
+ const stuckHeight = () => {
+  // The header is compact once the page has scrolled; measure that state in the same turn (no paint).
+  if (!bar) return 0;
+  // Transitions are switched off while measuring (otherwise the reading is the start of the height
+  // transition) and the original state is re-read before they come back, so nothing animates.
+  const was = bar.classList.contains('is-stuck');
+  bar.classList.add('cw-measure', 'is-stuck');
+  const h = bar.getBoundingClientRect().height;
+  if (!was) { bar.classList.remove('is-stuck'); bar.getBoundingClientRect(); }
+  bar.classList.remove('cw-measure');
+  return h;
+ };
+ const go = e => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const top = Math.max(0, sheet.getBoundingClientRect().top + scrollY - stuckHeight() - 12);
+  const smooth = live() && Math.abs(top - scrollY) > 4;
+  history.pushState(null, '', '#contact');
+  const land = () => { if (first) first.focus({ preventScroll: true }); };
+  if (!smooth) { scrollTo({ top, behavior: 'auto' }); land(); return; }
+  let done = false, t = 0;
+  // Only the end of this glide counts: a scrollend left over from an earlier scroll is ignored.
+  const finish = force => { if (done || (force !== true && Math.abs(scrollY - top) > 3)) return; done = true; clearTimeout(t); removeEventListener('scrollend', finish); land(); };
+  addEventListener('scrollend', finish);
+  t = setTimeout(() => finish(true), 2500);
+  scrollTo({ top, behavior: 'smooth' });
+ };
+ document.querySelectorAll('a[href="#contact"], a[href="#mockup-form"]').forEach(a => a.addEventListener('click', go));
+})();
