@@ -36,7 +36,7 @@
     /* chapter label (bottom left), progress line (bottom edge), */
     var chap = document.createElement('p'); chap.className = 'cine-chap'; chap.setAttribute('aria-hidden', 'true');
     var line = document.createElement('div'); line.className = 'cine-line'; line.setAttribute('aria-hidden', 'true'); line.innerHTML = '<span></span>';
-    cine.appendChild(chap); cine.appendChild(line);
+    frame.appendChild(chap); cine.appendChild(line);   /* r11: chapter label lives inside the frame */
     var lineFill = line.firstChild, last = -1;
     function setChapter(i) {
       if (i === last) return; last = i;
@@ -50,15 +50,16 @@
        overlapping crossfades), and the scene ends on the painted wall with no full-screen takeover, so the
        reviews follow straight after the pin. */
     var tl = gsap.timeline({ defaults: { ease: 'none' } });
-    tl.fromTo(frame, { scale: 1 }, { scale: 1.08, duration: 5 }, 0)                       /* continuous push-in */
+    /* r11: the push-in scales the photos inside the clipped frame, never the frame, so it can't grow over the heading or credit */
+    tl.fromTo(figs, { scale: 1 }, { scale: 1.08, duration: 5 }, 0)                        /* continuous push-in */
       .fromTo(figs[1], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.85 }, 0.08)           /* Cut */
       .fromTo(figs[2], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45 }, 1.05)           /* Tape: backers */
       .fromTo(figs[3], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45 }, 1.5)            /*       new piece, taped */
       .fromTo(figs[4], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9 }, 2.05)            /* Mud */
       .fromTo(figs[4].querySelector('img'), { scale: 1 }, { scale: 1.1, duration: 2 }, 3)   /* Texture: a closer look */
       .fromTo(figs[5], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9 }, 4.05)            /* Paint */
-      .to(cine.querySelectorAll('.cine-tx, .cine-cap'), { autoAlpha: 0.25, duration: 0.6 }, 5.05) /* Gone */
-      .to(frame, { scale: 1.16, duration: 0.95 }, 5.05);
+      .to(cine.querySelectorAll('.cine-tx'), { autoAlpha: 0.25, duration: 0.6 }, 5.05) /* Gone */
+      .to(figs, { scale: 1.14, duration: 0.95 }, 5.05);
     var mm = gsap.matchMedia();
     mm.add({ wide: '(min-width: 700px)', narrow: '(max-width: 699px)' }, function (ctx) {
       ScrollTrigger.create({
@@ -126,16 +127,15 @@
   onScroll();
 })();
 
-/* ---------- r9: review carousel (About). A native scroll-snap row; buttons step one card; auto-advance every
-   6s that pauses on hover, on focus, off screen, in a background tab, or with the Pause button. Under
-   reduced motion there is no auto-advance and no smooth scrolling: it is a plain sideways scroll row. ---------- */
+/* ---------- r11: review carousel (About). A native scroll-snap row: swipe on touch, drag with the mouse, arrow keys
+   when focused. No arrow or pause buttons (Derick's rule for every site). Auto-advance every 6s pauses on hover,
+   drag, focus, off screen and in a background tab; under reduced motion there is no auto-advance and no smooth
+   scrolling. ---------- */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-carousel]').forEach(function (root) {
-    var track = root.querySelector('.rv-track'), list = track.querySelector('ul');
-    var prev = root.querySelector('.rv-prev'), next = root.querySelector('.rv-next');
-    var play = root.querySelector('.rv-play'), pos = root.querySelector('.rv-pos');
-    var cards = list.children, timer = 0, hover = false, focus = false, seen = false, paused = false;
+    var track = root.querySelector('.rv-track'), list = track.querySelector('ul'), pos = root.querySelector('.rv-pos');
+    var cards = list.children, timer = 0, hover = false, focus = false, seen = false, drag = null;
     function step() { var c = cards[0], g = parseFloat(getComputedStyle(list).columnGap) || 0; return c ? c.getBoundingClientRect().width + g : track.clientWidth; }
     function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
     function go(dir) {
@@ -144,20 +144,40 @@
     }
     function sync() { if (pos) pos.textContent = Math.min(cards.length, Math.round(track.scrollLeft / step()) + 1); }
     track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
-    prev.addEventListener('click', function () { go(-1); });
-    next.addEventListener('click', function () { go(1); });
     track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+    /* mouse drag-to-scroll (touch and pens keep the native swipe) */
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: track.scrollLeft, moved: false, id: e.pointerId };
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; track.setPointerCapture(drag.id); root.classList.add('is-dragging'); }
+      if (drag.moved) { e.preventDefault(); track.scrollLeft = drag.left - dx; }
+    });
+    function endDrag(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      var moved = drag.moved, from = drag.left; drag = null;
+      if (!moved) return;
+      root.classList.remove('is-dragging');
+      var s = step(), i = Math.round(track.scrollLeft / s);
+      if (Math.abs(track.scrollLeft - from) > s * 0.15) i = track.scrollLeft > from ? Math.ceil(track.scrollLeft / s - 0.15) : Math.floor(track.scrollLeft / s + 0.15);
+      track.scrollTo({ left: i * s, behavior: reduce ? 'auto' : 'smooth' });
+      justDragged = true; setTimeout(function () { justDragged = false; }, 0);
+    }
+    var justDragged = false;
+    track.addEventListener('click', function (ev) { if (justDragged) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
     if (reduce) return;
-    function tick() { timer = 0; if (!hover && !focus && seen && !paused && !document.hidden) go(1); arm(); }
+    function tick() { timer = 0; if (!hover && !focus && !drag && seen && !document.hidden) go(1); arm(); }
     function arm() { if (!timer) timer = setTimeout(tick, 6000); }
     root.addEventListener('pointerenter', function () { hover = true; });
     root.addEventListener('pointerleave', function () { hover = false; });
     root.addEventListener('focusin', function () { focus = true; });
     root.addEventListener('focusout', function () { focus = root.contains(document.activeElement); });
-    if (play) {
-      play.hidden = false;
-      play.addEventListener('click', function () { paused = !paused; play.setAttribute('aria-pressed', paused ? 'true' : 'false'); play.textContent = paused ? 'Play' : 'Pause'; });
-    }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: .4 }).observe(root);
     else seen = true;
     arm();

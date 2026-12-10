@@ -130,7 +130,14 @@
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   var mb = $('.menu-b'), nav = $('#nav');
   if (mb && nav) {
-    var setMenu = function (o) { mb.setAttribute('aria-expanded', String(o)); nav.classList.toggle('is-open', o); };
+    /* r11: the phone menu is a full-height sheet under the header; page scroll is held while it's open */
+    var setMenu = function (o) {
+      if (o) nav.style.setProperty('--hdr-b', Math.round(header.getBoundingClientRect().bottom) + 'px');
+      mb.setAttribute('aria-expanded', String(o)); nav.classList.toggle('is-open', o);
+      document.documentElement.classList.toggle('menu-open', o);
+      if (window.__lenis) { if (o) window.__lenis.stop(); else window.__lenis.start(); }
+    };
+    window.addEventListener('resize', function () { if (window.innerWidth >= 900 && mb.getAttribute('aria-expanded') === 'true') setMenu(false); });
     mb.addEventListener('click', function () { setMenu(mb.getAttribute('aria-expanded') !== 'true'); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mb.getAttribute('aria-expanded') === 'true') { setMenu(false); mb.focus(); } });
@@ -275,12 +282,14 @@
   });
 })();
 
-/* round 7 QA: the phone bar never covers the hero CTA. It steps aside while a hero button is on screen. */
+/* r11 item 8: the phone bar enters with a slide-up + fade once the page has settled, and still steps aside while a
+   hero button is on screen (round 7 rule). It starts hidden (CSS), so it never pops in. Reduced motion: no slide. */
 (function () {
   var ut = document.querySelector('.utility');
-  var cta = document.querySelector('.hero .btn, .page-hero .btn');
-  if (!ut || !cta || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (es) {
-    ut.classList.toggle('is-hero', es[0].isIntersecting);
-  }, { rootMargin: '0px 0px 0px 0px' }).observe(cta);
+  if (!ut) return;
+  var cta = document.querySelector('.hero .btn, .page-hero .btn'), ready = false, heroOn = false;
+  function apply() { ut.classList.toggle('is-shown', ready && !heroOn); }
+  if (cta && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { heroOn = es[0].isIntersecting; apply(); }).observe(cta);
+  function go() { setTimeout(function () { ready = true; apply(); }, 450); }
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();

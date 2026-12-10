@@ -1166,3 +1166,139 @@ main > section + section.dark { box-shadow: inset 0 1px 0 rgb(255 255 255 / .09)
 .rv-steps .rv-poster { object-fit: contain; }
 
 .rv-scene-dark .rv-cap { color: #A9B4BE; }
+
+/* ===== r11: "From hole to gone", centre-focused. Heading centred on top; steps beside a larger frame; the frame is
+   sized from the space actually left (container units), and the push-in scales the photos inside it, so the frame
+   can never cover the heading or the credit at any width or zoom. */
+.cine-head { text-align: center; max-width: 760px; margin-inline: auto; }
+.cine-head .lede { margin-inline: auto; }
+.cine-body { display: grid; gap: 32px clamp(32px, 4vw, 64px); align-items: center; margin-top: 32px; }
+@media (min-width: 1000px) { .cine-body { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); max-width: 1180px; margin-inline: auto; } }
+.cine-paint .paint { display: none; }
+.cine.cine-live { display: flex; flex-direction: column; height: 100svh; min-height: 0; padding-top: calc(var(--top) + 14px); padding-bottom: var(--bot); --bot: 30px; }
+.cine.cine-live .cine-in { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0; width: 100%; }
+.cine.cine-live .cine-head { flex: none; }
+.cine.cine-live .cine-head .sec-h { margin-top: 6px; }
+.cine.cine-live .cine-lede { margin: 10px auto 0; max-width: 60ch; }
+.cine.cine-live .cine-body { flex: 1; min-height: 0; margin-top: clamp(14px, 2.4vh, 26px); container-type: size; display: grid; align-items: center; justify-content: center; max-width: none;
+  --capH: 58px; --stepsW: clamp(260px, 24vw, 340px); --gap: clamp(32px, 4vw, 64px);
+  --fs: min(680px, calc(100cqh - var(--capH)), calc(100cqw - var(--stepsW) - var(--gap)));
+  grid-template-columns: var(--stepsW) var(--fs); gap: var(--gap); }
+.cine.cine-live .cine-tx { align-self: center; }
+.cine.cine-live .cine-stage { width: var(--fs); }
+.cine.cine-live .cine-frame, .cine.cine-live .cine-cap { width: var(--fs); max-width: none; transform: none; }
+.cine.cine-live .cine-cap { margin: 12px 0 0; min-height: calc(var(--capH) - 12px); }
+.cine.cine-live .cine-f { transform-origin: 50% 50%; }
+.cine-frame .cine-chap { position: absolute; left: 0; bottom: 0; top: auto; z-index: 6; margin: 0; padding: 10px 16px 9px; background: rgb(11 17 23 / .86); font-size: clamp(1.1rem, .9rem + .6vw, 1.5rem); line-height: 1; text-shadow: none; }
+.cine-frame .cine-chap span { vertical-align: .25em; }
+@media (max-height: 760px) and (min-width: 1000px) { .cine.cine-live .cine-lede { display: none; } }
+@media (max-width: 999px) {
+  .cine.cine-live .cine-body { grid-template-columns: var(--fs); --capH: 72px; --fs: min(560px, calc(100cqh - var(--capH)), 100cqw); }
+  .cine.cine-live .cine-tx { display: none; }
+}
+@media (max-width: 899px) { .cine.cine-live { --bot: calc(57px + 18px + env(safe-area-inset-bottom, 0px)); } }
+.cine .cine-in { display: block; }
+/* r11 fix: container units must be read by the container's children, not the container itself */
+.cine.cine-live .cine-body { width: 100%; margin-inline: 0; grid-template-columns: var(--stepsW) auto; justify-content: center; }
+.cine.cine-live .cine-stage { --fs: min(820px, calc(100cqh - var(--capH)), calc(100cqw - var(--stepsW) - var(--gap))); width: var(--fs); }
+.cine.cine-live .cine-stage .cine-frame, .cine.cine-live .cine-stage .cine-cap { width: var(--fs); }
+@media (max-width: 999px) {
+  .cine.cine-live .cine-body { grid-template-columns: auto; }
+  .cine.cine-live .cine-stage { --fs: min(560px, calc(100cqh - var(--capH)), 100cqw); }
+  .cine.cine-live .cine-lede { display: block; font-size: .9375rem; margin-top: 8px; }
+}
+/* r11 item 1: the strip's gutter was padding, so its hard shadow and 1px-gap background ran past the items into the
+   page corners (the stray black bar + white sliver). The gutter is now margin, so the box is exactly the items. */
+.trust.wrap { padding-inline: 0; width: auto; margin-inline: var(--gut); }
+/* r11 item 2: the four worries get real presence: wider grid, separate raised panels, the icons back in navy tiles,
+   bigger titles and body text */
+.worry .wrap { max-width: calc(1320px + 2 * var(--gut)); }
+.worry .wo-list { gap: clamp(16px, 2vw, 28px); background: none; border: 0; box-shadow: none; margin-top: clamp(28px, 3vw, 44px); }
+.worry .wo { grid-template-columns: 68px minmax(0, 1fr); column-gap: 26px; padding: clamp(28px, 3vw, 42px); background: linear-gradient(180deg, #FFFFFF, #EFF2F4); border: 1px solid #C8CFD3; border-top: 4px solid var(--cta); box-shadow: 8px 8px 0 rgb(23 35 45 / .13), 0 30px 44px -34px rgb(23 35 45 / .55); }
+.worry .wo::before { content: none; display: none; }
+.worry .wo svg { display: block; grid-column: 1; grid-row: 1 / span 2; align-self: start; width: 68px; height: 68px; margin: 0; padding: 15px; background: linear-gradient(180deg, #24384A, #17232D); stroke: #FFFFFF; stroke-width: 1.8; box-shadow: 4px 4px 0 #0B1117; transition: background-color .2s ease; }
+.worry .wo:hover svg { background: var(--cta); }
+.worry .wo h3 { grid-column: 2; font-size: clamp(1.6rem, 1.15rem + 1vw, 2.2rem); line-height: 1; align-self: end; }
+.worry .wo p { grid-column: 2; font-size: clamp(1rem, .95rem + .2vw, 1.125rem); line-height: 1.6; margin-top: 12px; color: #3F4850; }
+@media (max-width: 699px) {
+  .worry .wo { grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; padding: 24px 20px 26px; }
+  .worry .wo svg { grid-row: 1; width: 52px; height: 52px; padding: 11px; align-self: center; }
+  .worry .wo h3 { align-self: center; font-size: 1.55rem; }
+  .worry .wo p { grid-column: 1 / -1; margin-top: 14px; }
+}
+/* r11 item 4: the map is the centrepiece of "Around town": full column width, text underneath */
+.townfaq .tf-cover { grid-template-columns: 1fr; gap: 18px; padding: 0; background: none; border: 0; box-shadow: none; margin-top: 8px; }
+.townfaq .tf-map { padding: 10px; box-shadow: 8px 8px 0 var(--primary); }
+.townfaq .tf-map:hover { box-shadow: 8px 8px 0 var(--cta); }
+.townfaq .map-mini .m-town text { font-size: 18px; }
+.townfaq .tf-cover-tx { padding: 16px 18px; background: rgb(255 255 255 / .72); border: 1px solid var(--border); border-top: 3px solid var(--cta); }
+@media (max-width: 420px) { .townfaq .tf-map { max-width: none; } }
+/* r11 item 6: "LOCAL." sits in flow under the story cards on the left, so the On-every-job list can't cover it */
+.story .story-emboss { position: static; z-index: auto; display: block; margin: clamp(28px, 3vw, 48px) 0 0 -.04em; font-size: clamp(5.5rem, 1.5rem + 10vw, 13rem); line-height: .8; }
+.story { padding-bottom: var(--pad); }
+/* r11 item 7/12: no arrows, no pause; mouse drag-to-scroll with a grab cursor, a quiet hint and the count */
+.rv-ctrl { justify-content: space-between; margin-top: 16px; }
+.rv-hint { margin: 0; font-size: .875rem; color: #A9B4BE; }
+@media (hover: hover) and (pointer: fine) { [data-carousel] .rv-track { cursor: grab; } }
+[data-carousel].is-dragging .rv-track { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+[data-carousel].is-dragging .rv-track * { pointer-events: none; }
+.nav-here { display: none; }
+/* ===== r11 item 11: phone menu, a full-height sheet in the Bluechalk style. Numbered display rows, the current page
+   marked by a blue edge bar + "You're here" (no pale slab), Contact as a proper outlined action row (the page keeps
+   its two solid CTAs). Opens with a fade-and-drop of the sheet and a short stagger of the rows; closes faster. */
+@media (max-width: 899px) {
+  .js .nav { display: block; top: 100%; height: calc(100dvh - var(--hdr-b, 66px)); overflow-y: auto; overscroll-behavior: contain;
+    background: radial-gradient(120% 60% at 100% 0%, rgb(29 91 214 / .16), transparent 60%), linear-gradient(180deg, #17232D, #0F171E); border-bottom: 0; box-shadow: none;
+    opacity: 0; transform: translateY(-10px); visibility: hidden; pointer-events: none;
+    transition: opacity .18s var(--ease-out), transform .18s var(--ease-out), visibility 0s .18s; }
+  .js .nav.is-open { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .28s var(--ease-out), transform .32s var(--ease-out), visibility 0s; }
+  .js .nav > ul { display: flex; flex-direction: column; overflow: visible; min-height: 0; gap: 0; padding: 22px var(--gut) calc(40px + env(safe-area-inset-bottom, 0px)); counter-reset: nv; }
+  .js .nav li + li { border-top: 0; }
+  .js .nav li:not(.nav-c) { counter-increment: nv; border-bottom: 1px solid rgb(255 255 255 / .1); }
+  .js .nav li { opacity: 0; transform: translateY(12px); transition: opacity .15s ease, transform .15s ease; }
+  .js .nav.is-open li { opacity: 1; transform: none; transition: opacity .32s var(--ease-out) var(--nd, 0s), transform .38s var(--ease-out) var(--nd, 0s); }
+  .js .nav li:nth-child(2) { --nd: .05s; } .js .nav li:nth-child(3) { --nd: .1s; } .js .nav li:nth-child(4) { --nd: .16s; }
+  .js .nav li:not(.nav-c) a { position: relative; display: flex; align-items: baseline; gap: 16px; padding: 20px 0 18px 18px; font: 900 clamp(2rem, 1.4rem + 3vw, 2.6rem)/1 var(--display); text-transform: uppercase; letter-spacing: .01em; color: #F1F3F5; background: none; }
+  .js .nav li:not(.nav-c) a::before { content: counter(nv, decimal-leading-zero); font-size: .42em; color: #6F849B; letter-spacing: .06em; transform: translateY(-.9em); }
+  .js .nav li:not(.nav-c) a::after { content: ""; position: absolute; left: 0; top: 18px; bottom: 16px; width: 4px; background: transparent; transition: background-color .2s ease; }
+  .js .nav li:not(.nav-c) a:hover::after, .js .nav li:not(.nav-c) a:focus-visible::after { background: rgb(143 177 245 / .5); }
+  .js .nav li:not(.nav-c) a[aria-current]::after { background: var(--cta); }
+  .js .nav li:not(.nav-c) a[aria-current]::before { color: var(--accent); }
+  .js .nav a[aria-current] { background-color: transparent; }
+  .js .nav .nav-here { display: inline; margin-left: auto; align-self: center; font: 700 .75rem/1 var(--font-text); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .js .nav li.nav-c { margin: 28px 0 0; padding: 0; border: 0; }
+  .js .nav a.nav-contact { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 20px; border: 2px solid var(--accent); color: #fff; font: 800 1.25rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em; background: rgb(29 91 214 / .14); box-shadow: 5px 5px 0 #0B1117; }
+  .js .nav a.nav-contact::after { content: "\2192"; color: var(--accent); font-size: 1.3em; }
+  .js .nav a.nav-contact:active { transform: translate(2px, 2px); box-shadow: 3px 3px 0 #0B1117; }
+  html.menu-open .utility { transform: translateY(110%); visibility: hidden; }
+  html.menu-open .to-top { opacity: 0; visibility: hidden; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .js .nav, .js .nav.is-open, .js .nav li, .js .nav.is-open li { transition: none; transform: none; } }
+/* r11 item 8: phone bar entrance */
+@media (max-width: 899px) {
+  .js .utility { transition: transform .5s cubic-bezier(.22, 1, .36, 1), opacity .4s ease, visibility 0s; }
+  .js .utility:not(.is-shown) { transform: translateY(110%); opacity: 0; visibility: hidden; transition: transform .3s var(--ease), opacity .25s ease, visibility 0s .3s; }
+  .js .utility.is-hero { transform: none; opacity: 1; visibility: visible; }
+  .js .utility:not(.is-shown).is-hero { transform: translateY(110%); opacity: 0; visibility: hidden; }
+  .js .utility.is-kb { transform: translateY(110%); visibility: hidden; }
+  html.menu-open .utility { transform: translateY(110%); opacity: 0; visibility: hidden; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .js .utility, .js .utility:not(.is-shown) { transition: opacity .2s ease, visibility 0s; transform: none; } }
+/* r11 item 4 (layout): towns + note on the left, the big map on the right, Questions centred below */
+.townfaq .tf-cover-tx { margin-top: 4px; }
+.townfaq .tf-cover { margin: 0; display: block; }
+.townfaq .tf-map { width: 100%; }
+@media (min-width: 1000px) {
+  .townfaq .tf-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); row-gap: clamp(56px, 6vw, 96px); align-items: center; }
+  .townfaq .tf-town { grid-column: 1; grid-row: 1; }
+  .townfaq .tf-cover { grid-column: 2; grid-row: 1; width: 100%; max-width: 560px; justify-self: end; }
+  .townfaq .tf-faq { grid-column: 1 / -1; grid-row: 2; width: 100%; max-width: 880px; justify-self: center; }
+  .townfaq .tf-faq .faq-head { text-align: center; }
+  .townfaq .tf-faq .faq-head .lede { margin-inline: auto; }
+  .townfaq .tf-faq .faq-more:not([hidden]) { display: flex; margin-inline: auto; }
+}
+.nav-note { display: none; }
+@media (max-width: 899px) {
+  .js .nav .nav-note { display: block; margin: 0; padding: 0 var(--gut) 40px; font-size: .9375rem; line-height: 1.5; color: #A9B4BE; opacity: 0; transition: opacity .15s ease; }
+  .js .nav.is-open .nav-note { opacity: 1; transition: opacity .4s ease .22s; }
+}
