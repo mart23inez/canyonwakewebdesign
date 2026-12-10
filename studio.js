@@ -405,6 +405,7 @@ reduceMotion.addEventListener('change', e => {
 // carries no aria-pressed (a pressed state plus a changing label reads twice to screen readers).
 // data-paused drives the icon. setPaused() lets a script change the state (the hero's idle start).
 function wirePause(button, onToggle) {
+ if (!button) return () => {}; // Derick 2026-12-10: no pause/play buttons; hover, focus and reduced motion still hold the motion
  const noun = button.dataset.pauseFor === 'hero' ? 'slideshow' : 'carousel';
  const set = paused => {
   button.dataset.paused = String(paused);
@@ -498,7 +499,7 @@ function onScreen(el, cb) {
  function autoStart() { waiting = false; userPaused = false; elapsed = 0; setButton(false); }
  function start() { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }
  // a manual pick (click or arrow keys) restarts the clock for the new slide
- const restart = e => { if (e.target.closest('[data-bench]')) { waiting = false; elapsed = 0; paint(); } };
+ const restart = e => { if (e.target.closest('[data-bench]')) { if (button) waiting = false; else idle = 0; elapsed = 0; paint(); } };
  switcher.addEventListener('click', restart);
  switcher.addEventListener('keydown', restart);
  const setButton = wirePause(button, p => { waiting = false; userPaused = p; start(); });
