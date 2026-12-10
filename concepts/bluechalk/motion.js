@@ -33,6 +33,18 @@
     var frame = cine.querySelector('.cine-frame');
     var CH = ['Cut', 'Tape', 'Mud', 'Texture', 'Paint', 'Gone'];
     cine.classList.add('cine-live');
+    /* r13: the stage photos were lazy and hidden until their step, so a fast jump could land on a frame whose photo
+       hadn't loaded (a near-black frame). Load + decode them all now, and keep the frame's own background set to the
+       photo currently showing, so there is always a real picture behind the crossfades. */
+    figs.forEach(function (f) { var im = f.querySelector('img'); if (!im) return; im.loading = 'eager'; if (im.decode) im.decode().catch(function () {}); });
+    var bgFig = -1;
+    function syncBg() {
+      var k = 0;
+      for (var j = figs.length - 1; j >= 0; j--) { if (gsap.getProperty(figs[j], 'opacity') > 0.5) { k = j; break; } }
+      if (k === bgFig) return; bgFig = k;
+      var im = figs[k].querySelector('img');
+      if (im) frame.style.backgroundImage = 'url("' + (im.currentSrc || im.src) + '")';
+    }
     /* chapter label (bottom left), progress line (bottom edge), */
     var chap = document.createElement('p'); chap.className = 'cine-chap'; chap.setAttribute('aria-hidden', 'true');
     var line = document.createElement('div'); line.className = 'cine-line'; line.setAttribute('aria-hidden', 'true'); line.innerHTML = '<span></span>';
@@ -73,10 +85,11 @@
         onUpdate: function (self) {
           setChapter(Math.min(CH.length - 1, Math.floor(self.progress * tl.duration())));
           lineFill.style.transform = 'scaleX(' + self.progress.toFixed(4) + ')';
+          syncBg();
         }
       });
     });
-    setChapter(0);
+    setChapter(0); syncBg();
   }
 
   /* ---------- magnetic pull: the one primary CTA, fine pointers only, max 6px, eased return ---------- */

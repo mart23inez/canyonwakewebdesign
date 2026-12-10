@@ -1396,3 +1396,14 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; z-index:
   .cine.cine-live .cine-steps li.is-on { flex-grow: 2.3; }
   .cine.cine-live .cine-steps li.is-on span { font-size: clamp(.875rem, .78rem + .2vw, 1rem); }
 }
+
+/* ===== r13: footer photo credits in a native <details> toggle (keyboard-operable; the text stays in the DOM) */
+.foot-credits { margin: 0 0 12px; }
+.foot-credits summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-weight: 700; color: var(--on-ink); list-style: none; }
+.foot-credits summary::-webkit-details-marker { display: none; }
+.foot-credits summary::after { content: "+"; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid rgb(255 255 255 / .3); font-size: .9rem; line-height: 1; }
+.foot-credits[open] summary::after { content: "\2212"; }
+.foot-credits summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.foot-credits p { margin: 6px 0 0; }
+/* r13: the frame's fallback background is the photo currently showing (set by motion.js), never a black square */
+.cine.cine-live .cine-frame { background-color: #2A2F33; background-size: cover; background-position: center; }
