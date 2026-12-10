@@ -107,28 +107,25 @@
     row.addEventListener('wheel', stop, { passive: true });
   }
   var phone = window.matchMedia('(max-width: 760px)'), tablet = window.matchMedia('(max-width: 1080px)');
-  /* Home: three ways gallery. The strip glides on its own (a CSS animation over a doubled track) and stops while it is
-     hovered or focused, or when the pause button is pressed. With reduced motion it is a plain swipe row instead. */
+  /* Home: three ways. Three fixed cards; only the photos inside them cross-fade (CSS), and the button pauses that.
+     With reduced motion the photos stand still and the button is hidden. */
   var gal = $('[data-gal]');
   if (gal) {
-    var gTrack = $('[data-gal-track]', gal), gBtn = $('[data-gal-pause]', gal), gLbl = $('[data-gal-label]', gal);
-    if (!reduce.matches) {
-      $$('.gal-slide', gTrack).forEach(function (li) {
-        var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.classList.add('is-clone');
-        $$('a', c).forEach(function (a) { a.tabIndex = -1; });
-        gTrack.appendChild(c);
-      });
-      gal.classList.add('is-gliding');
-    } else gBtn.hidden = true;
+    var gBtn = $('[data-gal-pause]', gal), gLbl = $('[data-gal-label]', gal);
+    if (reduce.matches) gBtn.hidden = true; else gal.classList.add('is-fading');
     gBtn.addEventListener('click', function () {
       var on = gal.classList.toggle('is-paused');
       gBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       gLbl.textContent = on ? 'Play the photos' : 'Pause the photos';
     });
-    swipeRow($('.gal-view', gal), window.matchMedia('(pointer: fine)'));
   }
   swipeRow($('.dishes-grid'), phone);
   swipeRow($('.cat-nav .cat-list'), tablet);
+  var catList = $('.cat-nav .cat-list');
+  if (catList) {
+    var catEnd = function () { catList.parentNode.classList.toggle('is-end', catList.scrollLeft + catList.clientWidth >= catList.scrollWidth - 4); };
+    catList.addEventListener('scroll', catEnd, { passive: true }); window.addEventListener('resize', catEnd); catEnd();
+  }
 
   /* ---------- the order store (menu lines), shared by Menu and Order ---------- */
   var KEY = 'mesa-larga-order';
@@ -344,7 +341,8 @@
       peopleIn.min = l[0]; peopleIn.max = l[1];
       $('[data-people-hint]').textContent = s.mode === 'catering' ? 'Catering: 10 to 150' : 'Family meals: 2 to 12';
       $('[data-people-note]').textContent = s.mode === 'catering' ? 'Pans are split across the meats you pick.' : 'Each tray is sized for your whole group.';
-      $('[data-table-line]').innerHTML = s.people + ' people &middot; ' + (s.mode === 'catering' ? 'catering' : 'family meal');
+      var cnt = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+      $('[data-table-line]').innerHTML = [s.people + ' people', cnt(s.mains.length, 'main', 'mains'), cnt(s.sides.length, 'side', 'sides')].join(' &middot; ') + '<span class="ts-mode"> &middot; ' + (s.mode === 'catering' ? 'catering' : 'family meal') + '</span>';
       var before = liveKey ? liveKey.length : 0;
       liveKey = renderTable(live, s, firstPaint ? null : liveKey);
       if (!firstPaint && liveKey.length !== before) document.dispatchEvent(new CustomEvent('mesa:pan', { detail: { up: liveKey.length > before } }));
@@ -352,6 +350,33 @@
       $('[data-table-sr]').textContent = 'Your table: ' + plan(s).map(function (i) { return i.name + ' ' + i.amt; }).join(', ') + '.';
       paintLines(s); paintSummary(s);
     };
+    /* On phones the illustrated table moves up to sit right after "How many people?" and folds into a one-line
+       summary that opens on tap. Moving the node does not touch the form inputs, so picks survive open and close. */
+    var side = $('.table-side'), sideHome = side && side.parentNode, tsBtn = $('[data-ts-toggle]'), tsBody = $('#ts-body'), tsLbl = $('[data-ts-lbl]');
+    var setOpen = function (open) {
+      tsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      tsBody.hidden = !open; side.classList.toggle('is-open', open);
+      tsLbl.textContent = open ? 'Hide' : 'Show';
+    };
+    var placeSide = function () {
+      if (!side || !tsBtn) return;
+      if (phone.matches) {
+        var anchor = $('#people').closest('.step');
+        if (side.parentNode !== form) anchor.parentNode.insertBefore(side, anchor.nextSibling);
+        tsBtn.hidden = false; side.classList.add('is-compact'); setOpen(false);
+      } else {
+        if (side.parentNode !== sideHome) sideHome.appendChild(side);
+        tsBtn.hidden = true; side.classList.remove('is-compact'); setOpen(true);
+      }
+    };
+    if (tsBtn) {
+      tsBtn.addEventListener('click', function () {
+        var open = tsBtn.getAttribute('aria-expanded') !== 'true'; setOpen(open);
+        side.scrollIntoView({ block: open ? 'start' : 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+      });
+      placeSide();
+      (phone.addEventListener ? phone.addEventListener('change', placeSide) : phone.addListener(placeSide));
+    }
     form.addEventListener('change', function (e) {
       if (e.target.name === 'mode') peopleIn.value = clampPeople(mode() === 'catering' ? Math.max(20, +peopleIn.value) : Math.min(+peopleIn.value, 8));
       if (e.target === peopleIn) peopleIn.value = clampPeople(peopleIn.value);

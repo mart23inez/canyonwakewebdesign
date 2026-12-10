@@ -1816,3 +1816,93 @@ main > section.band + section.wall { box-shadow: inset 0 56px 40px -30px hsl(150
 @media (max-width: 360px) { .menu-lines li { gap: 6px; padding-left: 10px; } }
 .builder .send { margin-top: clamp(18px, 2vw, 28px); }
 @media (max-width: 760px) { .hero-photo { margin-top: 26px; } }
+
+/* ===================== ROUND 4: outside review ===================== */
+/* Quieter walls: the crack and mottled-plaster layers go; tone, grain and a soft light wash stay. */
+.wall { background-image: radial-gradient(130% 90% at 50% 40%, transparent 60%, hsl(25 40% 18% / .1)), var(--grain), radial-gradient(1400px 700px at 15% 0, hsl(40 70% 95% / .32), transparent 70%), radial-gradient(1000px 600px at 100% 100%, hsl(20 45% 25% / .08), transparent 70%); background-size: auto, 220px 220px, auto, auto; }
+/* breathing room round framed headings */
+.rotulo { margin-block: 24px; }
+.hero h1.rotulo { margin-top: 0; }
+.sec-head--stack .rotulo { margin-bottom: 28px; }
+
+/* Home: three ways are three still cards; only the photo inside each one cross-fades */
+.gal--ways { padding-inline: var(--gutter); }
+.gal--ways .gal-view { overflow: visible; -webkit-mask: none; mask: none; padding: 14px 0 30px; }
+.gal-track.ways3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 1.7vw, 24px); width: auto; padding: 0; animation: none !important; transform: none !important; }
+.ways3 .gal-slide { flex: none; }
+.ways3 .gal-slide:nth-child(even) .gal-link { transform: none; }
+.way-pics { display: grid !important; }
+.way-pics > img { grid-area: 1 / 1; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.way-pics > .way-b { opacity: 0; }
+.gal.is-fading .way-b { animation: wayfade 15s ease-in-out infinite; }
+.ways3 .gal-slide:nth-child(2) .way-b { animation-delay: -5s; }
+.ways3 .gal-slide:nth-child(3) .way-b { animation-delay: -10s; }
+.gal.is-paused .way-b { animation-play-state: paused; }
+@keyframes wayfade { 0%, 38% { opacity: 0; } 48%, 88% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .way-b { display: none; } }
+
+/* Order: one compact summary row on phones, the illustrated table opens on tap */
+.ts-toggle { display: none; }
+@media (max-width: 760px) {
+  .table-side.is-compact { position: sticky; top: var(--header-h); z-index: 15; margin: 6px 0 22px; }
+  .table-side.is-compact.is-open { position: relative; top: auto; }
+  .table-side.is-compact .side-head { position: relative; min-height: 52px; padding: 6px 112px 6px 10px; gap: 10px; box-shadow: inset 0 0 0 1px hsl(30 30% 40% / .28), 0 8px 18px -8px hsl(25 45% 10% / .5); }
+  .table-side.is-compact .side-head .rive--pan { width: 44px; height: 34px; flex: none; }
+  .table-side.is-compact .side-head h2 { font-size: 19px; text-shadow: 1px 1px 0 var(--marigold-l), 2px 2px 0 hsl(25 38% 30% / .6); }
+  .table-side.is-compact .side-head p { font-size: 14px; margin: 0; line-height: 1.25; }
+  .table-side.is-compact .ts-mode { display: none; }
+  .table-side.is-compact .ts-toggle:not([hidden]) { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--chile); font: 700 14.5px/1 var(--font-text); cursor: pointer; }
+  .ts-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; transition: transform .3s var(--ease); }
+  .ts-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .ts-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .table-side.is-compact .ts-body { margin-top: 12px; }
+}
+
+/* Menu: sticky rail on phones with a scroll cue; lighter frames; 16px descriptions */
+.mcat .items p { font-size: 16px; }
+.mcat, .mcat + .mcat { border-width: 20px; border-top-width: 20px; }
+@media (max-width: 760px) {
+  .cat-nav { position: sticky; top: var(--header-h); z-index: 20; }
+  .cat-nav .order-pill { display: none; }
+  .cat-nav ul { padding: 8px 44px 8px 10px; box-shadow: 0 8px 16px -10px hsl(25 45% 10% / .55); }
+  .cat-nav a { min-height: 44px; }
+  .cat-nav::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 56px; pointer-events: none; border-radius: 0 6px 6px 0; background: linear-gradient(90deg, hsl(40 45% 93% / 0), hsl(40 45% 93%) 55%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 4l6 6-6 6' fill='none' stroke='%238B3527' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 10px center / 18px 18px no-repeat; transition: opacity .3s; }
+  .cat-nav.is-end::after { opacity: 0; }
+  .mcat { scroll-margin-top: calc(var(--header-h) + 74px); }
+  .mcat, .mcat + .mcat { border-width: 12px; border-top-width: 12px; padding: 14px 14px 6px; margin-bottom: 18px; }
+  .mcat:nth-of-type(n) .mcat-pic { height: clamp(130px, 34vw, 190px); }
+}
+
+/* Visit: one hours note instead of a 7-day placeholder table; a real photo in the tin frame */
+.hours-note { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; padding: 14px 16px; border-radius: 6px; background: radial-gradient(120% 100% at 30% 10%, hsl(42 48% 94% / .96), hsl(38 36% 86% / .96)); box-shadow: inset 0 0 0 1px hsl(30 35% 40% / .3); }
+.hours-note svg { flex: none; width: 24px; height: 24px; margin-top: 2px; fill: none; stroke: var(--chile); stroke-width: 2; stroke-linecap: round; }
+.hours-note p { margin: 0; font-size: 16px; color: var(--muted); }
+.hours-note b { display: block; font: 400 21px/1.2 var(--display); color: var(--chile); margin-bottom: 2px; }
+figure.hoja { margin: 0 0 40px; }
+.hoja-win.story-slot { padding: 0; overflow: hidden; background: #2A2016; }
+.hoja-win img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hoja figcaption { position: absolute; left: 0; right: 0; top: calc(100% + 8px); text-align: center; font-style: italic; font-size: 14.5px; color: #D9CDB0; }
+
+/* leftovers: ristra clears the salsa card on very wide screens; taller phone hero photo */
+@media (min-width: 1700px) { .salsa .ristra { height: clamp(340px, 22vw, 440px); } .salsa .ristra--l { height: clamp(280px, 18vw, 380px); } }
+@media (max-width: 760px) { .hero-photo { height: 232px; } }
+@media (max-width: 380px) { .hero-photo { height: 196px; } }
+@media (max-width: 760px) { .util { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) {
+  .gal-track.ways3 { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .ways3 .way-pics > img { aspect-ratio: 16 / 10; }
+  .hero-photo { height: 214px; }
+  .table-side.is-compact .side-head { padding-right: 84px; }
+  .table-side.is-compact .side-head p { font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 380px) { .hero-photo { height: 180px; } .table-side.is-compact .side-head .rive--pan { display: none; } }
+.table-side { scroll-margin-top: calc(var(--header-h) + 8px); }
+@media (max-width: 760px) {
+  .table-side.is-compact, .cat-nav { top: calc(var(--header-h) + 12px); }
+  .table-side { scroll-margin-top: calc(var(--header-h) + 20px); }
+  .mcat { scroll-margin-top: calc(var(--header-h) + 86px); }
+  .cat-nav ul { background: var(--weave), hsl(40 45% 93%); }
+  .table-side.is-compact .side-head { background: var(--weave), hsl(40 45% 93%); }
+  .page-hero--order .ph-duo { display: none; }
+}
+@media (max-width: 760px) { .letter .kick { padding-right: 52px; } }
