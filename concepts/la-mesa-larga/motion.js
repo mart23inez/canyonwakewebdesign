@@ -12,7 +12,9 @@
   /* ---------- 1. smooth scroll: wheel and trackpad only (touch keeps native scrolling) ---------- */
   /* round 7 (item 21): Menu and Order scroll natively. Smoothing trails the wheel on purpose (lerp), and on these two
      long, picture-heavy pages that trailing read as lag; they have no pinned scene that needs it. Home keeps it. */
-  var nativeScroll = !!document.querySelector('.menu-layout, .order-sec');
+  /* round 9 (items 1, 2): every page scrolls natively now. Measured on Home and Visit, the smoothing added 108-156 ms
+     (median) between a wheel tick and the page moving; that delay is the lag Derick felt. The pinned table scene still scrubs. */
+  var nativeScroll = true;
   if (window.Lenis && hasGsap && !reduce.matches && !nativeScroll) {
     gsap.registerPlugin(ScrollTrigger);
     var hdr = document.querySelector('.site-header');

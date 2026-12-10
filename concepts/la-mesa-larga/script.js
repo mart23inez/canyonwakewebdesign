@@ -132,15 +132,40 @@
     var wide = window.matchMedia('(min-width: 1081px)');
     var fit = function () {
       var root = $('#resenas');
-      root.style.removeProperty('--slip-h'); root.style.removeProperty('--slip-w');
+      ['--slip-h', '--slip-w', '--slip-l', '--slip-r'].forEach(function (k) { root.style.removeProperty(k); });
       if (!wide.matches) return;
       var row5 = $$('.comanda:not(.comanda--corner)', row), all = $$('.comanda figure', row);
       var h = Math.max.apply(null, all.map(function (f) { return f.offsetHeight; }));
       root.style.setProperty('--slip-h', h + 'px');
       if (row5[0]) root.style.setProperty('--slip-w', row5[0].offsetWidth + 'px');
+      /* round 9 (item 3): Mesa 1 hangs over the gap between Mesa 3 and Mesa 4, Mesa 9 over the gap between Mesa 6 and
+         Mesa 7, so both corners sit the same distance in from their sides */
+      if (row5.length >= 5) {
+        var box = row.closest('.wrap').getBoundingClientRect(), w = row5[0].offsetWidth;
+        var gapL = (row5[0].getBoundingClientRect().right + row5[1].getBoundingClientRect().left) / 2 - box.left;
+        var gapR = box.right - (row5[3].getBoundingClientRect().right + row5[4].getBoundingClientRect().left) / 2;
+        root.style.setProperty('--slip-l', Math.round(gapL - w / 2) + 'px');
+        root.style.setProperty('--slip-r', Math.round(gapR - w / 2) + 'px');
+      }
     };
     fit(); window.addEventListener('resize', fit, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+
+  /* round 9 (item 1): photos start loading and decoding about one screen and a half before they scroll in, so a section
+     of framed photos is ready when it arrives instead of decoding while you scroll through it */
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var lazy = $$('img[loading="lazy"]'); if (!lazy.length) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var img = e.target; io.unobserve(img);
+        img.loading = 'eager';
+        if (img.decode) img.decode().catch(function () {});
+      });
+    }, { rootMargin: '0px 0px 1400px 0px' });
+    lazy.forEach(function (img) { io.observe(img); });
   })();
 
   /* round 7 (items 30, 32): sticky bars sit under the header's real painted edge (logo wrap + tile band), not a guessed height */
@@ -313,7 +338,7 @@
     if (!items.length) box.innerHTML = '<p class="runner-empty">The table is empty. Pick a few things and they land here.</p>';
     else {
       /* round 7: the chiles and limes are one more thing on the cloth, in the flow beside the dishes, so they can never float at the runner's edge */
-      box.innerHTML = items.map(itemHTML).join('') + '<div class="ti ti--garnish" aria-hidden="true" style="animation:none">' + food('garnish') + '</div>';
+      box.innerHTML = items.map(itemHTML).join(''); /* round 9 (item 11): no chiles-and-limes garnish on the table */
       /* only the new arrivals drop in; what was already there stays still */
       $$('.runner-items > *', el).forEach(function (n, i) { if (old.indexOf(key[i]) !== -1 || reduce.matches) n.style.animation = 'none'; else n.style.animationDelay = Math.min(6, i) * 0 + 'ms'; });
     }

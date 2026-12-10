@@ -2930,3 +2930,25 @@ img.fd { display: block; max-width: none; }
 /* item 1: the chiles-and-limes garnish is drawn in more detail, so it gets room to show it */
 .table-scene .ti--garnish { width: 150px; height: 100px; }
 @media (max-width: 760px) { .table-scene .ti--garnish { width: 104px; height: 70px; } }
+
+/* ================= ROUND 9 ================= */
+/* item 3: the corner slips hang over the gap between Mesa 3/4 and Mesa 6/7 (JS measures --slip-l/--slip-r) */
+@media (min-width: 1081px) {
+  #main .comanda--l { left: var(--slip-l, clamp(24px, 5vw, 110px)); }
+  #main .comanda--r { right: var(--slip-r, clamp(24px, 5vw, 110px)); }
+}
+/* item 4: "Your order" is a two-line label on the left and a round count badge centred on the right */
+#main .cat-nav .order-pill { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 14px; padding: 13px 14px 13px 18px; }
+#main .cat-nav .order-pill > span:first-child { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 18px; line-height: 1.1; }
+#main .cat-nav .order-pill small { margin: 0; font-size: 14px; line-height: 1.25; }
+#main .cat-nav .order-pill .n { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; line-height: 1; font-size: 21px; font-variant-numeric: tabular-nums; border: 1px solid hsl(40 70% 65% / .45); background: hsl(25 40% 8% / .35); text-box: trim-both cap alphabetic; }
+/* item 5: the menu group is about 15% wider again (270 + 990 → 300 + 1150), the same for every board; narrower screens shrink the board */
+@media (min-width: 1081px) {
+  #main .menu-layout { grid-template-columns: 300px minmax(0, 1150px); }
+  #main .mcat, #main .mcat + .mcat { max-width: 1150px; width: 100%; margin-inline: 0; box-sizing: border-box; }
+}
+/* item 12: on phones the plaster plate is a soft rectangle (no arch shoulders) with even padding, so the arch frame and card sit inside it */
+@media (max-width: 760px) {
+  #main .expect article.niche { border-radius: 20px; padding: 12px; column-gap: 12px; box-sizing: border-box; }
+  #main .expect article.niche::before { border-radius: 20px 20px 0 0; }
+}
