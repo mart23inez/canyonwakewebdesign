@@ -2129,3 +2129,62 @@ html { scroll-padding-top: 76px; }
   .cw-faq-more[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
   .cw-faq-more:hover { border-color: #2f6b4a; background: #fffef8; }
 }
+
+/* Round r5 (Derick, 2026-12-10): desktop only. The two opened demos each fit in one 1440x900 screen.
+   Café: phone-style stack (board, then the full pickup ticket) at a smaller scale.
+   Yard: smaller plant cards; the plan and its key sit side by side. Phones and tablets are unchanged. */
+@media (min-width: 1101px) {
+  .cw .cw-specimens-more > .cw-spec > p:not(.cw-slot, .cw-try) { margin-bottom: .55rem; }
+  .cw .cw-specimens-more > .cw-spec { padding: 1.4rem 1.6rem 1rem; }
+  .cw .cw-specimens-more .cw-slot { margin-top: .7rem; padding-top: .4rem; }
+  .cw .cw-specimens-more .mm-shore { gap: 10px; }
+  .cw .cw-specimens-more .sh-board { padding: 9px; }
+  .cw .cw-specimens-more .sh-felt { padding: 10px 16px 4px; }
+  .cw .cw-specimens-more .sh-lb-head { margin-bottom: 7px; padding-bottom: 6px; font-size: .62rem; }
+  .cw .cw-specimens-more .sh-tabs { gap: 5px; margin-bottom: 2px; }
+  .cw .cw-specimens-more .sh-tabs button { min-height: 34px; font-size: .96rem; }
+  .cw .cw-specimens-more .sh-picks li { gap: 2px 12px; padding: 6px 2px; }
+  .cw .cw-specimens-more .sh-picks b { font-size: .94rem; }
+  .cw .cw-specimens-more .sh-picks small { margin-top: 1px; font-size: .76rem; line-height: 1.3; }
+  .cw .cw-specimens-more .sh-price { font-size: .9rem; }
+  .cw .cw-specimens-more .sh-qty button { width: 34px; height: 34px; font-size: 1.05rem; }
+  .cw .cw-specimens-more .sh-qty .sh-plus::before { inset: 3px; }
+  .cw .cw-specimens-more .sh-paper { --zz: 10px; padding: calc(var(--zz) + 8px) 16px calc(var(--zz) + 4px); }
+  .cw .cw-specimens-more .sh-rc-head { gap: 8px; padding-bottom: 6px; }
+  .cw .cw-specimens-more .sh-logo { width: 30px; height: 30px; }
+  .cw .cw-specimens-more .sh-rc-name { font-size: 1.25rem; }
+  .cw .cw-specimens-more .sh-rc-addr { font-size: .64rem; }
+  .cw .cw-specimens-more .sh-stamp { width: 46px; height: 46px; }
+  .cw .cw-specimens-more .sh-rc-meta { margin-top: 6px; font-size: .64rem; }
+  .cw .cw-specimens-more .sh-rc-cols { padding: 5px 0 2px; font-size: .58rem; }
+  .cw .cw-specimens-more .sh-rc-lines { flex: 0 0 auto; min-height: 30px; }
+  .cw .cw-specimens-more .sh-rc-line { padding: 2px 0; font-size: .82rem; }
+  .cw .cw-specimens-more .sh-rc-empty { margin: 4px 0; font-size: .78rem; }
+  .cw .cw-specimens-more .sh-rc-foot { padding-top: 5px; }
+  .cw .cw-specimens-more .sh-rc-foot p { font-size: .78rem; }
+  .cw .cw-specimens-more .sh-rc-total { font-size: .95rem !important; }
+  .cw .cw-specimens-more .sh-rc-total span:last-child { font-size: 1.1rem; }
+  .cw .cw-specimens-more .sh-perf { margin: 6px -16px 4px; padding: 0 16px; }
+  .cw .cw-specimens-more .sh-stub { gap: 5px 12px; }
+  .cw .cw-specimens-more .sh-rc-time { gap: 2px; font-size: .62rem; }
+  .cw .cw-specimens-more .sh-rc-time select { min-height: 32px; font-size: .8rem; }
+  .cw .cw-specimens-more .sh-barcode { width: 76px; height: 34px; }
+  .cw .cw-specimens-more .sh-rc-fine { font-size: .64rem !important; }
+
+  .cw .cw-specimens-more .mm-tierra { gap: 10px; }
+  .cw .cw-specimens-more .tv-rack { gap: 7px; }
+  .cw .cw-specimens-more .tv-rack .tv-photo { aspect-ratio: 16 / 10; }
+  .cw .cw-specimens-more .tv-ptag .tv-name { margin: 4px 7px 0; font-size: .86rem; }
+  .cw .cw-specimens-more .tv-meta { font-size: .68rem; }
+  .cw .cw-specimens-more .tv-rack .tv-btn { min-height: 32px; margin: 5px 6px 6px; font-size: .78rem; }
+  .cw .cw-specimens-more .tv-sheet { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: stretch; gap: 8px 10px; padding: 10px 12px; }
+  .cw .cw-specimens-more .tv-sh-head, .cw .cw-specimens-more .tv-tblock { grid-column: 1 / -1; }
+  .cw .cw-specimens-more .tv-sh-head { padding-bottom: 5px; }
+  .cw .cw-specimens-more .tv-plan { align-self: start; }
+  .cw .cw-specimens-more .tv-plan-empty { font-size: .72rem; }
+  .cw .cw-specimens-more .tv-sched-h, .cw .cw-specimens-more .tv-sched li { grid-template-columns: 24px minmax(0, 1fr); gap: 2px 6px; padding-inline: 6px; }
+  .cw .cw-specimens-more .tv-sched-h span:last-child { display: none; }
+  .cw .cw-specimens-more .tv-sched li { min-height: 0; font-size: .78rem; }
+  .cw .cw-specimens-more .tv-sched li small { grid-column: 2; text-align: left; font-size: .68rem; }
+  .cw .cw-specimens-more .tv-credit { font-size: .62rem; }
+}
