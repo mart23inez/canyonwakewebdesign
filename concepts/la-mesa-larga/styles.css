@@ -2997,3 +2997,8 @@ img.fd { display: block; max-width: none; }
   html:has(.util) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 }
 #main .v-key .v { color: var(--nopal); font-weight: 700; font-family: var(--font-text); }
+
+/* ================= ROUND 11 ================= */
+/* the round-10 fold button sits between the floated legend and the cards, so `legend.step-h + *` cleared the (hidden)
+   button instead of the cards, and the cards wrapped into a 0-wide strip beside the legend on desktop. Clear every sibling. */
+legend.step-h ~ * { clear: both; }
