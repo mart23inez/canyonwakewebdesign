@@ -857,13 +857,14 @@
 @media (max-width: 760px) { .cw-towns-board .cw-towns li, .cw-towns-board .cw-towns li:nth-child(n) { padding: .9rem .9rem .95rem; } }
 
 /* ---------- Service area: bigger sample thumbnails */
-.cw-samples a { grid-template-columns: 8.4rem minmax(0, 1fr); gap: 1.15rem; padding: .7rem .55rem; }
-.cw-samples img { width: 8.4rem; height: 5.25rem; border-radius: 10px; box-shadow: 0 0 0 1px #c8d2c1, 0 14px 20px -14px #14281fa6; }
+.cw-samples a { grid-template-columns: 13rem minmax(0, 1fr); gap: 1.25rem; padding: .8rem .55rem; align-items: center; }
+@media (min-width: 561px) and (max-width: 900px) { .cw-samples a { grid-template-columns: 10rem minmax(0, 1fr); } .cw-samples img { width: 10rem; height: 6.25rem; } }
+.cw-samples img { width: 13rem; height: 8.125rem; border-radius: 10px; box-shadow: 0 0 0 1px #c8d2c1, 0 14px 20px -14px #14281fa6; }
 .cw-samples a:is(:hover, :focus-visible) img { transform: scale(1.04) rotate(-1deg); }
 .cw-samples a:focus-visible { background: var(--sage); }
 /* Phones: the samples as a two-up grid of tiles, so each screenshot shows at half the card's width */
 @media (max-width: 560px) {
-  .cw-samples { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem .75rem; padding-top: .4rem; }
+  .cw-samples { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding-top: .4rem; }
   .cw-samples li + li { border-top: 0; }
   .cw-samples a { grid-template-columns: minmax(0, 1fr); align-items: start; gap: .55rem; padding: .35rem; }
   .cw-samples img { width: 100%; height: auto; aspect-ratio: 16 / 10; }
@@ -944,13 +945,23 @@
 .cw-sa-base-s { margin-top: .2rem !important; color: #c9dacd; font-size: .8rem; line-height: 1.35; white-space: nowrap; }
 .cw-sa-base a { display: inline-flex; align-items: center; min-height: 28px; color: var(--lime); font-weight: 720; text-underline-offset: .2em; }
 .cw-sa-base a:hover { color: #f0fec4; }
-.cw .cw-sa-base :focus-visible, .cw .cw-sa-chips :focus-visible { outline-color: var(--lime); }
-.cw-sa-chips { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; width: fit-content; margin: 1rem 0 0; padding: .35rem .4rem .35rem .9rem;
-  border-radius: 999px; background: var(--grain), #fffef8; box-shadow: 0 0 0 1px #c8d2c1, 0 18px 30px -16px #000b; }
-.cw-sa-chips span { margin-right: .2rem; color: #3f5247; font-size: .66rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
-.cw-sa-chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: var(--forest); color: var(--paper); font-size: .9rem; font-weight: 720; text-decoration: none;
-  transition: background-color .3s var(--ease), color .3s var(--ease), transform .4s var(--ease); }
-.cw-sa-chips a:hover { background: var(--lime); color: var(--forest); transform: translateY(-2px); }
+.cw .cw-sa-base :focus-visible { outline-color: var(--lime); }
+.cw .cw-sa-chips :focus-visible { outline-color: var(--forest); }
+.cw-sa-chips { position: relative; z-index: 2; max-width: 610px; margin: 1.1rem 0 0; padding: 1rem 1.1rem 1.1rem; border-radius: 18px;
+  background: var(--grain), #fffef8; box-shadow: 0 0 0 1px #c8d2c1, 0 22px 36px -18px #000c; }
+.cw-sa-chips p { margin: 0 0 .75rem; color: #3f5247; font-size: .86rem; line-height: 1.45; }
+.cw-sa-chips p b { display: block; color: var(--forest); font-size: 1rem; font-weight: 820; }
+.cw-sa-chips p em { font-family: var(--serif, Georgia, serif); }
+.cw-sa-chips div { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.cw-sa-chips a { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 58px; padding: .55rem 2.2rem .55rem .85rem; border-radius: 12px;
+  background: #f1f4ec; box-shadow: inset 0 0 0 1px #c8d2c1; color: var(--forest); text-decoration: none;
+  transition: background-color .3s var(--ease), box-shadow .3s var(--ease), transform .4s var(--ease); }
+.cw-sa-chips a small { color: #55675c; font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.cw-sa-chips a b { font-size: 1rem; font-weight: 800; }
+.cw-sa-chips a svg { position: absolute; right: .8rem; top: 50%; translate: 0 -50%; transition: translate .35s var(--ease); }
+.cw-sa-chips a:hover, .cw-sa-chips a:focus-visible { background: var(--lime); box-shadow: inset 0 0 0 1px var(--forest), 0 12px 20px -12px #000a; transform: translateY(-2px); }
+.cw-sa-chips a:hover svg, .cw-sa-chips a:focus-visible svg { translate: 4px -50%; }
+@media (prefers-reduced-motion: reduce) { .cw-sa-chips a, .cw-sa-chips a svg { transition: none; } }
 .cw-sa-hero .cw-side { container-type: inline-size; }
 .cw-sa-hero figcaption { margin-top: .9rem; }
 /* Phone and tablet are approved as they were: no card, no chips */
