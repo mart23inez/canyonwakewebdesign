@@ -1051,3 +1051,7 @@ h3 { font-size: clamp(1.15rem, 2.5vw, 1.35rem); font-weight: 700; line-height: 1
 /* r4: wide screens, keep two-column sections level (no tall map or photo next to short text) */
 @media (min-width: 1200px) { .map-frame { aspect-ratio: auto; height: 22rem; } }
 @media (min-width: 1500px) { .ah-photo img { aspect-ratio: auto; height: 32rem; max-height: none; } }
+/* r6: hand truck redrawn in the boxes' three-quarter view; floor line now lives inside the SVG */
+.motto-stage::after { display: none; }
+.hk-rock { transform-origin: 284px 291px; }
+.hk-wheel * { vector-effect: non-scaling-stroke; }
