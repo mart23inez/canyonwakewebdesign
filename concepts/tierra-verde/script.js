@@ -35,40 +35,62 @@
   if ($('#sn-season')) { $('#sn-season').textContent = 'Now: ' + SEASONS[seasonKey][0]; $('#sn-line').textContent = SEASONS[seasonKey][1]; }
 
   /* =================================================================
-     SLIDESHOW helper: auto-advance with a progress callback, pause button,
-     pauses when off screen or the tab is hidden; a manual pick restarts the timer.
-     Reduced motion: starts paused.
+     SLIDESHOW helper: no visible controls. It auto-advances with a progress
+     callback for ONE full cycle, comes back to the first slide and rests there
+     (WCAG 2.2.2: nothing keeps moving that the visitor can't stop).
+     It waits while the pointer is over it, while keyboard focus is inside,
+     while a finger is on it, while off screen or the tab is hidden.
+     A manual pick (thumbnail, dot or swipe) ends auto-advance for good.
+     Reduced motion: never auto-advances; picks and swipes still work.
+     opt.swipe: the elements a finger can swipe sideways on.
      ================================================================= */
   function slideshow(opt) {
-    var i = 0, t0 = 0, raf = 0, paused = reduce, visible = true, n = opt.count, dur = opt.ms;
-    var elapsed = 0;
+    var i = 0, t0 = 0, raf = 0, auto = !reduce, visible = true, n = opt.count, dur = opt.ms;
+    var elapsed = 0, hover = false, focus = false, touch = false;
+    function held() { return hover || focus || touch; }
     function set(k, manual) {
       i = (k + n) % n; elapsed = 0; t0 = performance.now();
+      if (manual) auto = false;
       opt.show(i, manual);
-      opt.progress(i, 0);
+      opt.progress(i, auto ? 0 : 1, auto);
     }
     function tick(now) {
       raf = 0;
-      if (paused || !visible || document.hidden) return;
+      if (!auto || held() || !visible || document.hidden) return;
       elapsed += now - t0; t0 = now;
       var p = Math.min(1, elapsed / dur);
-      opt.progress(i, p);
-      if (p >= 1) set(i + 1, false);
-      raf = requestAnimationFrame(tick);
+      opt.progress(i, p, true);
+      if (p >= 1) {
+        if (i === n - 1) auto = false;   /* one full cycle done: back to the first slide, then rest */
+        set(i + 1, false);
+      }
+      if (auto) raf = requestAnimationFrame(tick);
     }
-    function run() { if (!raf && !paused && visible) { t0 = performance.now(); raf = requestAnimationFrame(tick); } }
-    function setPaused(v) {
-      paused = v; opt.btn.setAttribute('aria-pressed', v ? 'true' : 'false');
-      opt.btn.setAttribute('aria-label', (v ? 'Play ' : 'Pause ') + opt.label);
-      if (!v) run();
+    function run() { if (!raf && auto && !held() && visible) { t0 = performance.now(); raf = requestAnimationFrame(tick); } }
+    opt.root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    opt.root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; run(); } });
+    opt.root.addEventListener('focusin', function () { focus = true; });
+    opt.root.addEventListener('focusout', function () { focus = false; run(); });
+    /* swipe: a mostly-sideways drag of 40px or more moves one slide; up-and-down still scrolls the page */
+    var sx = 0, sy = 0, sid = null;
+    function lift(e) {
+      if (sid === null || e.pointerId !== sid) return;
+      sid = null; touch = false;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (e.type === 'pointerup' && Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5) set(i + (dx < 0 ? 1 : -1), true);
+      else run();
     }
-    opt.btn.addEventListener('click', function () { setPaused(!paused); });
+    (opt.swipe || []).forEach(function (el) {
+      el.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button !== 0) return; sid = e.pointerId; sx = e.clientX; sy = e.clientY; touch = true; });
+      el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    });
+    window.addEventListener('pointerup', lift);
+    window.addEventListener('pointercancel', lift);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; run(); }, { threshold: 0.2 }).observe(opt.root);
     document.addEventListener('visibilitychange', run);
-    setPaused(paused);
     set(0, false);
     run();
-    return { go: function (k) { set(k, true); run(); } };
+    return { go: function (k) { set(k, true); } };
   }
   function loadImg(img) { if (img && img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } }
 
@@ -81,17 +103,16 @@
       $('.th-img img', e).src = src.replace(/([?&])w=\d+/, '$1w=240').replace(/&h=\d+/, '');
     });
     var heroShow = slideshow({
-      root: hs, count: slides.length, ms: 6000, btn: $('#hs-play'), label: 'the slideshow',
+      root: hs, count: slides.length, ms: 6000, swipe: [$('.show-frame', hs)],
       show: function (k) {
         loadImg($('img', slides[k])); loadImg($('img', slides[(k + 1) % slides.length]));
         slides.forEach(function (s, j) { s.classList.toggle('is-on', j === k); });
         emits.forEach(function (e, j) { if (j === k) e.setAttribute('aria-current', 'true'); else e.removeAttribute('aria-current'); });
-        $('#hs-n').textContent = (k < 9 ? '0' : '') + (k + 1);
         $('#hs-v').textContent = $('figcaption b', slides[k]).textContent;
         if (!reduce) { tag.classList.remove('swap'); void tag.offsetWidth; tag.classList.add('swap'); }
       },
-      progress: function (k, p) {
-        emits.forEach(function (e, j) { e.style.setProperty('--p', j === k ? p : (j < k ? 1 : 0)); });
+      progress: function (k, p, live) {
+        emits.forEach(function (e, j) { e.style.setProperty('--p', j === k ? p : (live && j < k ? 1 : 0)); });
       }
     });
     emits.forEach(function (e, j) { e.addEventListener('click', function () { heroShow.go(j); }); });
@@ -103,7 +124,7 @@
     var sideA = $$('.pside-a img', pr), sideB = $$('.pside-b img', pr), dots = $$('.pc-dot', pr);
     var prev = 0;
     var pairShow = slideshow({
-      root: pr, count: dots.length, ms: 7000, btn: $('#pr-play'), label: 'the yard pairs',
+      root: pr, count: dots.length, ms: 7000, swipe: $$('.pframe', pr),
       show: function (k) {
         [sideA, sideB].forEach(function (side) {
           loadImg(side[k]); loadImg(side[(k + 1) % side.length]);
@@ -112,9 +133,8 @@
         setTimeout(function () { $$('.was-on', pr).forEach(function (im) { im.classList.remove('was-on'); }); }, 1400);
         prev = k;
         dots.forEach(function (d, j) { if (j === k) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-        $('#pr-n').textContent = k + 1;
       },
-      progress: function (k, p) { dots[k].style.setProperty('--p', reduce ? 1 : p); }
+      progress: function (k, p) { dots[k].style.setProperty('--p', p); }
     });
     dots.forEach(function (d, j) { d.addEventListener('click', function () { pairShow.go(j); }); });
   }
@@ -1035,4 +1055,125 @@
   // the FAQ side column is sticky on desktop, so its natural top (the grid's top) is the target
   glideThenCollapse(document.querySelector('.q-more-btn'), '#questions .faq-side-h', '#questions .faq-grid');
   glideThenCollapse(document.querySelector('.cmp-more'), '.compare .cmp-h', '.compare .cmp-h');
+})();
+
+/* =================================================================
+   ROUND 21: helpers around the quote form. Nothing here sends anything.
+   1. "Ask about ..." links in Services tick the matching job tile (the glide above does the scrolling).
+   2. The town field says whether the crew works there, using the five towns and drive times on this page.
+   3. A photo picker with thumbnails; files stay in the browser.
+   ================================================================= */
+(function () {
+  var form = document.getElementById('quote-form');
+  if (!form) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function byId(id) { return document.getElementById(id); }
+
+  /* ---- 1. service links tick a job tile ---- */
+  var jobStatus = byId('job-status');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.svc-ask') : null;
+    if (!a) return;
+    var box = form.querySelector('.job input[data-job="' + a.getAttribute('data-job') + '"]');
+    if (!box) return;
+    box.checked = true;
+    var tile = box.closest('.job');
+    tile.classList.remove('is-pre');
+    void tile.offsetWidth; // restart the ring if the same link is used twice
+    tile.classList.add('is-pre');
+    setTimeout(function () { tile.classList.remove('is-pre'); }, 1700);
+    if (jobStatus) jobStatus.textContent = '"' + tile.querySelector('.job-t').textContent + '" is ticked on the quote form.';
+  });
+
+  /* ---- 2. town check ---- */
+  var town = byId('f-town'), hint = byId('h-town');
+  if (town && hint) {
+    // minutes match the "Drives from central Wildomar" list on this page
+    var SERVED = [
+      { n: 'Wildomar', k: ['wildomar'], z: ['92595'], m: 0 },
+      { n: 'Lake Elsinore', k: ['lake elsinore', 'elsinore'], z: ['92530', '92532'], m: 9 },
+      { n: 'Murrieta', k: ['murrieta', 'murietta', 'murrietta', 'murieta'], z: ['92562', '92563'], m: 13 },
+      { n: 'Temecula', k: ['temecula'], z: ['92590', '92591', '92592'], m: 14 },
+      { n: 'Canyon Lake', k: ['canyon lake'], z: ['92587'], m: 21 }
+    ];
+    var NEAR = ['Menifee', 'Sun City', 'Lakeland Village', 'Winchester', 'French Valley', 'Perris', 'Quail Valley', 'Meadowbrook', 'Temescal Valley', 'La Cresta', 'Corona', 'Fallbrook', 'Hemet', 'Rainbow', 'De Luz'];
+    var setHint = function (cls, bold, rest) {
+      hint.className = 'town-hint' + (cls ? ' ' + cls : '');
+      var txt = bold ? bold + ' ' + rest : '';
+      if (hint.getAttribute('data-txt') === txt) return; // no repeat announcements
+      hint.setAttribute('data-txt', txt);
+      hint.textContent = '';
+      if (!bold) return;
+      var b = document.createElement('b'); b.textContent = bold;
+      hint.appendChild(b); hint.appendChild(document.createTextNode(' ' + rest));
+    };
+    var checkTown = function (final) {
+      var v = town.value.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!v) return setHint();
+      var i, j, s;
+      // nearby places first, so "Lakeland Village" is not read as Lake Elsinore
+      for (i = 0; i < NEAR.length; i++) {
+        if (v.indexOf(NEAR[i].toLowerCase()) > -1) return setHint('is-near', NEAR[i] + ' is just outside the five towns.', 'Ask anyway: the reply will say straight away if the crew can take it.');
+      }
+      for (i = 0; i < SERVED.length; i++) {
+        s = SERVED[i];
+        var hit = false;
+        for (j = 0; j < s.k.length; j++) if (v.indexOf(s.k[j]) > -1) hit = true;
+        for (j = 0; j < s.z.length; j++) if (v.indexOf(s.z[j]) > -1) hit = true;
+        if (hit) return setHint('is-yes', 'Yes, the crew works in ' + s.n + '.', s.m ? 'About ' + s.m + ' minutes from home base in Wildomar.' : 'It is home base.');
+      }
+      if (final && v.length > 2) return setHint('is-near', 'Not one of the five towns on the map.', 'Ask anyway: the reply will say straight away if it is too far.');
+      setHint();
+    };
+    town.addEventListener('input', function () { checkTown(false); });
+    town.addEventListener('change', function () { checkTown(true); });
+    town.addEventListener('blur', function () { checkTown(true); });
+  }
+
+  /* ---- 3. photo picker ---- */
+  var input = byId('f-photos'), list = byId('ph-list'), add = byId('ph-add'), phStatus = byId('ph-status');
+  if (input && list && add && window.URL && URL.createObjectURL) {
+    var MAXP = 4, files = [];
+    var say = function (t) { if (phStatus) phStatus.textContent = t; };
+    // keep the real input in step with the thumbnails where the browser allows it
+    var syncInput = function () {
+      try { var dt = new DataTransfer(); files.forEach(function (f) { dt.items.add(f.file); }); input.files = dt.files; } catch (err) { /* older browsers: thumbnails only */ }
+    };
+    var syncAdd = function () {
+      var full = files.length >= MAXP;
+      add.hidden = full; input.disabled = full;
+      add.querySelector('span').textContent = files.length ? 'Add another' : 'Add photos';
+    };
+    var removeItem = function (item) {
+      var idx = files.indexOf(item);
+      if (idx < 0) return;
+      files.splice(idx, 1);
+      syncInput(); syncAdd();
+      say('Removed ' + item.file.name + '. ' + files.length + ' photo' + (files.length === 1 ? '' : 's') + ' left.');
+      var next = files[idx] || files[idx - 1];
+      if (next) next.li.querySelector('button').focus(); else input.focus();
+      var gone = function () { URL.revokeObjectURL(item.url); if (item.li.parentNode) item.li.parentNode.removeChild(item.li); };
+      if (reduce) gone(); else { item.li.classList.add('is-out'); setTimeout(gone, 260); }
+    };
+    input.addEventListener('change', function () {
+      var picked = Array.prototype.slice.call(input.files || []).filter(function (f) { return /^image\//.test(f.type); });
+      var room = MAXP - files.length, took = picked.slice(0, room);
+      took.forEach(function (file) {
+        var item = { file: file, url: URL.createObjectURL(file) };
+        var li = document.createElement('li'), img = document.createElement('img'), x = document.createElement('button');
+        img.src = item.url; img.alt = file.name; img.width = 76; img.height = 76;
+        x.type = 'button'; x.className = 'ph-x'; x.setAttribute('aria-label', 'Remove ' + file.name);
+        x.innerHTML = '<i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></i>';
+        x.addEventListener('click', function () { removeItem(item); });
+        li.appendChild(img); li.appendChild(x);
+        if (!reduce) { li.classList.add('is-new'); requestAnimationFrame(function () { requestAnimationFrame(function () { li.classList.remove('is-new'); }); }); }
+        list.appendChild(li);
+        item.li = li; files.push(item);
+      });
+      syncInput(); syncAdd();
+      var n = files.length;
+      say(!took.length ? (picked.length ? 'Four photos is the limit.' : 'Only image files can be added.')
+        : took.length + ' photo' + (took.length === 1 ? '' : 's') + ' added, ' + n + ' in all.' + (picked.length > took.length ? ' Four is the limit, so the rest were left out.' : '') + ' Nothing is uploaded in this mockup.');
+    });
+  }
 })();
