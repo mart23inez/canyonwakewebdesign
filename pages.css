@@ -1,0 +1,219 @@
+/* Canyon Wake inner pages (pricing, service area, town pages). Loaded after style.css and home.css,
+   so the header, footer, type, buttons, plan cards and FAQ rows are the homepage's own.
+   This file only adds the pieces those pages need: a shorter hero with a breadcrumb, text sections,
+   the payment trail, the service-area map, the concept frame and the closing band. */
+
+/* ---------------------------------------------------------------- Hero */
+.cw-sub-hero .cw-hero-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); padding-block: calc(88px + clamp(2.2rem, 5vw, 4.5rem)) clamp(4.5rem, 7vw, 6.5rem); }
+.cw-sub-hero h1 { font-size: clamp(2.5rem, 4.6vw, 4.9rem); }
+.cw-sub-hero h1 .cw-town { margin-top: .05em; }
+.cw-sub-hero .cw-town .cw-wake { display: block; width: 100%; height: .28em; margin-top: .04em; }
+.cw-sub-hero .lede { max-width: 36rem; }
+.cw-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .55rem; margin: 0 0 1.4rem; padding: 0; list-style: none; font-size: .86rem; color: #c9dacd; }
+.cw-crumbs li { display: inline-flex; align-items: center; gap: .55rem; }
+.cw-crumbs li + li::before { width: .38em; height: .38em; border: solid #d9fa88aa; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); content: ""; }
+.cw-crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--paper); text-underline-offset: .25em; text-decoration-color: #d9fa8880; }
+.cw-crumbs a:hover { color: var(--lime); }
+.cw-crumbs [aria-current] { color: #dfe9e1; }
+.cw-sub-hero .cw-edge path { fill: var(--paper); }
+
+/* Hero side panels */
+.cw-side { position: relative; min-width: 0; }
+.cw-side::before {
+  position: absolute; inset: 1.4rem -1.2rem -1.4rem 1.4rem; z-index: -1; border-radius: 22px; content: "";
+  border: 1.5px solid #d9fa8855; background: repeating-linear-gradient(135deg, #d9fa880d 0 2px, transparent 2px 11px);
+}
+.cw-side .cw-shot img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+.cw-side .cw-browser-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; padding: .85rem 1.1rem; background: #f4f3e9; border-top: 1px solid #d3d2c4; color: var(--ink); font-size: .88rem; }
+.cw-side .cw-browser-foot b { font-size: .95rem; }
+.cw-side .cw-browser-foot span { color: #3f5247; }
+
+/* Price ledger (pricing hero) */
+.cw-ledger { margin: 0; padding: clamp(1.2rem, 2.4vw, 1.8rem); border-radius: 16px; background: #f4f3e9; color: var(--ink); box-shadow: 0 1px 0 #ffffff40 inset, 0 40px 80px -30px #000c, 0 18px 30px -18px #0009; }
+.cw-ledger-top { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 .6rem; padding-bottom: .7rem; border-bottom: 1.5px solid var(--forest); color: #3f5247; font-size: .7rem; font-weight: 800; letter-spacing: .14em; }
+.cw-ledger dl { margin: 0; }
+.cw-ledger dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .2rem 1rem; padding: .85rem 0; border-bottom: 1px dashed #b9c5b2; }
+.cw-ledger dt { font-weight: 760; font-size: 1.05rem; letter-spacing: -.01em; }
+.cw-ledger dt small { display: block; margin-top: .15rem; color: #3f5247; font-size: .86rem; font-weight: 500; letter-spacing: 0; }
+.cw-ledger dd { margin: 0; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 860; letter-spacing: -.05em; white-space: nowrap; }
+.cw-ledger dd small { color: #3f5247; font-size: .78rem; font-weight: 650; letter-spacing: 0; }
+.cw-ledger-foot { margin: .9rem 0 0; color: #3f5247; font-size: .88rem; line-height: 1.5; }
+
+/* ---------------------------------------------------------------- Sections */
+.cw-sec { padding-block: clamp(3.2rem, 6.5vw, 5.8rem); }
+.cw-sec + .cw-sec { padding-top: 0; }
+.cw-sec-band { background: linear-gradient(transparent, #ecebdc 14%, #ecebdc 86%, transparent); }
+.cw-sec-band + .cw-sec { padding-top: clamp(3.2rem, 6.5vw, 5.8rem); }
+.cw-sec .cw-head { margin-bottom: clamp(1.6rem, 3vw, 2.6rem); }
+.cw-prose { max-width: 44rem; }
+.cw-prose p, .cw-cols p { font-size: clamp(1rem, 1.1vw, 1.08rem); line-height: 1.65; color: #26392f; }
+.cw-prose a, .cw-cols a, .cw-list a, .cw-towns a { color: #1f5a3c; font-weight: 650; text-underline-offset: .22em; }
+.cw-prose a:hover, .cw-cols a:hover, .cw-list a:hover, .cw-towns a:hover { color: var(--forest); text-decoration-thickness: 2px; }
+.cw-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem clamp(2rem, 5vw, 5rem); }
+.cw-cols h3 { margin: 0 0 .6rem; }
+.cw-cols > div > p:last-child { margin-bottom: 0; }
+
+/* Check and cross lists */
+.cw-list { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.cw-list li { display: grid; grid-template-columns: 1.15rem minmax(0, 1fr); gap: .75rem; line-height: 1.55; color: #26392f; }
+.cw-list li::before { width: 1.15rem; height: 1.15rem; margin-top: .18rem; border-radius: 50%; content: "";
+  background: #2f6b4a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.cw-list.is-out li::before { background: #e4ebdc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 8h6' fill='none' stroke='%23142b24' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% no-repeat; box-shadow: inset 0 0 0 1px #9fb39a; }
+.cw-list b { color: var(--ink); }
+
+/* Paper panels */
+.cw-panel { padding: clamp(1.3rem, 2.6vw, 2rem); border: 1px solid var(--line); border-radius: 18px; background: #fffef8; box-shadow: 0 18px 30px -28px #14281f66; }
+.cw-panel h3 { margin: 0 0 1rem; }
+.cw-panel-dark { border-color: transparent; color: var(--on-dark); background: var(--grain-light), url("img/contours-dark.svg") center / cover, var(--forest); }
+.cw-panel-dark h3, .cw-panel-dark b { color: var(--paper); }
+.cw-panel-dark .cw-list li { color: var(--on-dark); }
+.cw-panel-dark .cw-list li::before { background-color: var(--lime); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.3 2.3 4.7-5' fill='none' stroke='%23142b24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.cw-panel-dark :focus-visible { outline-color: var(--lime); }
+.cw-panel-dark a { color: var(--lime); }
+
+/* Pricing page: four plan cards */
+.cw .cw-plans.cw-plans-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
+.cw .cw-plans-4 .cw-plan { display: flex; flex-direction: column; }
+.cw .cw-plans-4 .cw-plan .price { font-size: clamp(2.6rem, 3.6vw, 3.6rem); }
+.cw .cw-plans-4 .cw-plan ul { margin-bottom: 0; }
+
+/* The payment trail: five stops along one wake line */
+.cw-trail5 { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.4rem); margin: 0; padding: 0; list-style: none; counter-reset: stop; }
+.cw-trail5::before { position: absolute; left: 4%; right: 4%; top: 1.45rem; height: 12px; content: "";
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6c10-5 20-5 30 0s20 5 30 0 20-5 30 0 20 5 30 0' fill='none' stroke='%232f6b4a' stroke-width='1.6' stroke-dasharray='3 4'/%3E%3C/svg%3E") left center / 120px 12px repeat-x; }
+.cw-trail5 li { position: relative; counter-increment: stop; }
+.cw-trail5 .cw-stop-dot { position: relative; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; margin-bottom: 1rem; border-radius: 50%; background: var(--forest); color: var(--lime); font: italic 600 1.15rem/1 "Source Serif 4", Georgia, serif; box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px #c8d2c1; }
+.cw-trail5 li:nth-child(3) .cw-stop-dot { background: var(--lime); color: var(--forest); }
+.cw-trail5 h3 { margin: 0 0 .45rem; font-size: clamp(1.1rem, 1.3vw, 1.25rem); }
+.cw-trail5 p { margin: 0; color: #3f5247; font-size: .95rem; line-height: 1.55; }
+.cw-trail5 .cw-stop-tag { display: inline-block; margin-top: .7rem; padding: .2rem .6rem; border-radius: 999px; background: var(--sage); color: var(--ink); font-size: .78rem; font-weight: 700; }
+
+/* Scope grid on the pricing page (open, not behind a disclosure) */
+.cw-scope4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.6rem); }
+
+/* Service-area map */
+.cw-map { margin: 0; }
+.cw-map-board { position: relative; overflow: hidden; border-radius: 16px; background: var(--grain), url("img/contours-light.svg") center / cover, #f4f3e9; box-shadow: 0 1px 0 #ffffff40 inset, 0 40px 80px -30px #000c, 0 18px 30px -18px #0009; }
+.cw-map svg { display: block; width: 100%; height: auto; }
+.cw-map .road { fill: none; stroke: #9fb39a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cw-map .road-label { fill: #3f5247; font: 800 20px Inter, system-ui, sans-serif; letter-spacing: .06em; }
+.cw-map .ring { fill: #2f6b4a14; stroke: #2f6b4a55; stroke-width: 1.4; stroke-dasharray: 5 6; }
+.cw-map .town circle { fill: var(--forest); stroke: #f4f3e9; stroke-width: 3; }
+.cw-map .town text { fill: var(--ink); font: 760 26px Inter, system-ui, sans-serif; letter-spacing: -.01em; paint-order: stroke; stroke: #f4f3e9; stroke-width: 5px; stroke-linejoin: round; }
+.cw-map .town.is-home circle { fill: var(--lime); stroke: var(--forest); stroke-width: 3.5; }
+.cw-map a.town text { text-decoration: underline; text-decoration-thickness: 1.5px; }
+.cw-map a.town:hover circle, .cw-map a.town:focus-visible circle { fill: #2f6b4a; }
+.cw-map a.town:focus-visible { outline: none; }
+.cw-map a.town:focus-visible text { fill: #1f5a3c; stroke-width: 7px; }
+.cw-map a.town:focus-visible .hit { stroke: #2d5a43; stroke-width: 3; }
+.cw-map .hit { fill: transparent; stroke: transparent; }
+.cw-map .edge-note { fill: #3f5247; font: 650 17px Inter, system-ui, sans-serif; }
+@media (max-width: 760px) { .cw-map .town text { font-size: 36px; stroke-width: 7px; } .cw-map .road-label { font-size: 28px; } .cw-map .edge-note { display: none; } }
+.cw-map figcaption { margin-top: 1.4rem; color: #c9dacd; font-size: .84rem; line-height: 1.5; }
+
+/* Town list on the service-area page */
+.cw-towns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); margin: 0; padding: 0; list-style: none; }
+.cw-towns li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .2rem .6rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.cw-towns li:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+.cw-towns .cw-qno { padding-top: .2rem; }
+.cw-towns h3 { margin: 0 0 .3rem; font-size: clamp(1.15rem, 1.4vw, 1.3rem); }
+.cw-towns p { margin: 0; color: #3f5247; line-height: 1.55; }
+
+/* Search lines on town pages: what people type, and what the page has to answer */
+.cw-asks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.6rem); margin: 0; padding: 0; list-style: none; }
+.cw-asks li { display: flex; flex-direction: column; gap: .9rem; }
+.cw-ask-q { display: flex; align-items: center; gap: .6rem; margin: 0; padding: .75rem 1rem; border: 1px solid #c8d2c1; border-radius: 999px; background: #fffef8; color: var(--ink); font-size: .95rem; font-weight: 650; box-shadow: 0 10px 20px -18px #14281f88; }
+.cw-ask-q svg { width: 1.1rem; height: 1.1rem; flex: none; fill: none; stroke: #2f6b4a; stroke-width: 2; stroke-linecap: round; }
+.cw-asks h3 { margin: .2rem 0 0; font-size: 1.15rem; }
+.cw-asks p { margin: 0; color: #3f5247; line-height: 1.6; }
+
+/* Small data table (drives, seasons, textures) */
+.cw-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.cw-table caption { margin-bottom: .8rem; color: #3f5247; font-size: .9rem; text-align: left; }
+.cw-table th, .cw-table td { padding: .8rem .6rem .8rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.5; }
+.cw-table thead th { color: #3f5247; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1.5px solid var(--forest); }
+.cw-table tbody th { font-weight: 760; white-space: nowrap; }
+.cw-table td { color: #26392f; }
+
+/* The concept strip on town pages */
+.cw-concept { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.6rem, 4vw, 4rem); }
+.cw-concept-copy p { color: #26392f; line-height: 1.65; }
+.cw-concept-copy .cw-textlink { display: inline-flex; align-items: center; min-height: 44px; color: #1f5a3c; font-weight: 750; }
+.cw-concept-copy .cw-fict-note { display: inline-block; margin: 0 0 1rem; padding: .25rem .7rem; border-radius: 6px; background: var(--forest); color: var(--lime); font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
+
+/* FAQ on inner pages: one column, 5 questions on desktop, 3 on phones, then "More questions" */
+.cw .cw-sub-faq { padding-block: 0 clamp(3.2rem, 6.5vw, 5.8rem); }
+.cw .cw-sub-faq .question-group { max-width: 58rem; }
+.cw .cw-sub-faq .question-group.is-collapsed details:nth-of-type(n+6) { display: none; }
+.cw .cw-sub-faq .cw-faq-more { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; min-height: 48px; margin-top: .6rem; padding: .6rem 1rem; border: 1px dashed #9fb39a; border-radius: 14px; background: none; color: var(--ink); font: 700 .95rem/1.2 Inter, system-ui, sans-serif; cursor: pointer; }
+.cw .cw-sub-faq .cw-faq-more::after { width: 8px; height: 8px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); content: ""; }
+.cw .cw-sub-faq .cw-faq-more[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+.cw .cw-sub-faq .cw-faq-more:hover { border-color: #2f6b4a; background: #fffef8; }
+.cw .cw-sub-faq .cw-faq-more.is-desktop-empty { display: none; }
+@media (max-width: 760px) {
+  .cw .cw-sub-faq .question-group.is-collapsed details:nth-of-type(n+4) { display: none; }
+  .cw .cw-sub-faq .cw-faq-more.is-desktop-empty { display: flex; }
+}
+
+/* Closing band: the second (and last) free-mockup button */
+.cw-close { padding-block: 0 clamp(3.5rem, 7vw, 6rem); }
+.cw-close-in { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: center; gap: 1.6rem clamp(2rem, 5vw, 5rem); padding: clamp(1.6rem, 4vw, 3.4rem); border-radius: 24px; color: var(--on-dark); background: var(--grain-light), url("img/contours-dark.svg") center / cover, var(--forest); }
+.cw-close h2 { margin: 0 0 1rem; color: var(--paper); font-size: clamp(2rem, 3.8vw, 3.6rem); }
+.cw-close h2 em { color: var(--lime); }
+.cw-close p { margin: 0; max-width: 34rem; line-height: 1.6; }
+.cw-close-act { display: grid; justify-items: start; gap: 1rem; }
+.cw-close-act .cw-cta { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.cw-close-act p { font-size: .92rem; color: #c9dacd; }
+.cw-close a:not(.cw-cta) { color: var(--paper); text-underline-offset: .22em; text-decoration-color: #d9fa8899; }
+.cw-close a:not(.cw-cta):hover { color: var(--lime); }
+.cw-close :focus-visible { outline-color: var(--lime); }
+
+/* Light-section focus ring for links inside paper sections */
+.cw .cw-sec :focus-visible { outline-color: #2d5a43; }
+
+/* Footer nav on every page wraps neatly */
+.cw-footer .studio-footer-links { max-width: 40rem; }
+
+/* ---------------------------------------------------------------- Responsive */
+@media (max-width: 1180px) {
+  .cw .cw-plans.cw-plans-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cw-trail5 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
+  .cw-trail5::before { display: none; }
+}
+@media (max-width: 980px) {
+  .cw-sub-hero .cw-hero-in { grid-template-columns: minmax(0, 1fr); }
+  .cw-side { max-width: 680px; }
+  .cw-concept { grid-template-columns: minmax(0, 1fr); }
+  .cw-close-in { grid-template-columns: minmax(0, 1fr); }
+  .cw-asks { grid-template-columns: minmax(0, 1fr); max-width: 40rem; }
+}
+@media (max-width: 760px) {
+  .cw-sub-hero .cw-hero-in { padding-top: 8.6rem; }
+  .cw-cols, .cw-scope4, .cw-towns { grid-template-columns: minmax(0, 1fr); }
+  .cw-towns li:nth-last-child(2) { border-bottom: 0; }
+  .cw .cw-plans.cw-plans-4 { grid-template-columns: minmax(0, 1fr); }
+  .cw-trail5 { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .cw-trail5 li { display: grid; grid-template-columns: 2.9rem minmax(0, 1fr); column-gap: 1rem; padding-bottom: 1.6rem; }
+  .cw-trail5 li:not(:last-child)::after { position: absolute; left: 1.45rem; top: 3.4rem; bottom: .4rem; width: 0; border-left: 1.6px dashed #2f6b4a; content: ""; }
+  .cw-trail5 .cw-stop-dot { grid-row: span 3; margin: 0; }
+  .cw-side::before { inset: 1rem -.6rem -1rem .6rem; }
+  .cw-table tbody th { white-space: normal; }
+}
+@media (max-width: 400px) {
+  .cw-sub-hero h1 { font-size: 2.3rem; }
+  .cw-ledger dl > div { grid-template-columns: minmax(0, 1fr); }
+  .cw-close-act .cw-cta { width: 100%; }
+}
+
+/* Small print under tables, trails and search examples */
+.cw-note-line { margin: 1.4rem 0 0; max-width: 52rem; color: #3f5247; font-size: .9rem; line-height: 1.55; }
+.cw-panel .cw-note-line { margin-top: .9rem; font-size: .84rem; }
+.cw .cw-derick-meta a { color: inherit; text-underline-offset: .2em; }
+
+/* Contact lines in the closing band: phone and email, each a 44px tap target */
+.cw-close .cw-close-lines { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.2rem; }
+.cw-close .cw-close-lines a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; overflow-wrap: anywhere; }
+.cw-list a[href^="tel:"] { white-space: nowrap; }
+
+.cw-list li > span, .cw-prose p, .cw-close p { min-width: 0; overflow-wrap: anywhere; }
+.cw-concept-copy h2 { margin-bottom: 1.3rem; }

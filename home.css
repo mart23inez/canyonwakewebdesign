@@ -2230,3 +2230,9 @@ html { scroll-padding-top: 76px; }
 /* 360-499px, top of page: the icons travel with the Free mockup pill onto the second row, as on smaller phones. */
 @media (min-width: 360px) and (max-width: 499.98px) { .cw-bar:not(.is-stuck) .cw-nav > .cw-brand { flex: 0 0 100%; } }
 @media (min-width: 360px) and (max-width: 760px) { .cw .cw-bar:not(.is-stuck) .cw-links .cw-nav-ask { margin-left: 0; } }
+
+/* Phone added 2026-12-11: email and phone sit side by side in the contact section and wrap on narrow phones;
+   footer contact links get 44px tap height without changing the line spacing. */
+.cw .cw-contact-lines { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: .9rem 0 0; }
+.cw .cw-contact-lines .contact-mail { margin-top: 0; overflow-wrap: anywhere; }
+.cw-footer p a[href^="mailto:"], .cw-footer p a[href^="tel:"] { display: inline-block; padding-block: 12px; margin-block: -12px; }
