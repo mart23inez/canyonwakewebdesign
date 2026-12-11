@@ -2188,3 +2188,15 @@ html { scroll-padding-top: 76px; }
   .cw .cw-specimens-more .tv-sched li small { grid-column: 2; text-align: left; font-size: .68rem; }
   .cw .cw-specimens-more .tv-credit { font-size: .62rem; }
 }
+
+/* Social links (2026-12-10): Canyon Wake on Instagram and Facebook. Line icons in lime, house stroke weight. */
+.cw-soc-ico { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cw-soc-ico .dot { fill: currentColor; stroke: none; }
+.cw .cw-soc { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 1rem 0 .7rem; border: 1px solid #d9fa8840; border-radius: 999px; background: #d9fa880d; color: var(--lime); font-size: .9rem; font-weight: 700; text-decoration: none; transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
+.cw .cw-soc:hover { border-color: var(--lime); background: var(--lime); color: var(--forest); }
+.cw .cw-follow { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1rem 0 0; }
+.cw .cw-follow-k { width: 100%; color: #b8c9bc; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.cw-footer .cw-social { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cw-footer .cw-social a.cw-soc { min-height: 44px; padding-block: 0; color: var(--lime); }
+.cw-footer .cw-social a.cw-soc:hover { color: var(--forest); }
+@media (max-width: 760px) { .cw .cw-follow { margin-bottom: 1.2rem; } }
