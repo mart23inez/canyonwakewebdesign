@@ -149,6 +149,12 @@
       }
       update(false);
     });
+    // the drawn moving box hops on each choice; CSS closes its lid once all 3 steps are answered
+    var bx = $('.planbox', form);
+    form.addEventListener('plan:change', function (e) {
+      if (!bx || reduce || !e.detail.bump || e.detail.packed) return;
+      bx.classList.remove('hop'); void bx.offsetWidth; bx.classList.add('hop');
+    });
     update(true);
   });
 

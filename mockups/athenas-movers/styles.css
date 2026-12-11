@@ -976,3 +976,78 @@ h3 { font-size: clamp(1.15rem, 2.5vw, 1.35rem); font-weight: 700; line-height: 1
   .brand-emblem { width: 46px; height: 46px; }
   .brand { gap: .45rem; }
 }
+
+/* =================== Round 4 (Derick's desktop review) =================== */
+/* crafted hand truck on the Greek-key floor (inline SVG, gentle CSS rock) */
+.motto-stage { aspect-ratio: 400 / 320; }
+.motto-stage::after { bottom: 1.6%; left: 2%; right: 2%; }
+.hk { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hk-rock { transform-box: view-box; transform-origin: 200px 304px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hk-rock { animation: hk-rock 7s ease-in-out infinite; }
+  .motto-stage.in-view .hk-rock, .motto-stage .hk-rock { animation-play-state: running; }
+}
+@keyframes hk-rock { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-1.6deg); } }
+@media (prefers-reduced-motion: reduce) { .hk-rock { animation: none !important; } }
+.stage-mark { width: 27%; right: 1%; top: 0; }
+@media (max-width: 899px) {
+  .motto-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "quote" "stage" "note"; }
+  .motto-stage { width: min(100%, 26rem); justify-self: center; }
+  .motto-note { padding-bottom: 0; align-self: start; }
+}
+
+/* crafted moving box above the move label */
+.planbox { position: relative; z-index: 1; width: min(16rem, 78%); aspect-ratio: 240 / 190; margin: 0 auto -.3rem; }
+.bx { display: block; width: 100%; height: 100%; overflow: visible; }
+.bx .bx-lid { opacity: 0; transition: opacity .35s .15s; }
+.bx .bx-open, .bx .bx-items { transition: opacity .3s, transform .45s cubic-bezier(.22, 1, .36, 1); transform-box: view-box; }
+.picker.is-packed .bx .bx-open { opacity: 0; }
+.picker.is-packed .bx .bx-items { transform: translateY(18px); }
+.picker.is-packed .bx .bx-lid { opacity: 1; }
+.planbox.hop .bx { animation: bx-hop .42s cubic-bezier(.22, 1, .36, 1); }
+@keyframes bx-hop { 0% { transform: translateY(0); } 35% { transform: translateY(-7px) rotate(-1deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .planbox.hop .bx { animation: none; } .bx * { transition: none !important; } }
+
+/* option icons */
+.chip span svg.ci { width: 1.15rem; height: 1.15rem; margin-right: .45rem; color: var(--gold-d); flex: none; transition: color .15s; }
+.chip input:checked + span svg.ci { color: var(--gold-l); }
+.picker .chip input[type="checkbox"]:checked + span::before { display: none; }
+.picker-sec { padding: calc(var(--sec) * .7) 0; }
+
+/* desktop: steps stretch to the label's height as icon tiles, no empty band */
+@media (min-width: 1280px) {
+  .picker { grid-template-columns: minmax(0, 1fr) 23rem; align-items: stretch; gap: 2rem; }
+  .picker .label-col { position: static; align-content: center; }
+  .picker .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr; gap: 1rem; }
+  .picker .step { display: flex; flex-direction: column; }
+  .picker .step legend { margin-bottom: 1rem; }
+  .picker .step .chips { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(4.8rem, 1fr); gap: .55rem; }
+  .picker .chip { display: flex; }
+  .picker .chip span { flex: 1; flex-direction: column; justify-content: center; gap: .45rem; border-radius: 10px; text-align: center; padding: .7rem .5rem; background: #FFFCF6; }
+  .picker .chip:hover span { background: #fff; }
+  .picker .chip input:checked + span { background: var(--ink); }
+  .picker .chip span svg.ci { width: 1.9rem; height: 1.9rem; margin: 0; }
+  .picker .toggle { margin-top: .9rem; }
+}
+@media (min-width: 1800px) { .picker { grid-template-columns: minmax(0, 1fr) 26rem; } }
+
+/* why: stat strip of real facts, shorter mosaic, caption clear of the floating button */
+.why-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 1.75rem; border: 2px solid var(--ink); border-radius: 4px; background: #FFFCF6; position: relative; }
+.why-stats::before { content: ""; position: absolute; inset: 4px; border: 1px dashed rgba(21, 35, 63, .28); pointer-events: none; }
+.why-stats li { padding: .95rem 1rem; display: grid; gap: .2rem; align-content: start; }
+.why-stats li:nth-child(odd) { border-right: 1px solid #E3D6BF; }
+.why-stats li:nth-child(-n+2) { border-bottom: 1px solid #E3D6BF; }
+.why-stats b { font: 800 1.5rem/1 var(--display); color: var(--gold-d); }
+.why-stats span { font-size: .92rem; line-height: 1.35; color: var(--ink-2); }
+.wm-cap { text-align: left; }
+@media (min-width: 1000px) {
+  .why-stats { grid-template-columns: repeat(4, 1fr); }
+  .why-stats li { border: 0 !important; border-right: 1px solid #E3D6BF !important; }
+  .why-stats li:last-child { border-right: 0 !important; }
+  .wm-1 img { aspect-ratio: 16 / 9; }
+  .wm-2 img, .wm-3 img { aspect-ratio: 1 / 1; }
+  .wm-3 { margin-top: 1.5rem; }
+}
+/* r4: wide screens, keep two-column sections level (no tall map or photo next to short text) */
+@media (min-width: 1200px) { .map-frame { aspect-ratio: auto; height: 22rem; } }
+@media (min-width: 1500px) { .ah-photo img { aspect-ratio: auto; height: 32rem; max-height: none; } }
