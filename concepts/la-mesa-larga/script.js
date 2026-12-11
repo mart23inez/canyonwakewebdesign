@@ -276,7 +276,7 @@
     var spy = function () {
       spyRaf = 0;
       var line = window.innerHeight * .35, cur = secs[0];
-      secs.forEach(function (s) { if (s && s.getBoundingClientRect().top < line) cur = s; });
+      secs.forEach(function (s) { if (s && !s.hidden && s.getBoundingClientRect().top < line) cur = s; });
       if (cur === lastOn) return; lastOn = cur;
       catLinks.forEach(function (a) { var on = a.getAttribute('href') === '#' + cur.id; a.classList.toggle('is-on', on); a.toggleAttribute('aria-current', on); });
       /* on tablets and phones the chip row scrolls itself so the lit chip stays in view */
@@ -396,9 +396,86 @@
     heatBtns.forEach(function (b, i) { b.addEventListener('click', function () { pickSalsa(i); }); });
   }
 
-  /* ---------- Visit: mark today in the hours table ---------- */
-  var today = $('[data-hours] tr[data-d="' + new Date().getDay() + '"]');
-  if (today) today.classList.add('is-today');
+  /* ---------- r13: the open sign. One sample week (kept in step with the table on visit.html), read on the
+     restaurant's clock (Pacific), so the badge says the same thing wherever the visitor is. Minutes from midnight. */
+  (function () {
+    var WEEK = { 0: [540, 1200], 1: null, 2: [660, 1260], 3: [660, 1260], 4: [660, 1260], 5: [660, 1320], 6: [540, 1320] };
+    var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    function now() {
+      try {
+        var o = {};
+        new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false })
+          .formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+        var d = DAYS.indexOf(o.weekday);
+        if (d > -1) return { d: d, m: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+      } catch (e) {}
+      var t = new Date(); return { d: t.getDay(), m: t.getHours() * 60 + t.getMinutes() };
+    }
+    function clock(m) { var h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + (mm ? ':' + (mm < 10 ? '0' : '') + mm : '') + (h < 12 ? ' am' : ' pm'); }
+    function state() {
+      var n = now(), r = WEEK[n.d];
+      if (r && n.m >= r[0] && n.m < r[1]) return { d: n.d, k: r[1] - n.m <= 45 ? 'soon' : 'open', t: r[1] - n.m <= 45 ? 'Closing soon' : 'Open now', s: 'until ' + clock(r[1]) };
+      if (r && n.m < r[0]) return { d: n.d, k: 'shut', t: 'Closed now', s: 'opens ' + clock(r[0]) };
+      for (var i = 1; i <= 7; i++) { var d = (n.d + i) % 7; if (WEEK[d]) return { d: n.d, k: 'shut', t: 'Closed now', s: 'opens ' + (i === 1 ? 'tomorrow' : DAYS[d]) + ' ' + clock(WEEK[d][0]) }; }
+      return { d: n.d, k: 'shut', t: 'Closed', s: '' };
+    }
+    var badges = $$('[data-open-now]'), table = $('[data-hours]');
+    if (!badges.length && !table) return;
+    function paint() {
+      var s = state();
+      badges.forEach(function (b) {
+        b.hidden = false; b.setAttribute('data-state', s.k);
+        $('[data-on-state]', b).textContent = s.t; $('[data-on-sub]', b).textContent = s.s;
+      });
+      if (table) $$('tr[data-d]', table).forEach(function (tr) { tr.classList.toggle('is-today', +tr.getAttribute('data-d') === s.d); });
+    }
+    paint(); setInterval(paint, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) paint(); });
+  })();
+
+  /* ---------- r13: Menu filters. One choice at a time; dishes that don't match fade out, then leave the layout,
+     and come back the same way in reverse. Sections with nothing left go too, with their chip in the section list. */
+  (function () {
+    var bar = $('[data-mfilter]'); if (!bar) return;
+    var items = $$('.menu-body .item'), cats = $$('.menu-body .mcat'), btns = $$('button[data-f]', bar), status = $('[data-mf-status]', bar);
+    var tests = {
+      all: function () { return true; },
+      veg: function (it) { return !!$('.ico-v', it); },
+      mild: function (it) { return !$('.chiles', it); },
+      hot: function (it) { return !!$('.chiles', it); }
+    };
+    var words = { veg: 'vegetarian dishes', mild: 'dishes with no heat', hot: 'dishes with some heat' };
+    var chips = cats.map(function (c) { var a = $('.cat-nav a[href="#' + c.id + '"]'); return a ? { li: a.parentNode, n: $('small', a) } : null; });
+    btns.forEach(function (b) { $('small', b).textContent = items.filter(tests[b.getAttribute('data-f')]).length; });
+    bar.hidden = false;
+    var timer = 0, cur = 'all';
+    function apply(f, instant) {
+      if (!tests[f]) return;
+      cur = f; clearTimeout(timer);
+      btns.forEach(function (b) { var on = b.getAttribute('data-f') === f; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      var shown = 0, keep = [], drop = [];
+      cats.forEach(function (c, i) {
+        var n = 0;
+        $$('.item', c).forEach(function (it) { var ok = tests[f](it); if (ok) n++; (ok ? keep : drop).push(it); });
+        (n ? keep : drop).push(c); shown += n;
+        if (chips[i]) { chips[i].li.hidden = !n; if (chips[i].n) chips[i].n.textContent = n; }
+      });
+      status.textContent = f === 'all' ? '' : 'Showing ' + shown + ' of ' + items.length + ': ' + words[f] + '.';
+      var swap = function () {
+        drop.forEach(function (el) { el.hidden = true; el.classList.remove('mf-out'); });
+        var back = keep.filter(function (el) { return el.hidden || el.classList.contains('mf-out'); });
+        back.forEach(function (el) { if (el.hidden) { el.classList.add('mf-out'); el.hidden = false; } });
+        if (back.length) { void bar.offsetWidth; back.forEach(function (el) { el.classList.remove('mf-out'); }); }
+        window.dispatchEvent(new Event('scroll'));
+      };
+      if (instant || reduce.matches) { swap(); return; }
+      drop.forEach(function (el) { if (!el.hidden) el.classList.add('mf-out'); });
+      timer = setTimeout(swap, 200);
+    }
+    bar.addEventListener('click', function (e) { var b = e.target.closest('button[data-f]'); if (b && b.getAttribute('data-f') !== cur) apply(b.getAttribute('data-f')); });
+    var q = /[?&]show=(veg|mild|hot)\b/.exec(location.search);
+    if (q) apply(q[1], true);
+  })();
 
   /* ---------- Order: set your table ---------- */
   var form = $('#order-form'), live = $('[data-live-table]');
