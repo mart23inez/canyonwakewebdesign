@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<circle cx="32" cy="33" r="30" fill="#FFD6E8"/>
+<path d="M9 51 C 20 46.5 40 46.5 52 49.5 C 40 48.6 22 49.4 9 53.2 Z" fill="#2A1714"/>
+<g id="Cup" transform="translate(30 46)">
+<path d="M-16 -18 L16 -18 C16 -6 9 1 0 1 C-9 1 -16 -6 -16 -18 Z" fill="#EC3E93"/>
+<circle cx="19" cy="-11" r="5.2" fill="none" stroke="#EC3E93" stroke-width="3.4"/>
+<ellipse cx="0" cy="-18" rx="16" ry="2.8" fill="#FF8CC4"/>
+</g>
+<g id="Bean" transform="translate(29 37) rotate(-28)">
+<ellipse cx="0" cy="0" rx="4.6" ry="3.3" fill="#6B3A26"/>
+<path d="M-3.6 0.4 C -1.4 -1.2 1.4 1.2 3.6 -0.4" fill="none" stroke="#FF8CC4" stroke-width="1"/>
+</g>
+<g id="SteamA" transform="translate(25 24)"><path d="M0 0 C -4.5 -3.5 3.5 -7.5 0 -11 C -3 -14 2 -16.5 0.5 -19" fill="none" stroke="#2A1714" stroke-width="2.6" stroke-linecap="round"/></g>
+<g id="SteamB" transform="translate(33.5 24)"><path d="M0 0 C -3.5 -3 3 -6 0 -9 C -2.4 -11.4 1.6 -13.4 0.4 -15" fill="none" stroke="#6B3A26" stroke-width="2.4" stroke-linecap="round"/></g>
+</svg>
