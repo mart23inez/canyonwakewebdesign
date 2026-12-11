@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="fonts/gfonts.css">
 <link rel="preload" href="fonts/young-serif-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=r23">
+<link rel="stylesheet" href="styles.css?v=r27">
 <!-- No LocalBusiness schema: this is a fictional concept page. -->
 </head>
 <body>
@@ -42,9 +42,9 @@
     </nav>
     <a class="season-now" href="#seasons" id="season-now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10"/><path d="M12 15c-4-1-6-4-6-8 4 0 6 3 6 8Z"/><path d="M12 12c3-1 5-3 5-6-3 0-5 2-5 6Z"/></svg><span><b id="sn-season">Planting calendar</b><i id="sn-line">When to plant here</i></span></a>
     <a class="hdr-quote" href="#contact">Get a quote</a>
-    <a class="call" href="tel:PHONE_PLACEHOLDER" aria-label="Call Tierra Verde (number added at launch)">
+    <a class="call" href="tel:+19515550142" aria-label="Call Tierra Verde on (951) 555-0142, a sample number">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>
-      <span class="call-t"><b>Call</b><i>Number added at launch</i></span>
+      <span class="call-t"><b>Call</b><i>(951) 555-0142 &middot; sample</i></span>
     </a>
   </div>
 </header>
@@ -62,7 +62,6 @@
           <a class="btn" href="#contact">Get a yard quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           <a class="tlink tlink-light" href="#plants">Pick plants first</a>
         </div>
-        <p class="hero-proof"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/></svg>Licence and insurance details go here once confirmed.</p>
       </div>
 
       <div class="show" id="hero-show" aria-roledescription="slideshow" aria-label="Example desert-friendly yards">
@@ -174,8 +173,8 @@
       <div class="pairs" id="pairs" aria-roledescription="slideshow" aria-label="Pairs of example yards">
         <figure class="pside pside-a">
           <div class="pframe">
-            <img class="is-on" src="images/photos/10854898-1100x820-83f6b0.webp" width="1100" height="820" loading="lazy" alt="A single-storey ranch house with green lawn on both sides of a wide concrete driveway">
-            <img data-src="images/photos/1759355787174-044355f63c55-1100x820-a89337.webp" width="1100" height="820" alt="A white stucco house with a red tile roof behind a mown green lawn">
+            <img class="is-on" src="images/photos/1759355787174-044355f63c55-1100x820-a89337.webp" width="1100" height="820" loading="lazy" alt="A white stucco house with a red tile roof behind a mown green lawn">
+            <img data-src="images/photos/10854898-1100x820-83f6b0.webp" width="1100" height="820" alt="A single-storey ranch house with green lawn on both sides of a wide concrete driveway">
             <img data-src="images/photos/1647157825867-dde35935639a-1100x820-b662b5.webp" width="1100" height="820" alt="A blue single-storey house with palms and a strip of lawn in front">
             <span class="pchip"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 30C14 20 8 17 3 18M20 30C18 18 15 12 10 8M20 30c2-12 5-18 10-22M20 30c6-10 12-13 17-12"/><path d="M16 38h8v-8h-8z"/></svg>Turf on spray heads</span>
           </div>
@@ -212,10 +211,24 @@
     <div class="plants-bg" aria-hidden="true"></div>
     <div class="wrap">
       <div class="pal-short" aria-labelledby="ps-title">
-        <h2 class="ps-title" id="ps-title">A few plants that take the heat</h2>
-        <p class="ps-lede">Swipe through some favourites for yards here. Low water, full sun, and they still look good in August.</p>
+        <h2 class="ps-title" id="ps-title">Tag the plants you like</h2>
+        <p class="ps-lede">Twenty that take the heat here. Tag any you like and they go along with your quote request.</p>
+        <div class="ps-filters" role="group" aria-label="Filter the plants">
+          <button type="button" class="ps-f" data-k="all" aria-pressed="true">All 20</button>
+          <button type="button" class="ps-f" data-k="wl1" aria-pressed="false">Very low water</button>
+          <button type="button" class="ps-f" data-k="fl1" aria-pressed="false">Flowers</button>
+          <button type="button" class="ps-f" data-k="fl0" aria-pressed="false">Leaf &amp; form</button>
+          <button type="button" class="ps-f" data-k="s" aria-pressed="false">Under 2 ft</button>
+          <button type="button" class="ps-f" data-k="m" aria-pressed="false">2&ndash;5 ft</button>
+          <button type="button" class="ps-f" data-k="l" aria-pressed="false">Over 5 ft</button>
+        </div>
         <ul class="ps-row" id="ps-row" role="list" aria-label="Plants for desert-friendly yards"><!-- rendered by script.js --></ul>
-        <p class="ps-note">Tagging plants and drawing a planting plan works on a larger screen. On a phone, just name any plant in your message.</p>
+        <div class="ps-tray" id="ps-tray">
+          <p class="ps-tray-n" id="ps-tray-n" role="status">No plants tagged yet</p>
+          <ul class="ps-chips" id="ps-chips" role="list" aria-label="Plants you tagged"></ul>
+          <a class="ps-send" id="ps-send" href="#quote-form" aria-disabled="true">Add to my quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <p class="ps-send-note" id="ps-send-note">Swipe the row and tap &ldquo;Tag it&rdquo; on any plant you like.</p>
+        </div>
       </div>
       <div class="studio">
         <div class="rack-head">
@@ -415,7 +428,7 @@
       <div class="faq-grid">
         <div class="faq-side">
           <p class="faq-side-h">Most asked first</p>
-          <p class="q-side-l">Cost, timing, rebates, water bills, the yard walk and the towns. The rest are one tap away.</p>
+          <p class="q-side-l">Cost, timing and rebates come up most. The rest are one tap away.</p>
           <p class="q-more">Something else? Put it in the message and the reply will answer it.</p>
         </div>
         <div class="q-list" id="q-tags">
@@ -510,7 +523,7 @@
           </details>
           <details class="qtag">
             <summary><span class="q-text">What's the best way to reach the crew?</span><span class="q-cat">Getting in touch</span></summary>
-            <div class="q-a"><p>The form at the bottom of this page: your name, an email, and a phone number too if you like. The reply sets a time for the walk. The phone number is added here at launch.</p></div>
+            <div class="q-a"><p>The form at the bottom of this page: your name, an email, and a phone number too if you like. The reply sets a time for the walk. Or call or text (951) 555-0142, a sample number for this concept.</p></div>
           </details>
           </div>
           <button type="button" class="q-more-btn" aria-expanded="false" aria-controls="q-rest">More questions <span>(17)</span></button>
@@ -527,10 +540,22 @@
         <h2 id="close-title">Let's walk your yard.</h2>
         <p class="close-lede">Tell us a little about it. The crew replies by email to set a time to walk it with you, and the written quote follows the walk.</p>
         <ol class="next" role="list">
-          <li><span>1</span>You send a few lines about the yard.</li>
-          <li><span>2</span>We reply to set a time for the walk.</li>
-          <li><span>3</span>You get a sketch and a written quote.</li>
+          <li><span>1</span><div><b>You send a few lines about the yard.</b><small>A photo from the street helps, but it isn't needed.</small></div></li>
+          <li><span>2</span><div><b>We reply to set a time for the walk.</b><small>By email, to the address you give.</small></div></li>
+          <li><span>3</span><div><b>You get a sketch and a written quote.</b><small>After the walk, with each part of the job on its own line.</small></div></li>
         </ol>
+        <figure class="close-photo">
+          <div class="cp-frame"><img src="images/photos/1687099341922-3877880ca3a2-1100x820-2fa614.webp" width="1100" height="820" loading="lazy" alt="A low house with a red gravel yard, barrel cactus and palms along a stone path"></div>
+          <figcaption><b>The walk starts at the kerb.</b> Sun, slope, and where the water runs. <span>Illustrative photo, not a Tierra Verde job.</span></figcaption>
+        </figure>
+        <div class="close-ready">
+          <p class="cr-h">Handy to have ready</p>
+          <ul role="list">
+            <li>A photo of the yard from the street</li>
+            <li>The water district named on your bill, for rebates</li>
+            <li>Any HOA rules about front yards</li>
+          </ul>
+        </div>
         <div class="close-more">
           <p class="pal-note"><b>Tagged plants come along.</b> If you built a palette above, add it to the message and the crew sees your picks before the walk.</p>
           <p><b>No price on the page.</b> Every yard is different, so the written quote comes after the walk.</p>
@@ -538,7 +563,8 @@
         <dl class="close-facts">
           <div><dt>Home base</dt><dd>Wildomar</dd></div>
           <div><dt>Also working in</dt><dd>Lake Elsinore, Murrieta, Temecula, Canyon Lake</dd></div>
-          <div><dt>Phone and hours</dt><dd>Added at launch</dd></div>
+          <div><dt>Phone and hours</dt><dd><a href="tel:+19515550142">(951) 555-0142</a><br>Mon to Sat, 7 to 5<br><span class="smp">Sample number and hours</span></dd></div>
+          <div class="cf-soc"><dt>Follow along</dt><dd><ul class="soc" role="list"><li><span class="soc-i" role="img" aria-label="Instagram, sample link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg></span></li><li><span class="soc-i" role="img" aria-label="Facebook, sample link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 8H16V5h-2a3.5 3.5 0 0 0-3.5 3.5V11H8v3h2.5v6h3v-6H16l.5-3h-3V8.8c0-.5.4-.8 1-.8Z"/></svg></span></li><li><span class="soc-i" role="img" aria-label="Google, sample link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 8.5A8 8 0 1 0 20 12h-7.5"/></svg></span></li></ul><span class="smp">Sample links</span></dd></div>
         </dl>
       </div>
 
@@ -583,7 +609,7 @@
         <div class="field">
           <label for="f-msg">What's going on with your yard?</label>
           <div class="att" id="att-pal" hidden>
-            <div class="att-top"><p class="att-h">Plant palette from the plan</p><button type="button" class="att-x" id="pal-remove">Remove</button></div>
+            <div class="att-top"><p class="att-h">Plants you tagged</p><button type="button" class="att-x" id="pal-remove">Remove</button></div>
             <ul class="att-plants" id="att-plants" role="list"></ul>
           </div>
           <textarea id="f-msg" name="message" rows="5" required maxlength="1000" aria-describedby="h-msg msg-count e-msg"></textarea>
@@ -607,7 +633,7 @@
         </div>
         <div class="f-foot">
           <button class="btn btn-submit" type="submit">Get a yard quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
-          <p class="f-quiet">All fields except phone are needed. No price on the page: it's quoted after the walk.</p>
+          <p class="f-quiet">All fields except phone are needed.</p>
         </div>
         <p class="form-status" role="status" id="form-status"></p>
       </form>
@@ -621,11 +647,12 @@
       <div class="foot-brand">
         <p class="foot-name">Tierra Verde Landscape</p>
         <p>Family landscaping crew<br>Wildomar, California</p>
-        <p><a href="tel:PHONE_PLACEHOLDER">Phone number added at launch</a></p>
+        <p class="foot-tel"><a href="tel:+19515550142">(951) 555-0142</a> <span class="smp">Sample number</span></p>
       </div>
       <div>
         <p class="foot-h">Towns</p>
         <p>Wildomar, Murrieta, Temecula, Lake Elsinore and Canyon Lake</p>
+        <div class="foot-soc"><ul class="soc" role="list"><li><span class="soc-i" role="img" aria-label="Instagram, sample link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg></span></li><li><span class="soc-i" role="img" aria-label="Facebook, sample link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 8H16V5h-2a3.5 3.5 0 0 0-3.5 3.5V11H8v3h2.5v6h3v-6H16l.5-3h-3V8.8c0-.5.4-.8 1-.8Z"/></svg></span></li><li><span class="soc-i" role="img" aria-label="Google, sample link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 8.5A8 8 0 1 0 20 12h-7.5"/></svg></span></li></ul><span class="smp">Sample links</span></div>
       </div>
       <nav aria-label="Footer">
         <p class="foot-h">On this page</p>
@@ -638,18 +665,20 @@
         </ul>
       </nav>
     </div>
+    <details class="credits-d"><summary>Photo credits</summary>
     <p class="credits">Illustrative photography. Pexels: Judy Horn, Derwin Edwards. Unsplash: Linda Pomerantz Zhang, Marc Pell, Margarita Shtyfura, Arlind Photography, Don Stouder, Jazmin Wong, Emily Irene Photo Co., ubeyonroad, Sean Foster, Emma, Sijmen van Hooff, Mike Cox, Ryan Schram, snap wander, Grant Durr, J. Young Jeong, Michelle Tresemer, Charlotte Harrison, Emanuel Haas, Alex Gherman, Tyler Hardie, Bruno Aguirre, David Nieto. Wikimedia Commons: Andy Blackledge (desert spoon, CC BY 2.0), Daderot (deer grass, CC0), Patrick Alexander (autumn sage, CC0), Katja Schulz (Parry's penstemon and desert marigold, CC BY 2.0), Forest and Kim Starr (trailing lantana, CC BY 3.0 US), Miguel Ángel Masegosa Martínez (rosemary, CC BY 2.0), Almapayokels (Texas ranger, CC0), Alex Abair (ocotillo, CC BY 4.0), Abu Shawka (blue chalksticks, public domain), Miguel Vieira (toyon, CC BY 2.0), John Rusk (Cleveland sage, CC BY 2.0), Jasper Shide (California buckwheat, CC0), Groogle (red yucca, CC BY-SA 3.0). Town photos, Wikimedia Commons: Z3lvs (Bundy Canyon, Wildomar, CC0), Laura Camp (Oaks and deergrass, Santa Rosa Plateau, CC BY-SA 2.0), michael c (a Temecula vineyard, CC BY-SA 2.0), miheco (Lake Elsinore from Highway 74 (Ortega Highway), CC BY-SA 2.0), Canyonlakepoa (Canyon Lake from the air, CC BY-SA 4.0).</p>
+    </details>
     <p class="credits">Concept by Canyon Wake Web Design. Tierra Verde Landscape is fictional. Type: Young Serif, Alegreya Sans and Alegreya Sans SC, SIL Open Font License 1.1 (<a href="fonts/OFL-AlegreyaSans.txt">Alegreya Sans licence</a>); logo wordmark drawn from Petrona by Ringo R. Seeber, SIL OFL 1.1 (<a href="logo/OFL.txt">licence</a>).</p>
   </div>
 </footer>
 
 <nav class="mbar is-away" aria-label="Quick contact">
-  <a href="tel:PHONE_PLACEHOLDER"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg><span>Call</span></a>
-  <a href="sms:PHONE_PLACEHOLDER"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/></svg><span>Text</span></a>
+  <a href="tel:+19515550142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg><span>Call</span></a>
+  <a href="sms:+19515550142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/></svg><span>Text</span></a>
   <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 11h7M9 15h7"/></svg><span>Get a quote</span></a>
 </nav>
 
-<script src="script.js?v=r22"></script>
+<script src="script.js?v=r25"></script>
 <script src="logo/logo.js?v=r21b" defer></script>
 </body>
 </html>
