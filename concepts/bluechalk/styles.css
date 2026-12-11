@@ -1407,3 +1407,11 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; z-index:
 .foot-credits p { margin: 6px 0 0; }
 /* r13: the frame's fallback background is the photo currently showing (set by motion.js), never a black square */
 .cine.cine-live .cine-frame { background-color: #2A2F33; background-size: cover; background-position: center; }
+
+/* ===== r12: the phone menu closes with its opening motion in reverse: rows drop away bottom-first, then the sheet fades. */
+@media (max-width: 899px) {
+  .js .nav { transition: opacity .26s var(--ease-out) .12s, transform .26s var(--ease-out) .12s, visibility 0s .4s; }
+  .js .nav li { transition: opacity .2s ease var(--nc, 0s), transform .24s var(--ease-out) var(--nc, 0s); }
+  .js .nav li:nth-child(1) { --nc: .12s; } .js .nav li:nth-child(2) { --nc: .08s; } .js .nav li:nth-child(3) { --nc: .04s; } .js .nav li:nth-child(4) { --nc: 0s; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .js .nav, .js .nav li { transition: none; } }

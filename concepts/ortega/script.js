@@ -529,7 +529,15 @@
     dlg.showModal();
     go(start);
   }
-  function shut() { if (dlg.open) dlg.close(); }
+  /* r12: closing plays the opening in reverse (sheet drops 16px and fades, then the backdrop), then the dialog shuts */
+  var rmq = window.matchMedia('(prefers-reduced-motion: reduce)'), shutT;
+  function shut() {
+    if (!dlg.open || dlg.classList.contains('is-closing')) return;
+    if (rmq.matches) { dlg.close(); return; }
+    dlg.classList.add('is-closing');
+    shutT = setTimeout(function () { dlg.classList.remove('is-closing'); dlg.close(); }, 260);
+  }
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });
   dlg.addEventListener('close', function () {
     document.documentElement.classList.remove('is-locked');
     if (location.hash === '#book') history.replaceState(null, '', location.pathname + location.search);

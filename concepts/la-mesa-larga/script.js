@@ -65,8 +65,18 @@
   /* ---------- page menu: close after a pick or an outside tap ---------- */
   var mnav = $('.mnav');
   if (mnav) {
-    document.addEventListener('click', function (e) { if (mnav.open && !mnav.contains(e.target)) mnav.open = false; });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mnav.open) { mnav.open = false; $('summary', mnav).focus(); } });
+    /* r12: the Pages menu closes with its opening motion in reverse before the details element shuts */
+    var mnavT, rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var closeMnav = function () {
+      if (!mnav.open || mnav.classList.contains('is-closing')) return;
+      if (rm.matches) { mnav.open = false; return; }
+      mnav.classList.add('is-closing');
+      mnavT = setTimeout(function () { mnav.open = false; mnav.classList.remove('is-closing'); }, 260);
+    };
+    window.__closeMnav = closeMnav;
+    $('summary', mnav).addEventListener('click', function (e) { if (mnav.open) { e.preventDefault(); closeMnav(); } });
+    document.addEventListener('click', function (e) { if (mnav.open && !mnav.contains(e.target)) closeMnav(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mnav.open) { closeMnav(); $('summary', mnav).focus(); } });
   }
 
   /* ---------- swipe rows: mouse drag with momentum (touch stays native), no click after a drag ---------- */
@@ -613,7 +623,7 @@
     var t = document.getElementById(decodeURIComponent(url.hash.slice(1)));
     if (!t || !t.getClientRects().length) return;
     e.preventDefault();
-    if (mnav) mnav.open = false;
+    if (mnav && window.__closeMnav) window.__closeMnav();
     if (location.hash !== url.hash) history.pushState(null, '', url.hash);
     glide(t, { focus: true });
   });
