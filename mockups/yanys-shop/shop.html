@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#FFF3F7">
 <link rel="preload" href="fonts/shrikhand-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=6">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 </head>
 <body>
@@ -35,6 +35,7 @@
     <symbol id="i-bean" viewBox="0 0 40 28"><ellipse cx="20" cy="14" rx="17" ry="11" fill="#7A4A2A" stroke="#4A2613" stroke-width="1.6" transform="rotate(-14 20 14)"/><ellipse cx="14" cy="10" rx="5" ry="2" fill="#fff" opacity=".5" transform="rotate(-14 14 10)"/><ellipse cx="25" cy="13" rx="1.8" ry="3" fill="#FFF7F2"/></symbol>
   </defs>
 </svg>
+<p class="concept-ribbon">Concept mockup by Canyon Wake · not Yany’s live store</p>
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="index.html">
@@ -47,39 +48,49 @@
     <nav class="nav" aria-label="Main">
       <a href="shop.html" aria-current="page">Shop</a>
       <a href="index.html#tabla">Favorites</a>
-      <a href="about.html#custom">Custom orders</a>
+      <a href="custom.html">Custom orders</a>
       <a href="about.html">About</a>
-      <a href="index.html#faq">FAQ</a>
+      <a href="faq.html">FAQ &amp; contact</a>
     </nav>
     <div class="head-social">
       <a class="soc" href="https://www.instagram.com/yanys_shop" target="_blank" rel="noopener" aria-label="Yany’s Shop on Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
-      <a class="soc" href="https://www.tiktok.com/@ZMRaAjVTR/" target="_blank" rel="noopener" aria-label="Yany’s Shop on TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
-      <a class="soc" href="https://www.facebook.com/profile.php" target="_blank" rel="noopener" aria-label="Yany’s Shop on Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
     </div>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu"/></svg><span class="mb-l">Menu</span></button>
   </div>
   <div class="drawer" id="drawer">
-    <a class="dl" href="shop.html">Shop everything</a>
-    <a class="dl" href="index.html#tabla">Yany’s favorites</a>
-    <a class="dl" href="about.html#custom">Custom orders</a>
-    <a class="dl" href="about.html">About Yaneth</a>
-    <a class="dl" href="index.html#faq">FAQ</a>
-    <div class="social-row">
+    <div class="drawer-in">
+      <nav class="drawer-nav" aria-label="Menu">
+        <a class="dl" style="--i:0" href="shop.html" aria-current="page">Shop everything<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="dl" style="--i:1" href="index.html#tabla">Yany’s favorites<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="dl" style="--i:2" href="custom.html">Custom orders<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="dl" style="--i:3" href="about.html">About Yaneth<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="dl" style="--i:4" href="faq.html">FAQ &amp; contact<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </nav>
+      <div class="social-row">
       <a class="soc" href="https://www.instagram.com/yanys_shop" target="_blank" rel="noopener" aria-label="Yany’s Shop on Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
-      <a class="soc" href="https://www.tiktok.com/@ZMRaAjVTR/" target="_blank" rel="noopener" aria-label="Yany’s Shop on TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
-      <a class="soc" href="https://www.facebook.com/profile.php" target="_blank" rel="noopener" aria-label="Yany’s Shop on Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+      </div>
     </div>
   </div>
 </header>
 <main id="main">
 
-<section class="page-hero" aria-labelledby="shop-title">
-  <h1 id="shop-title">The whole <span>shop</span></h1>
-  <p class="lede">All 112 pieces from Yany’s Square store. Tap any item to see options and check out on her Square store.</p>
+<section class="cat-banner" id="cat-banner" aria-labelledby="cb-name">
+  <div class="cb-copy">
+    <p class="cb-k">The whole shop · 112 handmade pieces</p>
+    <h1 id="cb-name">Everything</h1>
+    <p class="cb-meta" aria-live="polite"><span id="cb-count">112 items</span><span id="cb-from">from $1</span></p>
+    <p class="cb-note" id="cb-note">Every item links to its page on Yany’s Square store for options and checkout.</p>
+  </div>
+  <div class="cb-fan" id="cb-fan" aria-hidden="true">
+    <span><img src="images/web/p41-0-480.webp" width="480" height="480" alt="" fetchpriority="high"></span>
+    <span><img src="images/web/p65-0-480.webp" width="480" height="480" alt="" fetchpriority="high"></span>
+    <span><img src="images/web/p122-0-480.webp" width="480" height="480" alt="" fetchpriority="high"></span>
+  </div>
 </section>
 
+<div class="shop-body">
 <div class="shop-tools" role="region" aria-label="Filter and sort">
-  <div class="chips collapsed" id="chips" role="group" aria-label="Category">
+  <div class="chips" id="chips" role="group" aria-label="Category">
     <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span>112</span></button>
     <button class="chip" type="button" data-filter="sale" aria-pressed="false">On sale <span>10</span></button>
     <button class="chip" type="button" data-filter="card-skin-covers" aria-pressed="false">Card Skin Covers <span>19</span></button>
@@ -94,7 +105,6 @@
     <button class="chip" type="button" data-filter="gifts-and-more" aria-pressed="false">Gifts & more <span>7</span></button>
   </div>
   <div class="tools-row">
-    <button class="textlink chips-toggle" type="button" id="chips-toggle" aria-expanded="false" aria-controls="chips">All categories <svg aria-hidden="true"><use href="#i-plus"/></svg></button>
     <span class="result-count" id="result-count" role="status" aria-live="polite">112 items</span>
     <label for="sort">Sort <select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">A to Z</option></select></label>
   </div>
@@ -191,7 +201,7 @@
     <li class="pcard" data-cat="embroidered" data-price="25" data-rank="86" data-name="mañana sera bonito embroidered bucket hat"><a href="https://yanysshop.square.site/product/ma-ana-sera-bonito-embroidered-bucket-hat/89"><span class="ph"><img src="images/web/p89-0-480.webp" width="480" height="480" loading="lazy" alt=""></span><span class="nm">Mañana Sera Bonito Embroidered Bucket Hat</span><span class="pr">$25</span><span class="ct">Embroidered</span></a></li>
     <li class="pcard" data-cat="drinkware" data-price="18" data-rank="87" data-name="junior h frosted glass cup"><a href="https://yanysshop.square.site/product/junior-h-frosted-glass-cup/106"><span class="ph"><img src="images/web/p106-0-480.webp" width="480" height="480" loading="lazy" alt=""></span><span class="nm">Junior H frosted glass cup</span><span class="pr">$18</span><span class="ct">Drinkware</span></a></li>
     <li class="pcard" data-sale="1" data-cat="card-skin-covers" data-price="10" data-rank="88" data-name="bad bunny sunflower debit credit card skin"><a href="https://yanysshop.square.site/product/bad-bunny-sunflower-debit-credit-card-skin/3"><span class="ph"><img src="images/web/p3-0-480.webp" width="480" height="480" loading="lazy" alt=""><span class="badge">Sale</span></span><span class="nm">Bad bunny Sunflower debit credit card skin</span><span class="pr"><s aria-hidden="true">$13</s>$10<span class="sr-only">, on sale from $13</span></span><span class="ct">Card Skin Covers</span></a></li>
-    <li class="pcard" data-cat="paper-crafts" data-price="30" data-rank="89" data-name="9x9in couples shadowbox"><a href="https://yanysshop.square.site/product/9x9in-couples-shadobox/13"><span class="ph"><img src="images/web/p13-0-480.webp" width="480" height="480" loading="lazy" alt=""></span><span class="nm">9x9in Couples Shadowbox</span><span class="pr">$30–$50</span><span class="ct">Paper Crafts</span></a></li>
+    <li class="pcard" data-cat="paper-crafts" data-price="30" data-rank="89" data-name="9x9in couples shadowbox"><a href="https://yanysshop.square.site/product/9x9in-couples-shadowbox/13"><span class="ph"><img src="images/web/p13-0-480.webp" width="480" height="480" loading="lazy" alt=""></span><span class="nm">9x9in Couples Shadowbox</span><span class="pr">$30–$50</span><span class="ct">Paper Crafts</span></a></li>
     <li class="pcard" data-cat="card-skin-covers" data-price="10" data-rank="90" data-name="un verano sin ti album cover card skin"><a href="https://yanysshop.square.site/product/un-verano-sin-ti-album-cover-card-skin/10"><span class="ph"><img src="images/web/p10-0-480.webp" width="480" height="480" loading="lazy" alt=""></span><span class="nm">Un verano sin ti album cover card skin</span><span class="pr">$10</span><span class="ct">Card Skin Covers</span></a></li>
     <li class="pcard" data-cat="paper-crafts" data-price="20" data-rank="91" data-name="peso pluma funko-inspired gift box"><a href="https://yanysshop.square.site/product/peso-pluma-funko-inspired-box-caja-de-peso-pluma-caja-de-papel-gift-box-caja-de-regalo-double-p/114"><span class="ph"><img src="images/web/p114-0-480.webp" width="480" height="480" loading="lazy" alt=""></span><span class="nm">Peso Pluma Funko-Inspired Gift Box</span><span class="pr">$20</span><span class="ct">Paper Crafts</span></a></li>
     <li class="pcard" data-cat="phone-cases" data-price="25" data-rank="92" data-name="mañana sera bonito phone case / cover"><a href="https://yanysshop.square.site/product/ma-ana-sera-bonito-phone-case-cover/56"><span class="ph"><img src="images/web/p56-0-480.webp" width="480" height="480" loading="lazy" alt=""></span><span class="nm">Mañana sera bonito phone case / cover</span><span class="pr">$25</span><span class="ct">Phone Cases</span></a></li>
@@ -217,16 +227,15 @@
   </ul>
   <p class="checkout-note"><svg aria-hidden="true" style="width:20px;height:20px;color:var(--leaf)"><use href="#i-card"/></svg>Checkout stays on Yany’s Square store: card, Apple Pay, Google Pay or Cash App. Prices as listed there on Dec 10, 2026.</p>
 </div>
+</div>
 
 <section class="follow-strip" aria-labelledby="follow-title">
   <div>
-    <h2 id="follow-title">New drops land on Instagram and TikTok first</h2>
+    <h2 id="follow-title">New drops land on Instagram first</h2>
     <p>Follow Yany to see new card skins, boxes and ramos before they hit the shop.</p>
   </div>
   <div class="social-row">
     <a class="soc soc-wide" href="https://www.instagram.com/yanys_shop" target="_blank" rel="noopener" aria-label="Yany’s Shop on Instagram, @yanys_shop"><svg aria-hidden="true"><use href="#i-ig"/></svg><span>@yanys_shop</span></a>
-    <a class="soc soc-wide" href="https://www.tiktok.com/@ZMRaAjVTR/" target="_blank" rel="noopener" aria-label="Yany’s Shop on TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg><span>TikTok</span></a>
-    <a class="soc soc-wide" href="https://www.facebook.com/profile.php" target="_blank" rel="noopener" aria-label="Yany’s Shop on Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg><span>Facebook</span></a>
   </div>
 </section>
 
@@ -242,27 +251,25 @@
       <ul class="foot-nav">
         <li><a href="shop.html">Everything</a></li>
         <li><a href="index.html#tabla">Yany’s favorites</a></li>
-        <li><a href="index.html#categories">Categories</a></li>
+        <li><a href="shop.html?cat=loterias">Lotería sets</a></li>
         <li><a href="https://yanysshop.square.site/s/shop">Square checkout store</a></li>
       </ul>
     </div>
     <div>
       <h3>Help</h3>
       <ul class="foot-nav">
-        <li><a href="about.html#custom">Custom orders</a></li>
-        <li><a href="about.html#policies">Shipping &amp; returns</a></li>
-        <li><a href="index.html#faq">FAQ</a></li>
-        <li><a href="mailto:Yanys.shop@gmail.com">Yanys.shop@gmail.com</a></li>
+        <li><a href="custom.html">Custom orders</a></li>
+        <li><a href="faq.html#policies">Shipping &amp; returns</a></li>
+        <li><a href="faq.html">FAQ &amp; contact</a></li>
+        <li><a href="about.html">About Yaneth</a></li>
       </ul>
     </div>
     <div>
       <h3>Follow along</h3>
       <div class="social-row">
         <a class="soc soc-wide" href="https://www.instagram.com/yanys_shop" target="_blank" rel="noopener" aria-label="Yany’s Shop on Instagram, @yanys_shop"><svg aria-hidden="true"><use href="#i-ig"/></svg><span>@yanys_shop</span></a>
-        <a class="soc" href="https://www.tiktok.com/@ZMRaAjVTR/" target="_blank" rel="noopener" aria-label="Yany’s Shop on TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
-        <a class="soc" href="https://www.facebook.com/profile.php" target="_blank" rel="noopener" aria-label="Yany’s Shop on Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
       </div>
-      <p style="margin-top:16px;font-size:.92rem">Pay with card, Apple Pay, Google Pay or Cash App via Square checkout.</p>
+      <p style="margin-top:16px;font-size:.92rem"><a href="mailto:Yanys.shop@gmail.com">Yanys.shop@gmail.com</a><br>Pay with card, Apple Pay, Google Pay or Cash App via Square checkout.</p>
     </div>
   </div>
   <div class="fine">
@@ -275,7 +282,7 @@
   <a class="textus-btn" id="textus-btn" href="https://yanysshop.square.site/" target="_blank" rel="noopener" data-textus><svg aria-hidden="true"><use href="#i-chat"/></svg>Text us</a>
 </div>
 
-<script src="script.js?v=3" defer></script>
+<script src="script.js?v=6" defer></script>
 <script src="rive/yany-rive.js?v=2" defer></script>
 </body>
 </html>

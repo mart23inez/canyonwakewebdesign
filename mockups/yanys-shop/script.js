@@ -7,10 +7,18 @@
 
   /* ---- menu ---- */
   var menuBtn = $('.menu-btn'), drawer = $('#drawer');
-  if (menuBtn && drawer) menuBtn.addEventListener('click', function () {
-    var open = drawer.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', open);
-  });
+  if (menuBtn && drawer) {
+    var mbUse = $('use', menuBtn), mbLabel = $('.mb-l', menuBtn);
+    var setMenu = function (open) {
+      drawer.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open);
+      if (mbUse) mbUse.setAttribute('href', open ? '#i-close' : '#i-menu');
+      if (mbLabel) mbLabel.textContent = open ? 'Close' : 'Menu';
+    };
+    menuBtn.addEventListener('click', function () { setMenu(!drawer.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+    $$('a', drawer).forEach(function (a) { a.addEventListener('click', function () { if (a.hash && a.pathname === location.pathname) setMenu(false); }); });
+  }
 
   /* ---- Text us = Square's own Messages widget (the one on yanysshop.square.site).
          Nothing loads until a Text us button is pressed. The script is Square's public plugin,
@@ -69,7 +77,7 @@
       es.forEach(function (e) { var i = seen.indexOf(e.target); if (e.isIntersecting && i < 0) seen.push(e.target); if (!e.isIntersecting && i > -1) seen.splice(i, 1); });
       upd();
     });
-    $$('.hero-actions, .draw-row, .custom-actions, .contact-card, .order-form button[type=submit], .site-footer, .follow-strip').forEach(function (el) { cio.observe(el); });
+    $$('.hero-actions, .draw-row, .custom-actions, .contact-card, .order-form button[type=submit], .confirm, .alt-contact, .site-footer, .follow-strip').forEach(function (el) { cio.observe(el); });
     window.addEventListener('scroll', function () { var y = window.scrollY; if (Math.abs(y - lastY) > 12) { down = y > lastY && y > 300; lastY = y; upd(); } }, { passive: true });
   }
 
@@ -126,48 +134,171 @@
   var grid = $('#pgrid');
   if (grid) {
     var cards = $$('.pcard', grid), chips = $$('.chip'), sortSel = $('#sort'), rc = $('#result-count'), filter = 'all';
+    // shelf notes: only facts from Yany's own Square listings and policy
+    var NOTES = {
+      all: 'Every item links to its page on Yany’s Square store for options and checkout.',
+      sale: 'Marked down on Yany’s Square store right now. Sale prices can end at any time.',
+      'card-skin-covers': 'Skins for your debit or credit card. They work best on flat, non-embossed cards with chip and tap to pay. Message Yany for a personalized or different design.',
+      'phone-cases': 'For a custom case, send Yany your idea and phone model before you buy.',
+      drinkware: 'Tumblers, Libbey cups, shot glasses and mugs. Shot glasses and Libbey cups can be personalized.',
+      'paper-crafts': 'Cardstock lyric boxes, gift boxes, paper hats and paper ramos. Mini ramo colors are customizable.',
+      loterias: 'Laminated sets with 10 tablas and a full deck. The Karol G and Rebelde sets include a free card skin.',
+      'digital-files': 'Templates you download: an SVG for Cricut and Silhouette, and printable PDF or PNG files. No shipping needed.'
+    };
+    var cbName = $('#cb-name'), cbCount = $('#cb-count'), cbFrom = $('#cb-from'), cbNote = $('#cb-note'), fan = $$('#cb-fan img').map(function (im) { im.dataset.home = im.getAttribute('src'); return im; }), chipBox = $('#chips'), body = $('.shop-body');
     function apply() {
-      var n = 0;
+      var n = 0, lo = Infinity, pics = [];
       cards.forEach(function (c) {
         var show = filter === 'all' || (filter === 'sale' ? c.dataset.sale === '1' : c.dataset.cat === filter);
-        c.hidden = !show; if (show) n++;
+        c.hidden = !show;
+        if (show) { n++; lo = Math.min(lo, +c.dataset.price); var im = $('img', c); if (im && pics.length < fan.length) pics.push(im.getAttribute('src')); }
       });
       rc.textContent = n + (n === 1 ? ' item' : ' items');
+      if (cbName) {
+        var chip = chips.filter(function (x) { return x.dataset.filter === filter; })[0];
+        cbName.textContent = filter === 'all' ? 'Everything' : chip.firstChild.textContent.trim();
+        cbCount.textContent = rc.textContent;
+        cbFrom.textContent = 'from $' + lo;
+        cbNote.textContent = NOTES[filter] || NOTES.all;
+        // the photo fan shows the first pieces on the chosen shelf
+        fan.forEach(function (img, i) {
+          var src = filter === 'all' ? img.dataset.home : pics[i % Math.max(1, pics.length)];
+          if (!src || img.getAttribute('src') === src) return;
+          if (reduce) { img.src = src; return; }
+          img.parentNode.classList.add('swap');
+          setTimeout(function () { img.src = src; img.parentNode.classList.remove('swap'); }, 180 + i * 60);
+        });
+      }
     }
-    chips.forEach(function (ch) {
-      ch.addEventListener('click', function () {
-        filter = ch.dataset.filter;
-        chips.forEach(function (x) { x.setAttribute('aria-pressed', x === ch); });
-        apply();
-      });
-    });
+    function choose(f, push) {
+      var ch = chips.filter(function (x) { return x.dataset.filter === f; })[0];
+      if (!ch) return;
+      filter = f;
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === ch); });
+      apply();
+      // phones: the chip row is one swipe row; slide the chosen chip into view without moving the page
+      if (chipBox && chipBox.scrollWidth > chipBox.clientWidth) chipBox.scrollTo({ left: Math.max(0, ch.offsetLeft - 16), behavior: push && !reduce ? 'smooth' : 'auto' });
+      if (push && window.history && history.replaceState) history.replaceState(null, '', f === 'all' ? location.pathname : '?cat=' + f);
+      // picked from the sticky bar deep in the grid: jump back to the top of the new shelf
+      if (push && body && window.scrollY > body.offsetTop + 10) window.scrollTo({ top: body.offsetTop - 70, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    chips.forEach(function (ch) { ch.addEventListener('click', function () { choose(ch.dataset.filter, true); }); });
+    var m = /[?&]cat=([a-z-]+)/.exec(location.search);
+    choose(m ? m[1] : 'all', false);
     sortSel.addEventListener('change', function () {
       var v = sortSel.value, key = function (c) { return v === 'featured' ? +c.dataset.rank : v === 'az' ? c.dataset.name : +c.dataset.price; };
       cards.sort(function (a, b) { var x = key(a), y = key(b); var r = x < y ? -1 : x > y ? 1 : 0; return v === 'high' ? -r : r; });
       cards.forEach(function (c) { grid.appendChild(c); });
     });
-    var tog = $('#chips-toggle'), chipBox = $('#chips');
-    if (tog) tog.addEventListener('click', function () {
-      var c = chipBox.classList.toggle('collapsed');
-      tog.setAttribute('aria-expanded', !c);
-      tog.firstChild.textContent = c ? 'All categories ' : 'Fewer categories ';
-    });
   }
 
   /* ---- custom order form: inline errors, placeholder endpoint ---- */
   var form = $('#custom-form');
-  if (form) form.addEventListener('submit', function (e) {
-    var ok = true;
-    $$('[required]', form).forEach(function (f) {
-      var bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
-      f.closest('.field').classList.toggle('bad', bad); f.setAttribute('aria-invalid', bad);
-      if (bad && ok) { f.focus(); ok = false; }
+  if (form) {
+    var tagsBox = $('#tags'), startIn = $('#f-start'), picks = $$('.pick'), chosen = [];
+    var syncTags = function () {
+      tagsBox.innerHTML = '';
+      chosen.forEach(function (name) {
+        var t = document.createElement('span'); t.className = 'tag';
+        var mm = /^(.*) (\(.*\))$/.exec(name);
+        t.appendChild(document.createTextNode(mm ? mm[1] : name));
+        if (mm) { var pr = document.createElement('span'); pr.className = 't-pr'; pr.textContent = mm[2]; t.appendChild(pr); }
+        var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + name);
+        x.innerHTML = '<svg aria-hidden="true"><use href="#i-close"/></svg>';
+        x.addEventListener('click', function () { toggle(name); $('#f-msg').focus(); });
+        t.appendChild(x); tagsBox.appendChild(t);
+      });
+      startIn.value = chosen.join('; ');
+      picks.forEach(function (p) {
+        var on = chosen.indexOf(p.dataset.pick) > -1;
+        p.setAttribute('aria-pressed', on); p.textContent = on ? 'Clipped on ✓' : 'Start with this';
+        p.closest('.slip').classList.toggle('is-picked', on);
+      });
+    };
+    var toggle = function (name) { var i = chosen.indexOf(name); if (i > -1) chosen.splice(i, 1); else chosen.push(name); syncTags(); };
+    picks.forEach(function (p) {
+      p.setAttribute('aria-pressed', 'false');
+      p.addEventListener('click', function () {
+        if (chosen.indexOf(p.dataset.pick) > -1) { toggle(p.dataset.pick); return; }
+        // bring the message box itself to the middle of the screen, then clip the tag on so it is seen landing
+        var box = $('.msg-box'), r = box.getBoundingClientRect(), far = r.top < 70 || r.bottom > innerHeight;
+        var done = false, go = function () { if (done) return; done = true; toggle(p.dataset.pick); };
+        if (!far) return go();
+        box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        if (reduce) return go();
+        if ('onscrollend' in window) window.addEventListener('scrollend', go, { once: true });
+        setTimeout(go, 1100);
+      });
     });
-    if (!ok) { e.preventDefault(); return; }
-    if (form.getAttribute('action') === 'FORM_ENDPOINT') {
-      e.preventDefault(); $('.form-status', form).textContent = 'Mockup only: on the live site this sends your request to Yany.';
+    form.addEventListener('submit', function (e) {
+      var ok = true;
+      $$('[required]', form).forEach(function (f) {
+        var bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value.trim()));
+        f.closest('.field').classList.toggle('bad', bad); f.setAttribute('aria-invalid', bad);
+        if (bad && ok) { f.focus(); ok = false; }
+      });
+      if (!ok) { e.preventDefault(); return; }
+      if (form.getAttribute('action') !== 'FORM_ENDPOINT') return;
+      // mockup: nothing is sent; show the confirmation card instead
+      e.preventDefault();
+      var v = function (id) { return $(id).value.trim(); };
+      var rows = [['Name', v('#f-name')], ['Reply to', v('#f-email')], ['Starting point', chosen.join(', ')], ['Needed by', v('#f-date')], ['Your idea', v('#f-msg')]];
+      var dl = $('#confirm-list'); dl.innerHTML = '';
+      rows.forEach(function (r) {
+        if (!r[1]) return;
+        var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = r[0]; dd.textContent = r[1]; d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
+      });
+      $('#confirm-phone').textContent = v('#f-phone') ? ' or text' : '';
+      var cf = $('#confirm'); form.hidden = true; cf.hidden = false; cf.focus();
+    });
+    $$('#custom-form input, #custom-form textarea').forEach(function (f) {
+      f.addEventListener('input', function () { if (f.closest('.field').classList.contains('bad') && f.value.trim()) { f.closest('.field').classList.remove('bad'); f.removeAttribute('aria-invalid'); } });
+    });
+    var again = $('#confirm-again');
+    if (again) again.addEventListener('click', function () {
+      form.reset(); chosen = []; syncTags(); $('#confirm').hidden = true; form.hidden = false; $('#f-name').focus();
+    });
+  }
+
+  /* ---- about: drag-to-scroll strip; drifts once when first seen, stops for good on any touch ---- */
+  var strip = $('#strip');
+  if (strip) {
+    var dragOn = false, sx = 0, sl = 0, moved = false, drift = 0, stopped = false;
+    var stopDrift = function () { stopped = true; cancelAnimationFrame(drift); strip.style.scrollSnapType = ''; };
+    strip.addEventListener('pointerdown', function (e) {
+      stopDrift();
+      if (e.pointerType !== 'mouse') return;   // touch uses native swipe
+      dragOn = true; moved = false; sx = e.clientX; sl = strip.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!dragOn) return;
+      var dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; strip.classList.add('dragging'); }
+      strip.scrollLeft = sl - dx;
+    });
+    window.addEventListener('pointerup', function () { if (!dragOn) return; dragOn = false; setTimeout(function () { strip.classList.remove('dragging'); }, 0); });
+    strip.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    ['wheel', 'touchstart', 'keydown', 'focusin', 'mouseenter'].forEach(function (ev) { strip.addEventListener(ev, stopDrift, { passive: true }); });
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es, o) {
+        es.forEach(function (en) {
+          if (!en.isIntersecting || stopped) return;
+          o.disconnect();
+          var max = strip.scrollWidth - strip.clientWidth, target = Math.min(max, strip.clientWidth * .9), t0 = 0;
+          if (target <= 0) return;
+          strip.style.scrollSnapType = 'none';
+          var step = function (t) {
+            if (stopped) return;
+            if (!t0) t0 = t;
+            var p = Math.min(1, (t - t0) / 5200), e2 = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            strip.scrollLeft = target * e2;
+            if (p < 1) drift = requestAnimationFrame(step); else strip.style.scrollSnapType = '';
+          };
+          drift = requestAnimationFrame(step);
+        });
+      }, { threshold: .5 }).observe(strip);
     }
-  });
+  }
 
   /* ---- reveals ---- */
   var rv = $$('.rv');
@@ -184,4 +315,16 @@
       });
     }, { passive: true });
   } else rv.forEach(function (el) { el.classList.add('in'); });
+})();
+
+/* Round 3: on phones the FAQ questions come first; the policy cards follow them, then return beside the title on desktop */
+(function () {
+  var rows = document.querySelector('.faq-hero .ticket-row'), k = document.querySelector('.faq-hero .pol-k'), more = document.getElementById('more-q');
+  if (!rows || !k || !more) return;
+  var home = rows.parentNode, kHome = k.parentNode, mq = window.matchMedia('(max-width: 999px)');
+  function place() {
+    if (mq.matches) { more.after(k); k.after(rows); }
+    else { home.appendChild(rows); kHome.appendChild(k); }
+  }
+  place(); mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
 })();
