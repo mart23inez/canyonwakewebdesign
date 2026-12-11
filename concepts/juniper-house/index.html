@@ -14,12 +14,12 @@
 <link rel="preload" href="images/stage-tall.webp" as="image" media="(min-width: 700px)">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=68">
-<script src="script.js?v=68" defer></script>
+<link rel="stylesheet" href="styles.css?v=72">
+<script src="script.js?v=70" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="motion.js?v=67" defer></script>
+<script src="motion.js?v=68" defer></script>
 <script src="rive/rive-pieces.js?v=67" defer></script>
 </head>
 <body>
@@ -406,7 +406,7 @@
             <label class="tile"><input type="radio" name="topic" value="question" checked><span class="tile-t"><b>A question</b><small>Shows, seats, the room</small></span></label>
             <label class="tile"><input type="radio" name="topic" value="group"><span class="tile-t"><b>A group</b><small>Five or more together</small></span></label>
             <label class="tile"><input type="radio" name="topic" value="private"><span class="tile-t"><b>A private night</b><small>The room to yourselves</small></span></label>
-            <label class="tile"><input type="radio" name="topic" value="access"><span class="tile-t"><b>Access</b><small>Step-free and companion seats</small></span></label>
+            <label class="tile"><input type="radio" name="topic" value="access"><span class="tile-t"><b>Access</b><small>Step-free, companion seats</small></span></label>
           </div>
         </fieldset>
         <div class="reveal" id="ask-party" inert>
@@ -437,11 +437,19 @@
         <p class="form-status" id="ask-status" role="status" tabindex="-1"></p>
       </form>
         </div>
-        <dl class="ask-facts">
-          <div><dt>Phone</dt><dd>Added at launch</dd></div>
-          <div><dt>Box office hours</dt><dd>Added at launch</dd></div>
-          <div><dt>Address</dt><dd>Added at launch</dd></div>
-        </dl>
+        <aside class="ask-side" aria-label="Box office details (sample)">
+          <figure class="ask-pic"><img src="images/mic.webp" width="1024" height="701" alt="A microphone on its stand in a single spotlight, on a dark stage." loading="lazy" decoding="async"><figcaption>Stand-in photo, not the venue's stage.</figcaption></figure>
+          <div class="ask-card">
+            <p class="ac-h">Box office <span class="ac-tag">Sample details</span></p>
+            <dl class="ask-facts">
+              <div><dt>Phone</dt><dd>(951) 555-0147 <small>sample</small></dd></div>
+              <div><dt>Email</dt><dd>boxoffice@juniperhouse.example <small>sample</small></dd></div>
+              <div><dt>Hours</dt><dd>Tuesday to Saturday, 2 to 8 PM<br>Show nights until the set starts <small>sample</small></dd></div>
+              <div><dt>Address</dt><dd>Main Street, Lake Elsinore, CA <small>sample</small></dd></div>
+            </dl>
+            <p class="ac-note">Made-up details for this concept. The real number, hours and address replace them at launch.</p>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -450,8 +458,8 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
-      <div><p class="foot-name">Juniper House</p><p>A fictional 96-seat listening room. Concept only.</p></div>
-      <div><p class="foot-h">Visit</p><ul role="list"><li>Address added at launch</li><li>Box office hours added at launch</li></ul></div>
+      <div><p class="foot-name">Juniper House</p><p>A fictional 96-seat listening room. Concept only.</p><div class="foot-social" role="group" aria-label="Social links (sample, not live)"><span class="fs-i" role="img" aria-label="Instagram (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg></span><span class="fs-i" role="img" aria-label="Facebook (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7h3l.5-3.5H14V8.6c0-1 .4-1.8 1.9-1.8h1.7V3.7c-.6-.1-1.6-.2-2.6-.2-2.6 0-4.3 1.6-4.3 4.4v2.6H8V14h2.7v7"/></svg></span><span class="fs-i" role="img" aria-label="Google (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9.5A8 8 0 1 0 20 12h-8"/></svg></span><small class="smp">Sample links</small></div></div>
+      <div><p class="foot-h">Visit</p><ul role="list"><li>Main Street, Lake Elsinore, CA <small class="smp">sample</small></li><li>Box office Tue to Sat, 2 to 8 PM <small class="smp">sample</small></li></ul></div>
       <div><p class="foot-h">Pages</p><ul role="list"><li><a href="#shows">Shows</a></li><li><a href="box-office.html">Seat map</a></li><li><a href="#faq">Questions</a></li></ul></div>
       <div><p class="foot-h">Made by</p><ul role="list"><li>Canyon Wake Web Design</li><li><a href="credits.html">Photo &amp; font credits</a></li></ul></div>
     </div>
