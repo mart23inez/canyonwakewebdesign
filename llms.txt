@@ -25,7 +25,16 @@
 - Care, $39 a month (optional): hosting, SSL, uptime checks, backups, 2 small updates a month, replies within 1 business day.
 - Care Plus, $79 a month (optional): everything in Care, plus 6 small updates a month, same-day replies on business days, a quarterly seasonal refresh and a short monthly visitor report.
 
-Care is month to month with no contract. The client owns the finished custom work once it is paid in full.
+Care is month to month with no contract. Care billing starts on launch day, then monthly from that date. The client owns the finished custom work once it is paid in full.
+
+## Payment and extras
+
+- Payment: one invoice by email after the mockup is approved, paid by card (through Stripe) or Zelle. No deposit.
+- Extra page: $150 each.
+- Extra connected booking or ordering service: $50 each, on Starter or Full site (Starter includes one, Full site includes two).
+- Business email setup: a $50 add-on on Starter, included on Full site. Google Workspace (about $7 per person per month) is paid to Google.
+- Domain: registered in the client’s name. Connecting a domain the client already owns is included at no charge, and it stays where it is. If the client chooses to move it to a different registrar, the registrar’s transfer fee is theirs.
+- Care Plus same-day replies apply on business days to messages sent before 3 pm Pacific.
 
 ## Good fit for
 
