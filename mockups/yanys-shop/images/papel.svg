@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="62" viewBox="0 0 132 62">
+  <!-- papel picado flag, drawn for this mockup. Repeats along a string. -->
+  <path d="M0 5 Q66 11 132 5" fill="none" stroke="#8E2A63" stroke-width="1.4"/>
+  <path fill="#E58AB8" fill-rule="evenodd" d="M12 8h108v40l-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6z
+    M66 16l7 9-7 9-7-9z
+    M30 20a5 5 0 1 0 0.1 0z M102 20a5 5 0 1 0 0.1 0z
+    M24 36h12v4H24z M96 36h12v4H96z
+    M46 18h4v4h-4z M82 18h4v4h-4z M46 32h4v4h-4z M82 32h4v4h-4z
+    M60 40h12v3H60z"/>
+</svg>
