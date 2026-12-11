@@ -2200,3 +2200,14 @@ html { scroll-padding-top: 76px; }
 .cw-footer .cw-social a.cw-soc { min-height: 44px; padding-block: 0; color: var(--lime); }
 .cw-footer .cw-social a.cw-soc:hover { color: var(--forest); }
 @media (max-width: 760px) { .cw .cw-follow { margin-bottom: 1.2rem; } }
+
+/* Header social icons (desktop only; phones keep the approved header). Quieter than the Free mockup pill. */
+.cw-hsoc-group { display: none; }
+@media (min-width: 761px) {
+  .cw-hsoc-group { display: inline-flex; align-items: center; gap: .4rem; }
+  .cw .cw-links .cw-hsoc { justify-content: center; width: 40px; min-height: 40px; height: 40px; border: 1px solid #d9fa8830; border-radius: 50%; color: var(--lime); transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
+  .cw .cw-links .cw-hsoc .cw-soc-ico { width: 19px; height: 19px; }
+  .cw .cw-links .cw-hsoc:hover, .cw .cw-links .cw-hsoc:focus-visible { border-color: var(--lime); background: #d9fa881a; color: var(--lime); }
+  .cw .cw-links .cw-hsoc::after { content: attr(data-tip); left: 50%; right: auto; top: calc(100% + 8px); bottom: auto; height: auto; padding: .3rem .55rem; border-radius: 6px; background: var(--paper); color: var(--forest); font-size: .74rem; font-weight: 700; line-height: 1; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, -4px); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+  .cw .cw-links .cw-hsoc:hover::after, .cw .cw-links .cw-hsoc:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+}
