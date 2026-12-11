@@ -989,3 +989,9 @@
 .cw-samples a > span { gap: .15rem; }
 .cw-samples a > span > span { font-size: .88rem; line-height: 1.5; }
 @media (max-width: 560px) { .cw-samples a > span > span { font-size: .82rem; line-height: 1.45; } }
+
+/* ================================================================ Round 5 (2026-12-11)
+   Pricing: one quiet text link under the plan cards to /compare (not a third button). */
+.cw-plans-compare { margin: 1.4rem 0 0; color: #3f5247; font-size: .95rem; }
+.cw .cw-plans-compare .cw-textlink { display: inline-flex; align-items: center; min-height: 44px; color: #1f5a3c; font-weight: 750; }
+.cw .cw-plans-compare .cw-textlink:hover { color: var(--ink); }
