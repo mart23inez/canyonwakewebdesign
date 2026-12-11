@@ -1909,3 +1909,250 @@ html.menu-open { overflow: hidden; }
 }
 @media (max-width: 699px) { .town-picks { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 359px) { .town-picks { gap: 0 6px; } .town-picks button { font-size: .6875rem; letter-spacing: .04em; padding-right: 0; } }
+
+/* =====================================================================
+   ROUND 20 (overnight polish, 2026-12-11): fuller desktop layouts
+   ===================================================================== */
+/* Services, desktop: the photo column always runs the full height of the open service, so nothing is left
+   empty under it. The four services sit in one row above the photo and the detail. */
+@media (min-width: 1080px) {
+  .showroom { align-items: stretch; }
+  .sr-stick { display: flex; flex-direction: column; align-self: stretch; }
+  .sr-media { flex: 1 1 auto; display: flex; }
+  .sr-frame { flex: 1 1 auto; width: 100%; height: auto; min-height: 460px; }
+  .sr-panels { align-items: stretch; }
+  .sr-panel { display: flex; flex-direction: column; }
+  .sr-panel > .text-link { align-self: flex-start; margin-top: auto; padding-top: var(--s-4); }
+}
+@media (min-width: 1080px) {
+  .showroom { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-areas: "ctl ctl" "pic det"; gap: var(--s-8) clamp(28px, 3vw, 56px); }
+  .sr-side { display: contents; }
+  .sr-controls { grid-area: ctl; gap: var(--s-5); }
+  .sr-stick { grid-area: pic; }
+  .sr-panels { grid-area: det; margin-top: 0; }
+  .sr-lede { max-width: 68ch; }
+  .sr-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .sr-tabs li { display: grid; }
+  .sr-tab { grid-template-columns: 44px minmax(0, 1fr); align-content: center; gap: 6px 14px; min-height: 104px; padding: 16px 16px 18px; }
+  .sr-tab .sr-time { grid-column: 2; justify-self: start; }
+  .sr-name { font-size: clamp(1.05rem, .7rem + .55vw, 1.3rem); }
+}
+
+/* Service tag, desktop: the builder lines up with the heading on the left edge and the tag hangs centred in the
+   rest of the row, over the wheel photo, instead of the pair floating in the middle with dead space either side */
+@media (min-width: 1280px) {
+  .tag-grid { max-width: none; margin-inline: 0; grid-template-columns: minmax(0, 880px) minmax(400px, 1fr); gap: clamp(40px, 4vw, 90px); }
+}
+
+/* Towns, desktop: list, map and town card share one level row; "Not in the list?" and a wide photo close the
+   section underneath, so no column is left hanging */
+@media (min-width: 1100px) {
+  .towns-grid { align-items: stretch; }
+  .town-col { display: contents; }
+  .town-list { grid-column: 1; grid-row: 1; grid-auto-rows: 1fr; align-self: stretch; }
+  .town-list li { display: grid; }
+  .towns-grid > .map { grid-column: 2; grid-row: 1; }
+  .town-note { grid-column: 3; grid-row: 1; }
+  .town-ask { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .town-photo { grid-column: 2 / 4; grid-row: 2; min-height: clamp(320px, 26vw, 400px); border-radius: 10px; overflow: hidden; box-shadow: 0 2px 3px rgb(20 16 10 / .18), 0 18px 34px rgb(20 16 10 / .22); }
+  .town-photo img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-position: 50% 24%; box-shadow: none; border-radius: 0; }
+}
+
+/* Questions: three show on phones and five on wider screens, then "More questions" */
+@media (max-width: 759px) { .js .faq:not(.is-all) .ans-d { display: none; } .fq-d { display: none; } }
+@media (min-width: 760px) { .fq-p { display: none; } }
+.faq-more span b { font-weight: 400; }
+@media (min-width: 1200px) { .answers > .ans:nth-child(2) { grid-column: span 2; } }
+@media (min-width: 760px) and (max-width: 1199px) { .js .faq:not(.is-all) .answers > .ans:nth-child(5) { grid-column: 1 / -1; } }
+
+/* phones: the space kept for the bottom bar is part of the dark footer, not a pale strip under it */
+@media (max-width: 899px) {
+  body { padding-bottom: 0; }
+  .footer { padding-bottom: calc(var(--s-12) + 64px + env(safe-area-inset-bottom)); }
+}
+
+/* 1600+: same arrangement as 1080+, with each service on one line and a wider detail panel */
+@media (min-width: 1600px) {
+  .sr-side { display: contents; }
+  .showroom { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .sr-tab { grid-template-columns: 48px minmax(0, 1fr) auto; min-height: 96px; }
+  .sr-tab .sr-time { grid-column: auto; justify-self: end; }
+}
+/* very wide screens: the tag hangs a little larger over the wheel photo */
+@media (min-width: 1700px) { .tag-stage { zoom: 1.14; } }
+@media (min-width: 1100px) and (max-width: 1279px) { .town-tab { flex-wrap: nowrap; } .tn { font-size: 1.4rem; } }
+/* tap targets: every link and field is at least 44px tall after the tag widget's zoom */
+@media (min-width: 900px) { .nav a { min-height: 44px; } }
+.footer nav a { min-height: 44px; }
+@media (max-width: 699px) {
+  .step-link, .clip-link, .tag-peek { min-height: 50px; }
+  .clip-link { display: inline-flex; align-items: center; }
+  .cell input { min-height: 44px; }
+}
+/* success note: the READY stamp no longer touches the heading */
+@media (min-width: 521px) { .wo-done { padding-left: 158px; } }
+
+/* =====================================================================
+   ROUND 21 (overnight polish, round 2, 2026-12-11): lift to the newer samples' level
+   ===================================================================== */
+
+/* ---------- 1. Headings: one treatment per section instead of one formula everywhere ----------
+   The brush stroke stays on the two key moments only: the service tag and the request. */
+.sec-h::after { display: none; }
+.sec-h, .proc-h.sec-h { padding-bottom: 0; }
+#tag-title.sec-h, #request-title.sec-h { padding-bottom: clamp(16px, .3em, 26px); }
+#tag-title.sec-h::after, #request-title.sec-h::after { display: block; }
+
+/* services: the intro sits beside the headline */
+@media (min-width: 900px) { .band-head.sr-head { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: end; } .sr-head .sr-lede { margin: 0 0 .5em; max-width: 34rem; justify-self: end; } }
+
+/* process: the road and the van carry the section, so the note is plain text */
+.process .band-head > .lede { font-style: normal; border-left: 0; padding-left: 0; font-size: 1.125rem; line-height: 1.55; color: #3A3F43; }
+
+/* towns: the headline is a road-sign plate; the note is plain */
+.towns .sec-h { font-size: clamp(1.6rem, 1rem + 2.3vw, 3.3rem); line-height: 1.05; color: var(--on-dark); text-shadow: none; padding: .36em .9em .4em; border-radius: 12px;
+  background: radial-gradient(circle at .42em 50%, #C9C4BA 0 .09em, #6B665D .1em .12em, transparent .13em), radial-gradient(circle at calc(100% - .42em) 50%, #C9C4BA 0 .09em, #6B665D .1em .12em, transparent .13em), linear-gradient(180deg, #2A2C2F, #18191A);
+  box-shadow: inset 0 0 0 .07em #18191A, inset 0 0 0 .12em var(--saffron), 0 3px 0 #0C0C0C, 0 16px 28px rgb(20 16 10 / .26); }
+.towns .band-head > .lede { font-style: normal; border-left: 0; padding-left: 0; font-size: 1.0625rem; line-height: 1.55; color: #3A3F43; }
+
+/* questions: a stamped label, a smaller headline, no side note */
+.faq .faq-head, .faq .faq-head .head-panel { grid-template-columns: minmax(0, 1fr); grid-column: auto; }
+.faq .band-head { margin-bottom: var(--s-8); }
+.faq .sec-h { font-size: clamp(1.8rem, 1.1rem + 2.2vw, 3.3rem); }
+.faq-stampline { margin: 0 0 6px; }
+.faq-stamp { --r: -3deg; --stock: #E7E4DE; font-size: 1rem; }
+
+/* ---------- 5. Services: no second photo, a title in proportion ---------- */
+.sr-swatch { display: none; }
+.sr-panel h3 { font-size: clamp(1.6rem, 1.1rem + 1.2vw, 2.5rem); }
+
+/* ---------- 4. How it goes: five like-for-like paper artifacts, one even row on desktop ---------- */
+.mini-list span { min-width: 1.7em; }
+.mw-done em::after { content: ""; display: inline-block; width: .55em; height: .28em; margin-left: .45em; border: solid var(--stamp); border-width: 0 0 2.5px 2.5px; transform: translateY(-.18em) rotate(-45deg); }
+.mini-stub { position: relative; }
+.mini-stub span { min-width: 6.8em; }
+.mw-stamp { --r: -9deg; position: absolute; right: 10px; bottom: 26px; font-size: .78rem; }
+.stop-stub { background: #CEC8B9 repeating-linear-gradient(0deg, transparent 0 23px, rgb(24 25 26 / .05) 23px 24px); }
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); --sgap: 16px; gap: 16px; }
+  .steps .step, .steps .step:nth-child(4), .steps .step:nth-child(5) { grid-column: auto; }
+  .step h3 { font-size: 1.15rem; line-height: 1.15; }
+  .step-body p { font-size: .9375rem; line-height: 1.5; }
+  .step .stop-art { aspect-ratio: 1 / 1; }
+  .mini-wo { padding: 12px 13px; font-size: .8125rem; gap: 5px; }
+  .mini-wo em { font-size: 1.15rem; }
+  .mini-wo-h { font-size: .95rem; }
+  .mini-stub span { min-width: 0; display: block; margin-bottom: 1px; }
+}
+/* 1024 to 1279: three across, then two wide cards that fill the row */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .steps .step:nth-child(4) { grid-column: 1 / span 3; }
+  .steps .step:nth-child(5) { grid-column: 4 / span 3; }
+  .steps .step:nth-child(n+4) { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: center; }
+  .steps .step:nth-child(n+4) .step-frame { padding-bottom: 10px; }
+}
+
+/* ---------- 2. Towns below 1100: the town card answers right under the list ---------- */
+@media (max-width: 1099px) {
+  .town-col { display: contents; }
+  .town-list { order: 1; }
+  .town-note { order: 2; }
+  .towns-grid > .map { order: 3; }
+  .town-ask { order: 4; }
+  .town-photo { order: 5; }
+}
+@media (min-width: 700px) and (max-width: 1099px) { .town-note { grid-column: auto; } }
+
+/* ---------- 7. Sample reviews: above the request form, a drag / swipe row on a light band ---------- */
+.reviews { background: linear-gradient(180deg, #DEDAD2, #D9D5CC); color: var(--ink); border-top: 1px solid rgb(24 25 26 / .1); padding-block: var(--s-8) var(--s-10); }
+.reviews::before { display: none; }
+.reviews-h { font-size: clamp(1.5rem, 1.15rem + .9vw, 2.1rem); color: var(--ink); text-shadow: none; }
+.rv-lede { color: #3A3F43; font-size: .9375rem; line-height: 1.5; font-style: normal; }
+.rv-card figcaption { padding-right: 104px; }
+.rv-stamp { position: absolute; right: 16px; bottom: 20px; font-size: .72rem; --stock: #F6F3EC; }
+.rv-grid:focus-visible { outline-color: var(--ink); }
+@media (min-width: 760px) {
+  .rv-wrap { grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 48px); }
+  .rv-head { padding-right: 0; }
+  .rv-grid { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(300px, 27vw, 380px); gap: 18px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; user-select: none;
+    padding: 10px var(--gutter) 28px 6px; margin-right: calc(-1 * var(--gutter));
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 110px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 110px), transparent); }
+  .rv-grid::-webkit-scrollbar { display: none; }
+  .rv-grid.is-drag { cursor: grabbing; }
+  .rv-card figure { box-shadow: var(--elev-2); }
+}
+.faq { padding-bottom: var(--pad-m); }
+
+/* ---------- 3. Request, desktop: a faded example tag in the slot, and a left column level with the form ---------- */
+.slot-ghost, .slot-ex { display: none; }
+@media (min-width: 1100px) {
+  .counter { align-items: stretch; }
+  .counter-side { position: static; display: flex; flex-direction: column; gap: var(--s-6); }
+  .slot-empty { min-height: 0; padding: 0 12px 4px; background: none; gap: 8px; }
+  .slot-empty .slot-hole { display: none; }
+  .slot-ghost { display: block; width: 100%; max-height: 430px; overflow: hidden; margin-bottom: 4px; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 97%); mask-image: linear-gradient(180deg, #000 58%, transparent 97%); }
+  .slot-ghost .tag-swing { opacity: .46; filter: saturate(.75); }
+  .slot-ex { display: inline-block; position: absolute; z-index: 2; left: 50%; top: 318px; transform: translateX(-50%) rotate(-7deg); mix-blend-mode: normal; opacity: 1; -webkit-mask-image: none; mask-image: none; font-size: 1.2rem; padding: 9px 16px 8px; background: #EFE3C2; --stock: #EFE3C2; box-shadow: inset 0 0 0 1.5px #EFE3C2, inset 0 0 0 3px currentColor, 0 6px 14px rgb(0 0 0 / .45); white-space: nowrap; }
+  .close-photo { flex: 1 1 auto; min-height: 240px; }
+  .close-photo img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-position: 50% 60%; }
+}
+
+/* ---------- 8. Length: tighter vertical rhythm, no empty bands ---------- */
+@media (min-width: 900px) {
+  :root { --pad-l: clamp(3.5rem, 2rem + 3vw, 5.25rem); --pad-m: clamp(3rem, 1.75rem + 2.4vw, 4.25rem); }
+  .band-head { margin-bottom: var(--s-10); }
+}
+@media (min-width: 1100px) {
+  .town-photo { min-height: clamp(220px, 17vw, 280px); }
+  .town-ask { padding-block: 20px; }
+}
+.close { padding-bottom: var(--pad-m); }
+
+/* the coating comparison is a little shorter on desktop, so the handle and the scale share one screen */
+@media (min-width: 900px) { .cmp { height: clamp(360px, 36vw, 560px); } }
+/* desktop tap targets inside the tag widget (drawn at 82%): 44px or more on screen */
+@media (min-width: 700px) {
+  #picker label > span { min-height: 54px; }
+  .clip-link { display: inline-flex; align-items: center; min-height: 54px; }
+}
+
+/* =====================================================================
+   ROUND 22 (round 3 leftovers, 2026-12-11)
+   ===================================================================== */
+/* review cards: service and town on their own lines, clear of the stamp */
+.rv-card figcaption { gap: 3px; padding-right: 0; }
+.rv-card figcaption b { margin-bottom: 3px; }
+.rv-card figcaption span { padding-right: 108px; }
+.rv-card figcaption .rv-town { color: #6A6E71; letter-spacing: .1em; }
+
+/* services detail: "What you do" runs full width under the two columns, so the panel has no empty patch */
+@media (min-width: 700px) {
+  .spec > .spec-incl { grid-row: span 2; align-self: stretch; }
+  .spec > div:last-child { grid-column: 1 / -1; padding-top: 16px; }
+}
+
+/* tablet (700 to 1079): tighter rhythm */
+@media (min-width: 700px) and (max-width: 899px) { :root { --pad-l: 3.25rem; --pad-m: 2.75rem; } }
+@media (min-width: 700px) and (max-width: 1079px) {
+  .sr-frame { aspect-ratio: 16 / 8; }
+  .sr-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .sr-tabs li { display: grid; }
+  .showroom { gap: var(--s-5); }
+  .sr-panels { margin-top: var(--s-4); }
+  .tagbuilder .chips.area-chips > label:last-child, .tagbuilder .chips.area-chips > label { grid-column: auto; }
+  .chips.area-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; max-width: none; margin-inline: 0; gap: 8px; }
+  .chips.area-chips label, .chips.area-chips label > span { width: 100%; }
+  .tag-grid { gap: var(--s-6); }
+  .tag-stage { padding-top: 60px; }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .town-list { grid-auto-rows: 1fr; align-self: stretch; }
+  .town-list li { display: grid; }
+  .town-tab { align-items: center; }
+}
+/* 640 to 1023: the fifth step is a wide card across the row, not a lone centred one */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .steps .step:last-child { grid-column: 1 / -1; width: auto; justify-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .steps .step:last-child .step-frame { padding-bottom: 10px; }
+}
+@media (min-width: 700px) and (max-width: 1079px) { .tag-peek { min-height: 54px; } }
