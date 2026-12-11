@@ -27,6 +27,7 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var smooth = function () { return reduce.matches ? 'auto' : 'smooth'; };
   var NAMES = { mateo: 'Mateo', jordan: 'Jordan', alex: 'Alex', nico: 'Nico' };
+  var reelApi = null; // r13: what the larger-photo pop-up needs from the reel
   // one way to move the page: Lenis when motion.js has started it, the browser otherwise
   var pageTo = function (target) {
     if (window.OrtegaScroll) return window.OrtegaScroll.to(target);
@@ -84,6 +85,28 @@
     var idle = 0;
     var offset = 0, setW = 1, playing = !reduce.matches, hover = false, focus = false, touching = false, touchT = null, inView = true, drag = null, tween = null, glide = null, last = 0, held = false;
     root.classList.add(staticRow ? 'is-static' : 'is-live');
+    // r13: each photo carries its index (clones copy it) and a small "opens larger" mark
+    var boxOpen = false, draggedAt = 0;
+    originals.forEach(function (li, i) {
+      li.dataset.i = i;
+      var z = document.createElement('span'); z.className = 'shot-open'; z.setAttribute('aria-hidden', 'true');
+      z.innerHTML = '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+      li.appendChild(z);
+    });
+    reelApi = { visible: visible, view: view, pick: null, hold: function (v) { boxOpen = v; idle = 0; } };
+    // the looped copies are inert, so a tap is matched to a photo by position
+    function shotAt(x, y) {
+      var all = $$('.shot', track);
+      for (var i = 0; i < all.length; i++) {
+        var r = all[i].getBoundingClientRect();
+        if (r.width && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return originals[+all[i].dataset.i];
+      }
+      return null;
+    }
+    view.addEventListener('click', function (e) {
+      if (!reelApi.pick || performance.now() - draggedAt < 400) return;
+      var li = shotAt(e.clientX, e.clientY); if (li) reelApi.pick(li);
+    });
 
     function gapPx() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
     function visible() { return originals.filter(function (li) { return !li.hidden; }); }
@@ -115,7 +138,7 @@
     };
     function paint() { track.style.transform = 'translate3d(' + (-offset).toFixed(2) + 'px,0,0)'; }
     function norm() { offset = ((offset % setW) + setW) % setW; }
-    function running() { return playing && !held && !hover && !focus && !touching && !drag && !tween && !glide && inView && !document.hidden; }
+    function running() { return playing && !boxOpen && !held && !hover && !focus && !touching && !drag && !tween && !glide && inView && !document.hidden; }
     function frame(t) {
       var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
       if (glide) {
@@ -157,8 +180,14 @@
     // keyboard: with the buttons gone, Left / Right on the focused reel step one photo
     view.tabIndex = 0;
     view.setAttribute('role', 'group');
-    view.setAttribute('aria-label', 'Style reference photos. Use the left and right arrow keys to move.');
+    view.setAttribute('aria-label', 'Style reference photos. Use the left and right arrow keys to move, and Enter to see the first photo larger.');
     view.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === view && reelApi.pick) {
+        e.preventDefault();
+        var edge = view.getBoundingClientRect().left + 40, all = $$('.shot', track);
+        for (var i = 0; i < all.length; i++) { var r = all[i].getBoundingClientRect(); if (r.width && r.right > edge) { reelApi.pick(originals[+all[i].dataset.i]); break; } }
+        return;
+      }
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); glide = null; step(e.key === 'ArrowRight' ? 1 : -1); }
     });
 
@@ -201,6 +230,7 @@
       if (!drag || (e && e.pointerId !== drag.id)) return;
       var d = drag; drag = null; root.classList.remove('is-dragging');
       if (!d.moved) return;
+      draggedAt = performance.now();
       view.addEventListener('click', function stop(ev) { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
       // speed over the last ~80 ms of the drag, in px per ms
       var now = performance.now(), sm = d.s.filter(function (q) { return now - q[0] < 90; });
@@ -566,6 +596,114 @@
   });
 
   go(0, false);
+
+  // ---------- r13: "In today" on the visit plate, read from the same sample rota; each key opens booking with that barber ----------
+  var todayBox = $('#today'), todayList = $('#today-list');
+  if (todayBox && todayList) {
+    CHAIRS.forEach(function (c, i) {
+      if (c[1][dow] !== '1') return;
+      var k = c[0].toLowerCase(), b = document.createElement('button');
+      b.type = 'button'; b.className = 'today-key tk-' + k; b.dataset.book = k;
+      b.setAttribute('aria-label', 'Book with ' + c[0] + ', chair 0' + (i + 1) + ', in today on the sample rota');
+      b.innerHTML = '<i aria-hidden="true"></i><small aria-hidden="true">0' + (i + 1) + '</small>' + c[0];
+      todayList.appendChild(b);
+    });
+    todayBox.hidden = !todayList.children.length;
+  }
+
+  // ---------- r13: a reel photo, larger. Swipe or arrow keys for the next style; closes with its opening reversed. ----------
+  var lb = $('#lb');
+  if (lb && reelApi && typeof lb.showModal === 'function') (function () {
+    var lbIn = $('.lb-in', lb), fig = $('#lb-fig'), frame = $('#lb-frame'), img = $('#lb-img'), bookBtn = $('#lb-book');
+    var list = [], at = 0, anim = null, EASE = 'cubic-bezier(.22,.8,.24,1)';
+    var live = document.createElement('p'); live.className = 'visually-hidden'; live.setAttribute('aria-live', 'polite'); lbIn.appendChild(live);
+    // the service each style books as (anything not listed is a haircut)
+    var SVC = { 'Beard shaping': ['Beard only', 'a beard trim'], 'Line-ups': ['Line-up / tidy', 'a line-up'], 'First haircuts': ["Kids' cut", "a kids' cut"], 'Hot-towel shaves': ['Hot-towel shave', 'a hot-towel shave'] };
+    function fill(li) {
+      var src = $('img', li), cat = $('.cat', li), key = li.dataset.by;
+      var title = [].slice.call(cat.childNodes).filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join('').trim();
+      var w = +src.getAttribute('width') || 4, h = +src.getAttribute('height') || 5, s = SVC[title] || ['Haircut', 'a haircut'];
+      frame.style.setProperty('--ar', (w / h).toFixed(4));
+      img.setAttribute('width', w); img.setAttribute('height', h);
+      img.src = src.currentSrc || src.src; img.alt = src.alt;
+      lb.dataset.by = key;
+      $('#lb-by-t').textContent = $('.by', li).textContent;
+      $('#lb-title').textContent = title;
+      $('#lb-note').textContent = $('em', cat).textContent;
+      bookBtn.textContent = 'Book ' + s[1] + ' with ' + NAMES[key];
+      bookBtn.dataset.barber = key; bookBtn.dataset.service = s[0];
+      live.textContent = title + ', ' + NAMES[key];
+    }
+    function rest() { if (anim) { anim.cancel(); anim = null; } fig.style.transform = ''; fig.style.opacity = ''; }
+    // dir: 1 = next, -1 = previous. from: where a swipe left the figure, so the hand-off has no jump
+    function show(i, dir, from) {
+      at = (i + list.length) % list.length;
+      rest();
+      if (!dir || reduce.matches) { fill(list[at]); return; }
+      var out = fig.animate([{ transform: from ? from.t : 'none', opacity: from ? from.o : 1 }, { transform: 'translateX(' + (-dir * 44) + 'px)', opacity: 0 }], { duration: 130, easing: 'ease-in', fill: 'forwards' });
+      anim = out;
+      out.onfinish = function () {
+        if (anim !== out) return;
+        fill(list[at]);
+        out.cancel();
+        anim = fig.animate([{ transform: 'translateX(' + (dir * 44) + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: EASE });
+      };
+    }
+    reelApi.pick = function (li) {
+      if (lb.open) return;
+      list = reelApi.visible(); at = Math.max(0, list.indexOf(li));
+      rest(); fill(list[at]);
+      reelApi.hold(true);
+      document.documentElement.classList.add('is-locked');
+      lb.showModal();
+    };
+    function shutBox(instant) {
+      if (!lb.open || lb.classList.contains('is-closing')) return;
+      if (instant === true || reduce.matches) { lb.close(); return; }
+      lb.classList.add('is-closing');
+      setTimeout(function () { lb.classList.remove('is-closing'); lb.close(); }, 260);
+    }
+    lb.addEventListener('cancel', function (e) { e.preventDefault(); shutBox(); });
+    lb.addEventListener('close', function () { document.documentElement.classList.remove('is-locked'); reelApi.hold(false); rest(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbIn) shutBox(); });
+    $('#lb-x').addEventListener('click', shutBox);
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var d = e.key === 'ArrowRight' ? 1 : -1; show(at + d, d); }
+    });
+    // the booking link: the pop-up opens with this barber and this service already picked
+    bookBtn.addEventListener('click', function () {
+      var k = bookBtn.dataset.barber, sv = bookBtn.dataset.service;
+      shutBox(true);
+      open(k, reelApi.view, sv);
+    });
+    // swipe (or drag with a mouse): the figure follows the finger, then hands over to the next style
+    var sw = null;
+    fig.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      sw = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, t: performance.now() };
+    });
+    fig.addEventListener('pointermove', function (e) {
+      if (!sw || e.pointerId !== sw.id) return;
+      var dx = e.clientX - sw.x;
+      if (!sw.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - sw.y)) {
+        sw.moved = true; sw.x = e.clientX; dx = 0; rest();
+        try { fig.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (sw.moved) { fig.style.transform = 'translateX(' + dx.toFixed(1) + 'px)'; fig.style.opacity = Math.max(0.35, 1 - Math.abs(dx) / 420).toFixed(3); }
+    });
+    function swEnd(e) {
+      if (!sw || e.pointerId !== sw.id) return;
+      var s = sw, dx = e.clientX - s.x; sw = null;
+      if (!s.moved) return;
+      var from = { t: fig.style.transform || 'none', o: fig.style.opacity || 1 };
+      var fast = Math.abs(dx) / Math.max(16, performance.now() - s.t) > 0.5;
+      if (e.type === 'pointerup' && (Math.abs(dx) > 64 || (fast && Math.abs(dx) > 24))) { var d = dx < 0 ? 1 : -1; show(at + d, d, from); }
+      else { rest(); if (!reduce.matches) anim = fig.animate([{ transform: from.t, opacity: from.o }, { transform: 'none', opacity: 1 }], { duration: 220, easing: EASE }); }
+    }
+    fig.addEventListener('pointerup', swEnd);
+    fig.addEventListener('pointercancel', swEnd);
+    fig.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  })();
 
   $$('[data-book]').forEach(function (b) {
     b.addEventListener('click', function (e) { e.preventDefault(); open(b.dataset.book || null, b, b.dataset.service || null); });

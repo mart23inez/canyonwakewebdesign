@@ -78,7 +78,7 @@
   var n0 = SHOWS[0], hd = $('#hero-date'), hn = $('#hero-next'), hc = $('#hero-cta');
   if (hd && hn) {
     hd.textContent = n0.rel + ' · ' + n0.date.full + ' · sample';
-    hn.innerHTML = '<span class="hx-k">' + (n0.days === 0 ? 'On stage tonight' : 'The next night') + '</span><b>' + esc(n0.name) + '</b>' +
+    hn.innerHTML = '<span class="hx-k"' + (n0.days === 0 ? ' data-live' : '') + '><i class="live-dot" aria-hidden="true"></i><span data-live-text>' + (n0.days === 0 ? 'On stage tonight' : 'The next night') + '</span></span><b>' + esc(n0.name) + '</b>' +
       '<span class="hx-meta"><span>' + esc(n0.genre) + '</span><span>Set ' + esc(n0.time) + '</span><span>' + (96 - n0.taken.length) + ' of 96 seats open</span><span>Tickets: price added at launch</span></span>';
     if (hc) { hc.href = 'box-office.html?show=' + n0.key; hc.firstChild.textContent = (n0.days === 0 ? 'Choose seats for tonight ' : 'Choose seats '); }
   }
@@ -107,7 +107,7 @@
     var t0 = SHOWS[0];
     tn.href = 'box-office.html?show=' + t0.key;
     tn.innerHTML = '<span class="tn-stamp">' + esc(t0.rel) + '</span>' +
-      '<span class="tn-copy"><small>' + esc(t0.date.full) + ' · set ' + esc(t0.time) + ' · sample</small><b>' + esc(t0.name) + '</b><span>' + esc(t0.desc) + '</span></span>' +
+      '<span class="tn-copy"><small>' + esc(t0.date.full) + ' · set ' + esc(t0.time) + ' · sample</small><b>' + esc(t0.name) + '</b>' + (t0.days === 0 ? '<em class="tn-live" data-live><i class="live-dot" aria-hidden="true"></i><span data-live-text>On stage tonight</span></em>' : '') + '<span>' + esc(t0.desc) + '</span></span>' +
       '<span class="tn-open"><b>' + (96 - t0.taken.length) + '</b> of 96 seats open</span>' +
       '<span class="tn-go">Choose seats for ' + (t0.days === 0 ? 'tonight' : 'this night') + ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
     tn.setAttribute('aria-label', t0.rel + ': ' + t0.name + ', ' + t0.date.full + ', set ' + t0.time + '. ' + (96 - t0.taken.length) + ' of 96 seats open. Choose seats');
@@ -125,6 +125,29 @@
     nx.innerHTML = '<i class="hn-lamp" aria-hidden="true"></i><span><small>' + esc(s0.rel) + ' · sample</small><b>' + esc(s0.date.short + ' ' + s0.date.month + ' ' + s0.date.num) + ' · ' + esc(s0.name) + '</b></span>';
     nx.setAttribute('aria-label', 'Next sample night: ' + s0.name + ', ' + s0.date.full + ', set ' + s0.time + '. Choose seats');
   }
+
+  /* ---------------- live status: where tonight's sample set stands, on Pacific time ----------------
+     Works from the sample set time only (door times are added at launch). A sample set is treated as 90 minutes long.
+     The words refresh every half minute; the lamp dims once the set is over. */
+  (function () {
+    var s = SHOWS[0];
+    if (s.days !== 0) return;
+    var m = /^(\d+):(\d+)\s*(AM|PM)$/i.exec(s.time); if (!m) return;
+    var start = (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2], LEN = 90;
+    function tick() {
+      var hm = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Los_Angeles', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).split(':');
+      var now = (+hm[0] % 24) * 60 + +hm[1], left = start - now, state, text;
+      if (left > 180) { state = 'later'; text = 'Set at ' + s.time + ' tonight'; }
+      else if (left > 60) { state = 'later'; text = 'Set starts in ' + Math.floor(left / 60) + ' h' + (left % 60 ? ' ' + (left % 60) + ' min' : ''); }
+      else if (left > 0) { state = 'soon'; text = 'Starting soon: set in ' + left + ' min'; }
+      else if (left > -LEN) { state = 'now'; text = 'On stage now'; }
+      else { state = 'done'; text = 'Tonight’s set has finished'; }
+      $$('[data-live]').forEach(function (el) { el.setAttribute('data-live', state); var t = $('[data-live-text]', el); if (t && t.textContent !== text) t.textContent = text; });
+      var lamp = $('#hdr-next'); if (lamp) lamp.setAttribute('data-live', state);
+    }
+    tick(); setInterval(tick, 30000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
+  })();
 
   /* ---------------- eased glides ---------------- */
   var header = $('.site-header');
@@ -273,11 +296,11 @@
       ['Two side by side', 'In List view, Filter shows rows with 2 open together.'],
       ['Middle rows', 'D to F give the most even sound in the room.'],
       ['Hold, then relax', 'The box office confirms by email.']] },
-    group: { t: 'bringing a group', foot: 'Group bookings go through the box office.', s: [
+    group: { t: 'bringing a group', foot: 'Group bookings go through <a href="#ask-form" data-topic="group">the box office</a>.', s: [
       ['Hold four online', 'The seat map holds up to four at once.'],
       ['Message the box office', 'Say how many of you there are and which night.'],
       ['Ask for one row', 'Twelve seats a row, so most groups fit side by side.']] },
-    access: { t: 'a step-free night', foot: 'Ask about anything else you need.', s: [
+    access: { t: 'a step-free night', foot: '<a href="#ask-form" data-topic="access">Ask about anything else you need.</a>', s: [
       ['Look for the wheelchair symbol and C', 'On the seat map, in row H, the step-free row.'],
       ['Row H, at the ends', 'Seats 1 and 12 are wheelchair spaces; 2 and 11 sit beside them.'],
       ['Tell the box office', 'Mention any other needs in the hold request.']] }
@@ -337,13 +360,43 @@
   window.JH.setErr = setErr;
   var ask = $('#ask-form');
   if (ask) {
+    /* ---- what's it about: four tiles set the form up (title, message label, group size, date in mind) ---- */
+    var TOPICS = {
+      question: { title: 'Send a message', label: 'Your question', hint: '' },
+      group: { title: 'Group booking', label: 'Tell us about your group', hint: 'Which night, and anything that would make it easier.' },
+      'private': { title: 'Private-event enquiry', label: 'What do you have in mind?', hint: 'The occasion, the kind of music, anything else.' },
+      access: { title: 'Access request', label: 'What would help?', hint: 'Wheelchair space, companion seat, anything else you need.' }
+    };
+    var tRadios = $$('input[name="topic"]', ask), party = $('#ask-party'), fNight = $('#fd-night'), fDate = $('#fd-date');
+    var setTopic = function (key) {
+      var t = TOPICS[key]; if (!t) return;
+      tRadios.forEach(function (r) { r.checked = r.value === key; });
+      var big = key === 'group' || key === 'private';
+      $('#ask-title').textContent = t.title;
+      $('#f-msg-label').textContent = t.label;
+      $('#f-msg').placeholder = t.hint;
+      party.classList.toggle('is-open', big);
+      if (big) party.removeAttribute('inert'); else { party.setAttribute('inert', ''); $$('input', party).forEach(function (r) { r.checked = false; }); }
+      fNight.hidden = key === 'private'; fDate.hidden = key !== 'private';
+      if (key === 'private') $('#f-show').value = ''; else $('#f-date').value = '';
+    };
+    if (tRadios.length) {
+      tRadios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) setTopic(r.value); }); });
+      /* tiles elsewhere on the page (and the "Private events" menu link) arrive with the topic already chosen */
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[data-topic], a[href$="#private"]'); if (!a) return;
+        if (ask.classList.contains('is-sent')) { ask.classList.remove('is-sent'); $('#ask-status').textContent = ''; }
+        setTopic(a.getAttribute('data-topic') || 'private');
+      });
+      setTopic(location.hash === '#private' ? 'private' : 'question');
+    }
     ask.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = $('#f-name'), email = $('#f-email'), msg = $('#f-msg');
       var ok = [
         setErr(name, 'e-name', name.value.trim() ? '' : 'Please add your name.'),
         setErr(email, 'e-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Please add an email we can reply to.'),
-        setErr(msg, 'e-msg', msg.value.trim() ? '' : 'Please write your question.')
+        setErr(msg, 'e-msg', msg.value.trim() ? '' : 'Please write a few words so the box office can help.')
       ];
       var status = $('#ask-status');
       if (ok.indexOf(false) > -1) {

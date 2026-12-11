@@ -64,11 +64,32 @@
       f.addEventListener('blur', function () { if (f.value) run(id); });
     });
     var phIn = $('#f-photos'), phS = $('#ph-s'), phDef = phS.textContent;
-    phIn.addEventListener('change', function () {
+    /* r14: chosen photos show as small square thumbnails under the picker (first six, then "+n"); "Remove photos"
+       fades them out and empties the input. Nothing is uploaded: the previews are local object URLs. */
+    var phBox = $('#ph-thumbs'), phList = phBox && $('ul', phBox), phClear = $('#ph-clear'), phUrls = [], phT = 0;
+    var phDraw = function () {
       var n = phIn.files.length;
       phIn.closest('.field-photos').classList.toggle('has-files', n > 0);
       phS.textContent = n ? (n === 1 ? phIn.files[0].name : n + ' photos added') + '. Tap to change.' : phDef;
-    });
+      if (!phBox || !window.URL || !URL.createObjectURL) return;
+      clearTimeout(phT);
+      var wipe = function () { phUrls.forEach(function (u) { URL.revokeObjectURL(u); }); phUrls = []; phList.textContent = ''; };
+      if (!n) {
+        phBox.classList.remove('is-on');
+        phT = setTimeout(function () { wipe(); phBox.hidden = true; }, reduceQ.matches ? 0 : 260);
+        return;
+      }
+      wipe();
+      [].slice.call(phIn.files, 0, 6).forEach(function (f, i) {
+        var li = document.createElement('li'), im = document.createElement('img'), u = URL.createObjectURL(f);
+        phUrls.push(u); im.src = u; im.alt = 'Photo ' + (i + 1) + ': ' + f.name; im.width = 56; im.height = 56;
+        li.style.setProperty('--i', i); li.appendChild(im); phList.appendChild(li);
+      });
+      if (n > 6) { var m = document.createElement('li'); m.className = 'ph-more'; m.style.setProperty('--i', 6); m.textContent = '+' + (n - 6); phList.appendChild(m); }
+      phBox.hidden = false; void phBox.offsetWidth; phBox.classList.add('is-on');
+    };
+    phIn.addEventListener('change', phDraw);
+    if (phClear) phClear.addEventListener('click', function () { phIn.value = ''; phDraw(); phIn.focus(); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var first = null;
@@ -292,4 +313,99 @@
   if (cta && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { heroOn = es[0].isIntersecting; apply(); }).observe(cta);
   function go() { setTimeout(function () { ready = true; apply(); }, 450); }
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
+
+/* r14: (1) "Do you cover my town?" check: type a town or ZIP, get a plain answer with a way forward every time.
+   On the Services page a covered town also lights its tile and its pin on the map.
+   (2) Service links on the Services page carry their topic to the estimate form, and the town check carries the town.
+   Both travel in sessionStorage (same tab only), so nothing is put in the address bar and nothing is sent anywhere. */
+(function () {
+  var reduceQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var isHome = document.body.classList.contains('page-home');
+  var store = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+                del: function (k) { try { sessionStorage.removeItem(k); } catch (e) {} } };
+  /* open/close helper: [hidden] off, then .is-on (the CSS row grows); closing runs the same transition backwards */
+  function show(el) { clearTimeout(el._t); el.hidden = false; void el.offsetWidth; el.classList.add('is-on'); }
+  function hide(el, done) {
+    clearTimeout(el._t); el.classList.remove('is-on');
+    el._t = setTimeout(function () { el.hidden = true; if (done) done(); }, reduceQ.matches ? 0 : 280);
+  }
+
+  /* ---- the estimate form picks up a topic and a town (home page) ---- */
+  var about = document.getElementById('est-about'), aName = document.getElementById('ea-name'),
+      aField = document.getElementById('f-service'), aX = document.getElementById('ea-x'), townF = document.getElementById('f-town');
+  function prefill() {
+    var job = store.get('bc-job'), town = store.get('bc-town');
+    if (job && about) { aName.textContent = job; aField.value = job; show(about); store.del('bc-job'); }
+    if (town && townF) { if (!townF.value.trim() || townF.getAttribute('data-auto')) { townF.value = town; townF.setAttribute('data-auto', '1'); townF.dispatchEvent(new Event('input')); } store.del('bc-town'); }
+  }
+  if (townF) townF.addEventListener('input', function (e) { if (e.isTrusted) townF.removeAttribute('data-auto'); });
+  if (aX) aX.addEventListener('click', function () {
+    aField.value = '';
+    hide(about, function () { aName.textContent = ''; });
+    var n = document.getElementById('f-name'); if (n) n.focus({ preventScroll: true });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-job], a[data-town-fill]');
+    if (!a) return;
+    if (a.hasAttribute('data-job')) store.set('bc-job', a.getAttribute('data-job'));
+    if (a.hasAttribute('data-town-fill')) store.set('bc-town', a.getAttribute('data-town-fill'));
+    if (isHome) prefill();
+  }, true);
+  if (isHome) prefill();
+
+  /* ---- town / ZIP check ---- */
+  var IN = {
+    'lake-elsinore': { n: 'Lake Elsinore', z: ['92530', '92531', '92532'], a: ['lake elsinore', 'elsinore', 'lakeland village'] },
+    'canyon-lake': { n: 'Canyon Lake', z: ['92587'], a: ['canyon lake'] },
+    'menifee': { n: 'Menifee', z: ['92584', '92585', '92586'], a: ['menifee', 'sun city', 'quail valley', 'romoland'] },
+    'wildomar': { n: 'Wildomar', z: ['92595'], a: ['wildomar'] },
+    'murrieta': { n: 'Murrieta', z: ['92562', '92563', '92564'], a: ['murrieta', 'murietta', 'murrietta'] },
+    'temecula': { n: 'Temecula', z: ['92589', '92590', '92591', '92592', '92593'], a: ['temecula'] }
+  };
+  var NEAR = [
+    { n: 'Perris', z: ['92570', '92571'] }, { n: 'Winchester', z: ['92596'], a: ['french valley'] },
+    { n: 'Temescal Valley', z: ['92883'], a: ['corona'] }, { n: 'Hemet', z: ['92543', '92544', '92545'] },
+    { n: 'Homeland', z: ['92548'] }, { n: 'Nuevo', z: ['92567'] }, { n: 'Fallbrook', z: ['92028'], a: ['rainbow'] },
+    { n: 'San Jacinto', z: ['92582', '92583'] }
+  ];
+  function find(raw) {
+    var q = raw.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\b(ca|california)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!q) return { k: 'empty' };
+    var zip = (q.match(/\b\d{5}\b/) || [])[0], id, i;
+    if (/\d/.test(q) && !zip) return { k: 'empty' };
+    for (id in IN) if (zip ? IN[id].z.indexOf(zip) > -1 : IN[id].a.indexOf(q) > -1) return { k: 'in', id: id, n: IN[id].n };
+    for (i = 0; i < NEAR.length; i++) {
+      var t = NEAR[i];
+      if (zip ? t.z.indexOf(zip) > -1 : (t.n.toLowerCase() === q || (t.a || []).indexOf(q) > -1)) return { k: 'near', n: t.n };
+    }
+    return { k: 'out', n: zip || raw.trim().slice(0, 40) };
+  }
+  [].forEach.call(document.querySelectorAll('[data-tcheck]'), function (f) {
+    var inp = f.querySelector('input'), out = f.querySelector('.tc-out'), body = f.querySelector('.tc-in'),
+        scope = f.closest('section') || document;
+    var light = function (id) {
+      [].forEach.call(scope.querySelectorAll('[data-town]'), function (el) { el.classList.toggle('is-hot', !!id && el.getAttribute('data-town') === id); });
+    };
+    var line = function (cls, text) { var p = document.createElement('p'); if (cls) p.className = cls; p.textContent = text; body.appendChild(p); return p; };
+    var link = function (text, town) {
+      var p = document.createElement('p'), a = document.createElement('a');
+      a.className = 'text-link'; a.href = isHome ? '#estimate' : 'index.html#estimate'; a.setAttribute('data-contact', '');
+      if (town) a.setAttribute('data-town-fill', town);
+      a.textContent = text; p.appendChild(a); body.appendChild(p);
+    };
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var r = find(inp.value);
+      body.textContent = ''; out.className = 'tc-out tc-k-' + r.k + (out.classList.contains('is-on') ? ' is-on' : '');
+      light(r.k === 'in' ? r.id : null);
+      if (r.k === 'empty') line('tc-h', 'Type a town or a 5-digit ZIP code.');
+      else if (r.k === 'in') { line('tc-h', 'Yes, ' + r.n + ' is covered.'); line('', 'It is one of the six towns Bluechalk works in.'); link('Start an estimate for ' + r.n, r.n); }
+      else if (r.k === 'near') { line('tc-h', r.n + ' is just outside.'); line('', 'It sits next to the shaded area, so ask anyway: you get a straight yes or no with the reply.'); link('Ask about a job in ' + r.n, r.n); }
+      else { line('tc-h', 'Not one of the six towns.'); line('', '“' + r.n + '” isn’t on the list. If you are close to one of the towns above, ask anyway.'); link('Ask in an estimate request', /^\d+$/.test(r.n) ? '' : r.n); }
+      show(out);
+    });
+    inp.addEventListener('input', function () { if (!inp.value.trim() && out.classList.contains('is-on')) { light(null); hide(out, function () { body.textContent = ''; }); } });
+  });
 })();

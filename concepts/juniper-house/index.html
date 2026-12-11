@@ -14,8 +14,8 @@
 <link rel="preload" href="images/stage-tall.webp" as="image" media="(min-width: 700px)">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=67">
-<script src="script.js?v=67" defer></script>
+<link rel="stylesheet" href="styles.css?v=68">
+<script src="script.js?v=68" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
@@ -387,7 +387,7 @@
           <p class="kicker">Box office</p>
           <h2 id="ask-h">Ask us <span class="hl">anything.</span></h2>
           <p>Group nights, access needs, a song you hope they'll play. A person at the box office reads every message.</p>
-          <p class="ask-private" id="private"><b>Private events.</b> The room can be booked for a private night or a group. Tell us the date, how many of you and what you have in mind.</p>
+          <p class="ask-private" id="private"><b>Private events.</b> The room can be booked for a private night or a group. Tell us the date, how many of you and what you have in mind. <a class="ap-link" href="#ask-form" data-topic="private">Start a private-event enquiry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
         <ol class="ask-steps" role="list">
           <li><b>1</b><span><strong>Write to us</strong>Only your name and email are needed.</span></li>
@@ -398,14 +398,37 @@
       <div class="ask-stage">
         <div class="marquee">
           <form class="form-card slip" id="ask-form" action="FORM_ENDPOINT" method="post" novalidate>
-        <p class="fc-h"><span class="slip-to">To: the box office</span>Send a message</p>
+        <p class="fc-h"><span class="slip-to">To: the box office</span><span id="ask-title">Send a message</span></p>
         <p class="fc-sub">Concept form: it checks your answers and confirms here, but sends nothing.</p>
+        <fieldset class="tiles-set" id="ask-topic">
+          <legend>What's it about?</legend>
+          <div class="tiles">
+            <label class="tile"><input type="radio" name="topic" value="question" checked><span class="tile-t"><b>A question</b><small>Shows, seats, the room</small></span></label>
+            <label class="tile"><input type="radio" name="topic" value="group"><span class="tile-t"><b>A group</b><small>Five or more together</small></span></label>
+            <label class="tile"><input type="radio" name="topic" value="private"><span class="tile-t"><b>A private night</b><small>The room to yourselves</small></span></label>
+            <label class="tile"><input type="radio" name="topic" value="access"><span class="tile-t"><b>Access</b><small>Step-free and companion seats</small></span></label>
+          </div>
+        </fieldset>
+        <div class="reveal" id="ask-party" inert>
+          <div class="reveal-in">
+            <fieldset class="tiles-set">
+              <legend>How many of you? <small>(optional)</small></legend>
+              <div class="tiles">
+                <label class="tile"><input type="radio" name="party" value="5-12"><span class="tile-t"><b>5 to 12</b><small>About one row</small></span></label>
+                <label class="tile"><input type="radio" name="party" value="13-30"><span class="tile-t"><b>13 to 30</b><small>Two or three rows</small></span></label>
+                <label class="tile"><input type="radio" name="party" value="31-60"><span class="tile-t"><b>31 to 60</b><small>Three to five rows</small></span></label>
+                <label class="tile"><input type="radio" name="party" value="whole-room"><span class="tile-t"><b>The whole room</b><small>All 96 seats</small></span></label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
         <div class="fields">
           <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><p class="err" id="e-name"></p></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><p class="err" id="e-email"></p></div>
           <div class="field"><label for="f-phone">Phone <small>(optional)</small></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-          <div class="field"><label for="f-show">Which night? <small>(optional)</small></label><select id="f-show" name="show"><option value="">Not sure yet</option></select></div>
-          <div class="field full"><label for="f-msg">Your question</label><textarea id="f-msg" name="message" required></textarea><p class="err" id="e-msg"></p></div>
+          <div class="field" id="fd-night"><label for="f-show">Which night? <small>(optional)</small></label><select id="f-show" name="show"><option value="">Not sure yet</option></select></div>
+          <div class="field" id="fd-date" hidden><label for="f-date">Date in mind <small>(optional)</small></label><input id="f-date" name="event_date" autocomplete="off"></div>
+          <div class="field full"><label for="f-msg" id="f-msg-label">Your question</label><textarea id="f-msg" name="message" required></textarea><p class="err" id="e-msg"></p></div>
         </div>
         <div class="form-foot">
           <button class="btn" type="submit">Send to the box office <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>

@@ -15,12 +15,12 @@
 <link rel="preload" href="images/hero-shop-mobile.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=58">
+<link rel="stylesheet" href="styles.css?v=59">
 <!-- GSAP 3.15.1 + ScrollTrigger (GreenSock standard license) and Lenis 1.3 (MIT): local copies in vendor/, no CDN -->
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="vendor/lenis.min.js"></script>
-<script defer src="script.js?v=29"></script>
+<script defer src="script.js?v=30"></script>
 <script defer src="motion.js?v=6"></script>
 <script defer src="rive/rive-pieces.js?v=25"></script>
 </head>
@@ -182,7 +182,7 @@
         <p class="eyebrow">From the chairs</p>
         <h2 id="work-title" class="sec-h">Their work</h2>
       </div>
-      <p class="lede">Style references for the cuts each barber specializes in. They're stock photos, not the barbers' own work. The reel moves on by itself. Drag or swipe it, or pick a barber.</p>
+      <p class="lede">Style references for the cuts each barber specializes in. They're stock photos, not the barbers' own work. The reel moves on by itself. Drag or swipe it, pick a barber, or tap a photo to see it larger.</p>
     </header>
     <div class="work-bar">
       <div class="work-filter" role="group" aria-label="Show work by">
@@ -281,6 +281,11 @@
           <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9 3v4m6-4v4"/></svg>Book ahead</h4>
           <p>Pick a barber, a service and a time, and the shop confirms by email. <a href="#book" data-book>Book a time</a></p>
         </div>
+      </div>
+      <!-- r13: who's in today, read from the same sample rota as the table above; each key opens booking with that barber -->
+      <div class="today" id="today" hidden>
+        <p class="today-k"><b>In today</b><span class="sample-tag">Sample rota</span></p>
+        <div class="today-list" id="today-list"></div>
       </div>
       <p class="plate-note" id="shop-contact" tabindex="-1"><span class="launch">Added at launch</span> The shop's phone and text number, street address, parking and opening hours go here.</p>
     </div>
@@ -466,6 +471,24 @@
       <p id="bk-done-p">In the real site this goes to the shop, and they confirm your time by email or text. This concept sends nothing.</p>
       <button type="button" class="bk-again" data-close>Done</button>
     </div>
+  </div>
+</dialog>
+
+<!-- r13: STYLE PHOTO, LARGER. Opened by tapping a photo in the reel (or Enter on the focused reel). Swipe or arrow keys
+     move to the next style; no arrows, no counter. Closes with its opening motion reversed. -->
+<dialog class="lb" id="lb" aria-labelledby="lb-title" data-lenis-prevent>
+  <div class="lb-in">
+    <button type="button" class="bk-x lb-x" id="lb-x" aria-label="Close photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <figure class="lb-fig" id="lb-fig">
+      <div class="lb-frame" id="lb-frame"><img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="4" height="5" alt="" draggable="false"></div>
+      <figcaption class="lb-cap">
+        <p class="lb-top"><span class="by lb-by" id="lb-by"><i></i><span id="lb-by-t"></span></span><small class="lb-kind">Style reference · stock photo</small></p>
+        <h2 id="lb-title"></h2>
+        <p class="lb-note" id="lb-note"></p>
+        <button class="tlink" type="button" id="lb-book"></button>
+        <p class="lb-hint"><span class="lb-hint-touch">Swipe for the next style</span><span class="lb-hint-keys">Left and right arrow keys for the next style</span></p>
+      </figcaption>
+    </figure>
   </div>
 </dialog>
 </body>
