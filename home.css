@@ -2236,3 +2236,15 @@ html { scroll-padding-top: 76px; }
 .cw .cw-contact-lines { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: .9rem 0 0; }
 .cw .cw-contact-lines .contact-mail { margin-top: 0; overflow-wrap: anywhere; }
 .cw-footer p a[href^="mailto:"], .cw-footer p a[href^="tel:"] { display: inline-block; padding-block: 12px; margin-block: -12px; }
+
+/* Phone header, 360-499px (Derick, 2026-12-11): two rows, as on the smallest phones and on the inner
+   pages. The brand and the Free mockup pill share the top row (tagline on two short lines), the four
+   links sit under them. Instagram and Facebook stay in the footer here. Other widths are unchanged. */
+@media (min-width: 360px) and (max-width: 499.98px) {
+  .cw .cw-bar:not(.is-stuck) .cw-nav > .cw-brand { flex: 0 1 auto; }
+  .cw .cw-bar .cw-hsoc-group { display: none; }
+  .cw .cw-bar .cw-word small { font-size: .56rem; line-height: 1.25; letter-spacing: .12em; }
+  .cw .cw-bar .cw-word-town { display: block; }
+  .cw .cw-bar .cw-word-dot { display: none; }
+  .cw .cw-bar:not(.is-stuck) .cw-links .cw-nav-ask, .cw .cw-bar.is-stuck .cw-links .cw-nav-ask { margin-left: auto; }
+}
