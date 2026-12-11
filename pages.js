@@ -67,6 +67,23 @@
 const cwReduce = matchMedia('(prefers-reduced-motion: reduce)');
 if (!cwReduce.matches) document.documentElement.classList.add('cw-motion-ok');
 
+// Round 3: the homepage's own motion. studio.js (homepage only) adds .cw-motion and reveals every
+// [data-reveal] block once as it comes into view; home.css then gives the plan cards their settle-in,
+// the raised Full site card, the lift on hover and the Care ring and beat. Same code here.
+(() => {
+ const root = document.documentElement;
+ const blocks = document.querySelectorAll('[data-reveal]');
+ if (!cwReduce.matches) root.classList.add('cw-motion');
+ if (root.classList.contains('cw-motion') && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+  blocks.forEach(el => io.observe(el));
+ } else blocks.forEach(el => el.classList.add('is-in'));
+ cwReduce.addEventListener('change', e => { if (e.matches) { root.classList.remove('cw-motion'); blocks.forEach(el => el.classList.add('is-in')); } });
+ // Smaller pieces that also rise into view, in step with their siblings (tiles, stops, notes).
+ document.querySelectorAll('.cw-stop-card, .cw-paystrip, .cw-channels > li, .cw-towns > li, .cw-samples > li, .cw-price-tag, .cw-straight, .cw-close-in')
+  .forEach(el => el.setAttribute('data-rise', ''));
+})();
+
 // Pricing, "How payment works": a wake line drawn through the five stops. It fills as the trail
 // scrolls through the screen, and each stop switches on when the line reaches it. Under reduced
 // motion the line is simply drawn in full. Without JS the dashed CSS line stays.
@@ -164,8 +181,9 @@ if (!cwReduce.matches) document.documentElement.classList.add('cw-motion-ok');
  if (!els.length || cwReduce.matches || !('IntersectionObserver' in window)) return;
  document.documentElement.classList.add('cw-rise-on');
  els.forEach(el => {
-  const sibs = [...el.parentElement.children].filter(c => c.hasAttribute('data-rise'));
-  el.style.setProperty('--rise-d', (Math.max(0, sibs.indexOf(el)) * 0.09).toFixed(2) + 's');
+  const host = el.matches('.cw-stop-card') ? el.parentElement : el; // payment stops stagger by their place on the trail
+  const sibs = [...host.parentElement.children].filter(c => c === host || c.hasAttribute('data-rise') || (host !== el && c.tagName === 'LI'));
+  el.style.setProperty('--rise-d', (Math.max(0, sibs.indexOf(host)) * 0.09).toFixed(2) + 's');
  });
  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add('is-up'); io.unobserve(t); setTimeout(() => t.removeAttribute('data-rise'), 1100 + parseFloat(t.style.getPropertyValue('--rise-d')) * 1000); } }), { rootMargin: '0px 0px -8% 0px' });
  els.forEach(el => io.observe(el));
