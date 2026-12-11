@@ -1415,3 +1415,67 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; z-index:
   .js .nav li:nth-child(1) { --nc: .12s; } .js .nav li:nth-child(2) { --nc: .08s; } .js .nav li:nth-child(3) { --nc: .04s; } .js .nav li:nth-child(4) { --nc: 0s; }
 }
 @media (max-width: 899px) and (prefers-reduced-motion: reduce) { .js .nav, .js .nav li { transition: none; } }
+
+/* ===== r14: three small tools, all in the site's own square-cornered, hard-shadow language.
+   (a) photo thumbnails under the "Add photos" picker, (b) a "check your town or ZIP" line beside the town lists,
+   (c) a topic strip on the estimate form, filled by the "Get an estimate for ..." links on the Services page.
+   Everything that opens grows its row from 0fr to 1fr and closes on the same transition, reversed. */
+.tc-out, .est-about, .ph-thumbs { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .26s var(--ease-out), opacity .2s ease; }
+.tc-out[hidden], .est-about[hidden], .ph-thumbs[hidden] { display: none; }
+.tc-out.is-on, .est-about.is-on, .ph-thumbs.is-on { grid-template-rows: 1fr; opacity: 1; }
+.tc-out > *, .est-about > *, .ph-thumbs > * { min-height: 0; overflow: hidden; }
+.ph-thumbs { grid-template-rows: 0fr 0fr; }
+.ph-thumbs.is-on { grid-template-rows: 1fr auto; }
+.ph-clear { justify-self: start; }
+
+/* (a) thumbnails */
+.ph-thumbs > ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 10px 4px 4px 0; list-style: none; }
+.ph-thumbs li { width: 56px; height: 56px; flex: none; border: 1px solid #7F868A; background: #DDE2E5; box-shadow: 3px 3px 0 var(--primary); opacity: 0; transform: scale(.86); transition: opacity .2s ease calc(var(--i, 0) * 35ms), transform .24s var(--ease-out) calc(var(--i, 0) * 35ms); }
+.ph-thumbs.is-on li { opacity: 1; transform: none; }
+.ph-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph-thumbs .ph-more { display: grid; place-items: center; background: var(--primary); color: #E9EDEF; font: 800 1.15rem/1 var(--display); }
+.ph-clear { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--text); font: 650 .875rem/1 var(--font-text); text-decoration: underline; text-decoration-color: var(--cta); text-decoration-thickness: 2px; text-underline-offset: .3em; cursor: pointer; white-space: nowrap; }
+.ph-clear:hover { color: var(--chalk-ink); }
+.ph-clear:focus-visible { outline: 3px solid var(--cta); outline-offset: 2px; }
+
+/* (b) town / ZIP check */
+.tcheck { display: none; }
+.js .tcheck { display: block; max-width: 30rem; margin: 0 0 18px; }
+.tcheck label { display: block; margin-bottom: 8px; font-weight: 650; font-size: .9375rem; color: var(--text); }
+.tc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.tc-row input { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid #7F868A; border-radius: 0; background: #fff; color: var(--text); font: 500 1rem/1.2 var(--font-text); box-shadow: inset 0 2px 0 rgb(20 25 29 / .05); transition: border-color .15s, box-shadow .15s; }
+.tc-row input:focus { outline: none; border-color: var(--cta); box-shadow: 4px 4px 0 var(--cta); }
+.tc-b { min-height: 48px; padding: 0 20px; border: 0; background: var(--primary); color: #E9EDEF; font: 800 1.15rem/1 var(--display); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; box-shadow: 3px 3px 0 #0B1117; transition: background-color .15s var(--ease-out), scale .16s var(--ease-out); }
+.tc-b:hover { background: var(--cta); }
+.tc-b:active { scale: .97; }
+.tc-b:focus-visible { outline: 3px solid var(--cta); outline-offset: 3px; }
+.tc-in { --tc-c: var(--muted); padding: 14px 0 0 16px; background: linear-gradient(var(--tc-c), var(--tc-c)) left bottom / 4px calc(100% - 14px) no-repeat; }
+.tc-k-in .tc-in, .tc-k-near .tc-in { --tc-c: var(--cta); }
+.tcheck .tc-in p { margin: 0 0 6px; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.tcheck .tc-in p.tc-h { font: 800 1.3rem/1.1 var(--display); text-transform: uppercase; color: var(--text); }
+.tc-k-in .tc-h::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 10px; background: var(--cta); box-shadow: 0 0 0 3px rgb(143 177 245 / .55); vertical-align: .06em; }
+.tc-in .text-link { display: inline-block; padding-block: 11px; }
+.areas-tx .tcheck { margin-top: 4px; }
+.tf-cover-tx .tcheck { margin: 4px 0 10px; }
+/* home: the matching town plate lights the way the Services tiles do */
+.tf-town .town-list li { transition: box-shadow .2s var(--ease-out), border-color .2s var(--ease-out); }
+.tf-town .town-list li.is-hot { border-color: var(--accent); box-shadow: 4px 4px 0 var(--cta); }
+.tf-town .town-list li.is-hot::before { background: var(--accent); }
+
+/* (c) estimate links on Services + the topic strip on the form */
+.svc-ask { margin-top: 14px; }
+.svc-ask .text-link { display: inline-block; padding-block: 10px; }
+.est-about { margin: 0; }
+.ea-in { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; padding: 8px 12px 8px 14px; border: 1px solid var(--border); border-left: 4px solid var(--cta); background: #EEF3FD; }
+.est-about.is-on { margin-bottom: 14px; }
+.est-about { transition: grid-template-rows .26s var(--ease-out), opacity .2s ease, margin-bottom .26s var(--ease-out); }
+.ea-in p { margin: 0; font-size: .9375rem; color: var(--text); }
+.ea-k { display: block; font: 700 .6875rem/1.4 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.ea-in b { font: 800 1.25rem/1.1 var(--display); text-transform: uppercase; }
+.ea-x { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--text); font: 650 .875rem/1 var(--font-text); text-decoration: underline; text-decoration-color: var(--cta); text-decoration-thickness: 2px; text-underline-offset: .3em; cursor: pointer; }
+.ea-x:hover { color: var(--chalk-ink); }
+.ea-x:focus-visible { outline: 3px solid var(--cta); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .tc-out, .est-about, .ph-thumbs, .ph-thumbs li, .tc-b, .tf-town .town-list li { transition: none; }
+  .ph-thumbs li { transform: none; }
+}

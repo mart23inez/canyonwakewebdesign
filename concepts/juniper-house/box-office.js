@@ -91,15 +91,25 @@
     var last = JH.shows[JH.shows.length - 1];
     $('#sp-count').textContent = JH.shows.length + ' sample nights, through ' + last.date.month + ' ' + last.date.num + '. The real calendar is added at launch.';
   }
+  /* anything that opens also closes with its opening motion reversed: the element keeps its place while
+     .is-closing fades it back out (styles.css), then it is hidden. Opening again mid-close simply cancels the close. */
+  function shut(el) {
+    if (el.hidden || el.classList.contains('is-closing')) return;
+    if (JH.reduce.matches) { el.hidden = true; return; }
+    el.classList.add('is-closing');
+    el._shut = setTimeout(function () { el.hidden = true; el.classList.remove('is-closing'); }, 220);
+  }
+  function unshut(el) { clearTimeout(el._shut); el.classList.remove('is-closing'); el.hidden = false; }
+  function isOpen(el) { return !el.hidden && !el.classList.contains('is-closing'); }
   function openPicker() {
     if (calM !== monthOf(show)) { calM = monthOf(show); renderPicker(); }
     var bar = $('.sp-bar'); spPanel.style.top = phoneMQ.matches ? '' : (bar.offsetTop + bar.offsetHeight + 10) + 'px';
     if (phoneMQ.matches) { document.documentElement.classList.add('modal-open'); if (window.JH && JH.lenis) JH.lenis.stop(); }
-    spPanel.hidden = false; spBtn.setAttribute('aria-expanded', 'true'); $('#sp-scrim').hidden = false;
+    unshut(spPanel); spBtn.setAttribute('aria-expanded', 'true'); unshut($('#sp-scrim'));
     var sel = spList.querySelector('[aria-selected="true"]') || spList.querySelector('.sp-opt');
     if (sel) { sel.focus({ preventScroll: true }); sel.scrollIntoView({ block: 'nearest' }); }
   }
-  function closePicker(focusBtn) { document.documentElement.classList.remove('modal-open'); if (window.JH && JH.lenis) JH.lenis.start(); spPanel.hidden = true; $('#sp-scrim').hidden = true; spBtn.setAttribute('aria-expanded', 'false'); if (focusBtn) spBtn.focus(); }
+  function closePicker(focusBtn) { document.documentElement.classList.remove('modal-open'); if (window.JH && JH.lenis) JH.lenis.start(); shut(spPanel); shut($('#sp-scrim')); spBtn.setAttribute('aria-expanded', 'false'); if (focusBtn) spBtn.focus(); }
   $('#sp-scrim').addEventListener('click', function () { closePicker(true); });
   $('#cal-mprev').addEventListener('click', function () { setMonth(calM - 1); });
   $('#cal-mnext').addEventListener('click', function () { setMonth(calM + 1); });
@@ -113,7 +123,7 @@
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) setMonth(calM + (dx < 0 ? 1 : -1));
     }, { passive: true });
   })();
-  spBtn.addEventListener('click', function () { spPanel.hidden ? openPicker() : closePicker(); });
+  spBtn.addEventListener('click', function () { isOpen(spPanel) ? closePicker() : openPicker(); });
   spList.addEventListener('click', function (e) { var o = e.target.closest('.sp-opt'); if (o) { pickShow(o.dataset.show); closePicker(true); } });
   spList.addEventListener('keydown', function (e) {
     var opts = [].slice.call(spList.querySelectorAll('.sp-opt')), k = opts.indexOf(document.activeElement);
@@ -126,8 +136,8 @@
     else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); opts[e.key === 'Home' ? 0 : opts.length - 1].focus(); }
     else if ((e.key === 'Enter' || e.key === ' ') && k > -1) { e.preventDefault(); pickShow(opts[k].dataset.show); closePicker(true); }
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !spPanel.hidden) { e.preventDefault(); closePicker(true); } });
-  document.addEventListener('click', function (e) { if (!spPanel.hidden && !e.target.closest('#show-picker')) closePicker(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen(spPanel)) { e.preventDefault(); closePicker(true); } });
+  document.addEventListener('click', function (e) { if (isOpen(spPanel) && !e.target.closest('#show-picker')) closePicker(); });
   $$('.sp-filter button').forEach(function (b) {
     b.addEventListener('click', function () {
       look = b.dataset.look;
@@ -249,6 +259,21 @@
   var listRow = $('#list-row'), listAccess = $('#list-access'), listPairs = $('#list-pairs');
   ROWS.split('').forEach(function (c, i) { var o = document.createElement('option'); o.value = c; o.textContent = 'Row ' + c + ' (' + rowWhere(i) + ')'; listRow.appendChild(o); });
   [listRow, listAccess, listPairs].forEach(function (el) { el.addEventListener('change', function () { rowsShown = 3; syncList(); }); });
+  /* the row choice is nine tap-sized tiles; the (hidden) select above stays as the value everything else reads */
+  var rowChips = $('#row-chips');
+  if (rowChips) {
+    rowChips.innerHTML = '<button type="button" class="row-chip row-all" data-row="all" aria-pressed="true">All rows</button>' + ROWS.split('').map(function (c, i) {
+      return '<button type="button" class="row-chip" data-row="' + c + '" aria-pressed="false" aria-label="Row ' + c + ', ' + rowWhere(i) + '">' + c + '</button>'; }).join('');
+    var chipSync = function () {
+      [].forEach.call(rowChips.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.row === listRow.value)); });
+      $('#row-where').textContent = listRow.value === 'all' ? 'All eight rows' : cap(rowWhere(ROWS.indexOf(listRow.value)));
+    };
+    rowChips.addEventListener('click', function (e) {
+      var b = e.target.closest('.row-chip'); if (!b) return;
+      listRow.value = b.dataset.row; listRow.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    listRow.addEventListener('change', chipSync); chipSync();
+  }
   $('#list-more').addEventListener('click', function () {
     var all = rowsShown >= 8;
     rowsShown = all ? 3 : 8; syncList();
@@ -335,13 +360,13 @@
   var form = $('#hold-form'), ticket = $('.ticket');
   function openHold() {
     $('#h-show').value = show.key; $('#h-seats').value = cart.join(',');
-    form.hidden = false; ticket.classList.add('is-holding');
+    unshut(form); ticket.classList.add('is-holding');
     form.classList.remove('is-sent'); $('#hold-status').textContent = '';
     $('#h-name').focus({ preventScroll: true });
     var r = form.getBoundingClientRect();
     if (r.top < JH.offset() || r.top > innerHeight * .6) JH.glideTo(r.top + scrollY - JH.offset(), null, 700);
   }
-  function closeHold() { form.hidden = true; ticket.classList.remove('is-holding'); }
+  function closeHold() { shut(form); ticket.classList.remove('is-holding'); }
   $('#t-go').addEventListener('click', openHold);
   $('#sel-go').addEventListener('click', openHold);
   $('#h-back').addEventListener('click', function () { closeHold(); var a = $('#seat-map'); JH.glideTo(a.getBoundingClientRect().top + scrollY - JH.offset(), function () { btns[cursor].focus({ preventScroll: true }); }, 700); });
@@ -369,11 +394,11 @@
   if (phoneMQ.addEventListener) phoneMQ.addEventListener('change', function () { syncList(); });
   /* a small popover helper: one button, one panel; Escape or a click outside closes it */
   function pop(btn, panel) {
-    var set = function (open) { panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
-    btn.addEventListener('click', function (e) { e.stopPropagation(); set(panel.hidden); });
+    var set = function (open) { if (open) unshut(panel); else shut(panel); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!isOpen(panel)); });
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); set(false); btn.focus(); } });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); set(false); btn.focus(); } });
-    document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen(panel)) { e.preventDefault(); set(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (isOpen(panel) && !panel.contains(e.target) && e.target !== btn) set(false); });
     var x = panel.querySelector('.pop-x'); if (x) x.addEventListener('click', function () { set(false); btn.focus(); });
   }
   /* the seat key lives behind a "Key" button beside Map / List */

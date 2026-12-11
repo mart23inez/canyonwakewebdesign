@@ -12,12 +12,12 @@
 <link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=67">
-<script src="script.js?v=67" defer></script>
+<link rel="stylesheet" href="styles.css?v=68">
+<script src="script.js?v=68" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="box-office.js?v=67" defer></script>
+<script src="box-office.js?v=68" defer></script>
 <script src="motion.js?v=67" defer></script>
 <script src="rive/rive-pieces.js?v=67" defer></script>
 </head>
@@ -105,7 +105,7 @@
         <div class="key-pop filter-pop" id="list-filters" role="dialog" aria-label="Filter the seat list" hidden>
           <button type="button" class="pop-x" aria-label="Close the filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <p class="key-h">Filter</p>
-          <label class="lh-field" for="list-row">Row <select id="list-row"><option value="all">All rows</option></select></label>
+          <div class="lh-rows"><p class="lh-field" id="row-lab">Row <small id="row-where">All eight rows</small></p><div class="row-chips" id="row-chips" role="group" aria-labelledby="row-lab"></div><select id="list-row" hidden aria-hidden="true" tabindex="-1"><option value="all">All rows</option></select></div>
           <label class="lh-check"><input type="checkbox" id="list-access"> Wheelchair and companion seats only</label>
           <label class="lh-check"><input type="checkbox" id="list-pairs"> Only rows with 2 together</label>
         </div>

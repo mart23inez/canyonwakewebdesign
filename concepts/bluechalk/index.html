@@ -13,8 +13,8 @@
 <link rel="preload" href="fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="styles.css?v=142">
-<script src="script.js?v=142" defer></script>
+<link rel="stylesheet" href="styles.css?v=143">
+<script src="script.js?v=143" defer></script>
 <link rel="stylesheet" href="vendor/lenis.css?v=141">
 <script src="vendor/gsap.min.js?v=141" defer></script>
 <script src="vendor/ScrollTrigger.min.js?v=141" defer></script>
@@ -263,16 +263,21 @@
         <h2 id="com-title" class="sec-h" data-fade>Around town</h2>
         <p class="lede">Six towns in southwest Riverside County, from the lake down the I-15 to Temecula. Just outside them? Ask anyway.</p>
         <ul class="town-list" role="list" data-spot>
-        <li><b>Lake Elsinore</b><span>East shore of the lake, off the I-15</span></li>
-        <li><b>Canyon Lake</b><span>Just east of Lake Elsinore</span></li>
-        <li><b>Menifee</b><span>North-east, along the I-215</span></li>
-        <li><b>Wildomar</b><span>South of Lake Elsinore on the I-15</span></li>
-        <li><b>Murrieta</b><span>Where the I-15 and I-215 meet</span></li>
-        <li><b>Temecula</b><span>The south end of the area</span></li>
+        <li data-town="lake-elsinore"><b>Lake Elsinore</b><span>East shore of the lake, off the I-15</span></li>
+        <li data-town="canyon-lake"><b>Canyon Lake</b><span>Just east of Lake Elsinore</span></li>
+        <li data-town="menifee"><b>Menifee</b><span>North-east, along the I-215</span></li>
+        <li data-town="wildomar"><b>Wildomar</b><span>South of Lake Elsinore on the I-15</span></li>
+        <li data-town="murrieta"><b>Murrieta</b><span>Where the I-15 and I-215 meet</span></li>
+        <li data-town="temecula"><b>Temecula</b><span>The south end of the area</span></li>
       </ul>
         <div class="tf-cover-tx">
           <p class="tf-k">Not sure if you're covered?</p>
           <p>The shaded area runs along the I-15 and the I-215. Just outside it? Ask in your estimate request.</p>
+          <form class="tcheck" data-tcheck novalidate>
+            <label for="tc-in">Check your town or ZIP code</label>
+            <div class="tc-row"><input id="tc-in" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" enterkeyhint="search" aria-describedby="tc-out"><button type="submit" class="tc-b">Check</button></div>
+            <div class="tc-out" id="tc-out" role="status" hidden><div class="tc-in"></div></div>
+          </form>
           <a class="text-link" href="services.html#areas">See the full map</a>
         </div>
       </div>
@@ -321,6 +326,13 @@
       <div class="est-sheet">
         <form class="est-form" id="est-form" action="FORM_ENDPOINT" method="post" enctype="multipart/form-data" novalidate>
           <p class="est-req"><span aria-hidden="true">*</span> required</p>
+          <div class="est-about" id="est-about" hidden>
+            <div class="ea-in">
+              <p><span class="ea-k">This request is about</span> <b id="ea-name"></b></p>
+              <button type="button" class="ea-x" id="ea-x">Remove<span class="vh"> this topic from the request</span></button>
+            </div>
+            <input type="hidden" name="service" id="f-service" value="">
+          </div>
           <div class="f2">
             <div class="field"><label for="f-name">Name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
             <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
@@ -345,6 +357,10 @@
                 <span class="ph-t"><strong>Add photos</strong><span class="ph-s" id="ph-s">One close up and one from across the room. Concept only: nothing is uploaded.</span></span>
               </label>
               <input class="ph-in" id="f-photos" name="photos" type="file" accept="image/*" multiple aria-labelledby="ph-lbl" aria-describedby="ph-s">
+              <div class="ph-thumbs" id="ph-thumbs" hidden>
+                <ul role="list" aria-label="Photos you added"></ul>
+                <button type="button" class="ph-clear" id="ph-clear">Remove photos</button>
+              </div>
           </div>
           <details class="more-d">
             <summary>Know your texture? <span class="opt">(optional)</span></summary>
