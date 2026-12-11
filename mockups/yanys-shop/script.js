@@ -1,4 +1,4 @@
-// Yany's Shop concept: menu, Text us panel, loteria draw, FAQ, shop filters, custom-order form, reveals.
+// Yany's Shop concept: menu, Square Text us widget, loteria draw, FAQ, shop filters, custom-order form, reveals.
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -12,35 +12,52 @@
     menuBtn.setAttribute('aria-expanded', open);
   });
 
-  /* ---- Text us: phones follow the sms: link; desktop opens a panel with the number and copy buttons ---- */
-  var panel = $('#textus-panel'), tbtn = $('#textus-btn');
-  function openPanel(from) {
-    panel.classList.add('open'); tbtn.setAttribute('aria-expanded', 'true');
-    panel._from = from || tbtn; var c = $('.close', panel); c && c.focus();
+  /* ---- Text us = Square's own Messages widget (the one on yanysshop.square.site).
+         Nothing loads until a Text us button is pressed. The script is Square's public plugin,
+         keyed to her Square location (seller key L9EV5KB111HBT). Without JS, or if Square fails
+         to load within 10 s, the link opens her Square site in a new tab, where the same widget lives. ---- */
+  var SELLER = 'L9EV5KB111HBT', SQ_SRC = 'https://conversations-production-f.squarecdn.com/v2/messages-plugin.js';
+  var sq = null, sqState = 'idle', waiting = [], tbtn = $('#textus-btn');
+  function sqOpen() {
+    sq.show();
+    // Square's dialog throws (setFocus on null) if openForm runs in the same tick as show
+    setTimeout(function () { sq.openForm(); }, 120);
+    var w = document.getElementById('textus'); if (w) w.classList.add('sq-open');  // Square's own pill replaces ours while open
+    if (tbtn) tbtn.setAttribute('aria-expanded', 'true');
   }
-  function closePanel() {
-    panel.classList.remove('open'); tbtn.setAttribute('aria-expanded', 'false');
-    if (panel._from) panel._from.focus();
+  function loadSquare(onFail) {
+    if (sqState === 'ready') return sqOpen();
+    waiting.push(onFail);
+    if (sqState === 'loading') return;
+    sqState = 'loading';
+    if (tbtn) tbtn.setAttribute('aria-busy', 'true');
+    var fail = setTimeout(function () { sqState = 'idle'; var w = waiting; waiting = []; w.forEach(function (f) { f(); }); if (tbtn) tbtn.removeAttribute('aria-busy'); }, 10000);
+    window.addEventListener('MessagesPluginReady', function () {
+      clearTimeout(fail);
+      try {
+        sq = new window.MessagesPlugin({ color: '#A3195F', businessName: 'Yany\u2019s Shop' });
+        // Square shows its own launcher pill while open; hide it again on close so only our button remains
+        sq.addEventListener('FormClosed', function () {
+          // let Square finish its own close (it refocuses its launcher) before hiding that launcher
+          setTimeout(function () { sq.hide(); var w = document.getElementById('textus'); if (w) w.classList.remove('sq-open'); if (tbtn) { tbtn.setAttribute('aria-expanded', 'false'); tbtn.focus(); } }, 350);
+        });
+        sqState = 'ready'; waiting = []; if (tbtn) tbtn.removeAttribute('aria-busy');
+        sqOpen();
+      } catch (err) { sqState = 'idle'; var w = waiting; waiting = []; w.forEach(function (f) { f(); }); }
+    }, { once: true });
+    var sc = document.createElement('script');
+    sc.id = 'sq-messages-plugin'; sc.src = SQ_SRC; sc.async = true;
+    sc.dataset.autoShow = 'false'; sc.dataset.sellerKey = SELLER;
+    document.body.appendChild(sc);
   }
-  if (panel && tbtn) {
-    tbtn.setAttribute('aria-expanded', 'false');
-    $$('#textus-btn, [data-textus]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        if (!desktop.matches) return;          // phone: let sms: open Messages
-        e.preventDefault();
-        panel.classList.contains('open') ? closePanel() : openPanel(a);
-      });
+  $$('[data-textus]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      loadSquare(function () { window.open(a.href, '_blank', 'noopener'); });
     });
-    $('.close', panel).addEventListener('click', closePanel);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) closePanel(); });
-    $$('.copy-btn', panel).forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = b.getAttribute('data-copy'), msg = $('.copied', panel);
-        var done = function () { msg.textContent = 'Copied: ' + v; };
-        if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, done); else done();
-      });
-    });
-  }
+  });
+  if (tbtn) tbtn.setAttribute('aria-expanded', 'false');
+  var panel = null;
 
   /* ---- keep the floating Text us off other CTAs: tuck it while a CTA row or the footer is on screen,
          and on phones while scrolling down (it returns on scroll up) ---- */
