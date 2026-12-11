@@ -3002,3 +3002,20 @@ img.fd { display: block; max-width: none; }
 /* the round-10 fold button sits between the floated legend and the cards, so `legend.step-h + *` cleared the (hidden)
    button instead of the cards, and the cards wrapped into a 0-wide strip beside the legend on desktop. Clear every sibling. */
 legend.step-h ~ * { clear: both; }
+
+/* ===== r12: Pages menu motion. The card unfolds from the button, links follow in a short stagger;
+   closing plays the same steps in reverse (bottom link first, then the card folds back up). */
+.mnav[open] nav { transform-origin: calc(100% - 40px) 0; animation: mnav-in .32s var(--ease) both; }
+.mnav[open] li { animation: mnav-li-in .34s var(--ease) both; }
+.mnav[open] li:nth-child(2) { animation-delay: .04s; } .mnav[open] li:nth-child(3) { animation-delay: .08s; }
+.mnav[open] li:nth-child(4) { animation-delay: .12s; } .mnav[open] li:nth-child(5) { animation-delay: .16s; }
+.mnav.is-closing nav { animation: mnav-out .24s var(--ease) .06s both; }
+.mnav.is-closing li { animation: mnav-li-out .18s ease both; }
+.mnav.is-closing li:nth-child(5) { animation-delay: 0s; } .mnav.is-closing li:nth-child(4) { animation-delay: .02s; }
+.mnav.is-closing li:nth-child(3) { animation-delay: .04s; } .mnav.is-closing li:nth-child(2) { animation-delay: .06s; } .mnav.is-closing li:nth-child(1) { animation-delay: .08s; }
+.mnav.is-closing summary svg { transform: none; }
+@keyframes mnav-in { from { opacity: 0; transform: translateY(-8px) scale(.96); } }
+@keyframes mnav-out { to { opacity: 0; transform: translateY(-8px) scale(.96); } }
+@keyframes mnav-li-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes mnav-li-out { to { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .mnav nav, .mnav li { animation: none !important; } }

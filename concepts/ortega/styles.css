@@ -1257,3 +1257,10 @@ img.is-broken { visibility: hidden; }
   .rota-t .rt-v { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .rota-key { font-size: .62rem; }
 }
+
+/* ===== r12: booking pop-up closes with its opening motion reversed */
+.bk.is-closing .bk-in { animation: bk-down .24s var(--ease) both; }
+.bk.is-closing::backdrop { animation: fade-out .26s ease-in both; }
+@keyframes bk-down { to { transform: translateY(16px); opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bk.is-closing .bk-in, .bk.is-closing::backdrop { animation: none; } }
