@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="fonts/gfonts.css">
 <link rel="preload" href="fonts/young-serif-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=r20d">
+<link rel="stylesheet" href="styles.css?v=r23">
 <!-- No LocalBusiness schema: this is a fictional concept page. -->
 </head>
 <body>
@@ -87,12 +87,11 @@
             <img data-src="images/photos/1783211645687-a88d729a2121-1400x933-26f19f.webp" width="1400" height="933" alt="A rocky desert garden of boulders, barrel cactus and tall cactus with hills behind">
             <figcaption><b>A rock garden against the hills</b></figcaption>
           </figure>
-          <p class="show-tag"><span class="st-k">Example yard <span class="st-n" id="hs-n">01</span>/05</span><span class="st-v" id="hs-v">Gravel, boulders, grasses on drip</span><span class="st-f">Illustrative photo, not a Tierra Verde job</span></p>
+          <p class="show-tag"><span class="st-k">Example yard</span><span class="st-v" id="hs-v">Gravel, boulders, grasses on drip</span><span class="st-f">Illustrative photo, not a Tierra Verde job</span></p>
         </div>
-        <!-- the slideshow's progress is a drip line: each emitter is a slide, the tube fills with water as the slide runs -->
+        <!-- a quiet strip of thumbnails picks a yard; the photo can also be swiped -->
         <div class="rail" role="group" aria-label="Choose an example yard">
-          <button type="button" class="rail-play" id="hs-play" aria-label="Pause the slideshow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 5l12 7-12 7Z"/></svg></button>
-          <ol class="thumbs" role="list"><li><button type="button" class="emit" aria-label="Yard 1: gravel, boulders, grasses" aria-current="true"><span class="th-img"><img alt="" width="160" height="107" loading="lazy"></span><span class="th-n">01</span><i class="th-p"></i></button></li><li><button type="button" class="emit" aria-label="Yard 2: aloe, boulders and pale gravel"><span class="th-img"><img alt="" width="160" height="107" loading="lazy"></span><span class="th-n">02</span><i class="th-p"></i></button></li><li><button type="button" class="emit" aria-label="Yard 3: a boulder bed with agave and cactus"><span class="th-img"><img alt="" width="160" height="107" loading="lazy"></span><span class="th-n">03</span><i class="th-p"></i></button></li><li><button type="button" class="emit" aria-label="Yard 4: cactus and succulents at the door"><span class="th-img"><img alt="" width="160" height="107" loading="lazy"></span><span class="th-n">04</span><i class="th-p"></i></button></li><li><button type="button" class="emit" aria-label="Yard 5: a rock garden against the hills"><span class="th-img"><img alt="" width="160" height="107" loading="lazy"></span><span class="th-n">05</span><i class="th-p"></i></button></li></ol>
+          <ol class="thumbs" role="list"><li><button type="button" class="emit" aria-label="Yard 1: gravel, boulders, grasses" aria-current="true"><span class="th-img"><img alt="" width="160" height="107" loading="lazy"></span><i class="th-p"></i></button></li><li><button type="button" class="emit" aria-label="Yard 2: aloe, boulders and pale gravel"><span class="th-img"><img alt="" width="160" height="107" loading="lazy"></span><i class="th-p"></i></button></li><li><button type="button" class="emit" aria-label="Yard 3: a boulder bed with agave and cactus"><span class="th-img"><img alt="" width="160" height="107" loading="lazy"></span><i class="th-p"></i></button></li><li><button type="button" class="emit" aria-label="Yard 4: cactus and succulents at the door"><span class="th-img"><img alt="" width="160" height="107" loading="lazy"></span><i class="th-p"></i></button></li><li><button type="button" class="emit" aria-label="Yard 5: a rock garden against the hills"><span class="th-img"><img alt="" width="160" height="107" loading="lazy"></span><i class="th-p"></i></button></li></ol>
         </div>
       </div>
     </div>
@@ -115,6 +114,7 @@
               <h3 id="svc-0">Desert-friendly makeovers</h3>
               <p class="svc-d">Lawn out, beds shaped, boulders set, gravel down and plants chosen for heat. A yard that still looks finished in August.</p>
               <ul class="svc-inc" role="list"><li>Turf out and hauled away</li><li>Beds shaped and graded</li><li>Drip laid before the gravel</li><li>Boulders, gravel or mulch</li></ul>
+              <a class="svc-ask" href="#quote-form" data-job="makeover"><span>Ask about a makeover</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
             </div>
           </li>
           <li class="svc" data-photo="1" tabindex="0" aria-labelledby="svc-1">
@@ -124,6 +124,7 @@
               <h3 id="svc-1">Irrigation repair &amp; drip conversion</h3>
               <p class="svc-d">Leaking valves, broken heads, a controller nobody can read. Or retire the spray heads for drip that puts water at the roots.</p>
               <ul class="svc-inc" role="list"><li>Valves and heads repaired</li><li>Leaks found and fixed</li><li>Controller set and explained</li><li>Spray converted to drip</li></ul>
+              <a class="svc-ask" href="#quote-form" data-job="irrigation"><span>Ask about irrigation or drip</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
             </div>
           </li>
           <li class="svc" data-photo="2" tabindex="0" aria-labelledby="svc-2">
@@ -133,6 +134,7 @@
               <h3 id="svc-2">Weekly yard care</h3>
               <p class="svc-d">Trimming, weeding, clean-up and a look at the drip lines on a regular day, with a heads-up when something needs fixing.</p>
               <ul class="svc-inc" role="list"><li>Trimming and weeding</li><li>Clean-up and green waste out</li><li>Emitters and lines checked</li><li>Controller changed with the season</li></ul>
+              <a class="svc-ask" href="#quote-form" data-job="care"><span>Ask about weekly care</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
             </div>
           </li>
           <li class="svc" data-photo="3" tabindex="0" aria-labelledby="svc-3">
@@ -142,6 +144,7 @@
               <h3 id="svc-3">Pavers, gravel &amp; boulders</h3>
               <p class="svc-d">Patios, paths and dry beds laid on a compacted base, so the pavers stay level and the gravel stays put.</p>
               <ul class="svc-inc" role="list"><li>Patios and paths</li><li>Compacted base under everything</li><li>Dry creek beds</li><li>Boulders bedded, not perched</li></ul>
+              <a class="svc-ask" href="#quote-form" data-job="hardscape"><span>Ask about pavers or gravel</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
             </div>
           </li>
         </ol>
@@ -184,13 +187,11 @@
           <dl class="cmp" id="cmp-list"><div><dt>Where the water goes</dt><dd class="a"><span class="vh">Spray on turf: </span>Sprayed over leaves and paving; some drifts or runs off</dd><dd class="b"><span class="vh">Drip: </span>Dripped at each plant's roots</dd></div><div><dt>How it’s watered</dt><dd class="a"><span class="vh">Spray on turf: </span>Spray heads on a timer wet the whole lawn</dd><dd class="b"><span class="vh">Drip: </span>Emitters on a controller, only where plants grow</dd></div><div><dt>The look</dt><dd class="a"><span class="vh">Spray on turf: </span>Even green while it gets water; brown patches when it doesn’t</dd><dd class="b"><span class="vh">Drip: </span>Shrubs, grasses and boulders on gravel; colour comes and goes with the seasons</dd></div><div><dt>Underfoot</dt><dd class="a"><span class="vh">Spray on turf: </span>Soft lawn to walk and play on</dd><dd class="b"><span class="vh">Drip: </span>Gravel, DG or paver paths, laid where you walk</dd></div><div><dt>Mowing</dt><dd class="a"><span class="vh">Spray on turf: </span>Every week or two in season</dd><dd class="b"><span class="vh">Drip: </span>None</dd></div><div><dt>In August</dt><dd class="a"><span class="vh">Spray on turf: </span>Needs steady water to stay green</dd><dd class="b"><span class="vh">Drip: </span>Settled plants hold on with deep, less frequent water</dd></div><div><dt>Water bill</dt><dd class="a"><span class="vh">Spray on turf: </span>Lawn is often the yard’s biggest outdoor water use</dd><dd class="b"><span class="vh">Drip: </span>Usually lower once plants settle; no number promised before the walk</dd></div><div><dt>Regular upkeep</dt><dd class="a"><span class="vh">Spray on turf: </span>Mow, edge, feed, fix heads</dd><dd class="b"><span class="vh">Drip: </span>Trim, weed, check emitters</dd></div></dl>
           <button type="button" class="cmp-more" aria-expanded="false" aria-controls="cmp-list">More differences <span aria-hidden="true">+4</span></button>
           <div class="pair-ctl">
-            <button type="button" class="pc-play" id="pr-play" aria-label="Pause the yard pairs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 5l12 7-12 7Z"/></svg></button>
             <div class="pc-dots" role="group" aria-label="Choose a pair">
               <button type="button" class="pc-dot" aria-label="Pair 1" aria-current="true"><i></i></button>
               <button type="button" class="pc-dot" aria-label="Pair 2"><i></i></button>
               <button type="button" class="pc-dot" aria-label="Pair 3"><i></i></button>
             </div>
-            <p class="pc-n" aria-live="off">Pair <span id="pr-n">1</span> of 3</p>
           </div>
         </div>
         <figure class="pside pside-b">
@@ -318,6 +319,43 @@
           <li style="--t:21" data-town="canyonlake"><b class="dl-n">Canyon Lake</b><span class="dl-bar" aria-hidden="true"></span><span class="dl-t">21 min</span><span class="dl-m">11.8 mi, I-15 &amp; Railroad Canyon Rd</span></li>
         </ol>
         <p class="map-credit">Routing estimates without traffic, drawn to scale in minutes. Town lines, lakes and roads from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS: five fictional sample reviews, each labelled. First name and last initial, no stars, no totals or counts. -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="head head-dark rev-head">
+        <h2 id="reviews-title">What a finished yard sounds like</h2>
+        <p class="lede rev-lede"><span class="sl-k">Sample reviews</span>These five are sample reviews written for this concept, not real customers. A real crew's own reviews take their place.</p>
+      </div>
+      <div class="rev-row" data-rv="rise" role="list" tabindex="0" aria-label="Sample reviews, swipe sideways on a phone">
+        <figure class="rev" role="listitem">
+          <span class="sample-tag">Sample review · fictional, for this concept</span>
+          <blockquote>We were watering a front lawn nobody used. The crew took it out, set three boulders, put gravel down and planted for the heat. It still looked finished in August.</blockquote>
+          <figcaption><b>Karen M.</b><span class="rev-job">Desert-friendly makeover</span><span class="rev-town">Wildomar</span></figcaption>
+        </figure>
+        <figure class="rev" role="listitem">
+          <span class="sample-tag">Sample review · fictional, for this concept</span>
+          <blockquote>They retired our old spray heads for drip and went through the controller with me until I could read it myself. No more water running down the sidewalk.</blockquote>
+          <figcaption><b>Luis R.</b><span class="rev-job">Drip conversion</span><span class="rev-town">Murrieta</span></figcaption>
+        </figure>
+        <figure class="rev" role="listitem">
+          <span class="sample-tag">Sample review · fictional, for this concept</span>
+          <blockquote>They told us to get the water district's approval before any turf came out, took the before photos with us, and planned the start date around it.</blockquote>
+          <figcaption><b>Denise P.</b><span class="rev-job">Lawn removal with a rebate</span><span class="rev-town">Temecula</span></figcaption>
+        </figure>
+        <figure class="rev" role="listitem">
+          <span class="sample-tag">Sample review · fictional, for this concept</span>
+          <blockquote>Our paver path went down on a compacted base. A winter of rain later it is still level, and the gravel has stayed where they put it.</blockquote>
+          <figcaption><b>Tom H.</b><span class="rev-job">Pavers and gravel</span><span class="rev-town">Lake Elsinore</span></figcaption>
+        </figure>
+        <figure class="rev" role="listitem">
+          <span class="sample-tag">Sample review · fictional, for this concept</span>
+          <blockquote>Same day every week. They spotted a leaking valve on the drip line and sent me a heads-up before I ever saw a wet patch.</blockquote>
+          <figcaption><b>Angela S.</b><span class="rev-job">Weekly yard care</span><span class="rev-town">Canyon Lake</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -506,6 +544,17 @@
 
       <form class="qform" id="quote-form" action="FORM_ENDPOINT" method="post" novalidate>
         <p class="qf-h">Request a yard walk</p>
+        <!-- round 21: big option tiles; the "Ask about" links in Services tick the matching one -->
+        <fieldset class="jobs" id="job-pick">
+          <legend>What's the job? <span class="opt">(optional, pick any)</span></legend>
+          <div class="job-grid">
+            <label class="job"><input type="checkbox" name="job" value="Desert-friendly makeover" data-job="makeover"><span class="job-face"><svg class="job-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M12 20.5V4.5"/><path d="M12 20.5C10.6 15.4 7.6 12.4 4 10.6"/><path d="M12 20.5c1.4-5.1 4.4-8.1 8-9.9"/><path d="M12 20.5c-1.2-2.6-3.6-4.1-6.6-4.6"/><path d="M12 20.5c1.2-2.6 3.6-4.1 6.6-4.6"/></svg><span class="job-t">Yard makeover</span><i class="job-tick" aria-hidden="true"></i></span></label>
+            <label class="job"><input type="checkbox" name="job" value="Irrigation repair or drip conversion" data-job="irrigation"><span class="job-face"><svg class="job-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 7.5h19"/><circle cx="6.5" cy="7.5" r="1.5"/><circle cx="12" cy="7.5" r="1.5"/><circle cx="17.5" cy="7.5" r="1.5"/><path d="M6.5 12.2c-.9 1.3-1.4 2.2-1.4 2.9a1.4 1.4 0 0 0 2.8 0c0-.7-.5-1.6-1.4-2.9Z"/><path d="M12 14.6c-.9 1.3-1.4 2.2-1.4 2.9a1.4 1.4 0 0 0 2.8 0c0-.7-.5-1.6-1.4-2.9Z"/><path d="M17.5 12.2c-.9 1.3-1.4 2.2-1.4 2.9a1.4 1.4 0 0 0 2.8 0c0-.7-.5-1.6-1.4-2.9Z"/></svg><span class="job-t">Irrigation or drip</span><i class="job-tick" aria-hidden="true"></i></span></label>
+            <label class="job"><input type="checkbox" name="job" value="Weekly yard care" data-job="care"><span class="job-face"><svg class="job-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.6"/><circle cx="17" cy="17.5" r="2.6"/><path d="M8.9 15.7 16.4 3.5"/><path d="M15.1 15.7 7.6 3.5"/></svg><span class="job-t">Weekly care</span><i class="job-tick" aria-hidden="true"></i></span></label>
+            <label class="job"><input type="checkbox" name="job" value="Pavers, gravel or boulders" data-job="hardscape"><span class="job-face"><svg class="job-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="1.2"/><path d="M3 9.5h18M3 14.5h18M9 4.5v5M15 4.5v5M6 9.5v5M12 9.5v5M18 9.5v5M9 14.5v5M15 14.5v5"/></svg><span class="job-t">Pavers or gravel</span><i class="job-tick" aria-hidden="true"></i></span></label>
+          </div>
+          <p class="vh" role="status" id="job-status"></p>
+        </fieldset>
         <div class="f-row">
           <div class="field">
             <label for="f-name">Name</label>
@@ -514,8 +563,9 @@
           </div>
           <div class="field">
             <label for="f-town">Town or area</label>
-            <input id="f-town" name="town" type="text" autocomplete="address-level2" required aria-describedby="e-town">
+            <input id="f-town" name="town" type="text" autocomplete="address-level2" required aria-describedby="e-town h-town">
             <p class="err" id="e-town"></p>
+            <p class="town-hint" id="h-town" role="status"></p>
           </div>
         </div>
         <div class="f-row">
@@ -543,6 +593,17 @@
           </div>
           <p class="err" id="e-msg"></p>
           <input type="hidden" name="plant_palette" id="h-palette" value="">
+        </div>
+        <!-- round 21: a photo picker with thumbnails. A mockup: nothing is uploaded or sent. -->
+        <div class="field photos" id="ph-field">
+          <span class="ph-label" id="ph-label">Photos of the yard <span class="opt">(optional)</span></span>
+          <div class="ph-row">
+            <ul class="ph-list" id="ph-list" role="list" aria-label="Photos added"></ul>
+            <input class="ph-input" id="f-photos" name="photos" type="file" accept="image/*" multiple aria-label="Add photos of the yard" aria-describedby="h-photos">
+            <label class="ph-add" for="f-photos" id="ph-add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.2l1.6-2.5h6.4L16.8 8H20v11H4Z"/><circle cx="12" cy="13.2" r="3.4"/></svg><span>Add photos</span></label>
+          </div>
+          <p class="hint" id="h-photos">Up to 4. A wide shot from the street helps most. This is a mockup, so photos never leave your device.</p>
+          <p class="vh" role="status" id="ph-status"></p>
         </div>
         <div class="f-foot">
           <button class="btn btn-submit" type="submit">Get a yard quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
@@ -588,7 +649,7 @@
   <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 11h7M9 15h7"/></svg><span>Get a quote</span></a>
 </nav>
 
-<script src="script.js?v=r20d"></script>
-<script src="logo/logo.js?v=r20d" defer></script>
+<script src="script.js?v=r22"></script>
+<script src="logo/logo.js?v=r21b" defer></script>
 </body>
 </html>
