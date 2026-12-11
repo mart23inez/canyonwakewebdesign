@@ -13,8 +13,8 @@
 <link rel="preload" href="fonts/dela-gothic-one-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bitter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="styles.css">
-<script src="script.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=21">
+<script src="script.js?v=21" defer></script>
 <script src="rive/rive-pieces.js" defer></script>
 </head>
 <body>
@@ -42,8 +42,25 @@
       </ul>
     </nav>
     <a class="header-call" href="tel:PHONE_PLACEHOLDER"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call or text</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pmenu" hidden><span class="mb-ico" aria-hidden="true"><i></i><i></i></span><span class="mb-t">Menu</span></button>
   </div>
 </header>
+
+<!-- Phone menu (below 900px, where the header has no room for the nav). The door rolls down from the header and the
+     links rise in order; closing plays the same motion backwards. Without script.js the button stays hidden. -->
+<div class="pmenu" id="pmenu" hidden>
+  <nav aria-label="Menu">
+    <ol role="list">
+      <li style="--i:0"><a href="#services"><span class="pm-n" aria-hidden="true">01</span>Services</a></li>
+      <li style="--i:1"><a href="#process"><span class="pm-n" aria-hidden="true">02</span>How it goes</a></li>
+      <li style="--i:2"><a href="#tag"><span class="pm-n" aria-hidden="true">03</span>Service tag</a></li>
+      <li style="--i:3"><a href="#towns"><span class="pm-n" aria-hidden="true">04</span>Towns</a></li>
+      <li style="--i:4"><a href="#questions"><span class="pm-n" aria-hidden="true">05</span>Questions</a></li>
+      <li style="--i:5"><a href="#request"><span class="pm-n" aria-hidden="true">06</span>Request</a></li>
+    </ol>
+  </nav>
+  <p class="pm-foot" style="--i:6">Driveway and office-lot detailing<br>Southwest Riverside County</p>
+</div>
 
 <main id="main">
 
@@ -75,8 +92,9 @@
     <p class="tape tape-hero">Illustrative photo: foam pre-wash on a home driveway</p>
   </section>
 
-  <!-- 2. SERVICES: auto-rotating showroom. The photo advances on its own, pauses on hover/focus,
-       and stays still under reduced motion. Every service has its full spec sheet. -->
+  <!-- 2. SERVICES: showroom. The photo runs through the four services once, then stops on the first (no pause
+       button, counter or arrows). It waits on hover, keyboard focus and touch, stops for good when a service is
+       picked or swiped, and stays still under reduced motion. Every service has its full spec sheet. -->
   <section class="services" id="services" aria-labelledby="services-title">
     <div class="wrap">
       <div class="band-head band-head-solo">
@@ -91,7 +109,6 @@
             <img data-slide="1" src="images/photos/5233285-1400x1100-f9ccc5.webp" width="1400" height="1100" loading="lazy" decoding="async" alt="" style="--focus:50% 55%">
             <img data-slide="2" src="images/photos/1780558852670-3f49298ecc1f-1400x1100-3e7663.webp" width="1400" height="1100" loading="lazy" decoding="async" alt="" style="--focus:55% 85%">
             <img data-slide="3" src="images/photos/1758219944336-c164e8d05892-1400x1100-a56e23.webp" width="1400" height="1100" loading="lazy" decoding="async" alt="" style="--focus:55% 55%">
-            <p class="sr-count"><span data-count>01</span><span class="sr-of">/ 04</span></p>
             <div class="sr-segs"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
           </div>
           <figcaption class="tape" data-caption>Illustrative photo: hand wash after the foam</figcaption>
@@ -108,7 +125,6 @@
               <li><a class="sr-tab" href="#svc-paint" aria-controls="svc-paint" data-i="2"><span class="sr-n">03</span><span class="sr-txt"><span class="sr-name">Paint correction + coating</span><span class="sr-line">Polished in stages, then coated</span></span><span class="sr-time"><span class="sr-only">Time on site: </span>Full day</span><span class="sr-bar" aria-hidden="true"><i></i></span></a></li>
               <li><a class="sr-tab" href="#svc-fleet" aria-controls="svc-fleet" data-i="3"><span class="sr-n">04</span><span class="sr-txt"><span class="sr-name">Fleet and work trucks</span><span class="sr-line">Several vehicles in one visit</span></span><span class="sr-time"><span class="sr-only">Time on site: </span>By count</span><span class="sr-bar" aria-hidden="true"><i></i></span></a></li>
             </ol>
-            <button type="button" class="sr-pause" id="sr-pause" aria-pressed="false" hidden><span class="sp-ico" aria-hidden="true"></span><span class="sp-t">Pause slideshow</span></button>
           </div>
 
           <div class="sr-panels">
@@ -825,7 +841,16 @@
               <div class="cell">
                 <label for="f-town">Town <span class="req" aria-hidden="true">*</span></label>
                 <input id="f-town" name="town" type="text" autocomplete="address-level2" required aria-describedby="h-town e-town">
+                <div class="town-picks" id="town-picks" role="group" aria-label="Or tick one of the six towns" hidden>
+                  <button type="button" aria-pressed="false" data-pick-town="Menifee">Menifee</button>
+                  <button type="button" aria-pressed="false" data-pick-town="Canyon Lake">Canyon Lake</button>
+                  <button type="button" aria-pressed="false" data-pick-town="Lake Elsinore">Lake Elsinore</button>
+                  <button type="button" aria-pressed="false" data-pick-town="Wildomar">Wildomar</button>
+                  <button type="button" aria-pressed="false" data-pick-town="Murrieta">Murrieta</button>
+                  <button type="button" aria-pressed="false" data-pick-town="Temecula">Temecula</button>
+                </div>
                 <p class="cell-hint" id="h-town">Outside the six towns? Put it anyway; Ridgeline will say if it can make the drive.</p>
+                <p class="town-check" id="town-check" role="status"></p>
                 <p class="err" id="e-town" hidden></p>
               </div>
             </div>
@@ -853,6 +878,16 @@
                   <p class="msg-count" id="msg-count">Up to 1000 characters</p>
                 </div>
                 <p class="err" id="e-msg" hidden></p>
+              </div>
+              <div class="cell cell-photos">
+                <label for="f-photos">Photos of the car <span class="opt">(optional)</span></label>
+                <div class="pp" id="pp">
+                  <input class="pp-input" id="f-photos" name="photos" type="file" accept="image/*" multiple aria-describedby="h-photos">
+                  <label class="pp-btn" for="f-photos" aria-hidden="true"><span class="pp-clip"></span><span class="pp-btn-t">Clip on photos</span></label>
+                  <ul class="pp-list" id="pp-list" role="list" aria-label="Photos clipped to the work order"></ul>
+                </div>
+                <p class="cell-hint" id="h-photos">One of the whole car and one of the worst spot is plenty. Up to four.</p>
+                <p class="pp-status" id="pp-status" role="status"></p>
               </div>
             </div>
           </fieldset>
@@ -890,11 +925,50 @@
     </div>
   </section>
 
-  <!-- 9. REVIEWS: an honest placeholder band. No reviews are shown until real ones exist. -->
-  <section class="reviews" aria-labelledby="reviews-title">
-    <div class="wrap reviews-row">
-      <h2 id="reviews-title" class="reviews-h sec-h" data-inview>Reviews</h2>
-      <p class="reviews-ph"><span class="ph-dash" aria-hidden="true"></span>Google reviews show here once they're in. None are shown until real customers have left them.</p>
+  <!-- 9. REVIEWS: five fictional sample reviews, each labelled. First name and last initial, no stars, no average, no count. -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap rv-wrap">
+      <header class="rv-head">
+        <h2 id="reviews-title" class="reviews-h sec-h" data-inview>Sample reviews</h2>
+        <p class="rv-lede">Written for this concept, not by real customers. Ridgeline&rsquo;s own Google reviews replace them at launch.</p>
+      </header>
+      <ul class="rv-grid" role="list" tabindex="0" aria-label="Sample reviews; scroll sideways on small screens">
+        <li class="rv-card">
+          <figure>
+            <span class="tape sample-tag">Sample review &middot; fictional, for this concept</span>
+            <blockquote>&ldquo;He washed the SUV in our driveway while I was on work calls. Brought his own water and power, and the concrete was dry by the time he left.&rdquo;</blockquote>
+            <figcaption><b>Dana R.</b><span>Maintenance wash &middot; Menifee</span></figcaption>
+          </figure>
+        </li>
+        <li class="rv-card">
+          <figure>
+            <span class="tape sample-tag">Sample review &middot; fictional, for this concept</span>
+            <blockquote>&ldquo;Two kids and a golden retriever. I didn&rsquo;t think the third row was coming back, but the carpet looks new and the smell is gone.&rdquo;</blockquote>
+            <figcaption><b>Priya S.</b><span>Interior deep clean &middot; Temecula</span></figcaption>
+          </figure>
+        </li>
+        <li class="rv-card">
+          <figure>
+            <span class="tape sample-tag">Sample review &middot; fictional, for this concept</span>
+            <blockquote>&ldquo;The sprinkler spots are off the hood and the swirls are gone. Now the water beads up and rolls off when I rinse it.&rdquo;</blockquote>
+            <figcaption><b>Marcus T.</b><span>Paint correction + coating &middot; Temecula</span></figcaption>
+          </figure>
+        </li>
+        <li class="rv-card">
+          <figure>
+            <span class="tape sample-tag">Sample review &middot; fictional, for this concept</span>
+            <blockquote>&ldquo;Six work trucks done in our yard on a Friday afternoon. Nobody had to leave a job to sit in line at a car wash.&rdquo;</blockquote>
+            <figcaption><b>Luis G.</b><span>Fleet and work trucks &middot; Menifee</span></figcaption>
+          </figure>
+        </li>
+        <li class="rv-card">
+          <figure>
+            <span class="tape sample-tag">Sample review &middot; fictional, for this concept</span>
+            <blockquote>&ldquo;Showed up when he said he would, and walked around the car with me before he packed up. Booked him again for next month.&rdquo;</blockquote>
+            <figcaption><b>Karen W.</b><span>Maintenance wash &middot; Temecula</span></figcaption>
+          </figure>
+        </li>
+      </ul>
     </div>
   </section>
 </main>
