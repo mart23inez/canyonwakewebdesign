@@ -1479,3 +1479,144 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; z-index:
   .tc-out, .est-about, .ph-thumbs, .ph-thumbs li, .tc-b, .tf-town .town-list li { transition: none; }
   .ph-thumbs li { transform: none; }
 }
+
+/* ===== r15 (overnight polish, 2026-12-11). Desktop "not full enough": the centred sections use more of a wide screen by
+   growing what is in them (bigger map, wider form and question card), not by pulling the columns apart. */
+@media (min-width: 1000px) {
+  .townfaq .tf-grid { max-width: none; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: clamp(40px, 4.5vw, 96px); }
+  .townfaq .tf-cover { max-width: min(680px, calc((100svh - 150px) * .886)); }
+  .townfaq .ans p { max-width: 74ch; }
+  .estimate .est-grid { max-width: none; }
+  .areas .areas-grid { max-width: none; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: clamp(40px, 4.5vw, 96px); }
+  .areas .map-frame { max-width: min(660px, calc((100svh - 190px) * .886 + 28px)); }
+  /* footer: four real columns across the whole row (auto-fit left an empty fifth track on the right) */
+  .foot-grid { grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); }
+  .foot-brand > p:not(.foot-name) { max-width: 40ch; }
+}
+/* sample-review tag: never runs under the quote mark in the card's corner */
+.rv-tag { max-width: calc(100% - 62px); }
+/* About reviews: the "1 / 10" counter is gone (no counters on any site); the hint sits alone */
+.rv-ctrl { justify-content: flex-start; }
+/* phone: the home page's four sample reviews are one swipe row (no buttons), instead of four stacked cards */
+@media (max-width: 699px) {
+  .page-home .reviews-s .rv-cards { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gut)); padding: 6px var(--gut) 34px; scroll-padding-inline: var(--gut); }
+  .page-home .reviews-s .rv-cards::-webkit-scrollbar { display: none; }
+  .page-home .reviews-s .rv-cards > li { flex: 0 0 86%; scroll-snap-align: start; }
+  .page-home .reviews-s .rv-more { margin-top: 0; }
+}
+/* phone: the space kept for the bottom bar belongs to the footer, so the page never ends on a pale strip */
+@media (max-width: 899px) {
+  body { padding-bottom: 0; }
+  .site-footer { padding-bottom: calc(40px + 57px + env(safe-area-inset-bottom, 0px)); }
+}
+/* phone menu close: the rows finish dropping away before the sheet fades, so the page never shows through the rows */
+@media (max-width: 899px) {
+  .js .nav { transition: opacity .22s var(--ease-out) .17s, transform .22s var(--ease-out) .17s, visibility 0s .4s; }
+  .js .nav li { transition: opacity .15s ease var(--nc, 0s), transform .18s var(--ease-out) var(--nc, 0s); }
+  .js .nav li:nth-child(1) { --nc: .09s; } .js .nav li:nth-child(2) { --nc: .06s; } .js .nav li:nth-child(3) { --nc: .03s; } .js .nav li:nth-child(4) { --nc: 0s; }
+  .js .nav .nav-note { transition: opacity .12s ease; }
+  .js .nav.is-open { transition: opacity .28s var(--ease-out), transform .32s var(--ease-out), visibility 0s; }
+  .js .nav.is-open li { transition: opacity .32s var(--ease-out) var(--nd, 0s), transform .38s var(--ease-out) var(--nd, 0s); }
+  .js .nav.is-open .nav-note { transition: opacity .4s ease .22s; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .js .nav, .js .nav.is-open, .js .nav li, .js .nav.is-open li, .js .nav .nav-note { transition: none; } }
+/* r15: tap targets. The hero's small links keep their look but get a 44px touch area; the form's damage chips are 44px tall */
+.city-chips a, .hp-a { position: relative; }
+.city-chips a::after, .hp-a::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+.chip { min-height: 44px; }
+.hero-more .text-link { display: inline-block; padding-block: 9px; }
+.hero-more { margin-top: 9px; }
+.fix-foot .text-link, .tf-cover-tx > .text-link { display: inline-block; padding-block: 9px; }
+
+/* ===== r16 (round 2 after the independent review, 2026-12-11) =====
+   1. Every section sits on the page gutter, so the left and right edges line up from 1440 to 2048 and beyond. No px
+      caps on sections; only prose keeps a measure. What is inside grows instead. */
+.worry .wrap { max-width: none; }
+@media (min-width: 1000px) {
+  /* Around town: towns + check on the left, map hard against the right edge */
+  .townfaq .tf-cover { max-width: min(820px, calc((100svh - 150px) * .886)); justify-self: end; }
+  /* Questions: heading on the left edge, the card runs to the right edge (was a centred 780-960px card) */
+  .townfaq .tf-faq { max-width: none; justify-self: stretch; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(40px, 4.5vw, 96px); align-items: start; }
+  .townfaq .tf-faq .faq-head { text-align: left; margin: 0; }
+  .townfaq .tf-faq .faq-head .lede { margin-inline: 0; max-width: 34ch; }
+  .townfaq .ans p { max-width: 78ch; }
+  .areas .area-map { width: 100%; max-width: min(820px, calc((100svh - 190px) * .886 + 28px)); justify-self: end; }
+  .areas .map-frame { width: 100%; max-width: none; }
+}
+@media (min-width: 1500px) {
+  .townfaq .tf-grid, .areas .areas-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .tf-town .town-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tf-town .lede, .areas-tx .lede { max-width: 60ch; }
+}
+/* "From hole to gone": the step list takes all the width the photo leaves, so the scene runs gutter to gutter */
+@media (min-width: 1000px) {
+  .cine.cine-live .cine-body { --gap: clamp(40px, 4.5vw, 96px); grid-template-columns: minmax(0, 1fr) auto; justify-content: stretch; }
+  .cine.cine-live .cine-stage, .cine.cine-live .cine-tx { --stepsW: clamp(340px, 30vw, 420px); }
+  .cine.cine-live .cine-steps li span { max-width: 62ch; }
+}
+@media (min-width: 1500px) {
+  .cine.cine-live .cine-steps li { grid-template-columns: clamp(70px, 5.4vw, 110px) 1fr; padding-left: 26px; font-size: 1.0625rem; }
+  .cine.cine-live .cine-steps b { font-size: clamp(2.8rem, 1.2rem + 2vw, 3.8rem); }
+  .cine.cine-live .cine-steps strong { font-size: clamp(1.65rem, 1rem + .9vw, 2.2rem); }
+}
+
+/* 2. Estimate intro: anchored (it does not follow the scroll). The space under it holds a "What to photograph" card. */
+.est-shots { margin-top: clamp(22px, 2.4vw, 30px); max-width: 34rem; padding: 14px 16px 16px; border: 1px solid var(--rule-d); border-top: 3px solid var(--accent); background: rgb(255 255 255 / .04); box-shadow: 6px 6px 0 #0B1117; }
+.es-k { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 12px; font: 800 1.25rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase; color: #F1F3F5; }
+.es-k small { font: 500 .75rem/1.3 var(--font-text); letter-spacing: 0; text-transform: none; font-style: italic; color: #A9B4BE; }
+.est-shots ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 0; padding: 0; list-style: none; }
+.est-shots figure { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: start; margin: 0; }
+.est-shots img { display: block; width: 92px; height: 70px; object-fit: cover; background: #2A3540; border: 1px solid rgb(255 255 255 / .16); box-shadow: 3px 3px 0 #0B1117; }
+.est-shots figcaption { font-size: .8125rem; line-height: 1.4; color: var(--on-ink-2); }
+.est-shots figcaption b { display: block; margin-bottom: 3px; font: 800 1rem/1.1 var(--display); letter-spacing: .03em; text-transform: uppercase; color: #fff; }
+@media (max-width: 420px) { .est-shots ul { grid-template-columns: 1fr; } }
+@media (min-width: 1000px) { .est-shots { max-width: none; } .estimate .est-sheet { align-self: stretch; } }
+@media (min-width: 1500px) { .est-shots figure { grid-template-columns: 132px minmax(0, 1fr); } .est-shots img { width: 132px; height: 99px; } .est-shots figcaption { font-size: .9375rem; } }
+
+/* 3. Footer: sample social links, phone tap targets, and the Top button steps aside once the footer is on screen */
+.foot-social { margin-top: 14px !important; }
+.fs-k { display: block; margin-bottom: 10px; font-size: .8125rem; font-style: italic; color: #A9B4BE; }
+.fs-row { display: flex; gap: 10px; }
+.fs-row a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgb(143 177 245 / .4); background: rgb(143 177 245 / .06); color: var(--accent); text-decoration: none; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.fs-row a:hover { background: rgb(143 177 245 / .16); border-color: var(--accent); color: #fff; }
+.fs-row svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 899px) {
+  .foot-col li + li { margin-top: 0; }
+  .foot-col li > a { display: inline-block; padding-block: 11px; }
+  .foot-col li:not(:has(> a)) { padding-block: 4px; }
+}
+.js .to-top.at-foot { opacity: 0; transform: translateY(8px); visibility: hidden; transition: opacity .15s ease, transform .15s ease, visibility 0s .15s; }
+/* About story: the fact cards are opaque, so the LOCAL. watermark never shows through their text */
+.story-facts div { background: #F4F6F7; }
+@media (prefers-reduced-motion: reduce) { .fs-row a { transition: none; } }
+/* r16: step 6 of the scene is a different texture photo, tinted to the wall colour of step 5 (simulated, as labelled) */
+.cine-paint img { filter: sepia(.38) saturate(.75) brightness(.9); }
+
+/* ===== r17 (round 3): a small "Still unsure?" card under the Questions heading (after the list on phones) */
+.faq-ask { margin-top: 22px; padding: 16px 18px 12px; background: rgb(255 255 255 / .72); border: 1px solid var(--border); border-top: 3px solid var(--cta); box-shadow: var(--sh-sheet); }
+.fa-k { margin: 0 0 6px; font: 800 1.25rem/1.05 var(--display); letter-spacing: .02em; text-transform: uppercase; color: var(--text); }
+.faq-ask p:not(.fa-k) { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.faq-ask .text-link { display: inline-block; padding-block: 11px; }
+@media (min-width: 1000px) {
+  .townfaq .tf-faq { grid-template-rows: auto 1fr; }
+  .townfaq .tf-faq .faq-head { grid-column: 1; grid-row: 1; }
+  .townfaq .tf-faq .faq-list { grid-column: 2; grid-row: 1 / span 2; }
+  .townfaq .tf-faq .faq-ask { grid-column: 1; grid-row: 2; align-self: start; max-width: 30rem; margin-top: 26px; }
+}
+
+/* ===== r18 (round 4): two desktop finish items.
+   (1) Services 04: the photo fills its column from the heading down to the last step, so no dark gap sits under it. */
+@media (min-width: 1000px) {
+  .svc-d-grid .svc-ph-d { align-self: stretch; aspect-ratio: auto; height: 100%; min-height: 420px; }
+}
+/* (2) Home, "What neighbors say": less spare band under the cards, and the straight seam into Around town is finished
+   the way a drywall seam is: a strip of mesh joint tape bedded in compound that feathers out above and below. */
+.page-home .reviews-s { position: relative; z-index: 1; padding-bottom: clamp(56px, 5.5vw, 92px); }
+.page-home .reviews-s::after { content: ""; position: absolute; left: 0; right: 0; bottom: -34px; height: 68px; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgb(74 83 91 / .2) 0 1px, transparent 1px 5px) 0 50% / 100% 20px no-repeat,
+    repeating-linear-gradient(0deg, rgb(74 83 91 / .2) 0 1px, transparent 1px 5px) 0 50% / 100% 20px no-repeat,
+    linear-gradient(180deg, transparent 0, rgb(244 246 247 / .55) 22%, rgb(246 247 248 / .96) 36%, #F3F5F6 50%, rgb(246 247 248 / .96) 64%, rgb(244 246 247 / .55) 78%, transparent 100%);
+  filter: drop-shadow(0 1px 0 rgb(23 35 45 / .06)); }
+.page-home .reviews-s + section { box-shadow: none; }

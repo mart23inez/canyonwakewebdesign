@@ -260,7 +260,19 @@
   if (isHome && /[?&]to=estimate\b/.test(location.search)) {
     history.replaceState(null, '', location.pathname + '#estimate');
     var est = document.getElementById('estimate');
-    if (est) setTimeout(function () { glideTo(yFor(est), function () { focusQuiet(est); }, 1100); }, reduceQ.matches ? 0 : 450);
+    /* r15: wait for the page to finish loading (the pinned scene adds its height then), aim at the form sheet when a
+       topic was carried over so its "This request is about" strip is in view, and correct once if the page moved. */
+    var land = function () {
+      var topic = document.getElementById('est-about'), sheet = document.querySelector('.est-sheet');
+      var t = topic && !topic.hidden && sheet && window.innerWidth < 1000 ? sheet : est;
+      glideTo(yFor(t), function () {
+        focusQuiet(est);
+        var y2 = yFor(t), max = document.documentElement.scrollHeight - window.innerHeight;
+        if (Math.abs(Math.min(max, y2) - window.scrollY) > 24) glideTo(y2, null, 500);
+      }, 1100);
+    };
+    var arrive = function () { setTimeout(land, reduceQ.matches ? 0 : 450); };
+    if (est) { if (document.readyState === 'complete') arrive(); else window.addEventListener('load', arrive); }
   }
 })();
 
@@ -295,7 +307,8 @@
         note.setAttribute('role', 'status');
         document.body.appendChild(note);
       }
-      note.textContent = (a.getAttribute('data-ph') === 'text' ? 'Texting' : 'Calling') + ' goes live at launch, once the real number is added. The estimate form works now.';
+      var k = a.getAttribute('data-ph');
+      note.textContent = k === 'social' ? 'Sample link. Bluechalk\u2019s real Instagram, Facebook and Google pages are linked here at launch.' : (k === 'text' ? 'Texting' : 'Calling') + ' goes live at launch, once the real number is added. The estimate form works now.';
       note.classList.add('is-on');
       clearTimeout(timer);
       timer = setTimeout(function () { note.classList.remove('is-on'); }, 4200);

@@ -11,7 +11,7 @@
 <link rel="preload" href="fonts/caprasimo-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/commissioner-oblique-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2719%27 fill=%27%232A1B14%27/%3E%3Cpath d=%27M8 26c3-3 5.5-3 8 0s5 3 8 0 5.5-3 8 0%27 fill=%27none%27 stroke=%27%23E9C99A%27 stroke-width=%272.2%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M14 13h12v3a6 6 0 0 1-12 0z%27 fill=%27%23E9C99A%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=r9-upg2">
+<link rel="stylesheet" href="styles.css?v=r9-pol3">
 <script>document.documentElement.classList.add('js')</script>
 <!-- Fictional concept site: no LocalBusiness schema on purpose (site-builder rule). -->
 </head>
@@ -64,7 +64,7 @@
         </div>
         <ol class="oh-steps" aria-label="How ordering ahead works">
           <li><span class="oh-n" aria-hidden="true">1</span><p><b>Pick from the board</b><span>Every item on the menu, with a + and &minus; on each line.</span></p></li>
-          <li><span class="oh-n" aria-hidden="true">2</span><p><b>Fill in the ticket</b><span>A pickup time, your name, and a phone number or an email.</span></p></li>
+          <li><span class="oh-n" aria-hidden="true">2</span><p><b>Fill in the ticket</b><span>A pickup time, your name and an email. A phone number is optional.</span></p></li>
           <li><span class="oh-n" aria-hidden="true">3</span><p><b>Send it</b><span>The café confirms. Nothing is paid online.</span></p></li>
         </ol>
       </div>
@@ -79,7 +79,7 @@
           <h2 id="order-title" class="h-xl">Write up an order ticket</h2>
           <p class="tag-sample">Order-ahead mockup: nothing is paid or charged here. The café confirms your order and pickup time.</p>
         </div>
-        <p class="lede">Choose a pickup order to pick items and a time, or a group request for meetings, teams and catering. Leave a phone number or an email, whichever you prefer.</p>
+        <p class="lede">Choose a pickup order to pick items and a time, or a group request for meetings, teams and catering. Leave your email for the reply; a phone number is optional.</p>
       </div>
 
       <form class="order-form" action="FORM_ENDPOINT" method="post" novalidate data-order>
@@ -97,7 +97,7 @@
             <!-- ORDER-MENU:START (generated from menu.html by build-order-menu.js; do not edit by hand) -->
             <div class="om" data-om data-om-total="60">
               <div class="om-tools">
-                <div class="om-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><label class="sr-only" for="om-q">Search the menu</label><input id="om-q" type="search" placeholder="Search all 60 items: latte, burrito, vegan&hellip;" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="om-found" data-om-q><button type="button" class="om-clear" data-om-clear hidden><span aria-hidden="true">&times;</span><span class="sr-only">Clear the search</span></button></div>
+                <div class="om-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><label class="sr-only" for="om-q">Search the menu</label><input id="om-q" type="search" placeholder="Search 60 items: latte, vegan&hellip;" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="om-found" data-om-q><button type="button" class="om-clear" data-om-clear hidden><span aria-hidden="true">&times;</span><span class="sr-only">Clear the search</span></button></div>
                 <p class="om-found" id="om-found" aria-live="polite" data-om-found>60 items in 9 sections. Open a section, or search.</p>
               </div>
               <p class="om-nojs">Scripts are off in this browser, so the + buttons can't count. Every item is listed below; write what you'd like in the note on the ticket.</p>
@@ -265,9 +265,21 @@
                 </select>
               </div>
               <div class="field"><label for="o-name">Name</label><input id="o-name" name="name" type="text" autocomplete="name" required aria-describedby="o-name-err"><p class="err" id="o-name-err" hidden></p></div>
-              <div class="field"><label for="o-contact">Phone or email</label><input id="o-contact" name="contact" type="text" autocomplete="email" required aria-describedby="o-contact-hint o-contact-err"><p class="hint" id="o-contact-hint">Whichever you'd rather hear back on.</p><p class="err" id="o-contact-err" hidden></p></div>
+              <div class="field"><label for="o-contact">Email <span class="req" aria-hidden="true">*</span></label><input id="o-contact" name="contact" type="email" inputmode="email" autocomplete="email" required aria-describedby="o-contact-hint o-contact-err"><p class="hint" id="o-contact-hint">The café confirms your order here.</p><p class="err" id="o-contact-err" hidden></p></div>
+              <div class="field"><label for="o-phone">Phone <span class="opt">(optional)</span></label><input id="o-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="o-phone-hint o-phone-err"><p class="hint" id="o-phone-hint">For a quick call if something's sold out.</p><p class="err" id="o-phone-err" hidden></p></div>
               <div class="field"><label for="o-note"><span data-note-label>Note for the counter</span> <span class="opt" data-note-opt>(optional)</span></label><textarea id="o-note" name="message" rows="3" aria-describedby="o-note-err"></textarea><p class="err" id="o-note-err" hidden></p></div>
               <input type="hidden" name="order_summary" data-summary>
+            </div>
+            <div class="rc-sent" data-sent hidden tabindex="-1" role="status">
+              <div class="rc-stampmark" aria-hidden="true"><span class="st-top" data-sent-head>Sent to the counter</span><span class="st-no">No. 047</span><span class="st-bot" data-sent-when></span></div>
+              <dl class="rc-sent-rows">
+                <div><dt>For</dt><dd data-sent-name></dd></div>
+                <div data-sent-timerow><dt>Pickup</dt><dd data-sent-time></dd></div>
+                <div><dt>On the ticket</dt><dd data-sent-items></dd></div>
+                <div><dt>Reply to</dt><dd data-sent-reply></dd></div>
+              </dl>
+              <p class="rc-sent-note">Concept page: nothing was sent or charged, and No. 047 is a sample number. On the real site the café confirms by email, or calls if something's sold out.</p>
+              <button type="button" class="rc-sent-edit" data-sent-edit>Change this ticket</button>
             </div>
             <div class="rc-submit">
               <button class="btn" type="submit" disabled data-submit>Send my order request</button>
@@ -292,6 +304,14 @@
       <p class="foot-name">Shoreline Coffee House</p>
       <p>Main Street, historic downtown<br>Lake Elsinore, CA 92530</p>
       <p class="ph">Street number, phone and hours: the café adds these.</p>
+      <div class="foot-social">
+        <ul aria-label="Social pages (sample, not linked yet)">
+          <li><span class="fs-ic" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".9" class="fs-dot"/></svg></span></li>
+          <li><span class="fs-ic" role="img" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M13.2 20.5v-7.3h2.3M10.6 13.2h4.9M13.2 13.2v-2.4c0-1.5.9-2.4 2.6-2.3"/></svg></span></li>
+          <li><span class="fs-ic" role="img" aria-label="Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 8.2A8.6 8.6 0 1 0 20.6 12H12.4"/></svg></span></li>
+        </ul>
+        <p class="fs-note">Sample links: the café&rsquo;s own Instagram, Facebook and Google pages go here.</p>
+      </div>
     </div>
     <nav aria-label="Footer">
       <p class="foot-h">Pages</p>
@@ -327,7 +347,7 @@
   <a href="order.html#order" aria-current="page">Order<span class="util-n" data-util-count hidden></span></a>
 </nav>
 
-<script src="script.js?v=r9-upg2"></script>
+<script src="script.js?v=r9-pol3"></script>
 <script src="rive/shoreline-rive.js" defer></script>
 </body>
 </html>
