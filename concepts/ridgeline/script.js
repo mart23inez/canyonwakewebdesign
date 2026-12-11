@@ -161,7 +161,7 @@
     'Jobsite': 'Say the site address and who has the keys, and check the site allows washing on site.'
   };
   var AREAS = ['paint', 'interior', 'wheels', 'glass', 'load'];
-  function areaName(k) { var v = VEH[state.veh]; return k === 'interior' ? v.inside : k === 'load' ? v.load : { paint: 'Paint and body', wheels: 'Wheels and tyres', glass: 'Glass' }[k]; }
+  function areaName(k) { var v = VEH[state.veh]; return k === 'interior' ? v.inside : k === 'load' ? v.load : { paint: 'Paint and body', wheels: 'Wheels and tires', glass: 'Glass' }[k]; }
   var state = { veh: 'sedan', vehicle: 'Daily sedan', issues: [], areas: [], cond: 1, spot: 'Home driveway' };
 
   function suggest(s) {
@@ -192,7 +192,7 @@
       why = (has('sap') ? 'Sap and droppings' : 'Bugs and tar') + ' are best washed off soon. If they have marked the paint, Ridgeline will say so.';
     } else if (has('brake')) {
       service = 'Maintenance wash';
-      why = 'Brake dust builds up fast on performance wheels; wheels, tyres and wheel wells are part of every wash.';
+      why = 'Brake dust builds up fast on performance wheels; wheels, tires and wheel wells are part of every wash.';
     } else if (s.issues.length || s.areas.length) {
       service = 'Maintenance wash';
       why = area('paint') ? 'Dusty paint without swirls usually needs a proper hand wash, not polishing.' : 'A full hand wash, wheels and glass. It keeps a car in good shape looking that way.';
@@ -297,6 +297,7 @@
     $('#tag-card .stamps').classList.toggle('has-any', state.issues.length > 0);
     lastIssues = state.issues.slice();
     $$('#tag-card [data-box]').forEach(function (b) { b.classList.toggle('is-x', +b.getAttribute('data-box') === state.cond); });
+    if (window.__paintGhost) window.__paintGhost();
     gauge.style.setProperty('--deg', (-90 + state.cond * 60) + 'deg');
     gauge.style.setProperty('--off', (100 - (state.cond + 1) * 25));
     condOut.textContent = condNames[state.cond];
@@ -416,6 +417,20 @@
     if (!tagField.value) return;
     e.preventDefault(); goToForm(); history.replaceState(null, '', '#request');
   });
+  /* Round 21: until a tag is clipped, the slot shows a faded copy of the tag as it stands. It is stamped
+     "Example" before anything is picked and "Not clipped" once the visitor has started filling it in. */
+  var slotGhost = $('#slot-ghost'), slotEx = $('#slot-ex');
+  function paintGhost() {
+    if (!slotGhost || !swingEl) return;
+    var copy = swingEl.cloneNode(true);
+    copy.removeAttribute('id'); copy.classList.remove('settle');
+    $$('[id]', copy).forEach(function (n) { n.removeAttribute('id'); });
+    $$('.is-new', copy).forEach(function (n) { n.classList.remove('is-new'); });
+    slotGhost.innerHTML = ''; slotGhost.appendChild(copy);
+    if (slotEx) slotEx.textContent = (state.areas.length || state.issues.length) ? 'Not clipped' : 'Example';
+  }
+  window.__paintGhost = paintGhost;
+  paintGhost();
   function setTag(text, service) {
     if (utTag) { utTag.textContent = text ? 'Request' : 'Service tag'; utTag.setAttribute('href', text ? '#request' : '#tag'); }
     tagField.value = text;
@@ -862,8 +877,9 @@
         more.querySelector('span').hidden = open;
       };
       if (open) {
+        var first = [].filter.call(faq.querySelectorAll('.ans'), function (a) { return a.offsetParent === null; })[0];
         faq.classList.add('is-all'); setUi();
-        var first = faq.querySelector('.ans-x summary'); if (first) first.focus({ preventScroll: true });
+        if (first) first.querySelector('summary').focus({ preventScroll: true });
         return;
       }
       /* Round 17: collapse in one smooth movement. First one eased glide (700 ms) up to the FAQ heading, just under
@@ -1186,4 +1202,20 @@
     glideTo(yFor(t), function () { focusQuiet(t); });
     history.replaceState(null, '', '#' + id);
   });
+})();
+
+/* Round 21: sample reviews are a drag row on desktop (no arrows, no counter, nothing moves by itself) */
+(function () {
+  var row = document.querySelector('.rv-grid'); if (!row) return;
+  var down = false, moved = false, x0 = 0, s0 = 0;
+  row.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = false; x0 = e.clientX; s0 = row.scrollLeft; });
+  window.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 4) { moved = true; row.classList.add('is-drag'); }
+    if (moved) { row.scrollLeft = s0 - dx; e.preventDefault(); }
+  });
+  var end = function () { if (!down) return; down = false; row.classList.remove('is-drag'); };
+  window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+  row.addEventListener('dragstart', function (e) { e.preventDefault(); });
 })();
