@@ -2211,3 +2211,6 @@ html { scroll-padding-top: 76px; }
   .cw .cw-links .cw-hsoc::after { content: attr(data-tip); left: 50%; right: auto; top: calc(100% + 8px); bottom: auto; height: auto; padding: .3rem .55rem; border-radius: 6px; background: var(--paper); color: var(--forest); font-size: .74rem; font-weight: 700; line-height: 1; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, -4px); transition: opacity .2s var(--ease), transform .2s var(--ease); }
   .cw .cw-links .cw-hsoc:hover::after, .cw .cw-links .cw-hsoc:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
 }
+
+/* Homepage desktop: the contact section ("Follow the work") and the header already carry the social links, so the footer row is phone-only here. Privacy/credits keep theirs. */
+@media (min-width: 761px) { .cw-footer .cw-social-foot-home { display: none; } }
