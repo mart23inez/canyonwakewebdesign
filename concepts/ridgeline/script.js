@@ -43,42 +43,39 @@
   });
 
   /* =========================================================
-     SERVICES: auto-advancing showroom
-     - 5.5 s per slide, with progress bars.
-     - A tab click shows that service and RESTARTS the timer; it never switches the slideshow off.
-     - Pauses only while the pointer is over the photo, while keyboard focus is inside, when the visitor presses
-       Pause, when the slideshow is off screen, or when the tab is hidden. Reduced motion: no auto-advance.
-     Round-2 bugs fixed here: the tab click unticked the auto switch (stopped for good); hovering anywhere in the
-     tall section paused it; and the in-view check needed 35% of the whole tall block, which often never happened.
+     SERVICES: showroom
+     - No pause button, counter or arrows. The photo runs through the services ONCE (5.5 s each, with progress
+       bars), lands back on the first and stops for good (WCAG 2.2.2 without a pause control).
+     - Picking a service (tab click, or a swipe on phones, which clicks the tab) shows it and ends the auto-run.
+     - While it runs it waits when the pointer is over the photo, while keyboard focus is inside, while a finger
+       or mouse button is down on it, when it is off screen, or when the browser tab is hidden.
+     - Reduced motion: it never moves on its own.
      ========================================================= */
   var room = $('#showroom');
   if (room) {
     var slides = $$('.sr-frame img', room), tabs = $$('.sr-tab', room), panels = $$('.sr-panel', room);
-    var segs = $$('.sr-segs span', room), countEl = $('[data-count]', room), capEl = $('[data-caption]', room);
-    var frame = $('.sr-frame', room), pauseBtn = $('#sr-pause');
+    var segs = $$('.sr-segs span', room), capEl = $('[data-caption]', room);
+    var frame = $('.sr-frame', room);
     var caps = ['hand wash after the foam', 'extracting a fabric seat', 'machine polishing a hood', 'a work pickup, ready for the yard'];
-    var DUR = 5500, cur = 0, elapsed = 0, last = 0, hovered = false, kbFocus = false, inView = false, userPaused = false;
-    pauseBtn.hidden = false;
+    var DUR = 5500, cur = 0, elapsed = 0, last = 0, hovered = false, kbFocus = false, held = false, inView = false, srDone = false, advances = 0;
     room.setAttribute('data-advances', '0');
 
+    var canRun = function () { return !reduce && !srDone; };
+    var playing = function () { return canRun() && !hovered && !kbFocus && !held && inView && !document.hidden; };
+    /* The bars: while it runs, earlier slides are full and the current one fills. Once stopped, only the current one is lit. */
+    var srPaint = function () {
+      var run = canRun();
+      room.classList.toggle('is-paused', !run);
+      segs.forEach(function (s, k) { s.querySelector('i').style.transform = (run ? k < cur : k === cur) ? 'scaleX(1)' : 'scaleX(0)'; });
+      tabs.forEach(function (t) { t.querySelector('.sr-bar i').style.transform = ''; });
+    };
     var show = function (n) {
       cur = (n + slides.length) % slides.length; elapsed = 0;
       slides.forEach(function (img, k) { img.classList.toggle('is-on', k === cur); });
       tabs.forEach(function (t, k) { t.classList.toggle('is-on', k === cur); if (k === cur) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
       panels.forEach(function (p, k) { p.classList.toggle('is-on', k === cur); p.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
-      segs.forEach(function (s, k) { s.querySelector('i').style.transform = k < cur ? 'scaleX(1)' : 'scaleX(0)'; });
-      tabs.forEach(function (t) { t.querySelector('.sr-bar i').style.transform = ''; });
-      countEl.textContent = '0' + (cur + 1);
       capEl.textContent = 'Illustrative photo: ' + caps[cur];
-    };
-    var canRun = function () { return !reduce && !userPaused; };
-    var playing = function () { return canRun() && !hovered && !kbFocus && inView && !document.hidden; };
-    var syncPauseUi = function () {
-      var off = !canRun();
-      room.classList.toggle('is-paused', off);
-      pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-      $('.sp-t', pauseBtn).textContent = userPaused ? 'Play slideshow' : 'Pause slideshow';
-      pauseBtn.hidden = reduce; /* nothing auto-advances under reduced motion, so there is nothing to pause */
+      srPaint();
     };
     var tick = function (t) {
       var dt = last ? t - last : 0; last = t;
@@ -87,29 +84,37 @@
         var f = Math.min(elapsed / DUR, 1);
         segs[cur].querySelector('i').style.transform = 'scaleX(' + f + ')';
         tabs[cur].querySelector('.sr-bar i').style.transform = 'scaleX(' + f + ')';
-        if (elapsed >= DUR) { show(cur + 1); room.setAttribute('data-advances', +room.getAttribute('data-advances') + 1); }
+        if (elapsed >= DUR) {
+          advances++;
+          if (advances >= slides.length) srDone = true; /* one full pass: back on the first service, and it stays there */
+          show(cur + 1);
+          room.setAttribute('data-advances', advances);
+        }
       }
-      requestAnimationFrame(tick);
+      if (!srDone) requestAnimationFrame(tick);
     };
     tabs.forEach(function (t) {
       t.addEventListener('click', function (e) {
         e.preventDefault();
-        show(+t.getAttribute('data-i')); /* restarts the 5.5 s timer from zero; auto-advance carries on */
+        srDone = true; /* the visitor chose a service: it stays on it */
+        show(+t.getAttribute('data-i'));
       });
     });
-    pauseBtn.addEventListener('click', function () { userPaused = !userPaused; elapsed = Math.min(elapsed, DUR * .9); syncPauseUi(); });
     frame.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovered = true; });
     frame.addEventListener('pointerleave', function () { hovered = false; });
-    var checkFocus = function () { var a = document.activeElement; kbFocus = !!(a && room.contains(a) && a !== pauseBtn && a.matches(':focus-visible')); };
+    room.addEventListener('pointerdown', function () { held = true; });
+    var release = function () { held = false; };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    var checkFocus = function () { var a = document.activeElement; kbFocus = !!(a && room.contains(a) && a.matches(':focus-visible')); };
     room.addEventListener('focusin', checkFocus);
     room.addEventListener('focusout', function () { setTimeout(checkFocus, 0); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: .25 }).observe(frame);
     else inView = true;
-    show(0); syncPauseUi();
+    show(0);
     requestAnimationFrame(tick);
-    window.__srState = function () { return { cur: cur, elapsed: elapsed, playing: playing(), hovered: hovered, kbFocus: kbFocus, inView: inView }; };
-    var onRmShow = function () { syncPauseUi(); };
-    if (rmq.addEventListener) rmq.addEventListener('change', onRmShow);
+    window.__srState = function () { return { cur: cur, elapsed: elapsed, playing: playing(), hovered: hovered, kbFocus: kbFocus, held: held, inView: inView, done: srDone, advances: advances }; };
+    if (rmq.addEventListener) rmq.addEventListener('change', function () { reduce = rmq.matches; srPaint(); });
   }
 
   /* PROCESS (round 4): a static, centred grid of five steps. No script needed. */
@@ -608,6 +613,141 @@
     inv.forEach(function (el) { io2.observe(el); });
   } else inv.forEach(function (el) { el.classList.add('is-in'); });
 
+  /* =========================================================
+     ROUND 20
+     ========================================================= */
+  /* Phone menu: the door rolls down from the header and the links rise in order; closing is the same CSS
+     transition running backwards (the .is-open class comes off), so it can be reversed mid-way. The page behind
+     is inert and scroll-locked while it is open. Escape, a link, the logo or the button closes it. */
+  var mBtn = $('.menu-btn'), pm = $('#pmenu');
+  if (mBtn && pm) {
+    mBtn.hidden = false;
+    var mLabel = $('.mb-t', mBtn), mT = 0, wideMq = window.matchMedia('(min-width: 900px)');
+    var behind = $$('.skip, .notice, main, .footer, .utility');
+    var menuOpen = function () { return mBtn.getAttribute('aria-expanded') === 'true'; };
+    var setBehind = function (on) { behind.forEach(function (el) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }); };
+    var openMenu = function () {
+      clearTimeout(mT);
+      pm.style.setProperty('--pm-top', Math.max(0, Math.round(header.getBoundingClientRect().bottom)) + 'px');
+      pm.hidden = false; void pm.offsetWidth;
+      pm.classList.add('is-open'); header.classList.add('is-menu');
+      document.documentElement.classList.add('menu-open');
+      mBtn.setAttribute('aria-expanded', 'true'); mLabel.textContent = 'Close';
+      setBehind(true);
+    };
+    var closeMenu = function (refocus, instant) {
+      if (!menuOpen()) return;
+      mBtn.setAttribute('aria-expanded', 'false'); mLabel.textContent = 'Menu';
+      pm.classList.remove('is-open');
+      document.documentElement.classList.remove('menu-open');
+      setBehind(false);
+      if (refocus) mBtn.focus();
+      var end = function () { pm.hidden = true; header.classList.remove('is-menu'); };
+      clearTimeout(mT);
+      if (instant || reduce) end(); else mT = setTimeout(end, 560);
+    };
+    mBtn.addEventListener('click', function () { if (menuOpen()) closeMenu(false); else openMenu(); });
+    pm.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(false); });
+    $('.brand', header).addEventListener('click', function () { closeMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuOpen()) closeMenu(true); });
+    var onWide = function () { if (wideMq.matches) closeMenu(false, true); };
+    if (wideMq.addEventListener) wideMq.addEventListener('change', onWide); else if (wideMq.addListener) wideMq.addListener(onWide);
+  }
+
+  /* Town check: as a town goes into the work order, the form answers straight away. One of the six gets an
+     "On route" stamp and the same road miles as the map; anything else gets "Ask first" and is still accepted.
+     The six tick boxes fill the field (ticking one again clears it). The typed text is never put into the page. */
+  var tPicks = $('#town-picks'), tCheck = $('#town-check');
+  if (tPicks && tCheck) {
+    tPicks.hidden = false;
+    var pickBtns = $$('button', tPicks), tKey = '', tT = 0;
+    var matchTown = function (v) {
+      v = ' ' + v.toLowerCase().replace(/[^a-z]+/g, ' ').trim() + ' ';
+      var hit = '';
+      Object.keys(towns).forEach(function (n) { if (v.indexOf(' ' + n.toLowerCase() + ' ') >= 0) hit = n; });
+      return hit;
+    };
+    var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    var checkTown = function () {
+      clearTimeout(tT);
+      var v = townField.value.trim(), name = matchTown(v), key = name || (v.length >= 3 ? '?' : '');
+      pickBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pick-town') === name ? 'true' : 'false'); });
+      if (key === tKey) return;
+      tKey = key;
+      tCheck.textContent = '';
+      if (!key) return;
+      var t = el('span', 'tc-t');
+      if (name) {
+        var d = towns[name], mins = /roughly (\d+) minutes/.exec(d.drive);
+        tCheck.appendChild(el('span', 'ink-stamp tc-stamp', 'On route'));
+        t.appendChild(el('b', '', name));
+        t.appendChild(document.createTextNode(d.mi ? ' is one of the six: about ' + d.mi + ' miles from Menifee' + (mins ? ', roughly ' + mins[1] + ' minutes with no traffic.' : '.') : ' is where the rig starts, so there is no drive to add.'));
+      } else {
+        tCheck.appendChild(el('span', 'ink-stamp tc-stamp is-ask', 'Ask first'));
+        t.appendChild(document.createTextNode('Not one of the six. Send it anyway; Ridgeline replies to say if it can make the drive.'));
+      }
+      tCheck.appendChild(t);
+      tCheck.classList.remove('is-new'); void tCheck.offsetWidth; tCheck.classList.add('is-new');
+    };
+    townField.addEventListener('input', function () { clearTimeout(tT); tT = setTimeout(checkTown, 350); });
+    townField.addEventListener('change', checkTown);
+    pickBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-pressed') === 'true';
+        townField.value = on ? '' : b.getAttribute('data-pick-town');
+        if (!on) setErr('f-town', '');
+        done.hidden = true;
+        checkTown();
+      });
+    });
+    $$('[data-fill-town]').forEach(function (a) { a.addEventListener('click', function () { setTimeout(checkTown, 0); }); });
+    checkTown();
+  }
+
+  /* Photo picker: the native file input stays in the form (name="photos") but is visually replaced by a
+     "Clip on photos" tile and a row of prints, each with its own remove button. Up to four images. The input's
+     own file list is kept in step, so a live form would send exactly what is shown. This is a mockup: nothing
+     is uploaded, and the status line says so. */
+  var ppIn = $('#f-photos'), ppList = $('#pp-list'), ppStatus = $('#pp-status');
+  if (ppIn && ppList && ppStatus) {
+    var PP_MAX = 4, ppFiles = [];
+    var canDT = (function () { try { return !!new DataTransfer(); } catch (err) { return false; } })();
+    var isImg = function (f) { return /^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp|gif|avif)$/i.test(f.name); };
+    var ppSync = function (extra) {
+      if (canDT) { var dt = new DataTransfer(); ppFiles.forEach(function (o) { dt.items.add(o.file); }); ppIn.files = dt.files; }
+      var n = ppFiles.length;
+      ppStatus.textContent = (n ? n + (n === 1 ? ' photo' : ' photos') + ' clipped on. This is a mockup, so nothing is uploaded.' : '') + (extra ? ' ' + extra : '');
+    };
+    var ppRemove = function (o) {
+      var i = ppFiles.indexOf(o); if (i < 0) return;
+      ppFiles.splice(i, 1);
+      var next = ppFiles[i] || ppFiles[i - 1];
+      if (next) next.btn.focus(); else ppIn.focus();
+      o.li.classList.add('is-out');
+      setTimeout(function () { if (o.li.parentNode) o.li.parentNode.removeChild(o.li); URL.revokeObjectURL(o.url); }, reduce ? 0 : 240);
+      ppSync(o.file.name + ' removed.');
+    };
+    ppIn.addEventListener('change', function () {
+      var picked = Array.prototype.slice.call(ppIn.files || []), notImg = 0, over = 0;
+      picked.forEach(function (f) {
+        if (!isImg(f)) { notImg++; return; }
+        if (ppFiles.some(function (o) { return o.file.name === f.name && o.file.size === f.size && o.file.lastModified === f.lastModified; })) return;
+        if (ppFiles.length >= PP_MAX) { over++; return; }
+        var o = { file: f, url: URL.createObjectURL(f), li: document.createElement('li'), btn: document.createElement('button') };
+        var img = document.createElement('img');
+        img.alt = 'Photo: ' + f.name; img.width = 80; img.height = 80; img.decoding = 'async';
+        img.addEventListener('error', function () { o.li.classList.add('no-prev'); img.remove(); var s = document.createElement('span'); s.className = 'pp-name'; s.textContent = f.name; o.li.insertBefore(s, o.btn); });
+        img.src = o.url;
+        o.btn.type = 'button'; o.btn.className = 'pp-x'; o.btn.setAttribute('aria-label', 'Remove ' + f.name);
+        o.btn.addEventListener('click', function () { ppRemove(o); });
+        o.li.className = 'is-in'; o.li.appendChild(img); o.li.appendChild(o.btn);
+        ppList.appendChild(o.li); ppFiles.push(o);
+      });
+      ppSync((over ? 'Four is the limit, so ' + over + (over === 1 ? ' was' : ' were') + ' left off.' : '') + (notImg ? ' Only image files can be clipped on.' : ''));
+      done.hidden = true;
+    });
+  }
+
   if (rmq.addEventListener) rmq.addEventListener('change', function () { reduce = rmq.matches; });
 })();
 
@@ -845,7 +985,8 @@
   /* Round 15: the gallery glide is a transform, not scrollLeft. One rAF loop moves the rail with a time-based,
      sub-pixel translate3d on its own GPU layer, so it never steps a pixel at a time. The tiles are cloned once for a
      seamless loop. Drag by finger or mouse (with momentum); vertical touch moves stay with the page (pan-y).
-     Pauses on hover, keyboard focus and for 2.5 s after a touch or drag; arrow keys nudge it; only runs on screen;
+     Glides through the set once and then rests (there is no pause control). Until then it waits on hover, keyboard
+     focus and for 2.5 s after a touch or drag; arrow keys nudge it; only runs on screen;
      static under reduced motion. Desktop (700px and up) keeps the normal grid: no transform, clones hidden. */
   function marquee(row, speed) {
     var items = [].slice.call(row.children);
@@ -860,7 +1001,7 @@
       row.appendChild(c);
     });
     var first = items[0], firstClone = row.children[items.length];
-    var x = 0, w = 0, v = 0, last = 0, onScreen = false, hover = false, focus = false, touched = 0;
+    var x = 0, w = 0, v = 0, last = 0, onScreen = false, hover = false, focus = false, touched = 0, glided = 0;
     var drag = null, moved = false;
     function measure() { w = firstClone.offsetLeft - first.offsetLeft; }
     function apply() {
@@ -916,8 +1057,8 @@
         if (Math.abs(v) > 0.01) {
           x += v * dt; v *= Math.pow(0.94, dt / 16); if (Math.abs(v) <= 0.01) v = 0;
           apply();
-        } else if (!reduce.matches && onScreen && !hover && !focus && !document.hidden && now - touched > 2500) {
-          x += speed * dt / 1000;
+        } else if (!reduce.matches && onScreen && !hover && !focus && !document.hidden && now - touched > 2500 && glided < w) {
+          x += speed * dt / 1000; glided += speed * dt / 1000; /* glides through the photos once, then rests; still draggable */
           apply();
         }
       } else if (!phone.matches && row.style.transform) apply();
