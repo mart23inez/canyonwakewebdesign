@@ -533,12 +533,13 @@
       '<button type="button" class="ptag-btn" data-tag="' + p.id + '" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">' + PLUS + '</svg><span>Tag it</span><span class="vh"> ' + esc(p.name) + '</span></button></li>';
   }).join('');
   function tagEl(id) { return $('.ptag[data-id="' + id + '"]', list); }
-  // round 19: the short phone palette, a swipe row of six favourites from the same list (no tagging, no plan)
+  // round 2 polish: the phone palette is the full list in a swipe row, each card with its own Tag button
   var psRow = $('#ps-row');
-  if (psRow) psRow.innerHTML = plants.slice(0, 6).map(function (p) {
+  if (psRow) psRow.innerHTML = plants.map(function (p) {
     var wtxt = p.wl === 1 ? 'Very low water' : 'Low water';
-    return '<li class="ps-card"><img src="' + esc(p.img) + '" width="420" height="336" loading="lazy" alt="">' +
-      '<p class="ps-name">' + esc(p.name) + '</p><p class="ps-meta">' + drops(p.wl) + '<span>' + wtxt + '</span></p></li>';
+    return '<li class="ps-card" data-ps="' + p.id + '"><div class="ps-ph"><img src="' + esc(p.img) + '" width="420" height="336" loading="lazy" alt=""><span class="ps-key" aria-hidden="true"></span></div>' +
+      '<p class="ps-name">' + esc(p.name) + '</p><p class="ps-meta">' + drops(p.wl) + '<span>' + wtxt + '</span></p>' +
+      '<button type="button" class="ps-tag" data-tag="' + p.id + '" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">' + PLUS + '</svg><span>Tag it</span><span class="vh"> ' + esc(p.name) + '</span></button></li>';
   }).join('');
   function syncTags() {
     plants.forEach(function (p) {
@@ -548,6 +549,14 @@
       $('svg', b).innerHTML = on ? TICK : PLUS;
       $('span', b).textContent = on ? 'On the plan' : 'Tag it';
       $('.ptag-key', t).textContent = on ? k + 1 : '';
+    });
+    if (psRow) $$('.ps-card', psRow).forEach(function (c) {
+      var k = tagged.indexOf(c.dataset.ps), on = k > -1, b = $('.ps-tag', c);
+      c.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      $('svg', b).innerHTML = on ? TICK : PLUS;
+      $('span', b).textContent = on ? 'Tagged' : 'Tag it';
+      $('.ps-key', c).textContent = on ? k + 1 : '';
     });
   }
 
@@ -577,6 +586,14 @@
     $('#pal-flags').innerHTML = flags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     var send = $('#tray-send'); if (n) send.removeAttribute('aria-disabled'); else send.setAttribute('aria-disabled', 'true');
     if (!n) clipped = false;
+    var pn = $('#ps-tray-n');
+    if (pn) {
+      pn.textContent = n ? n + (n === 1 ? ' plant' : ' plants') + ' tagged' : 'No plants tagged yet';
+      $('#ps-chips').innerHTML = ps.map(function (p) { return '<li><button type="button" data-tag="' + p.id + '" aria-label="Remove ' + esc(p.name) + '">' + esc(p.name) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>'; }).join('');
+      var ps2 = $('#ps-send'); if (n) ps2.removeAttribute('aria-disabled'); else ps2.setAttribute('aria-disabled', 'true');
+      $('#ps-tray').classList.toggle('has', n > 0);
+      $('#ps-send-note').innerHTML = !n ? 'Swipe the row and tap &ldquo;Tag it&rdquo; on any plant you like.' : clipped ? '<b>In your quote request &#10003;</b> They are waiting in the form. Nothing is sent yet.' : 'They go into the form with your message. Nothing is sent yet.';
+    }
     syncAttach();
   }
   function paletteText() { return tagged.map(function (id, i) { var p = byId[id]; return (i + 1) + '. ' + p.name + ' (' + p.bot + ')'; }).join('; '); }
@@ -659,7 +676,7 @@
   /* ---------- filters ---------- */
   var fState = { wl: 'any', sz: 'any', fl: 'any' };
   // round 12: a curated first set of 8; "Show all" (or any filter) brings in the rest
-  var FIRST = 8, showAll = false;
+  var FIRST = window.innerWidth >= 1700 ? 15 : window.innerWidth >= 1101 ? 12 : 8, showAll = false; // polish pass: three full rows beside the plan on a desktop
   var moreLi = el('li', 'more-li'), moreBtn = el('button', 'more-btn');
   moreBtn.type = 'button'; moreLi.appendChild(moreBtn); list.appendChild(moreLi);
   moreBtn.addEventListener('click', function () {
@@ -688,6 +705,26 @@
       applyFilters();
     });
   });
+
+  /* ---------- phone palette: tag, filter and hand over (round 2 polish) ---------- */
+  var palShort = $('.pal-short');
+  if (palShort && psRow) {
+    palShort.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tag]'); if (b) { toggle(b.dataset.tag); return; }
+      var f = e.target.closest('.ps-f'); if (!f) return;
+      var k = f.dataset.k;
+      $$('.ps-f', palShort).forEach(function (o) { o.setAttribute('aria-pressed', o === f ? 'true' : 'false'); });
+      $$('.ps-card', psRow).forEach(function (c) {
+        var p = byId[c.dataset.ps];
+        c.hidden = !(k === 'all' || (k === 'wl1' && p.wl === 1) || (k === 'fl1' && p.fl === 1) || (k === 'fl0' && p.fl === 0) || p.sz === k);
+      });
+      psRow.scrollLeft = 0;
+    });
+    $('#ps-send').addEventListener('click', function (e) {
+      if (!tagged.length) { e.preventDefault(); return; }
+      clipped = true; render();
+    });
+  }
 
   /* ---------- hand-off to the form ---------- */
   $('#tray-send').addEventListener('click', function (e) {
@@ -916,16 +953,31 @@
   }
 
   /* ---------- FAQ (round 16): six most-asked first, the rest behind "More questions (n)" ---------- */
-  var qBtn = $('.q-more-btn'), qRest = $('#q-rest');
-  if (qBtn && qRest) {
-    var qN = $$('.qtag', qRest).length;
+  var qBtn = $('.q-more-btn'), qRest = $('#q-rest'), qList = $('#q-tags');
+  if (qBtn && qRest && qList) {
+    // round 3: 3 questions on a phone, 5 on a wider screen, then "More". The questions are dealt into two
+    // stacks, so on a desktop each column closes up on its own; on narrower screens the stacks dissolve
+    // (display: contents) and each question's CSS order puts them back in reading order.
+    var qPhone = window.matchMedia('(max-width: 700px)');
+    var qAll = $$('.qtag', qList), qOpen = false;
+    var colA = el('div', 'q-col'), colB = el('div', 'q-col');
+    qAll.forEach(function (d, i) { d.style.order = i; (i % 2 ? colB : colA).appendChild(d); });
+    qBtn.style.order = 999;
+    qList.insertBefore(colA, qList.firstChild); qList.insertBefore(colB, colA.nextSibling);
+    colB.appendChild(qBtn);
+    qRest.remove(); qBtn.setAttribute('aria-controls', 'q-tags');
+    var qApply = function () {
+      var lim = qOpen ? qAll.length : (qPhone.matches ? 3 : 5);
+      qAll.forEach(function (d, i) { d.hidden = i >= lim; if (i >= lim) d.open = false; });
+      qBtn.setAttribute('aria-expanded', qOpen ? 'true' : 'false');
+      qBtn.innerHTML = qOpen ? 'Fewer questions' : 'More questions <span>(' + (qAll.length - lim) + ')</span>';
+    };
+    qApply();
+    (qPhone.addEventListener ? qPhone.addEventListener.bind(qPhone, 'change') : qPhone.addListener.bind(qPhone))(qApply);
     qBtn.addEventListener('click', function () {
-      var open = qRest.hidden;
-      qRest.hidden = !open;
-      qBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      qBtn.innerHTML = open ? 'Fewer questions' : 'More questions <span>(' + qN + ')</span>';
-      if (open) { var first = $('summary', qRest); if (first) first.focus({ preventScroll: true }); }
-      else $$('.qtag', qRest).forEach(function (d) { d.open = false; });
+      var firstNew = qOpen ? null : qAll.filter(function (d) { return d.hidden; })[0];
+      qOpen = !qOpen; qApply();
+      var first = firstNew && $('summary', firstNew); if (first) first.focus({ preventScroll: true });
     });
   }
 
@@ -960,11 +1012,45 @@
       'f-msg': function () { return setErr('e-msg', msg, msg.value.trim().length ? '' : 'Tell us a little about the yard, even one line.'); }
     };
     Object.keys(checks).forEach(function (id) { $('#' + id).addEventListener('input', function () { if ($('#' + id).getAttribute('aria-invalid') === 'true') checks[id](); }); });
+    // round 2 polish: a confirmation card takes the form's place. Nothing is sent or stored.
+    var showSent = function () {
+      var first = nameI.value.trim().split(/\s+/)[0];
+      var jobs = $$('input[name="job"]:checked', form).map(function (i) { var t = $('.job-t', i.parentNode); return t ? t.textContent : i.value; });
+      var hint = ($('#h-town').textContent || '').trim(); if (hint.indexOf('Yes') !== 0) hint = '';
+      var nPh = $$('#ph-list li').length;
+      var thumbs = $$('#ph-list img').map(function (i) { return i.src; });
+      var note = msg.value.trim(); if (note.length > 280) note = note.slice(0, 277).replace(/\s+\S*$/, '') + '\u2026';
+      var pal = (typeof clipped !== 'undefined' && clipped && tagged.length) ? tagged.map(function (id) { return byId[id].name; }) : [];
+      var chips = function (a) { return '<ul class="sent-chips" role="list">' + a.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; };
+      var TICKP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      var card = el('div', 'sent'); card.tabIndex = -1;
+      card.innerHTML = '<p class="sent-k"><i>' + TICKP + '</i>Yard walk request ready</p>' +
+        '<h3 class="sent-h">Thanks, ' + esc(first) + '. Here\u2019s what happens next.</h3>' +
+        '<ol class="sent-steps" role="list">' +
+        '<li class="is-done"><span>' + TICKP + '</span><div><b>You sent a few lines about the yard.</b><small>The crew reads them before replying.</small></div></li>' +
+        '<li><span>2</span><div><b>We reply to set a time for the walk.</b><small>By email, to ' + esc(email.value.trim()) + '.</small></div></li>' +
+        '<li><span>3</span><div><b>You get a sketch and a written quote.</b><small>After the walk, with each part of the job on its own line.</small></div></li></ol>' +
+        '<dl class="sent-sum">' +
+        '<div><dt>The job</dt><dd>' + (jobs.length ? chips(jobs) : 'Not picked. It gets worked out on the walk.') + '</dd></div>' +
+        '<div><dt>Town</dt><dd>' + esc(town.value.trim()) + (hint ? '<small>' + esc(hint) + '</small>' : '') + '</dd></div>' +
+        (pal.length ? '<div><dt>Plants tagged</dt><dd>' + chips(pal) + '</dd></div>' : '') +
+        (thumbs.length ? '<div><dt>Photos</dt><dd><ul class="sent-ph" role="list" aria-label="' + thumbs.length + (thumbs.length === 1 ? ' photo' : ' photos') + ' added">' + thumbs.map(function (u) { return '<li><img src="' + esc(u) + '" alt=""></li>'; }).join('') + '</ul></dd></div>' : nPh ? '<div><dt>Photos</dt><dd>' + nPh + (nPh === 1 ? ' photo' : ' photos') + ' added</dd></div>' : '') +
+        '<div class="sent-wide"><dt>Your note</dt><dd><blockquote>' + esc(note) + '</blockquote></dd></div>' +
+        '</dl>' +
+        '<div class="sent-foot"><p class="sent-note"><span class="smp">Mockup</span> Tierra Verde is a fictional business, so nothing was sent and nothing is stored.</p>' +
+        '<button type="button" class="sent-edit">Change my request</button></div>';
+      form.classList.add('is-sent'); form.appendChild(card);
+      $('.sent-edit', card).addEventListener('click', function () { card.remove(); form.classList.remove('is-sent'); nameI.focus(); });
+      var y = form.getBoundingClientRect().top + window.scrollY - (window.innerWidth >= 901 ? 104 : 124);
+      var land = function () { card.focus({ preventScroll: true }); };
+      if (window.tvGlideTo) window.tvGlideTo(y, land); else { window.scrollTo(0, y); land(); }
+    };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = ['f-name', 'f-town', 'f-email', 'f-phone', 'f-msg'].filter(function (id) { return !checks[id](); });
       if (bad.length) { fStatus.textContent = 'A few details need a look. They are marked above.'; $('#' + bad[0]).focus(); return; }
-      fStatus.textContent = 'Yard walk request ready. This is a mockup, so nothing was sent.';
+      fStatus.textContent = '';
+      showSent();
     });
   }
 
