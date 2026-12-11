@@ -98,5 +98,7 @@
     if (!e.matches) return;
     live.forEach(function (p) { try { p.r.cleanup(); } catch (err) {} p.el.classList.remove('is-live'); });
   });
-  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  // Start after the page has loaded AND the browser is idle, so the runtime never delays the first paint of the hero text.
+  function later() { if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200); }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
 })();

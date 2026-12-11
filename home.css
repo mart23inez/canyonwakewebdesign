@@ -2267,3 +2267,7 @@ html { scroll-padding-top: 76px; }
   .cw-quick-label { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .cw-quick a, .cw-quick a::after { transition: none; } }
+
+/* ---------- Speed: the hero paragraph is the first big paint, so it is never hidden. It only drifts up 14px. */
+@keyframes cw-nudge { from { transform: translateY(14px); } }
+.cw-motion .cw-hero .lede { animation-name: cw-nudge; animation-delay: 0s; }
