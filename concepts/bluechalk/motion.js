@@ -138,11 +138,14 @@
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+  /* r16: the Top button fades out while the footer is on screen, so it never sits over footer text */
+  var foot = document.querySelector('.site-footer');
+  if (toTop && foot && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { toTop.classList.toggle('at-foot', es[0].isIntersecting); }).observe(foot);
 })();
 
 /* ---------- r11: review carousel (About). A native scroll-snap row: swipe on touch, drag with the mouse, arrow keys
    when focused. No arrow or pause buttons (Derick's rule for every site). Auto-advance every 6s pauses on hover,
-   drag, focus, off screen and in a background tab; under reduced motion there is no auto-advance and no smooth
+   drag, focus, off screen and in a background tab, and ends after one pass; under reduced motion there is no auto-advance and no smooth
    scrolling. ---------- */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -185,8 +188,13 @@
     track.addEventListener('pointercancel', endDrag);
     track.addEventListener('dragstart', function (e) { e.preventDefault(); });
     if (reduce) return;
-    function tick() { timer = 0; if (!hover && !focus && !drag && seen && !document.hidden) go(1); arm(); }
-    function arm() { if (!timer) timer = setTimeout(tick, 6000); }
+    /* r15: the row advances on its own for one pass only. It stops for good at the last card, or as soon as the
+       reader drags, swipes or uses the arrow keys; it never loops back to the start by itself. */
+    var auto = true;
+    function stopAuto() { auto = false; clearTimeout(timer); timer = 0; }
+    track.addEventListener('pointerdown', stopAuto); track.addEventListener('touchstart', stopAuto, { passive: true }); track.addEventListener('keydown', stopAuto);
+    function tick() { timer = 0; if (!auto) return; if (atEnd()) { stopAuto(); return; } if (!hover && !focus && !drag && seen && !document.hidden) go(1); arm(); }
+    function arm() { if (auto && !timer) timer = setTimeout(tick, 6000); }
     root.addEventListener('pointerenter', function () { hover = true; });
     root.addEventListener('pointerleave', function () { hover = false; });
     root.addEventListener('focusin', function () { focus = true; });

@@ -551,6 +551,7 @@
         noteOpt.hidden = g;
         submit.textContent = g ? 'Send my group request' : 'Send my order request';
         fstatus.textContent = '';
+        unsend();
         checks.forEach(function (c) { clear(c); });
         if (itemsErr) { itemsErr.hidden = true; itemsErr.textContent = ''; }
       });
@@ -559,9 +560,12 @@
     var checks = [
       { id: 'o-name', err: 'o-name-err', test: function (v) { return v ? '' : 'Please add your name so the counter can call it out.'; } },
       { id: 'o-contact', err: 'o-contact-err', test: function (v) {
-          if (!v) return 'Please add a phone number or an email address.';
-          if (v.indexOf('@') > -1) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'That email looks incomplete. Try name@example.com.';
-          return (v.replace(/\D/g, '').length >= 7) ? '' : 'Add a phone number with at least 7 digits, or an email address.';
+          if (!v) return 'Please add your email so the café can confirm the order.';
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'That email looks incomplete. Try name@example.com.';
+        } },
+      { id: 'o-phone', err: 'o-phone-err', test: function (v) {
+          if (!v) return '';
+          return (v.replace(/\D/g, '').length >= 7) ? '' : 'That number looks short. Add the full number, or leave this empty.';
         } },
       { id: 'o-note', err: 'o-note-err', test: function (v) {
           if (lane === 'group') return v ? '' : 'Please say what the group needs, for example coffee for 12 at 8 a.m.';
@@ -588,11 +592,46 @@
       if (firstBad) { fstatus.textContent = 'A couple of details are missing. Check the marked fields.'; firstBad.focus(); return; }
       render();
       if (form.getAttribute('action') === 'FORM_ENDPOINT') {
-        fstatus.textContent = (lane === 'group' ? 'Request written up. ' : 'Ticket written up. ') + 'The café would confirm by phone or email. (Concept page: nothing was sent or charged.)';
+        stampSent();
         return;
       }
       form.submit();
     });
+
+    /* Round 2: the ticket is "stamped" when the request goes through. The details fold away and the
+       receipt restates who it is for, the pickup time, what is on it and where the reply goes.
+       Nothing is sent; "Change this ticket" brings the fields back. */
+    var sent = $('[data-sent]', form), sentFields = $('.rc-fields', form), sentSubmit = $('.rc-submit', form);
+    function unsend() {
+      if (!sent || sent.hidden) return;
+      sent.hidden = true; sent.classList.remove('is-stamped');
+      if (sentFields) sentFields.hidden = false;
+      if (sentSubmit) sentSubmit.hidden = false;
+    }
+    function stampSent() {
+      if (!sent) { fstatus.textContent = 'Ticket written up. The café would confirm by email. (Concept page: nothing was sent or charged.)'; return; }
+      var g = lane === 'group', val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      var tSel = document.getElementById('o-time'), tOpt = tSel && tSel.options[tSel.selectedIndex];
+      var when = tOpt ? (tOpt.getAttribute('data-tile') || tOpt.textContent) : '';
+      var count = ($('[data-rc-count]', form) || {}).textContent || '0', total = ($('[data-rc-total]', form) || {}).textContent || '';
+      var put = function (sel, text) { var el = $(sel, sent); if (el) el.textContent = text; };
+      put('[data-sent-head]', g ? 'Request at the counter' : 'Sent to the counter');
+      put('[data-sent-when]', g ? 'Group request' : 'Pickup · ' + when);
+      put('[data-sent-name]', val('o-name'));
+      put('[data-sent-time]', when);
+      put('[data-sent-items]', g ? 'Group or catering request, as written in your note' : count + (count === '1' ? ' item' : ' items') + ' · ' + total + ' estimate, paid at pickup');
+      put('[data-sent-reply]', val('o-contact') + (val('o-phone') ? ' · ' + val('o-phone') : ''));
+      var row = $('[data-sent-timerow]', sent); if (row) row.hidden = g;
+      fstatus.textContent = '';
+      if (sentFields) sentFields.hidden = true;
+      if (sentSubmit) sentSubmit.hidden = true;
+      sent.hidden = false;
+      void sent.offsetWidth; sent.classList.add('is-stamped');
+      try { sent.focus({ preventScroll: true }); } catch (err) { sent.focus(); }
+      if (sent.scrollIntoView) sent.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+    var sentEdit = sent && $('[data-sent-edit]', sent);
+    if (sentEdit) sentEdit.addEventListener('click', function () { unsend(); var n = document.getElementById('o-name'); if (n) n.focus(); });
 
     /* the ticket from earlier in this tab */
     var kept = null;
@@ -821,6 +860,45 @@
     var head = $('.faq-head', faqSec) || faqSec;
     if (head.getBoundingClientRect().top < stickyOffset() - 4) glide(head);
   });
+
+  /* Polish round: the FAQ shows 3 questions on a phone and 5 on a desktop, the rest behind
+     "More questions". The page ships with 5 + 5; on a phone questions 4 and 5 move to the
+     top of the folded group (and back again if the window grows). */
+  if (faqMore && window.matchMedia) {
+    var faqDesk = $$('[data-faq-desk]'), faqN = $('[data-faq-more]', faqMore), faqPhone = window.matchMedia('(max-width: 700px)');
+    var faqFirst = $('.faq-q:not([data-faq-desk])', faqMore);
+    var faqSort = function () {
+      faqDesk.forEach(function (q) {
+        if (faqPhone.matches) faqMore.insertBefore(q, faqFirst);
+        else faqMore.parentNode.insertBefore(q, faqMore);
+      });
+      if (faqN) faqN.textContent = 'More questions (' + $$('.faq-q', faqMore).length + ')';
+    };
+    if (faqDesk.length && faqFirst) {
+      faqSort();
+      if (faqPhone.addEventListener) faqPhone.addEventListener('change', faqSort);
+    }
+  }
+
+  /* Polish round: the sample-review rail drags with the mouse where it scrolls sideways
+     (it is a plain grid on wide screens, and a native swipe row on touch). */
+  var said = $('[data-said]');
+  if (said) {
+    var sDown = false, sX = 0, sLeft = 0, sMoved = 0;
+    said.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || getComputedStyle(said).overflowX === 'visible' || said.scrollWidth <= said.clientWidth + 2) return;
+      sDown = true; sMoved = 0; sX = e.clientX; sLeft = said.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!sDown) return;
+      var dx = e.clientX - sX; sMoved = Math.max(sMoved, Math.abs(dx));
+      if (sMoved > 4) { said.classList.add('is-dragging'); said.scrollLeft = sLeft - dx; }
+    });
+    var sEnd = function () { if (!sDown) return; sDown = false; said.classList.remove('is-dragging'); };
+    window.addEventListener('pointerup', sEnd);
+    window.addEventListener('pointercancel', sEnd);
+    said.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  }
 
   /* Upgrade 1: pickup time as big tappable tiles, built from the select's own options.
      The select stays in the form (same name, same values) and is what gets sent; the tiles
