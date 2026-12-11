@@ -2188,3 +2188,45 @@ html { scroll-padding-top: 76px; }
   .cw .cw-specimens-more .tv-sched li small { grid-column: 2; text-align: left; font-size: .68rem; }
   .cw .cw-specimens-more .tv-credit { font-size: .62rem; }
 }
+
+/* Social links (2026-12-10): Canyon Wake on Instagram and Facebook. Line icons in lime, house stroke weight. */
+.cw-soc-ico { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cw-soc-ico .dot { fill: currentColor; stroke: none; }
+.cw .cw-soc { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 1rem 0 .7rem; border: 1px solid #d9fa8840; border-radius: 999px; background: #d9fa880d; color: var(--lime); font-size: .9rem; font-weight: 700; text-decoration: none; transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
+.cw .cw-soc:hover { border-color: var(--lime); background: var(--lime); color: var(--forest); }
+.cw .cw-follow { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1rem 0 0; }
+.cw .cw-follow-k { width: 100%; color: #b8c9bc; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.cw-footer .cw-social { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cw-footer .cw-social a.cw-soc { min-height: 44px; padding-block: 0; color: var(--lime); }
+.cw-footer .cw-social a.cw-soc:hover { color: var(--forest); }
+@media (max-width: 760px) { .cw .cw-follow { margin-bottom: 1.2rem; } }
+
+/* Header social icons (desktop only; phones keep the approved header). Quieter than the Free mockup pill. */
+.cw-hsoc-group { display: none; }
+@media (min-width: 761px) {
+  .cw-hsoc-group { display: inline-flex; align-items: center; gap: .4rem; }
+  .cw .cw-links .cw-hsoc { justify-content: center; width: 40px; min-height: 40px; height: 40px; border: 1px solid #d9fa8830; border-radius: 50%; color: var(--lime); transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
+  .cw .cw-links .cw-hsoc .cw-soc-ico { width: 19px; height: 19px; }
+  .cw .cw-links .cw-hsoc:hover, .cw .cw-links .cw-hsoc:focus-visible { border-color: var(--lime); background: #d9fa881a; color: var(--lime); }
+  .cw .cw-links .cw-hsoc::after { content: attr(data-tip); left: 50%; right: auto; top: calc(100% + 8px); bottom: auto; height: auto; padding: .3rem .55rem; border-radius: 6px; background: var(--paper); color: var(--forest); font-size: .74rem; font-weight: 700; line-height: 1; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, -4px); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+  .cw .cw-links .cw-hsoc:hover::after, .cw .cw-links .cw-hsoc:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Homepage desktop: the contact section ("Follow the work") and the header already carry the social links, so the footer row is phone-only here. Privacy/credits keep theirs. */
+
+
+/* Phone header social icons (360-760px). They sit just before the Free mockup pill and wrap with the
+   row: on narrow phones they share the logo row and the pill keeps its own row, as before. Hidden under
+   360px, and in the compact sticky bar under 430px, where they would add a row. */
+@media (min-width: 360px) and (max-width: 760px) {
+  .cw-hsoc-group { display: inline-flex; order: 1; align-items: center; gap: 4px; margin-left: auto; padding-right: 8px; }
+  .cw .cw-links .cw-hsoc { justify-content: center; width: 40px; height: 40px; min-height: 40px; margin: 0; border: 1px solid #d9fa8830; border-radius: 50%; color: var(--lime); }
+  .cw .cw-links .cw-hsoc::after { display: none; }
+  .cw .cw-links .cw-hsoc .cw-soc-ico { width: 19px; height: 19px; }
+}
+@media (min-width: 360px) and (max-width: 429.98px) { .cw-bar.is-stuck .cw-hsoc-group { display: none; } }
+@media (min-width: 430px) and (max-width: 760px) { .cw .cw-bar.is-stuck .cw-links .cw-nav-ask { margin-left: 0; } }
+@media (min-width: 500px) and (max-width: 760px) { .cw .cw-links .cw-nav-ask { margin-left: 0; } }
+/* 360-499px, top of page: the icons travel with the Free mockup pill onto the second row, as on smaller phones. */
+@media (min-width: 360px) and (max-width: 499.98px) { .cw-bar:not(.is-stuck) .cw-nav > .cw-brand { flex: 0 0 100%; } }
+@media (min-width: 360px) and (max-width: 760px) { .cw .cw-bar:not(.is-stuck) .cw-links .cw-nav-ask { margin-left: 0; } }
