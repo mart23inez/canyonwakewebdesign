@@ -1,21 +1,33 @@
-// Athena's Movers concept: menu, call/text, FAQ, reveals, and the "What are you moving?" planner.
+// Athena's Movers concept (Starter plan): menu, call/text, FAQ, reveals,
+// the "What size is your move?" picker (add-on idea) and the plain quote form.
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
 
-  /* ---- mobile menu ---- */
+  /* ---- phone menu: drops open, and closes by playing the same motion backwards ---- */
   var menuBtn = $('.menu-btn'), drawer = $('#drawer');
   if (menuBtn && drawer) {
-    menuBtn.addEventListener('click', function () {
-      var open = drawer.hidden;
-      drawer.hidden = !open;
+    var closeT = 0;
+    var setMenu = function (open, focusBack) {
+      clearTimeout(closeT);
       menuBtn.setAttribute('aria-expanded', String(open));
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !drawer.hidden) { drawer.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.focus(); }
-    });
+      if (open) {
+        drawer.hidden = false;
+        void drawer.offsetHeight; // start from the closed pose
+        drawer.classList.add('is-open');
+      } else {
+        drawer.classList.remove('is-open');
+        var done = function () { if (!drawer.classList.contains('is-open')) drawer.hidden = true; };
+        if (reduce) done(); else closeT = setTimeout(done, 340);
+        if (focusBack) menuBtn.focus();
+      }
+    };
+    menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') setMenu(false, true); });
+    $$('a', drawer).forEach(function (a) { a.addEventListener('click', function () { if (a.getAttribute('href').indexOf('#') > -1) setMenu(false); }); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1100 && menuBtn.getAttribute('aria-expanded') === 'true') setMenu(false); });
   }
 
   /* ---- desktop "Call or text" panel ---- */
@@ -39,10 +51,9 @@
     });
   });
 
-  /* ---- tuck the phone bar / pill away while the quote form or footer is on screen,
-         so it never covers the submit button or the footer links ---- */
+  /* ---- tuck the phone bar / pill away while the form, the call tiles or the footer are on screen ---- */
   var bar = $('#callbar');
-  var tuckers = $$('.contact-step, .site-foot');
+  var tuckers = $$('.quote-card, .call-tiles, .site-foot');
   if ('IntersectionObserver' in window && tuckers.length) {
     var seen = new Set();
     var io = new IntersectionObserver(function (es) {
@@ -54,8 +65,7 @@
     tuckers.forEach(function (t) { io.observe(t); });
   }
 
-
-  /* desktop pill: slides away while reading down the page, back on scroll up, so it never sits on content */
+  /* desktop pill: slides away while reading down the page, back on scroll up */
   if (tu) {
     var lastY = window.scrollY, tick = false;
     window.addEventListener('scroll', function () {
@@ -75,17 +85,17 @@
       var open = list.classList.toggle('show-all');
       btn.setAttribute('aria-expanded', String(open));
       btn.firstChild.textContent = open ? 'Fewer questions ' : 'More questions ';
-      if (open) { var first = $$('.faq-item', list).filter(function (d) { return d.offsetParent; })[window.innerWidth >= 900 ? 5 : 3]; if (first) $('summary', first).focus(); }
+      if (open) { var first = $$('.faq-item', list)[window.innerWidth >= 900 ? 5 : 3]; if (first) $('summary', first).focus(); }
     });
   });
 
   /* ---- reveal on scroll ---- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var rv = $$('.sec-head, .svc, .g-item, .steps-list li, .rev, .load, .spec-grid, .split-grid, .mf, .cf, .ba-grid figure, .mil-grid > *');
+    var rv = $$('.sec-head, .trade, .reasons li, .wm, .rev, .ah-copy, .qs-block, .map-card');
     var rio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    rv.forEach(function (el, i) {
+    rv.forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.top < window.innerHeight) return; // already on screen: leave it visible
       el.classList.add('rv');
@@ -94,15 +104,14 @@
     });
   }
 
-  /* ---- "What are you moving?" planner ---- */
-  var SPECIAL = ['Upright piano', 'Grand or baby grand', 'Safe', 'Hot tub or spa', 'Pool table'];
-  $$('[data-planner]').forEach(function (form) {
+  /* ---- "What size is your move?" picker (add-on idea): packs a box label, then sends it to the quote form ---- */
+  var HEAVY = ['Piano', 'Safe', 'Hot tub or spa', 'Pool table', 'Vehicle to tow'];
+  $$('[data-picker]').forEach(function (form) {
     var out = function (k) { return $('[data-out="' + k + '"]', form); };
     var val = function (n) { var c = $('input[name="' + n + '"]:checked', form); return c ? c.value : ''; };
-    var plan = $('input[name="move_plan"]', form);
     var last = {};
     function set(k, text, empty) {
-      var el = out(k); if (!el) return;
+      var el = out(k);
       if (el.textContent !== text) {
         el.textContent = text;
         if (last[k] !== undefined && !reduce) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
@@ -110,69 +119,100 @@
       el.classList.toggle('empty', !!empty);
       last[k] = text;
     }
-    function update(fromInput) {
-      var size = val('home_size');
-      var from = $('input[name="from"]', form).value.trim(), to = $('input[name="to"]', form).value.trim();
-      var items = $$('input[name="heavy_items"]:checked', form).map(function (i) { return i.value; });
+    function update(first) {
+      var size = val('size'), junk = val('junk');
+      var items = $$('input[name="items"]:checked', form).map(function (i) { return i.value; });
       var packing = $('input[name="packing"]', form).checked;
-      var sp = val('stairs_pickup'), sd = val('stairs_dropoff'), junk = val('junk');
-
       set('size', size || 'Pick a size', !size);
-      set('route', (from || to) ? (from || '?') + ' → ' + (to || '?') : 'From → to', !(from || to));
       var itemTxt = items.filter(function (i) { return i !== 'None'; }).join(', ');
-      if (!itemTxt && items.length) itemTxt = 'Nothing special';
+      if (!itemTxt && items.length) itemTxt = 'Nothing heavy';
       if (packing) itemTxt = (itemTxt ? itemTxt + ' + ' : '') + 'packing & wrap';
       set('items', itemTxt || '—', !itemTxt);
-      var st = (sp || sd) ? 'Pickup: ' + (sp || '?') + ' · Drop-off: ' + (sd || '?') : '—';
-      set('stairs', st, !(sp || sd));
       set('junk', junk ? (junk === 'No junk' ? 'No haul-away' : junk) : '—', !junk);
-
-      var special = items.some(function (i) { return SPECIAL.indexOf(i) > -1; });
+      var special = items.some(function (i) { return HEAVY.indexOf(i) > -1; });
       out('fragile').hidden = !special;
       out('note').textContent = special
-        ? 'Specialty piece flagged. The crew brings the right gear and enough hands, and confirms it when they call.'
-        : 'Specialty pieces get the right gear and crew size. We confirm that when we call.';
-
-      var done = { size: !!size, items: items.length > 0 || packing, stairs: !!(sp && sd), junk: !!junk };
+        ? 'Heavy piece flagged. The crew brings the right gear and enough hands, and confirms it when they call.'
+        : 'Heavy pieces get the right gear and crew size. The crew confirms it when they call.';
+      var done = { size: !!size, items: items.length > 0 || packing, junk: !!junk };
       var count = 0;
       $$('.step', form).forEach(function (s) { var d = done[s.dataset.step]; s.classList.toggle('done', d); if (d) count++; });
       out('count').textContent = count;
-
-      plan.value = [
-        'Home: ' + (size || '-'), 'From: ' + (from || '-'), 'To: ' + (to || '-'),
-        'Heavy/specialty: ' + (itemTxt || '-'), 'Stairs: ' + (sp || '-') + ' at pickup, ' + (sd || '-') + ' at drop-off',
-        'Junk haul-away: ' + (junk || '-')
-      ].join(' | ');
-      form.dispatchEvent(new CustomEvent('plan:change', { detail: { count: count, packed: count === 4, bump: !fromInput } }));
+      form.classList.toggle('is-packed', count === 3);
+      form.dispatchEvent(new CustomEvent('plan:change', { detail: { count: count, packed: count === 3, bump: !first } }));
     }
-    // "None of these" clears the specialty boxes, and picking one clears "None"
     form.addEventListener('change', function (e) {
       var t = e.target;
-      if (t.name === 'heavy_items') {
-        if (t.hasAttribute('data-none') && t.checked) $$('input[name="heavy_items"]:not([data-none])', form).forEach(function (i) { i.checked = false; });
+      if (t.name === 'items') {
+        if (t.hasAttribute('data-none') && t.checked) $$('input[name="items"]:not([data-none])', form).forEach(function (i) { i.checked = false; });
         else if (t.checked) { var n = $('input[data-none]', form); if (n) n.checked = false; }
       }
-      if (t.closest('.steps')) update(false);
+      update(false);
     });
-    form.addEventListener('input', function (e) { if (e.target.name === 'from' || e.target.name === 'to') update(true); });
     update(true);
+  });
 
-    /* mock submit: check the two required fields, show errors beside them */
+  /* ---- plain quote form: fills in a move label sent from the picker, checks the required fields, shows a confirmation card ---- */
+  $$('[data-quote]').forEach(function (form) {
+    var card = form.parentNode.querySelector('[data-sent]');
+    var planBox = $('[data-plan]', form), planField = $('input[name="move_plan"]', form);
+    var q = new URLSearchParams(location.search);
+    var rows = [];
+    if (q.get('size')) rows.push(['Size', q.get('size')]);
+    var items = q.getAll('items').filter(function (i) { return i && i !== 'None'; });
+    var heavy = items.join(', ');
+    if (!heavy && q.getAll('items').length) heavy = 'Nothing heavy';
+    if (q.get('packing')) heavy = (heavy ? heavy + ' + ' : '') + 'packing & wrap';
+    if (heavy) rows.push(['Heavy', heavy]);
+    if (q.get('junk')) rows.push(['Junk', q.get('junk') === 'No junk' ? 'No haul-away' : q.get('junk')]);
+    if (rows.length && planBox) {
+      var dl = $('[data-plan-list]', planBox);
+      rows.forEach(function (r) {
+        var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = r[0]; dd.textContent = r[1]; d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
+      });
+      planBox.hidden = false;
+      planField.value = rows.map(function (r) { return r[0] + ': ' + r[1]; }).join(' | ');
+      // land on the form when arriving from the picker
+      if (!location.hash) { var qs = $('#quote'); if (qs) setTimeout(function () { qs.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 60); }
+    }
+
+    var RULES = {
+      name: function (v) { return v ? '' : 'Please add your name.'; },
+      email: function (v) { return !v ? 'Please add an email so the crew can reply.' : (/^\S+@\S+\.\S+$/.test(v) ? '' : 'That email looks incomplete, e.g. name@example.com.'); },
+      town: function (v) { return v ? '' : 'Which town or ZIP is the job in?'; }
+    };
+    function check(f) {
+      var msg = RULES[f.name](f.value.trim());
+      var err = f.parentNode.querySelector('.field-err');
+      f.setAttribute('aria-invalid', String(!!msg));
+      if (msg) {
+        if (!err) { err = document.createElement('span'); err.className = 'field-err'; err.id = 'err-' + f.name; f.parentNode.appendChild(err); f.setAttribute('aria-describedby', err.id); }
+        err.textContent = msg;
+      } else if (err) { err.remove(); f.removeAttribute('aria-describedby'); }
+      return !msg;
+    }
+    Object.keys(RULES).forEach(function (n) {
+      var f = $('[name="' + n + '"]', form);
+      f.addEventListener('blur', function () { if (f.value.trim() || f.getAttribute('aria-invalid') === 'true') check(f); });
+      f.addEventListener('input', function () { if (f.getAttribute('aria-invalid') === 'true') check(f); });
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var ok = true;
-      ['name', 'email'].forEach(function (n) {
-        var f = $('[name="' + n + '"]', form), err = f.parentNode.querySelector('.field-err');
-        var bad = !f.value.trim() || (n === 'email' && !/^\S+@\S+\.\S+$/.test(f.value.trim()));
-        f.setAttribute('aria-invalid', String(bad));
-        if (bad) {
-          if (!err) { err = document.createElement('span'); err.className = 'field-err'; err.id = form.dataset.planner + n + '-err-' + Math.random().toString(36).slice(2, 6); f.parentNode.appendChild(err); f.setAttribute('aria-describedby', err.id); }
-          err.textContent = n === 'name' ? 'Please add your name.' : 'Please add an email we can reply to.';
-          if (ok) f.focus(); ok = false;
-        } else if (err) { err.remove(); f.removeAttribute('aria-describedby'); }
-      });
-      if (!ok) return;
-      $('.form-status', form).textContent = 'Mockup only: on the live site this sends your move plan to Athena’s Movers.';
+      var firstBad = null;
+      Object.keys(RULES).forEach(function (n) { var f = $('[name="' + n + '"]', form); if (!check(f) && !firstBad) firstBad = f; });
+      if (firstBad) { firstBad.focus(); return; }
+      // Mockup: nothing is sent. Show the confirmation card instead.
+      var name = $('[name="name"]', form).value.trim().split(/\s+/)[0];
+      var phone = $('[name="phone"]', form).value.trim();
+      $('[data-sent-name]', card).textContent = name ? ', ' + name : '';
+      $('[data-sent-phone]', card).textContent = phone ? ' or a call to ' + phone : '';
+      form.hidden = true; card.hidden = false;
+      card.focus({ preventScroll: true });
+      card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    });
+    $('[data-sent-back]', card).addEventListener('click', function () {
+      card.hidden = true; form.hidden = false; $('[name="name"]', form).focus();
     });
   });
 })();
