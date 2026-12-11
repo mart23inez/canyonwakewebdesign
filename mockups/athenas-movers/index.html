@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=r7">
+<link rel="stylesheet" href="styles.css?v=r8">
 <meta name="theme-color" content="#15233F">
 </head>
 <body>
@@ -125,11 +125,15 @@
 <linearGradient id="hk-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5CDD9"/><stop offset="1" stop-color="#7F8BA0"/></linearGradient>
 <radialGradient id="hk-rim" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#EEF1F6"/><stop offset="1" stop-color="#8590A6"/></radialGradient>
 <linearGradient id="hk-drop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15233F" stop-opacity=".35"/><stop offset="1" stop-color="#15233F" stop-opacity="0"/></linearGradient>
+<linearGradient id="hk-plate-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E9F0"/><stop offset="1" stop-color="#AEB8C8"/></linearGradient>
 <pattern id="hk-key" width="20" height="10" patternUnits="userSpaceOnUse"><path d="M0 8.9H3.6V1.1H13.6V6.8H7.1V3.9H10.7M13.6 6.8V8.9H20" fill="none" stroke="#C9962E" stroke-width="1.7"/></pattern>
 <radialGradient id="hk-shadow"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 </defs>
 <rect x="6" y="300" width="388" height="10" fill="url(#hk-key)"/>
 <ellipse cx="222" cy="296" rx="150" ry="11" fill="url(#hk-shadow)"/>
+<ellipse cx="205" cy="299" rx="86" ry="4.5" fill="#05070D" opacity=".5"/>
+<ellipse cx="281.75" cy="297" rx="26" ry="4" fill="#05070D" opacity=".55"/>
+<ellipse cx="147.75" cy="295" rx="16" ry="3" fill="#05070D" opacity=".4"/>
 <g class="hk-floorbox" transform="translate(20 -4)" stroke="#15233F" stroke-width="2.5" stroke-linejoin="round">
 <path d="M298 258h58v46h-58z" fill="url(#hk-face2)"/>
 <path d="M356 258l12-8v46l-12 8z" fill="#A97A43"/>
@@ -139,20 +143,34 @@
 <g fill="#15233F" stroke="none"><path d="M305 290l4-7 4 7z"/><rect x="308" y="289" width="2" height="8"/><path d="M314 290l4-7 4 7z"/><rect x="317" y="289" width="2" height="8"/></g>
 </g>
 <g class="hk-rock"><g stroke="#15233F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-<!-- one shared oblique view: far wheel, axle, rails, braces and handle sit in a plane just behind the boxes -->
-<g class="hk-wheel hk-far" transform="matrix(0.875,-0.5,0,1,151.75,267)"><circle r="24" fill="#1B2232"/><circle r="20.5" fill="none" stroke="#3E4964" stroke-width="2.4" stroke-dasharray="3.5 4.5"/><circle r="10" fill="#2A3246" stroke-width="1.6"/></g>
-<path d="M151.75 263.5H283.75v7H151.75z" fill="#3A4560"/>
-<polygon points="165.75,281 175.75,281 189.75,53 179.75,53" fill="url(#hk-rail)"/>
-<polygon points="261.75,281 271.75,281 285.75,53 275.75,53" fill="url(#hk-rail)"/>
-<path d="M178.3 125.55L182.24 61.29M274.3 125.55L278.24 61.29" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
-<rect x="186.7" y="99.25" width="86.00" height="7" rx="3" fill="#1A4594"/>
-<rect x="188.6" y="68.15" width="86.00" height="7" rx="3" fill="#1A4594"/>
-<path d="M184.75 53C184.75 19 280.75 19 280.75 53" fill="none" stroke-width="15"/>
-<path d="M184.75 53C184.75 19 280.75 19 280.75 53" fill="none" stroke="#2C62C0" stroke-width="9"/>
-<path d="M184.75 53C184.75 19 280.75 19 280.75 53" fill="none" stroke="#C2381A" stroke-width="9" pathLength="100" stroke-dasharray="0 32 36 100" stroke-linecap="butt"/>
-<path d="M136.5,294L256.5,294L279.25,281L159.25,281z" fill="url(#hk-plate)"/>
-<path d="M136.5 294L256.5 294L256.5 300L136.5 300z" fill="#7F8BA0"/>
-<path d="M256.5 294L279.25 281L279.25 287L256.5 300z" fill="#6B768C"/>
+<!-- one shared oblique view, lit from the upper left like the boxes: far wheel, axle, tube frame, braces, plate -->
+<g class="hk-wheel hk-far"><g transform="matrix(0.875,-0.5,0,1,144.75,267)"><circle r="24" fill="#0A0E16"/></g>
+<path d="M144.75,240.2L151.75,240.2M144.75,293.8L151.75,293.8" stroke-width="2"/>
+<g transform="matrix(0.875,-0.5,0,1,151.75,267)"><circle r="24" fill="#141A26"/><circle r="20.5" fill="none" stroke="#262E40" stroke-width="2.6" stroke-dasharray="3.5 4.5"/><path d="M-21-9A23 23 0 0 1 -9-21" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/><circle r="9" fill="#2A3246" stroke-width="1.6"/><circle r="3.5" fill="#6B5420" stroke-width="1.4"/></g></g>
+<path d="M151.75 264H283.75v6H151.75z" fill="#3A4560"/>
+<path d="M170.75 281L184.75 53C184.75 19 280.75 19 280.75 53L266.75 281" fill="none" stroke="#15233F" stroke-width="13" stroke-linejoin="round"/>
+<path d="M170.75 281L184.75 53C184.75 19 280.75 19 280.75 53L266.75 281" fill="none" stroke="#173F86" stroke-width="9.5" stroke-linejoin="round"/>
+<path d="M170.75 281L184.75 53C184.75 19 280.75 19 280.75 53L266.75 281" fill="none" stroke="#2E68C8" stroke-width="5.2" transform="translate(-1.3 -1)" stroke-linejoin="round"/>
+<path d="M170.75 281L184.75 53C184.75 19 280.75 19 280.75 53L266.75 281" fill="none" stroke="#A9C4F2" stroke-opacity=".75" stroke-width="1.8" transform="translate(-2.6 -2)" stroke-linejoin="round"/>
+<path d="M170.75 281L184.75 53" fill="none" stroke="#06112A" stroke-opacity=".28" stroke-width="9.5"/>
+<path d="M184.75 53C184.75 19 280.75 19 280.75 53" fill="none" stroke="#15233F" stroke-width="13" pathLength="100" stroke-dasharray="36 164" stroke-dashoffset="-32"/>
+<path d="M184.75 53C184.75 19 280.75 19 280.75 53" fill="none" stroke="#8E2711" stroke-width="9.5" pathLength="100" stroke-dasharray="36 164" stroke-dashoffset="-32"/>
+<path d="M184.75 53C184.75 19 280.75 19 280.75 53" fill="none" stroke="#C93D1E" stroke-width="5.2" transform="translate(-1.3 -1)" pathLength="100" stroke-dasharray="36 164" stroke-dashoffset="-32"/>
+<path d="M184.75 53C184.75 19 280.75 19 280.75 53" fill="none" stroke="#F39A7E" stroke-opacity=".75" stroke-width="1.8" transform="translate(-2.6 -2)" pathLength="100" stroke-dasharray="36 164" stroke-dashoffset="-32"/>
+<path d="M187.2 102.75L272.2 102.75" fill="none" stroke="#15233F" stroke-width="9"/>
+<path d="M187.2 102.75L272.2 102.75" fill="none" stroke="#163A7C" stroke-width="6"/>
+<path d="M187.2 102.75L272.2 102.75" fill="none" stroke="#2F66C4" stroke-width="3" transform="translate(0 -1)"/>
+<path d="M187.2 102.75L272.2 102.75" fill="none" stroke="#A9C4F2" stroke-opacity=".7" stroke-width="1.1" transform="translate(0 -2.2)"/>
+<ellipse cx="187.2" cy="102.75" rx="2.6" ry="5" fill="#0F2756" stroke-width="1.6"/><ellipse cx="272.2" cy="102.75" rx="2.6" ry="5" fill="#0F2756" stroke-width="1.6"/>
+<path d="M189.1 71.65L274.1 71.65" fill="none" stroke="#15233F" stroke-width="9"/>
+<path d="M189.1 71.65L274.1 71.65" fill="none" stroke="#163A7C" stroke-width="6"/>
+<path d="M189.1 71.65L274.1 71.65" fill="none" stroke="#2F66C4" stroke-width="3" transform="translate(0 -1)"/>
+<path d="M189.1 71.65L274.1 71.65" fill="none" stroke="#A9C4F2" stroke-opacity=".7" stroke-width="1.1" transform="translate(0 -2.2)"/>
+<ellipse cx="189.1" cy="71.65" rx="2.6" ry="5" fill="#0F2756" stroke-width="1.6"/><ellipse cx="274.1" cy="71.65" rx="2.6" ry="5" fill="#0F2756" stroke-width="1.6"/>
+<path d="M136.5,294L256.5,294L279.25,281L159.25,281z" fill="url(#hk-plate-top)"/>
+<path d="M136.5,294L256.5,294L256.5,300L136.5,300z" fill="#6E7A90"/>
+<path d="M256.5,294L279.25,281L279.25,287L256.5,300z" fill="#535E73"/>
+<path d="M139.5,292.4L253.5,292.4" stroke="#fff" stroke-opacity=".7" stroke-width="1.4"/>
 <!-- top box -->
 <path d="M160 142h84v70h-84z" fill="url(#hk-face2)"/>
 <path d="M244 142l12-8v70l-12 8z" fill="#A97A43"/>
@@ -173,7 +191,9 @@
 <rect x="222" y="262" width="24" height="17" rx="1.5" fill="#FFF8EC" stroke="#C2381A" stroke-width="2"/>
 <path d="M226 268h16M226 273h10" stroke="#C2381A" stroke-width="1.6"/>
 <!-- near wheel, in front of the frame on the right -->
-<g class="hk-wheel hk-near" transform="matrix(0.875,-0.5,0,1,283.75,267)"><circle r="24" fill="#1B2232"/><circle r="20.5" fill="none" stroke="#3E4964" stroke-width="2.4" stroke-dasharray="3.5 4.5"/><circle r="13" fill="url(#hk-rim)"/><path d="M0-13V13M-13 0H13" stroke="#6B768C" stroke-width="1.6"/><circle r="5" fill="#C9962E"/><circle r="1.6" fill="#15233F" stroke="none"/></g>
+<g class="hk-wheel hk-near"><g transform="matrix(0.875,-0.5,0,1,276.75,267)"><circle r="24" fill="#0E131D"/></g>
+<path d="M276.75,240.2L283.75,240.2M276.75,293.8L283.75,293.8" stroke-width="2"/>
+<g transform="matrix(0.875,-0.5,0,1,283.75,267)"><circle r="24" fill="#1E2638"/><circle r="20.5" fill="none" stroke="#3E4964" stroke-width="2.6" stroke-dasharray="3.5 4.5"/><path d="M-21-9A23 23 0 0 1 -9-21" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/><circle r="13.5" fill="url(#hk-rim)"/><path d="M0-13V13M-13 0H13M-9-9L9 9M9-9L-9 9" stroke="#6B768C" stroke-width="1.3"/><circle r="6" fill="#C9962E"/><circle r="3" cx="-1.2" cy="-1.6" fill="#F2CF6E" stroke="none"/><circle r="1.3" fill="#15233F" stroke="none"/></g><path d="M283.75,264.4h7.5a2.6 2.6 0 0 1 0 5.2h-7.5z" fill="#B9C2D0" stroke-width="1.6"/></g>
 </g></g>
 </svg>
     </div>
@@ -399,7 +419,7 @@
     <p class="tu-note">Texting photos gets you a faster junk quote.</p>
   </div>
 </div>
-<script src="script.js?v=r7" defer></script>
-<script src="rive/athena-rive.js?v=r7" defer></script>
+<script src="script.js?v=r8" defer></script>
+<script src="rive/athena-rive.js?v=r8" defer></script>
 </body>
 </html>
