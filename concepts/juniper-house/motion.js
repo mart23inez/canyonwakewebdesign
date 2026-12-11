@@ -46,9 +46,13 @@
       var y = window.scrollY || 0;
       var want = y > 140;
       if (want !== shrunk) { shrunk = want; hdr.classList.toggle('is-shrunk', want); }
-      if (toTop) toTop.classList.toggle('is-on', y > innerHeight * 2);
+      if (toTop) {
+        toTop.classList.toggle('is-on', y > innerHeight * 2);
+        /* review round: step aside once the footer is on screen */
+        if (foot) toTop.classList.toggle('is-foot', foot.getBoundingClientRect().top < innerHeight - 40);
+      }
     };
-    var toTop = null;
+    var toTop = null, foot = $('.site-footer');
     /* back-to-top: a small brass plaque, after about two screens; it sits above the phone bar */
     toTop = document.createElement('a');
     toTop.className = 'to-top'; toTop.href = '#top'; toTop.setAttribute('data-glide-top', '');

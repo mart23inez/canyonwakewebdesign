@@ -2460,3 +2460,152 @@ html { background: #0b080d; }
   .live-dot { animation: none !important; }
   .tile, .tile::after, .reveal, .reveal.is-open, .mbar, .mbar:not(.is-away), .row-chip, .key-pop:not([hidden]), .sp-scrim:not([hidden]) { transition: none; }
 }
+
+/* =================================================================
+   Round 14: overnight polish (2026-12-11)
+   ================================================================= */
+/* 1. option tiles on phones: one tile per row, the title over its one-line note, so nothing wraps to 3 or 4 lines */
+@media (max-width: 599px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .tile { min-height: 56px; padding: 9px 34px 9px 14px; }
+  .tile small { margin-top: 2px; }
+  .tile::after { top: 50%; right: 13px; width: 10px; height: 10px; margin-top: -5px; }
+}
+@media (max-width: 359px) { .slip.form-card { padding-inline: 14px; } .tile { padding: 9px 30px 9px 12px; } .tile small { font-size: 12.5px; } .tile::after { right: 11px; } }
+
+/* 2. seats page on phones: the stand-in photo note sits under the night picker, clear of the heading */
+/* (placement now handled in round 15: the note sits on its own line at the foot of the header) */
+
+/* 3. seat tools on the narrowest phones: words only, so the icons are never squeezed to a dot */
+.tool-btn svg { flex: none; }
+@media (max-width: 359px) { .tools-r .tool-btn svg { display: none; } }
+
+/* 4. seat list on phones: every row's note sits on its own line under the row name */
+@media (max-width: 699px) { .list-rows .lr header p { flex-basis: 100%; } }
+
+/* 5. seats page, desktop: "Good to know" fills the space under the map and "Your seats" follows the scroll */
+@media (min-width: 1101px) and (max-width: 1599px) {
+  .bo-grid { grid-template-areas: "map cart" "help cart"; grid-template-rows: auto 1fr; }
+  .bo-grid .bo-help { align-self: start; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px clamp(20px, 2.4vw, 40px); align-items: start; }
+  .bo-grid .bo-help h2 { font-size: clamp(34px, 2.9vw, 46px); line-height: 1; }
+  .bo-grid .help-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 2vw, 32px); margin-top: 0; }
+  .bo-grid .help-list li:nth-child(-n+2) { border-top: 0; padding-top: 2px; }
+  .bo-aside:has(.hold-form[hidden]) { position: sticky; top: calc(var(--hdr) + 18px); }
+}
+
+@media (min-width: 1280px) and (max-width: 1599px) { .bo-grid .bo-help { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } }
+
+/* 6. credits: the heading leads and the cards run the full width, four across on a wide screen */
+.credits-page .help-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(18px, 2vw, 30px); }
+.credits-page .help-grid h2 .hl { color: var(--amber); }
+.credits-page .help-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: clamp(14px, 1.4vw, 22px); }
+
+/* 8. Map / List toggle: full 44px tap height */
+.view-toggle { padding: 0; }
+.view-toggle button { min-height: 44px; }
+.tools-r .tool-btn { min-height: 46px; }
+
+/* =================================================================
+   Round 15: review fixes (2026-12-11)
+   ================================================================= */
+/* 1. "Top": a slim tab in the page gutter on wide screens only, so it never sits on content; gone on phones and tablets,
+      and it steps aside when the footer arrives (motion.js adds .is-foot) */
+.to-top { right: 0; bottom: 96px; width: clamp(26px, calc(var(--gutter) - 10px), 40px); height: 64px; gap: 4px; border-radius: 2px 0 0 2px; }
+.to-top span { font-size: 9px; letter-spacing: .1em; }
+.to-top.is-foot { opacity: 0; transform: translateY(8px); pointer-events: none; }
+@media (max-width: 1099px) { .to-top { display: none; } }
+
+/* 2. header: one line at every width */
+.nav a, .hdr-call b, .hdr-call i, .wordmark b, .wordmark i { white-space: nowrap; }
+.nav ul { flex-wrap: nowrap; }
+@media (min-width: 700px) and (max-width: 1439px) {
+  .hdr { gap: clamp(12px, 1.6vw, 28px); }
+  .nav ul { gap: clamp(12px, 1.5vw, 26px); }
+  .hdr-call { padding-left: clamp(10px, 1.2vw, 20px); }
+}
+@media (min-width: 700px) and (max-width: 1099px) { .nav a { font-size: 15px; } .hdr-call i { display: none; } }
+@media (min-width: 1240px) and (max-width: 1399px) { .hdr-call i { display: none; } }
+
+/* 3 + 4. seats page, 701 to 1100: photo note under the night picker; map and "Your seats" side by side, tips under the map */
+@media (max-width: 1359px) {
+  .bo-head-photo { padding-bottom: 46px; }
+  .bo-head-photo .photo-note { position: absolute; left: 0; right: 0; bottom: 14px; order: 0; margin: 0; padding: 0 var(--gutter); text-align: center; }
+}
+@media (max-width: 359px) { .bo-head-photo { padding-bottom: 60px; } }
+@media (min-width: 900px) and (max-width: 1100px) {
+  .bo-grid { grid-template-columns: minmax(0, 1fr) minmax(300px, 340px); grid-template-areas: "map cart" "help cart"; grid-template-rows: auto 1fr; }
+  .bo-grid .map-card { grid-area: map; } .bo-grid .bo-help { grid-area: help; align-self: start; }
+  .bo-aside { grid-area: cart; max-width: none; }
+  .bo-aside:has(.hold-form[hidden]) { position: sticky; top: calc(var(--hdr) + 18px); }
+}
+@media (min-width: 701px) and (max-width: 899px) { .bo-aside { max-width: none; } }
+
+/* 5. home "Ask us anything": the side column is a framed picture over a box-office card (sample details) */
+.ask-side { display: grid; gap: 16px; align-content: start; margin-top: 28px; }
+.ask-pic { display: none; margin: 0; }
+.ask-card { padding: clamp(16px, 1.5vw, 22px); border-radius: 2px; background: radial-gradient(90% 60% at 0% 0%, rgba(214, 140, 60, .14), transparent 70%), linear-gradient(180deg, #1c1120, #120b15); box-shadow: inset 0 0 0 1px rgba(240, 180, 92, .22); }
+.ac-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 0 0 12px; font: 600 24px/1.1 var(--f-display); color: var(--cream); }
+.ac-tag, .ask-facts small, .smp { font: 600 10.5px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: #e0a04a; }
+.ac-tag { padding: 5px 7px; box-shadow: inset 0 0 0 1px rgba(240, 180, 92, .45); border-radius: 2px; }
+.ask-facts small, .smp { margin-left: 4px; white-space: nowrap; }
+.ask-side .ask-facts { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
+.ask-side .ask-facts > div { padding: 11px 0; border-top: 1px dashed rgba(241, 227, 200, .16); }
+.ask-side .ask-facts dd { margin: 4px 0 0; font-size: 15.5px; line-height: 1.45; color: var(--label); overflow-wrap: anywhere; }
+.ac-note { margin: 4px 0 0; padding-top: 11px; border-top: 1px dashed rgba(241, 227, 200, .16); font-size: 13px; line-height: 1.45; color: var(--on-dark-2); }
+@media (min-width: 600px) and (max-width: 980px) { .ask-side .ask-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; } }
+@media (min-width: 981px) {
+  .ask-stage { grid-template-columns: minmax(0, 1fr) clamp(280px, 24vw, 380px); align-items: stretch; }
+  .ask-side { margin-top: 0; grid-template-rows: minmax(160px, 1fr) auto; }
+  .ask-pic { position: relative; display: block; min-height: 160px; overflow: hidden; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(240, 180, 92, .3), 0 24px 50px -30px rgba(0, 0, 0, .9); }
+  .ask-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% 40%; filter: sepia(.45) saturate(1.3) brightness(1.15); }
+  .ask-pic::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(240, 180, 92, .35), inset 0 0 0 6px rgba(18, 11, 21, .55), inset 0 0 0 7px rgba(240, 180, 92, .2); pointer-events: none; }
+  .ask-pic figcaption { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; font-size: 12px; color: rgba(241, 227, 200, .85); text-shadow: 0 1px 6px #000; }
+  .ask > .ask-photo { display: none; }
+}
+
+/* 6. questions on desktop: one column beside the piano, so an open answer never leaves a hole; "More" is always last */
+@media (min-width: 981px) {
+  .q-list { grid-template-columns: minmax(0, 1fr); }
+  .q-list .more-btn { grid-column: auto; }
+}
+
+/* 7. phone tap targets: header nav and footer links are 44px tall */
+.nav a { min-height: 44px; }
+.site-footer a { min-height: 44px; }
+.site-footer ul { gap: 0; }
+.site-footer li { display: flex; flex-wrap: wrap; align-items: center; min-height: 32px; }
+.credits a { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; margin-block: -12px; }
+@media (min-width: 1240px) and (max-width: 1299px) { .hdr-next { display: none; } }
+@media (max-width: 699px) { main { padding-top: 44px; } }
+/* tablets from 900 up get the nav on the header line too */
+@media (min-width: 900px) and (max-width: 980px) {
+  .nav { display: block; margin-left: auto; }
+  .nav ul { gap: 12px; }
+  .nav a { font-size: 14.5px; }
+  .hdr { gap: 14px; }
+  .hdr-call { margin-left: 0; padding-left: 12px; }
+  .hdr-call b { font-size: 15px; }
+}
+/* ask: on small laptops the side column drops under the form as a picture-and-card row, so the form keeps its width */
+@media (min-width: 981px) {
+  .ask-stage { grid-template-columns: minmax(0, 1fr) clamp(280px, 22vw, 360px); }
+  .tile { padding-right: 18px; }
+}
+@media (min-width: 981px) and (max-width: 1199px) {
+  .ask-stage { grid-template-columns: minmax(0, 1fr); }
+  .ask-side { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto; align-items: stretch; }
+  .ask-side .ask-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+}
+
+/* footer social row: sample icons in the brass line style (not live links in this concept) */
+.foot-social { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.fs-i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 2px; background: rgba(241, 227, 200, .05); box-shadow: inset 0 0 0 1px rgba(240, 180, 92, .35); color: #f0b45c; }
+.fs-i svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.foot-social .smp { margin-left: 6px; }
+/* Round 16: tablets (700 to 899 wide) get the nav as a row under the header, like phones, so no width is without navigation */
+@media (min-width: 700px) and (max-width: 899px) {
+  .nav { display: block; position: absolute; left: 0; right: 0; top: 100%; margin: 0; background: #0e0a10; border-bottom: 1px solid var(--line-dark); }
+  .nav ul { justify-content: center; gap: clamp(22px, 5vw, 48px); padding: 0 var(--gutter); }
+  .nav a { min-height: 44px; font-size: 15.5px; }
+  main { padding-top: 44px; }
+}

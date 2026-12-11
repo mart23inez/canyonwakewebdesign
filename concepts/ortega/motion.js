@@ -85,9 +85,13 @@
   if (head && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { headGone = !es[0].isIntersecting; setMini(headGone && !pinnedNow); }, { threshold: 0 }).observe(head);
   }
+  // r15: the key shows only while the page is being scrolled back up (past two screens), so it never sits on what is being read
+  var lastY = window.scrollY, goingUp = false;
   function onScroll() {
     if (!toTop) return;
-    var show = window.scrollY > window.innerHeight * 2;
+    var y = window.scrollY;
+    if (y < lastY - 6) { goingUp = true; lastY = y; } else if (y > lastY + 6) { goingUp = false; lastY = y; }
+    var show = goingUp && y > window.innerHeight * 2;
     if (show === toTop.classList.contains('is-on')) return;
     toTop.classList.toggle('is-on', show);
     toTop.setAttribute('aria-hidden', String(!show));

@@ -319,12 +319,16 @@
   /* ---------------- FAQ: more questions / fewer (glide to the heading, then collapse) ---------------- */
   var more = $('#q-more'), rest = $('#q-rest');
   if (more && rest) {
-    /* round 10: on phones only three questions show; questions 4 to 6 move to the top of the hidden rest */
+    /* round 10: on phones only three questions show; questions 4 to 6 move to the top of the hidden rest (desktop: five show) */
     var qPhone = matchMedia('(max-width: 699px)'), qList = $('#q-list'), qExtra = $$('#q-list > .qa').slice(3);
     var n = 0;
     var qPlace = function () {
       if (qPhone.matches) { for (var i = qExtra.length - 1; i >= 0; i--) rest.insertBefore(qExtra[i], rest.firstChild); }
-      else qExtra.forEach(function (q) { qList.insertBefore(q, rest); });
+      else {
+        /* polish round: desktop shows five; the sixth leads the hidden rest and "More questions" takes its place in the grid */
+        qExtra.slice(0, 2).forEach(function (q) { qList.insertBefore(q, rest); });
+        for (var j = qExtra.length - 1; j >= 2; j--) rest.insertBefore(qExtra[j], rest.firstChild);
+      }
       n = rest.querySelectorAll('.qa').length;
       if (more.getAttribute('aria-expanded') !== 'true') more.innerHTML = 'More questions <span>(' + n + ')</span>';
     };

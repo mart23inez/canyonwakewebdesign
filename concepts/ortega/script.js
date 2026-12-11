@@ -505,10 +505,10 @@
       li.classList.toggle('is-on', n === cur);
     });
   }
-  var lastBarber = null, lastService = null;
+  var lastBarber = null, lastService = null, fromLink = false;
   form.addEventListener('change', function (e) {
     var n = e.target.name;
-    if (n === 'barber') { $('#barber-err').hidden = true; if (lastBarber && lastBarber !== e.target.value) clearFrom('service'); lastBarber = e.target.value; assign(); }
+    if (n === 'barber') { fromLink = false;$('#barber-err').hidden = true; if (lastBarber && lastBarber !== e.target.value) clearFrom('service'); lastBarber = e.target.value; assign(); }
     if (n === 'service') { $('#service-err').hidden = true; if (lastService && lastService !== e.target.value) clearFrom('when'); lastService = e.target.value; }
     if (n === 'day-pick') { picked = e.target.value; dayField.value = picked; dayField.dataset.label = e.target.dataset.label; renderSlots(e.target); assign(); requestAnimationFrame(function () { if (window.matchMedia('(max-width: 760px)').matches) slots.scrollIntoView({ behavior: smooth(), block: 'nearest' }); }); }
     if (n === 'time') { $('#when-err').hidden = true; markTabs(); assign(); if (!assignEl.hidden) assignEl.scrollIntoView({ behavior: smooth(), block: 'nearest' }); }
@@ -540,7 +540,7 @@
 
   function reset() {
     form.reset(); viewM = new Date(minM); renderMonth(0); clearWhen();
-    lastBarber = null; lastService = null; assign();
+    lastBarber = null; lastService = null; fromLink = false; assign();
     $$('.field', form).forEach(function (f) { f.classList.remove('is-bad'); });
     $$('.step > .err', form).forEach(function (p) { p.hidden = true; });
     go(0, false);
@@ -551,9 +551,17 @@
     opener = from || document.activeElement;
     if (!done.hidden) reset();
     form.hidden = false; done.hidden = true;
-    var start = barber || service ? 0 : cur;
-    if (barber) { var r = form.querySelector('input[name="barber"][data-key="' + barber + '"]'); if (r) { if (lastBarber && lastBarber !== r.value) clearFrom('service'); r.checked = true; lastBarber = r.value; start = 1; } }
-    if (service) { var sv = form.querySelector('input[name="service"][value="' + service + '"]'); if (sv) { if (lastService && lastService !== sv.value) clearFrom('when'); sv.checked = true; lastService = sv.value; if (val('barber')) start = 2; } }
+    // r15: a general link ("Book a cut", "Book a shave", the nav) always starts on step 1. A barber that an earlier
+    // barber link put on the form is dropped, and "Any barber" is set ready. Only a barber's own link skips ahead.
+    var start = 0;
+    if (barber) { var r = form.querySelector('input[name="barber"][data-key="' + barber + '"]'); if (r) { if (lastBarber && lastBarber !== r.value) clearFrom('service'); r.checked = true; lastBarber = r.value; start = 1; fromLink = true; } }
+    else {
+      var was = val('barber');
+      if (fromLink && was) { was.checked = false; lastBarber = null; clearFrom('service'); }
+      fromLink = false;
+      if (!val('barber')) { var any = form.querySelector('input[name="barber"][data-key="any"]'); if (any) { any.checked = true; lastBarber = service ? null : any.value; } }
+    }
+    if (service) { var sv = form.querySelector('input[name="service"][value="' + service + '"]'); if (sv) { if (lastService && lastService !== sv.value) clearFrom('when'); sv.checked = true; lastService = sv.value; if (barber) start = 2; } }
     assign();
     document.documentElement.classList.add('is-locked');
     dlg.showModal();
@@ -598,8 +606,10 @@
   go(0, false);
 
   // ---------- r13: "In today" on the visit plate, read from the same sample rota; each key opens booking with that barber ----------
-  var todayBox = $('#today'), todayList = $('#today-list');
-  if (todayBox && todayList) {
+  // r15: the closing band carries the same keys on wide screens
+  [[$('#today'), $('#today-list')], [$('#close-today'), $('#close-today [data-today-list]')]].forEach(function (pair) {
+    var todayBox = pair[0], todayList = pair[1];
+    if (!todayBox || !todayList) return;
     CHAIRS.forEach(function (c, i) {
       if (c[1][dow] !== '1') return;
       var k = c[0].toLowerCase(), b = document.createElement('button');
@@ -609,7 +619,7 @@
       todayList.appendChild(b);
     });
     todayBox.hidden = !todayList.children.length;
-  }
+  });
 
   // ---------- r13: a reel photo, larger. Swipe or arrow keys for the next style; closes with its opening reversed. ----------
   var lb = $('#lb');
