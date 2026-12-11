@@ -101,24 +101,4 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
-  // ---------- keep the floating Text us button off the page's own buttons ----------
-  var tu = document.getElementById('textus');
-  if (tu) {
-    var btns = [].slice.call(document.querySelectorAll('main .btn, main .seg, .ftr .btn, .ftr .social a'));
-    var ticking = false;
-    var check = function () {
-      ticking = false;
-      if (tu.querySelector('.textus__card:not([hidden])')) { tu.classList.remove('is-tucked'); return; }
-      var t = tu.getBoundingClientRect(); var pad = 12;
-      // on a phone, wait until the hero has been scrolled a little so the button never sits on the first screen's CTA or proof line
-      var hit = window.innerWidth < 900 && window.scrollY < window.innerHeight * .45;
-      for (var i = 0; i < btns.length && !hit; i++) {
-        var r = btns[i].getBoundingClientRect();
-        if (r.bottom > t.top - pad && r.top < t.bottom + pad && r.right > t.left - pad && r.left < t.right + pad) hit = true;
-      }
-      tu.classList.toggle('is-tucked', hit);
-    };
-    var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
-    window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); check();
-  }
 })();

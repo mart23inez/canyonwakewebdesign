@@ -27,7 +27,7 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --head: "Lilita One", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
   --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --text-bar: 0px; /* height reserved for the phone Text us button */
+  --text-bar: calc(5.5rem + env(safe-area-inset-bottom)); /* room under the footer so it scrolls clear of the always-on Text us button */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -322,9 +322,7 @@ h3 { font-size: clamp(1.35rem, 2.6vw, 1.6rem); }
 @media (min-width: 900px) { .ftr__top { grid-template-columns: 1.3fr 1fr 1fr 1.3fr; } }
 
 /* ---------- Text us ---------- */
-.textus { position: fixed; z-index: 45; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, calc(env(safe-area-inset-bottom) + .5rem)); }
-.textus { transition: opacity .25s var(--ease), transform .25s var(--ease); }
-.textus.is-tucked { opacity: 0; transform: translateY(1.5rem); pointer-events: none; }
+.textus { position: fixed; z-index: 1000; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, calc(env(safe-area-inset-bottom) + .5rem)); }
 .textus__btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 52px; padding: .75rem 1.2rem .75rem 1rem; border-radius: 999px; background: var(--cocoa); color: #fff; font: 800 1rem var(--body); text-decoration: none; border: 2px solid #fff; box-shadow: 0 12px 28px -12px rgba(42, 23, 20, .75); cursor: pointer; transition: transform .2s var(--ease), background-color .2s; }
 .textus__btn:hover { transform: translateY(-2px); background: #46261f; }
 .textus__btn svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: #FF9CCB; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -340,7 +338,6 @@ h3 { font-size: clamp(1.35rem, 2.6vw, 1.6rem); }
 .textus__status { min-height: 1.3em; margin-top: .5rem !important; font-weight: 700; color: var(--moss) !important; }
 .textus .is-desk { display: none; }
 @media (min-width: 900px) { .textus .is-desk { display: inline-flex; } .textus .is-phone { display: none; } }
-@media (max-width: 899px) { :root { --text-bar: 4.5rem; } }
 
 /* ---------- menu page ---------- */
 .mhero { padding: clamp(2rem, 5vw, 4rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
