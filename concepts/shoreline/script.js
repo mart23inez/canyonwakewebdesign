@@ -101,16 +101,32 @@
 
   /* Close the mobile page menu after a pick or an outside tap */
   var mnav = $('.mnav');
-  if (mnav) document.addEventListener('click', function (e) { if (mnav.open && !mnav.contains(e.target)) mnav.open = false; });
+  /* Upgrade 1: the page menu closes with its opening motion reversed (it used to snap shut).
+     Escape closes it too and hands focus back to the Pages button. Reduced motion: it just closes. */
+  if (mnav) {
+    var msum = $('summary', mnav), mlist = $('ul', mnav), mTimer = 0;
+    var closeNav = function (refocus) {
+      if (!mnav.open || mnav.classList.contains('is-closing')) return;
+      if (refocus && msum) msum.focus();
+      if (reduce.matches || !mlist) { mnav.open = false; return; }
+      var done = function () { clearTimeout(mTimer); mlist.removeEventListener('animationend', done); mnav.classList.remove('is-closing'); mnav.open = false; };
+      mnav.classList.add('is-closing');
+      mlist.addEventListener('animationend', done);
+      mTimer = setTimeout(done, 280);
+    };
+    if (msum) msum.addEventListener('click', function (e) { if (mnav.open) { e.preventDefault(); closeNav(); } });
+    document.addEventListener('click', function (e) { if (mnav.open && !mnav.contains(e.target)) closeNav(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mnav.open) closeNav(mnav.contains(document.activeElement)); });
+  }
 
   /* Filmstrip ("Mornings at the counter"), round 3.
-     - Glides left to right on its own and KEEPS gliding when the mouse is over it (Derick's ask).
+     - Glides left to right on its own for ONE full pass of the photos, then eases to rest (no pause button:
+       Derick's carousel rule, so the strip has to stop by itself, WCAG 2.2.2). A drag, swipe or arrow key starts another pass.
      - Press and hold (mouse, pen or touch) on a photo and drag to scrub the strip; on release it glides on from there.
      - Arrow keys scrub too when the strip has keyboard focus; keyboard focus pauses the glide.
-     - The Pause button stops it for good (WCAG 2.2.2). Reduced motion: no clones and no glide, just a scrollable row you can drag.
+     - Hover, touch and keyboard focus hold it. Reduced motion: no clones and no glide, just a scrollable row you can drag.
      - Without JS it is a plain horizontally scrollable row. */
   var film = $('[data-film]');
-  var toggle = $('[data-film-toggle]');
   if (film && $('.film-track', film)) {
     var track = $('.film-track', film);
     $$('img', track).forEach(function (i) { i.loading = 'eager'; i.draggable = false; });
@@ -122,13 +138,13 @@
     var phoneFilm = window.matchMedia('(max-width: 760px)').matches;
     var moving = !reduce.matches;
     if (!moving && phoneFilm) { film.classList.add('is-swipe'); var hint = $('[data-film-hint]'); if (hint) hint.textContent = 'Swipe or drag the strip for more.'; }
-    var x = 0, half = 0, speed = 0, last = 0, userPaused = false, focusPaused = false, dragging = false, visible = true;
+    var x = 0, half = 0, speed = 0, last = 0, travelled = 0, focusPaused = false, dragging = false, visible = true;
     var hoverPaused = false, touchHold = 0, vel = 0, dragV = 0, lastMoveX = 0, lastMoveT = 0;
     var startX = 0, startOff = 0, startScroll = 0, moved = 0;
     if (moving) {
       $$('.frame', track).forEach(function (f) { var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('img', c).forEach(function (i) { i.alt = ''; i.draggable = false; }); track.appendChild(c); });
       film.classList.add('is-moving');
-    } else if (toggle) { toggle.hidden = true; }
+    }
     function measure() { half = track.scrollWidth / 2; speed = half / 90; if (x <= -half || x > 0) x = -half / 2; }
     function wrapX(v) { if (!half) return v; while (v > 0) v -= half; while (v <= -half) v += half; return v; }
     function paint() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
@@ -136,10 +152,10 @@
       if (!last) last = t;
       var dt = Math.min(64, t - last); last = t;
       if (!dragging && visible && !document.hidden) {
-        var held = userPaused || focusPaused || hoverPaused || (touchHold && t < touchHold);
+        var held = travelled >= half || focusPaused || hoverPaused || (touchHold && t < touchHold);
         var target = held ? 0 : speed / 1000;                    /* px per ms */
         vel += (target - vel) * Math.min(1, dt / (held ? 220 : 650)); /* ease to a stop, ease back */
-        if (Math.abs(vel) > .0005) { x = wrapX(x + vel * dt); paint(); }
+        if (Math.abs(vel) > .0005) { x = wrapX(x + vel * dt); travelled += Math.abs(vel * dt); paint(); }
       }
       requestAnimationFrame(tick);
     }
@@ -165,7 +181,7 @@
     function endDrag(e) {
       if (!dragging) return;
       dragging = false; last = 0; film.classList.remove('is-dragging');
-      if (moving) { vel = Math.max(-2, Math.min(2, dragV)); if (e.pointerType !== 'mouse') touchHold = performance.now() + 1600; }
+      if (moving) { vel = Math.max(-2, Math.min(2, dragV)); travelled = 0; if (e.pointerType !== 'mouse') touchHold = performance.now() + 1600; }
       try { film.releasePointerCapture(e.pointerId); } catch (err) {}
     }
     film.addEventListener('dragstart', function (e) { e.preventDefault(); });
@@ -176,7 +192,7 @@
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
       var step = (e.key === 'ArrowRight' ? -1 : 1) * 160;
-      if (moving) { x = wrapX(x + step); paint(); } else { film.scrollLeft -= step; }
+      if (moving) { x = wrapX(x + step); travelled = 0; paint(); } else { film.scrollLeft -= step; }
     });
     film.addEventListener('focus', function () { if (film.matches(':focus-visible')) focusPaused = true; });
     film.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hoverPaused = true; });
@@ -184,13 +200,6 @@
     film.addEventListener('touchstart', function () { touchHold = performance.now() + 60000; }, { passive: true });
     film.addEventListener('touchend', function () { touchHold = performance.now() + 1600; }, { passive: true });
     film.addEventListener('blur', function () { focusPaused = false; });
-    if (toggle) toggle.addEventListener('click', function () {
-      userPaused = toggle.getAttribute('aria-pressed') !== 'true';
-      toggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-      film.classList.toggle('is-paused', userPaused);
-      $('[data-film-label]', toggle).textContent = userPaused ? 'Play the photos' : 'Pause the photos';
-      last = 0;
-    });
   }
 
   /* Walk map: the route draws as the section scrolls through; steps light single legs */
@@ -314,6 +323,54 @@
       var t = document.getElementById(a.getAttribute('href').slice(1));
       if (cats.indexOf(t) > -1) a.addEventListener('click', function (e) { if (folded) { e.preventDefault(); if (jump) jump.open = false; openBoard(t, true); history.replaceState(null, '', '#' + t.id); } });
     });
+  }
+
+  /* Upgrade 1: the dietary legend doubles as a filter. Tap V, VG or GF to show only the items
+     carrying that mark; boards with none are tucked away; tap again (or "Show everything") to
+     undo. No JS: the legend stays a plain key. Nothing is removed from the page. */
+  var dietKeys = $$('.legend [data-diet]'), dietStatus = $('[data-diet-status]'), boardsEl = $('.boards');
+  if (dietKeys.length && cats.length && dietStatus) {
+    var DIET = { v: 'vegetarian', vg: 'vegan', gf: 'gluten-free on request' }, diet = '';
+    var legend = dietKeys[0].parentNode;
+    legend.setAttribute('role', 'group'); legend.setAttribute('aria-label', 'Show only items with a dietary mark');
+    var dietBtns = dietKeys.map(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'diet-chip'; b.setAttribute('data-diet', d.getAttribute('data-diet')); b.setAttribute('aria-pressed', 'false');
+      while (d.firstChild) b.appendChild(d.firstChild);
+      d.parentNode.replaceChild(b, d);
+      return b;
+    });
+    var lh = document.createElement('p'); lh.className = 'legend-h'; lh.textContent = 'Tap a mark to show only those';
+    legend.insertBefore(lh, legend.firstChild);
+    var applyDiet = function (k, quiet) {
+      diet = k;
+      var total = 0, boardsOn = 0;
+      cats.forEach(function (bd) {
+        var n = 0;
+        $$('.item', bd).forEach(function (it) { var hit = !k || !!$('.mk-' + k, it); it.classList.toggle('is-out', !hit); if (hit) n++; });
+        bd.classList.toggle('is-none', !!k && !n);
+        total += n; if (n) boardsOn++;
+        var meta = $('.bt-meta', bd);
+        if (meta) {
+          if (!meta.getAttribute('data-all')) meta.setAttribute('data-all', meta.textContent);
+          meta.textContent = k ? n + (n === 1 ? ' item' : ' items') + ' shown, ' + DIET[k] : meta.getAttribute('data-all');
+        }
+        $$('a[href="#' + bd.id + '"]').forEach(function (a) { var li = a.closest('.cat-nav li'); if (li) li.hidden = !!k && !n; });
+      });
+      dietBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-diet') === k ? 'true' : 'false'); });
+      doc.classList.toggle('menu-sifted', !!k);
+      if (k && folded) { var open = cats.filter(function (bd) { return !bd.classList.contains('is-shut'); })[0]; if (!open || open.classList.contains('is-none')) { var first = cats.filter(function (bd) { return !bd.classList.contains('is-none'); })[0]; if (first) openBoard(first, false); } }
+      if (k) {
+        dietStatus.innerHTML = '<span></span> <button type="button" class="diet-clear">Show everything</button>';
+        dietStatus.firstChild.textContent = 'Showing ' + total + (k === 'gf' ? ' items that can be made gluten-free on request' : ' ' + DIET[k] + ' items') + ', in ' + boardsOn + ' of the ' + cats.length + ' sections.';
+        $('.diet-clear', dietStatus).addEventListener('click', function () { var b = dietBtns.filter(function (x) { return x.getAttribute('data-diet') === diet; })[0]; applyDiet(''); if (b) b.focus(); });
+      } else if (!quiet) { dietStatus.textContent = 'Showing the whole menu.'; }
+      dietStatus.hidden = !k && !!quiet;
+      if (boardsEl && !quiet && !reduce.matches) { boardsEl.classList.remove('is-sifting'); void boardsEl.offsetWidth; boardsEl.classList.add('is-sifting'); }
+      spy(); window.dispatchEvent(new Event('scroll'));
+    };
+    dietBtns.forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-diet'); applyDiet(diet === k ? '' : k); }); });
+    if (phoneMenu.addEventListener) phoneMenu.addEventListener('change', function () { if (diet) applyDiet(diet, true); });
   }
 
   /* Stay & work: seating zones, one open at a time, mirrored on the drawn plan */
@@ -646,8 +703,8 @@
 
   /* Round 13: swipe rows at phone widths also work with a mouse (a narrowed desktop browser).
      Mouse/pen drag scrolls the row with a little momentum; touch keeps native scrolling.
-     A drag never counts as a click. Rows with several items off-screen get prev/next arrows. */
-  function swipeRow(row, mq, arrows) {
+     A drag never counts as a click. No arrow buttons (Derick's carousel rule): drag or swipe only. */
+  function swipeRow(row, mq) {
     if (!row) return;
     var down = false, sx = 0, sl = 0, lastX = 0, lastT = 0, vel = 0, moved = 0, raf = 0, eatClick = false;
     function stopGlide() { if (raf) cancelAnimationFrame(raf); raf = 0; row.classList.remove('sw-drag'); }
@@ -683,39 +740,12 @@
     row.addEventListener('click', function (e) { if (eatClick) { e.preventDefault(); e.stopPropagation(); eatClick = false; } }, true);
     row.addEventListener('dragstart', function (e) { if (mq.matches) e.preventDefault(); });
     row.addEventListener('wheel', stopGlide, { passive: true });
-    if (!arrows) return;
-    var host = row.parentElement, track = row.querySelector('.film-track'), items = (track || row).children;
-    if (getComputedStyle(host).position === 'static') host.classList.add('sw-host-rel');
-    var nav = document.createElement('div'); nav.className = 'sw-arrows';
-    nav.innerHTML = '<button type="button" class="sw-prev" aria-label="Scroll back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-next" aria-label="Scroll on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
-    host.classList.add('sw-host'); host.insertBefore(nav, row.nextSibling);
-    var prevB = nav.firstChild, nextB = nav.lastChild;
-    function step(dir) {
-      stopGlide();
-      var w = items[0] ? items[0].getBoundingClientRect().width : 200;
-      row.scrollBy({ left: dir * Math.max(w, row.clientWidth * .7), behavior: reduce.matches ? 'auto' : 'smooth' });
-    }
-    prevB.addEventListener('click', function () { step(-1); });
-    nextB.addEventListener('click', function () { step(1); });
-    function paint() {
-      var w = items[0] ? items[0].getBoundingClientRect().width : 1, off = (row.scrollWidth - row.clientWidth) / Math.max(1, w);
-      var on = mq.matches && off > 2.5;
-      nav.hidden = !on; if (!on) return;
-      nav.style.top = (row.offsetTop + row.offsetHeight / 2) + 'px';
-      prevB.disabled = row.scrollLeft < 4;
-      nextB.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
-    }
-    row.addEventListener('scroll', paint, { passive: true });
-    window.addEventListener('resize', paint);
-    window.addEventListener('load', paint);
-    if (mq.addEventListener) mq.addEventListener('change', paint);
-    paint();
   }
   var phone760 = window.matchMedia('(max-width: 760px)'), phone860 = window.matchMedia('(max-width: 860px)');
-  swipeRow($('.cat-nav ul.cat-list'), phone860, false);
+  swipeRow($('.cat-nav ul.cat-list'), phone860);
   var swipeFilm = $('.film.is-swipe');
-  if (swipeFilm) swipeRow(swipeFilm, phone760, true);
-  swipeRow($('.recipe-row'), phone760, true);
+  if (swipeFilm) swipeRow(swipeFilm, phone760);
+  swipeRow($('.recipe-row'), phone760);
 
   /* Round 15: on a phone home page the lake photo, the walk, parking and access fold into one
      compact card, so the menu and ordering come first. Nothing is removed: the card opens it all
@@ -792,7 +822,31 @@
     if (head.getBoundingClientRect().top < stickyOffset() - 4) glide(head);
   });
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
+  /* Upgrade 1: pickup time as big tappable tiles, built from the select's own options.
+     The select stays in the form (same name, same values) and is what gets sent; the tiles
+     only set it. No JS: the select shows as before. */
+  var timeSel = document.getElementById('o-time');
+  if (timeSel && timeSel.options.length) {
+    var tiles = document.createElement('div');
+    tiles.className = 'time-tiles'; tiles.setAttribute('role', 'group'); tiles.setAttribute('aria-labelledby', 'o-time-label');
+    var timeHint = document.createElement('p'); timeHint.className = 'hint time-hint'; timeHint.setAttribute('role', 'status');
+    var paintTiles = function () {
+      $$('button', tiles).forEach(function (b, i) { b.setAttribute('aria-pressed', i === timeSel.selectedIndex ? 'true' : 'false'); });
+      timeHint.textContent = /later/i.test(timeSel.value) ? 'Say what time in the note below.' : '';
+    };
+    Array.prototype.forEach.call(timeSel.options, function (o, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'time-tile'; b.textContent = o.getAttribute('data-tile') || o.textContent;
+      if (o.getAttribute('data-tile')) b.setAttribute('aria-label', o.textContent);
+      b.addEventListener('click', function () { timeSel.selectedIndex = i; timeSel.dispatchEvent(new Event('change', { bubbles: true })); });
+      tiles.appendChild(b);
+    });
+    timeSel.addEventListener('change', paintTiles);
+    timeSel.parentNode.insertBefore(tiles, timeSel); timeSel.parentNode.insertBefore(timeHint, timeSel.nextSibling);
+    timeSel.hidden = true; timeSel.parentNode.classList.add('has-tiles');
+    var tl = document.getElementById('o-time-label'); if (tl) tl.removeAttribute('for');
+    if (timeSel.form) timeSel.form.addEventListener('reset', function () { setTimeout(paintTiles, 0); });
+    paintTiles();
+  }
+
 })();
