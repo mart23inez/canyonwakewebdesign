@@ -58,12 +58,12 @@
       var hud = document.createElement('div');
       hud.className = 'cine-hud'; hud.setAttribute('aria-hidden', 'true');
       var words = [
-        ['La mesa', 'The cloth goes down the whole length of the table.'],
-        ['Los platos', 'A place for every chair, one by one.'],
-        ['La comida', 'Pans of meat, rice, beans, tortillas and salsas.'],
-        ['¡Provecho!', 'Twenty people, one long table.']
+        ['La mesa', 'The cloth goes down the whole length of the table.', 'Primero'],
+        ['Los platos', 'A place for every chair, one by one.', 'Luego'],
+        ['La comida', 'Pans of meat, rice, beans, tortillas and salsas.', 'Después'],
+        ['¡Provecho!', 'Twenty people, one long table.', 'Y listo']
       ];
-      hud.innerHTML = '<ol class="cine-ch">' + words.map(function (w, i) { return '<li><span class="cine-n">0' + (i + 1) + ' / 04</span><span class="cine-w">' + w[0] + '</span><span class="cine-s">' + w[1] + '</span></li>'; }).join('') +
+      hud.innerHTML = '<ol class="cine-ch">' + words.map(function (w, i) { return '<li><span class="cine-n">' + w[2] + '</span><span class="cine-w">' + w[0] + '</span><span class="cine-s">' + w[1] + '</span></li>'; }).join('') +
         '</ol><div class="cine-line"><i></i></div>';
       /* the tour is the caption of the left column: it sits under the "Feeding twenty?" sign, in the space the copy
          and slider take once the table is set, so the left wall is never blank */
@@ -156,15 +156,18 @@
   var up = document.querySelector('.to-top');
   if (up) {
     up.hidden = false;
-    var shown = false;
+    var shown = false, atFoot = false;
     var check = function () {
       var y = lenis ? lenis.scroll : window.scrollY;
-      var on = y > window.innerHeight * 2;
+      var on = y > window.innerHeight * 2 && !atFoot;
       if (on !== shown) { shown = on; up.classList.toggle('is-on', on); up.tabIndex = on ? 0 : -1; up.setAttribute('aria-hidden', on ? 'false' : 'true'); }
     };
     up.tabIndex = -1; up.setAttribute('aria-hidden', 'true');
     if (lenis) lenis.on('scroll', check); else window.addEventListener('scroll', check, { passive: true });
     check();
+    /* r15: the tile steps aside once the footer is on screen, so it never sits on the credits line */
+    var foot = document.querySelector('.footer');
+    if (foot && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { atFoot = es[0].isIntersecting; check(); }, { rootMargin: '0px 0px -40px 0px' }).observe(foot);
     up.addEventListener('click', function () {
       if (lenis) lenis.scrollTo(0, { duration: 0.9 }); else window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
       var skip = document.querySelector('.skip'); if (skip) skip.focus({ preventScroll: true });

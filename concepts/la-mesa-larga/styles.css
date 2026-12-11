@@ -3052,3 +3052,118 @@ legend.step-h ~ * { clear: both; }
 #main .glass-card .hours-sample { margin: 0; }
 #main .glass-card .hours-sample .ph { display: block; margin-top: 6px; font-size: 16px; }
 #main .plaque .open-now { margin-bottom: 6px; }
+
+/* ===== r14: overnight polish (2026-12-11) ===== */
+/* nothing loops for ever: the open dot pulses three times and rests; pan steam rises for a few breaths once the table is on screen */
+.open-now[data-state="open"] .on-dot::after { animation-iteration-count: 3; }
+.cine-n { text-transform: uppercase; }
+.table-scene .pan::before { animation-iteration-count: 6; }
+.table-scene:not(.steam-go) .pan::before { animation-play-state: paused; }
+/* wide screens: the salsa list and card grow with the wall instead of sitting in a 1240px island */
+@media (min-width: 1081px) {
+  #main .salsa-grid { max-width: max(1240px, 80vw); }
+}
+/* phones: the welcome line wraps as one sentence, not as two side-by-side blocks */
+@media (max-width: 760px) {
+  .hero-where { display: block; line-height: 1.5; }
+  .hero-where::before { display: inline-block; vertical-align: middle; margin-right: 10px; width: 28px; }
+}
+/* menu filters on phones: an even two-by-two set of pills, the label on its own line above */
+@media (max-width: 480px) {
+  #main .mf-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #main .mf-h { grid-column: 1 / -1; margin: 2px 0 0 2px; }
+  #main .mf { justify-content: center; min-width: 0; padding: 0 10px; white-space: nowrap; }
+}
+@media (max-width: 350px) {
+  #main .mf { gap: 5px; padding: 0 6px; font-size: 14px; }
+  #main .mf small { min-width: 20px; padding: 4px 5px; font-size: 12px; }
+  #main .mf .ico-v { width: 18px; height: 18px; font-size: 10.5px; }
+  #main .mf .chile-i { width: 16px; height: 16px; }
+}
+/* order page step pills: full 44px tap height */
+#main .jump a { min-height: 44px; padding-block: 11px; }
+/* 320px phones: the five step pills stay on one row, and today's hours keep a gap from the day name */
+@media (max-width: 350px) {
+  #main .jump { gap: 5px; flex-wrap: nowrap; }
+  #main .jump a { flex: 1 1 0; min-width: 0; padding-inline: 2px; font-size: 14px; }
+  #main .glass-card .hours th, #main .glass-card .hours td { font-size: 16px; }
+  #main .glass-card .hours td { white-space: nowrap; padding-left: 8px; }
+  .hours tr.is-today th::after { font-size: 12.5px; letter-spacing: 0; }
+}
+/* menu rows: when a dish is shorter than its neighbour, the spare height goes under it, not between its name and description */
+#main .item { align-content: start; }
+
+/* ===== r15: review round 2 (2026-12-11) ===== */
+/* 5. phones get the drawn table back under the headcount slider; the slider box spans the column */
+@media (max-width: 760px) {
+  #main .teaser .table-scene { display: block; }
+  #main .teaser .count-box { align-self: stretch; width: auto; max-width: none; box-sizing: border-box; }
+}
+/* 1. back to top: gone on phones and tablets (the header and the bottom bar are already there); on desktop a small tile
+      that lives inside the page gutter, so it can never sit on a control or a line of text, and steps aside at the footer */
+@media (max-width: 1080px) { .to-top { display: none !important; } }
+@media (min-width: 1081px) {
+  .to-top { right: 4px; bottom: 22px; width: clamp(26px, calc(3vw - 10px), 44px); height: clamp(26px, calc(3vw - 10px), 44px); }
+  .to-top svg { width: 46%; height: 46%; }
+}
+/* 2. the order pad fills its column and lines up with the tile grid; on wide screens the contact fields sit three across */
+@media (min-width: 1081px) {
+  #main .send { max-width: none; }
+}
+@media (min-width: 1700px) {
+  #main .form-panel .fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #main .form-panel .fields .field--wide { grid-column: 2 / -1; }
+}
+/* 3. phones and tablets: "Your order" leaves the sticky strip. It is hidden until the first Add, then slides up as a slim,
+      solid bar just above the bottom bar */
+@media (max-width: 1080px) {
+  #main .cat-nav .order-pill { position: fixed; left: 10px; right: 10px; bottom: 12px; z-index: 44; margin: 0; min-height: 48px; padding: 6px 8px 6px 16px; border-radius: 10px;
+    background: linear-gradient(160deg, #3A2414, #22160C); box-shadow: 0 10px 22px -8px rgb(0 0 0 / .7), 0 0 0 1px hsl(38 45% 60% / .45);
+    opacity: 0; visibility: hidden; transform: translateY(18px); pointer-events: none;
+    transition: opacity .3s var(--ease), transform .4s var(--ease), visibility 0s linear .4s; }
+  #main .cat-nav .order-pill.has-items { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity .3s var(--ease), transform .4s var(--ease), visibility 0s; }
+  #main .cat-nav .order-pill > span:first-child { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 16.5px; }
+  #main .cat-nav .order-pill small { font-size: 14px; opacity: .9; }
+  #main .cat-nav .order-pill .n { width: 34px; height: 34px; font-size: 17px; }
+  html.has-order .toast { bottom: 76px; }
+}
+@media (max-width: 760px) {
+  #main .cat-nav .order-pill { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  html.has-order .toast { bottom: calc(136px + env(safe-area-inset-bottom, 0px)); }
+  html.has-order body:has(.order-pill) main { padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { #main .cat-nav .order-pill { transition: none; transform: none; } }
+/* 4. the family story (visit): a short sample story in place of the intake list */
+#main .letter .story-body { margin: 16px 0 0; display: grid; gap: 12px; max-width: 62ch; }
+#main .letter .story-body p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink); }
+#main .letter .story-sig { margin: 18px 0 0; font: 400 clamp(20px, 1.7vw, 25px)/1.2 var(--display); color: #8B3527; }
+#main .letter .story-sig span { font: italic 600 17px/1.2 var(--font-text); color: var(--ink-2); margin-right: 6px; }
+#main .letter .story-sample { margin: 18px 0 0; padding-top: 14px; border-top: 1px dashed hsl(30 30% 30% / .3); font-size: 15.5px; line-height: 1.5; }
+#main .letter .story-sample .ph-tag { margin-right: 6px; }
+@media (max-width: 760px) { #main .letter .story-body p { font-size: 17px; } }
+/* 6. sample social links in the footer: small Talavera-blue tiles */
+.foot-social { margin-top: 18px; }
+.foot-social ul { list-style: none; display: flex; gap: 10px; margin: 0 0 8px; padding: 0; }
+.foot-social a, .foot-social .soc { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #F0E7D3; background: radial-gradient(circle at 36% 30%, hsl(0 0% 100% / .22), transparent 45%), #2F4C7E;
+  box-shadow: 0 0 0 2px #F0E7D3, 0 0 0 3.5px #8A6428, 0 6px 10px -4px rgb(0 0 0 / .6); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.foot-social svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.foot-social svg .dot { fill: currentColor; stroke: none; }
+@media (hover: hover) { .foot-social a:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px #F0E7D3, 0 0 0 3.5px #E2C27A, 0 10px 14px -6px rgb(0 0 0 / .7); } }
+.foot-social a:focus-visible { outline: 3px solid #E2C27A; outline-offset: 4px; }
+.foot-social .ph { margin: 0; font-size: 14.5px; line-height: 1.4; color: #B9AE93; font-style: italic; max-width: 30ch; }
+@media (prefers-reduced-motion: reduce) { .foot-social a { transition: none; } }
+/* 7. order tiles in the narrow three-across desktop grid: smaller drawing, names break evenly, the V stays with its word */
+#main .pick b { text-wrap: balance; }
+#main .pick .v { white-space: nowrap; }
+@media (min-width: 1081px) and (max-width: 1699px) {
+  #main .pick .sw, #main .pick .sw.sw--ill { width: 62px; height: 62px; }
+  #main .pick label { grid-template-columns: 62px minmax(0, 1fr); gap: 12px; }
+  #main .pick b { font-size: 16.5px; }
+}
+/* 8. a field that gets focus after a failed submit lands clear of the sticky header and the "Your table" bar */
+#main .form-panel .field, #main .form-panel input, #main .form-panel textarea { scroll-margin-top: calc(var(--hdr-vis, 90px) + 96px); scroll-margin-bottom: 96px; }
+#main .letter .story-sample .ph-tag { color: #4A3A2A; border-color: hsl(25 30% 25% / .5); }
+#main .letter .story-sample .ph { color: #4A3A2A; }
+
+/* overnight r3: sample social icons are not links (match the other samples) */
+.foot-social .soc { cursor: default; }

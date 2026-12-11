@@ -14,6 +14,9 @@
     var h = $('[data-header]'), off = (h ? h.offsetHeight : 70) + 16;
     var cn = $('.cat-nav');
     if (cn && getComputedStyle(cn).position === 'sticky' && cn.offsetWidth > window.innerWidth * .8) off += cn.offsetHeight;
+    /* r15: on phones the order page's "Your table" bar sticks under the header too, so targets must clear it */
+    var ts = $('.table-side');
+    if (ts && getComputedStyle(ts).position === 'sticky' && ts.offsetWidth > window.innerWidth * .8) off += Math.min(ts.offsetHeight, 96) + 8;
     return off;
   }
   function glideY(el) {
@@ -219,7 +222,7 @@
     var n = lineCount(load());
     $$('[data-order-count]').forEach(function (b) { b.textContent = n; b.hidden = !n; });
     var pn = $('[data-pill-n]'), ps = $('[data-pill-sub]');
-    if (pn) { pn.textContent = n; ps.textContent = n ? (n === 1 ? '1 dish, ready to send' : n + ' dishes, ready to send') : 'Nothing added yet'; }
+    if (pn) { var pill = pn.closest('[data-order-pill]'); if (pill) pill.classList.toggle('has-items', n > 0); document.documentElement.classList.toggle('has-order', n > 0); pn.textContent = n; ps.textContent = n ? (n === 1 ? '1 dish, ready to send' : n + ' dishes, ready to send') : 'Nothing added yet'; }
   }
   paintCounts();
 
@@ -626,7 +629,7 @@
       Object.keys(checks).forEach(function (id) { var m = checks[id](document.getElementById(id).value); setErr(id, m); if (m && !bad) bad = id; });
       var s = state(), items = plan(s);
       if (!items.length && !bad) { status.textContent = 'The table is empty: pick at least one thing to eat.'; glide($('[data-group="mains"]'), { focus: true }); return; }
-      if (bad) { status.textContent = 'A couple of things are missing; they are marked above.'; var b = document.getElementById(bad); glide(b, { then: function () { b.focus({ preventScroll: true }); } }); return; }
+      if (bad) { status.textContent = 'A couple of things are missing; they are marked above.'; var b = document.getElementById(bad); glide(b.closest('.field') || b, { then: function () { b.focus({ preventScroll: true }); } }); return; }
       status.textContent = '';
       $('[data-sent-email]').textContent = $('#f-email').value.trim();
       $('[data-sent-list]').innerHTML = '<li><b>' + (picked(s) ? s.people + ' people, ' + (s.mode === 'catering' ? 'catering' : 'family meal') : 'Dishes from the menu') + '</b>, ' + esc(dateIn.value) + ($('#f-time').value ? ' at ' + esc($('#f-time').value) : '') + '</li>' + items.map(function (i) { return '<li>' + esc(i.name) + ': ' + esc(i.amt) + '</li>'; }).join('');
@@ -710,4 +713,13 @@
   if (faqMore && faqHead) faqMore.addEventListener('toggle', function () {
     if (!faqMore.open && faqHead.getBoundingClientRect().top < stickyOffset() - 4) glide(faqHead);
   });
+
+  /* r14: pan steam only starts once the table drawing is on screen, and then runs a set number of times (see styles.css) */
+  var scenes = document.querySelectorAll('.table-scene');
+  if (scenes.length && 'IntersectionObserver' in window) {
+    var steamIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('steam-go'); steamIO.unobserve(e.target); } });
+    }, { threshold: 0.35 });
+    scenes.forEach(function (sc) { steamIO.observe(sc); });
+  } else scenes.forEach(function (sc) { sc.classList.add('steam-go'); });
 })();
