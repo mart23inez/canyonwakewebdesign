@@ -120,16 +120,14 @@
 
   // ---- Picker icons (section B3, 2026-12-13): 16 small Rive marks over their drawn posters -------------------------
   // Source: chatgpt-handoffs/athenas-movers/rive-icons/scene.rml (artboard per icon, view model Icon: hover, seen, ink).
-  // ICON_RIV stays empty until Derick publishes the signed file; until then nothing is fetched and the posters
-  // (the pixel-checked rest frames) are the finished icons. After publish: copy build/am-icons.riv to rive/ and set
-  // ICON_RIV = 'rive/am-icons.riv?v=i1'. Same runtime as the emblem and helmet (runtime() above): never loaded twice.
+  // Published signed file wired 2026-12-13 (rive/am-icons.riv). Same runtime as the emblem and helmet (runtime() above): never loaded twice.
   // - The canvas lies exactly over the svg (whole-pixel 18 / 30 px boxes); the poster marks hide once it has drawn.
   // - Loads after load + idle, only for icons near the viewport; the file is fetched once and parsed once.
   // - seen: once, when an icon is half on screen (entrance plays one time), staggered 0/60/100/130/150/160 ms.
   // - hover: pointer or keyboard focus on the tile's label. ink: the tile's native radio/checkbox drives it (cream
   //   while checked, navy otherwise), re-read after every picker change, so "None" clearing other boxes is followed.
   // - An instance runs only while it has something to play: it pauses 700 ms after the last change.
-  var ICON_RIV = '';
+  var ICON_RIV = 'rive/am-icons.riv?v=i1';
   var icons = [].slice.call(document.querySelectorAll('.rvi[data-rvi]'));
   if (ICON_RIV && icons.length) (function () {
     var fileP = null, NAVY = [21, 35, 63], CREAM = [251, 246, 236], GAPS = [0, 60, 100, 130, 150, 160];
@@ -160,7 +158,9 @@
       canvas.setAttribute('aria-hidden', 'true'); el.appendChild(canvas);
       var p = el._rvi = { el: el, svg: svg, canvas: canvas, input: host.querySelector('input'), r: null, vm: null, timer: 0, seen: null, pendingSeen: false };
       p.wake = function () { if (!p.r) return; p.r.play(); clearTimeout(p.timer); p.timer = setTimeout(function () { p.r.pause(); }, 700); };
-      p.see = function () { if (!p.seen) { p.pendingSeen = true; return; } if (!p.seen.value) { p.seen.value = true; p.wake(); } };
+      // the 0..160 ms stagger is applied when "seen" is set, so it survives icons that finish loading together
+      p.see = function () { if (!p.seen) { p.pendingSeen = true; return; } if (p.seen.value || p.seeT) return;
+        p.seeT = setTimeout(function () { p.seen.value = true; p.wake(); }, p.delay || 0); };
       place(p);
       file().then(function (src) {
         var opt = { canvas: canvas, artboard: el.dataset.rvi, stateMachines: 'Main', autoplay: true, autoBind: true,
@@ -194,7 +194,7 @@
       var seen = new IntersectionObserver(function (es) {
         var n = 0;
         es.forEach(function (e) { if (!e.isIntersecting) return; seen.unobserve(e.target); var el = e.target, d = GAPS[Math.min(n++, GAPS.length - 1)];
-          setTimeout(function () { begin(el).see(); }, d); });
+          var p = begin(el); p.delay = d; p.see(); });
       }, { threshold: 0.5 });
       icons.forEach(function (el) { near.observe(el); seen.observe(el); });
     }
