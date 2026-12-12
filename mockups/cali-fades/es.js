@@ -135,6 +135,7 @@ window.CW_ES = {
   'Open in Google Maps': 'Abrir en Google Maps',
   '(opens in a new tab)': '(se abre en otra pestaña)',
   ' (opens in a new tab)': ' (se abre en otra pestaña)',
+  'Two black and gold barber chairs in front of lit arched mirrors on a dark wall': 'Dos sillas de barbero negras y doradas frente a espejos arqueados iluminados, sobre una pared oscura',
   'Black leather barber chairs under warm pendant lights': 'Sillas de barbero de cuero negro bajo lámparas colgantes de luz cálida',
   'From the chair': 'Desde la silla',
   'More sample reviews': 'Más reseñas de muestra',

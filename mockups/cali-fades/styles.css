@@ -184,7 +184,7 @@ section { position: relative; padding: var(--sec) var(--gut); }
 .svc-frame { aspect-ratio: 9 / 11; box-shadow: var(--sh-light); border: 10px solid var(--black); border-radius: 4px; outline: 1px solid var(--gold-ink); outline-offset: -16px; }
 .svc-frame img { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .6s var(--ease), transform 1.2s var(--ease); }
 .svc-frame img.is-on { opacity: 1; transform: none; }
-.svc-tag { position: absolute; right: 22px; top: 22px; z-index: 2; padding: 6px 14px; border-radius: 3px; background: var(--black); color: var(--white); font: 700 .78rem "Cinzel", serif; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--gold); }
+.svc-tag { position: absolute; right: 22px; top: 22px; z-index: 2; padding: 6px 14px; border-radius: 3px; background: var(--black); color: var(--white); font: 700 var(--t-12) "Cinzel", serif; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--gold); }
 .svc-list { display: grid; grid-template-columns: 1fr; counter-reset: svc; }
 .svc { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: clamp(14px, 2vw, 28px); align-items: center; padding: clamp(16px, 1.6vw, 24px) clamp(12px, 1.4vw, 22px); border-bottom: 1px solid rgba(17, 17, 19, .16); cursor: pointer; border-radius: 6px; transition: background .35s var(--ease); outline-offset: -3px; }
 .svc::before { counter-increment: svc; content: "0" counter(svc); font: 700 .82rem "Cinzel", serif; letter-spacing: .1em; color: var(--gold-ink); }
@@ -896,3 +896,14 @@ body { font-size: var(--t-body); }
 /* ES check after the snap: "COSTADOS" overran the 48 px meter label track into the slider. One shared label track sized to the longest label. */
 .meters { grid-template-columns: minmax(48px, max-content) 1fr; column-gap: 12px; }
 .meter { grid-column: 1 / -1; grid-template-columns: subgrid; }
+
+/* ============================================================
+   Fix round 2 (Art Manager per President), 2026-12-13.
+   1. Phones: the review-card quotes drop to the 14.4 step so the 20.8 featured quote clearly leads (no new size).
+   2. Phones: --t-display (address, chooser card title, "Meet the barbers") joins the 28.8 H3 step, so 30 and 28.8 become one size. Still under the 36.8 H2.
+   ============================================================ */
+@media (max-width: 760px) {
+  :root { --t-display: var(--t-29); }
+  .rv-q blockquote { font-size: var(--t-14); }
+}
+/* the photo tag is a label, not a sign: it takes the 12 step (was 12.48) */
