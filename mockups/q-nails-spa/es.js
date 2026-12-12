@@ -74,6 +74,7 @@ window.CW_ES = {
 
   // visit (location picker add-on)
   'Find your closest Q Nails': 'Encuentra tu Q Nails más cercano',
+  'Visit Q Nails in Lake Elsinore': 'Visita Q Nails en Lake Elsinore',
   'Add-on': 'Extra',
   'Location picker · from $150': 'Selector de sucursales · desde $150',
   'Choose a location': 'Elige una sucursal',
