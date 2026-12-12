@@ -2191,7 +2191,7 @@ h1, h2, h3, .sec-h { text-wrap: balance; }
   .pmenu .lang-pm { transition: opacity .2s ease, transform .26s var(--swing); }
   .pmenu.is-open .lang-pm { transition: opacity .32s ease calc(110ms + var(--i) * 45ms), transform .44s var(--swing) calc(110ms + var(--i) * 45ms); }
 }
-html.i18n-wait main, html.i18n-wait .site-header, html.i18n-wait .footer { opacity: 0; }
+html.i18n-wait main, html.i18n-wait .site-header, html.i18n-wait .footer { visibility: hidden; }
 
 /* Step 3: the "on the way" text replaces the drawn van cutaway (drawn vehicles were rejected) */
 .stop-ping { display: grid; align-content: center; gap: 10px; padding: 7% 8%; color: var(--on-dark);

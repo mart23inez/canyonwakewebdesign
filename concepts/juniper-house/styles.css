@@ -2614,7 +2614,7 @@ html { background: #0b080d; }
    Upgrade pass 2026-12-12 (Canyon Wake "upgrade everything")
    EN/ES switch, poster art for the acoustic and soul nights, the gliding review row.
    ========================================================================== */
-.es-pending body { opacity: 0; }
+html.es-pending body { visibility: hidden; }
 
 /* EN / ES switch: a small brass pill, same family as the header lamp */
 .lang { display: inline-flex; flex: none; align-items: stretch; border: 1px solid rgba(240, 180, 92, .45); border-radius: 999px; padding: 2px; background: rgba(20, 15, 23, .55); }
