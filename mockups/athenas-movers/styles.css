@@ -999,13 +999,17 @@ h3 { font-size: clamp(1.15rem, 2.5vw, 1.35rem); font-weight: 700; line-height: 1
 /* crafted moving box above the move label */
 .planbox { position: relative; z-index: 1; width: min(16rem, 78%); aspect-ratio: 240 / 190; margin: 0 auto -.3rem; }
 .bx { display: block; width: 100%; height: 100%; overflow: visible; }
+.planbox .bx-lid, .planbox .bx-open { transition: opacity .3s; }
+.planbox .bx-lid { opacity: 0; }
+.is-packed .planbox .bx-open { opacity: 0; }
+.is-packed .planbox .bx-lid { opacity: 1; }
 .planbox.hop .bx { animation: bx-hop .42s cubic-bezier(.22, 1, .36, 1); }
 @keyframes bx-hop { 0% { transform: translateY(0); } 35% { transform: translateY(-7px) rotate(-1deg); } 100% { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .planbox.hop .bx { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .planbox.hop .bx { animation: none; } .planbox .bx-lid, .planbox .bx-open { transition: none; } }
 
 /* option icons */
 .chip span svg.ci { width: 1.15rem; height: 1.15rem; margin-right: .45rem; color: var(--gold-d); flex: none; transition: color .15s; }
-.chip input:checked + span svg.ci { color: var(--gold-l); }
+.chip input:checked + span svg.ci { color: var(--gold-l); --ci-ink: #FBF6EC; }
 .picker .chip input[type="checkbox"]:checked + span::before { display: none; }
 .picker-sec { padding: calc(var(--sec) * .7) 0; }
 
