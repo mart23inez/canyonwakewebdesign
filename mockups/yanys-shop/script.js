@@ -313,7 +313,7 @@
       var ok = true;
       $$('[required]', form).forEach(function (f) {
         var bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value.trim()));
-        f.closest('.field').classList.toggle('bad', bad); f.setAttribute('aria-invalid', bad);
+        var fl = f.closest('.field'); if (fl) fl.classList.toggle('bad', bad); f.setAttribute('aria-invalid', bad);
         if (bad && ok) { f.focus(); ok = false; }
       });
       if (!ok) { e.preventDefault(); return; }
@@ -326,7 +326,8 @@
       var cf = $('#confirm'); form.hidden = true; cf.hidden = false; cf.focus();
     });
     $$('#custom-form input, #custom-form textarea').forEach(function (f) {
-      f.addEventListener('input', function () { if (f.closest('.field').classList.contains('bad') && f.value.trim()) { f.closest('.field').classList.remove('bad'); f.removeAttribute('aria-invalid'); } });
+      f.addEventListener('input', function () { var fl = f.closest('.field'); // the style checkboxes sit in .slip, not .field
+        if (fl && fl.classList.contains('bad') && f.value.trim()) { fl.classList.remove('bad'); f.removeAttribute('aria-invalid'); } });
     });
     var again = $('#confirm-again');
     if (again) again.addEventListener('click', function () {
