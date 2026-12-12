@@ -143,54 +143,134 @@ p { margin: 0; }
 .kicker-row { display: flex; align-items: end; justify-content: space-between; gap: 18px 40px; flex-wrap: wrap; margin-bottom: clamp(26px, 4vw, 48px); }
 .kicker-row .lede { margin-top: 12px; }
 
-/* ---------- hero ---------- */
-.hero { padding: clamp(28px, 5vw, 72px) var(--gutter) clamp(48px, 6vw, 90px); display: grid; gap: clamp(36px, 5vw, 64px); position: relative; overflow: hidden; }
-.hero::before { /* papel picado string across the top */
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 62px; background: url("images/papel.svg") repeat-x 0 0 / 132px 62px; opacity: .55; pointer-events: none;
+/* ---------- hero: bento gift collage (layout H, 2026-12-12) ----------
+   One cream card-stock tile holds the headline (papel picado along its top); four of Yaneth's product photos
+   sit in sticker-style tiles with a coloured offset shadow, a lotería-style label and washi tape.
+   Phone: headline tile, then a 2x2 grid. Desktop (>=1000px): 4 columns x 2 rows, headline tile on the left. */
+.hero { padding: clamp(14px, 2.2vw, 30px) var(--gutter) clamp(34px, 4vw, 54px); position: relative; }
+.bento {
+  display: grid; gap: clamp(14px, 1.4vw, 20px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "h h" "t a" "b k" "n n";
 }
-.hero-copy { position: relative; padding-top: 44px; }
-.hero h1 { font-size: clamp(2.6rem, 1.7rem + 4.6vw, 5.6rem); color: var(--text); max-width: 12ch; }
+.bt { position: relative; border: 2px solid var(--text); border-radius: 20px; background: var(--card); box-shadow: 5px 6px 0 var(--sh, var(--primary)); }
+.bt-head { grid-area: h; --sh: var(--primary); padding: 58px clamp(20px, 2.8vw, 46px) clamp(26px, 2.6vw, 40px); background: var(--card) var(--grain); overflow: hidden; container-type: inline-size; }
+.bt-head::before { /* papel picado string along the top of the card */
+  content: ""; position: absolute; left: -8px; right: -8px; top: -2px; height: 48px; background: url("images/papel.svg") repeat-x 0 0 / 104px 49px; opacity: .8; pointer-events: none;
+}
+.hero h1 { font-size: clamp(1.75rem, 12.4cqi, 3.4rem); color: var(--text); max-width: 13ch; }
 .hero h1 .pop { color: var(--primary); }
-.hero .lede { margin-top: 18px; color: var(--muted); }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 28px; }
+.hero .lede { margin-top: 14px; color: var(--muted); font-size: clamp(1.04rem, .98rem + .3vw, 1.18rem); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 22px; }
 .proof { display: flex; gap: 12px; align-items: flex-start; margin-top: 26px; max-width: 46ch; font-size: .98rem; color: var(--muted); }
 .proof q { quotes: "\201C" "\201D"; color: var(--text); font-weight: 600; }
 .proof .heart { flex: none; width: 26px; height: 26px; color: var(--primary); margin-top: 2px; }
 .paywith { margin-top: 18px; font-size: .9rem; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
 .paywith svg { margin-top: 2px; flex: none; }
 .paywith svg { width: 18px; height: 18px; color: var(--leaf); }
+/* the proof line, payment line and gift tag: under the photos on phones, tucked into the bottom of the headline card on desktop */
+.hero-notes { grid-area: n; padding: 6px 4px 0; }
+.hero .proof { margin-top: 0; }
+.hero .paywith { margin-top: 12px; }
+.gift-tag { /* a gift tag with a punched eyelet */
+  position: relative; display: inline-block; margin-top: 20px; background: var(--text); color: var(--card); font-weight: 700; font-size: .88rem; line-height: 1.2;
+  padding: 9px 16px 9px 32px; clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); rotate: -3deg; transform-origin: 0 50%;
+}
+.gift-tag::before { content: ""; position: absolute; left: 15px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--card); }
 
-.hero-art { position: relative; min-height: 380px; }
-.fan { position: relative; height: 100%; min-height: 380px; }
-.lcard {
-  --rot: 0deg; position: absolute; width: min(56vw, 250px); background: var(--card); border: 2px solid var(--text);
-  border-radius: var(--r-card); padding: 9px 9px 0; box-shadow: var(--shadow-lift); transform: rotate(var(--rot));
+.bt-pic { display: block; aspect-ratio: 1; text-decoration: none; color: var(--text); transition: translate .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+.bt-pic .ph { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; background: var(--rosa); }
+.bt-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s var(--ease-out); }
+.bt-tall { grid-area: t; --sh: var(--accent); }
+.bt-a { grid-area: a; --sh: var(--rosa-deep); }
+.bt-b { grid-area: b; --sh: var(--leaf); }
+.bt-wide { grid-area: k; --sh: var(--primary-deep); }
+.bt-tall img { object-position: 36% 40%; }
+.bt-a img { object-position: 50% 38%; }
+.bt-wide img { object-position: 50% 52%; }
+.bt-pic:hover { translate: 0 -2px; box-shadow: 7px 9px 0 var(--sh); color: var(--text); }
+.bt-pic:hover img { transform: scale(1.03); }
+.bt-pic:focus-visible { border-radius: 20px; outline-offset: 4px; }
+.bt-pic:active { translate: 0 1px; box-shadow: 3px 4px 0 var(--sh); }
+/* lotería-card label, like a sticker on the gift */
+.lbl {
+  position: absolute; z-index: 2; left: 9px; bottom: 9px; max-width: calc(100% - 18px); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; align-items: center;
+  background: var(--card); border: 1.5px solid var(--text); border-radius: 12px; padding: 5px 10px 6px 5px; rotate: -2deg; box-shadow: 0 8px 16px -10px rgba(46, 11, 37, .7);
 }
-.lcard::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--rosa-deep); border-radius: 7px; pointer-events: none; }
-.lcard .num { position: absolute; z-index: 2; top: 14px; left: 14px; background: var(--card); border: 1.5px solid var(--text); border-radius: 6px; font: 800 .82rem/1 var(--body); padding: 5px 6px; }
-.lcard img { border-radius: 5px; aspect-ratio: 1; object-fit: cover; width: 100%; border: 1.5px solid var(--text); }
-.lcard .ttl { display: block; text-align: center; font-family: var(--display); font-size: 1.32rem; padding: 8px 4px 10px; color: var(--text); letter-spacing: .02em; }
-.fan .lcard:nth-child(1) { --rot: -9deg; left: 0; top: 40px; z-index: 1; }
-.fan .lcard:nth-child(2) { --rot: 3deg; left: 24%; top: 0; z-index: 3; }
-.fan .lcard:nth-child(3) { --rot: 12deg; right: 0; top: 70px; z-index: 2; }
-.hero-art .tag {
-  position: absolute; z-index: 4; left: 4%; bottom: 0; background: var(--text); color: var(--card); font-weight: 700; font-size: .92rem;
-  padding: 10px 16px; border-radius: 999px; transform: rotate(-3deg); box-shadow: var(--shadow-card);
+.lbl .no { grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: var(--cta-text); display: grid; place-items: center; font: 800 .78rem/1 var(--body); }
+.lbl .nm { font-family: var(--display); font-size: 1.02rem; line-height: 1.1; white-space: nowrap; }
+.lbl .ct { grid-column: 2; font-size: .78rem; font-weight: 700; color: var(--muted); line-height: 1.25; }
+.lbl .go { grid-column: 3; grid-row: 1 / span 2; width: 16px; height: 16px; color: var(--primary); transition: translate .25s var(--ease-out); }
+.bt-pic:hover .lbl .go { translate: 3px 0; }
+/* washi tape on two tiles */
+.bt-a::after, .bt-wide::after {
+  content: ""; position: absolute; z-index: 3; top: -10px; right: 16px; width: 70px; height: 22px; rotate: 7deg; border-radius: 2px; pointer-events: none;
+  background: repeating-linear-gradient(45deg, rgba(227, 163, 58, .82) 0 6px, rgba(255, 248, 241, .82) 6px 12px); box-shadow: 0 1px 2px rgba(46, 11, 37, .18);
 }
+.bt-wide::after { right: auto; left: 22px; rotate: -6deg; background: repeating-linear-gradient(-45deg, rgba(239, 183, 210, .9) 0 6px, rgba(255, 248, 241, .85) 6px 12px); }
+/* one calm entrance: the tiles settle in, headline card first */
 @media (prefers-reduced-motion: no-preference) {
-  .fan .lcard { animation: deal .8s var(--ease-out) both; }
-  .fan .lcard:nth-child(1) { animation-delay: .12s; }
-  .fan .lcard:nth-child(2) { animation-delay: .24s; }
-  .fan .lcard:nth-child(3) { animation-delay: .36s; }
-  @keyframes deal { from { opacity: 0; transform: translateY(40px) rotate(0deg); } }
+  .bento > .bt { animation: unwrap .7s var(--ease-out) both; }
+  .bento > .bt-head { animation-name: unwrap-head; }
+  .bento > .bt:nth-child(2) { animation-delay: .08s; }
+  .bento > .bt:nth-child(3) { animation-delay: .16s; }
+  .bento > .bt:nth-child(4) { animation-delay: .24s; }
+  .bento > .bt:nth-child(5) { animation-delay: .32s; }
+  @keyframes unwrap { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+  @keyframes unwrap-head { from { transform: translateY(10px); } }
 }
-@media (min-width: 600px) { .fan .lcard { width: 250px; } .hero-art, .fan { min-height: 440px; } }
+@media (prefers-reduced-motion: reduce) { .bt-pic, .bt-pic img, .lbl .go { transition: none; } }
+/* shared keyframe (custom page photos, the order confirmation) */
+@keyframes deal { from { opacity: 0; transform: translateY(40px) rotate(0deg); } }
+@media (min-width: 600px) {
+  .lbl { left: 12px; bottom: 12px; padding: 6px 12px 7px 6px; }
+  .lbl .no { width: 34px; height: 34px; font-size: .84rem; }
+  .lbl .nm { font-size: 1.2rem; }
+  .lbl .ct { font-size: .84rem; }
+}
+@media (max-width: 599px) {
+  .lbl { left: 7px; bottom: 7px; max-width: calc(100% - 14px); grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; padding: 4px 9px 5px 4px; border-radius: 10px; }
+  .lbl .go { display: none; }
+  .lbl .no { width: 24px; height: 24px; font-size: .68rem; }
+  .lbl .nm { font-size: .95rem; }
+  .lbl .ct { font-size: .72rem; }
+}
+@media (max-width: 379px) { .lbl .no { display: none; } .lbl { grid-template-columns: minmax(0, 1fr); padding-left: 9px; } .lbl .ct { grid-column: 1; } }
+/* desktop: the notes join the bottom of the headline card, so the card reads as one tile (dashed fold between them) */
 @media (min-width: 1000px) {
-  .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: center; min-height: min(86vh, 860px); }
-  .hero-copy { padding-top: 30px; }
-  .hero-art, .fan { min-height: 520px; }
-  .fan .lcard { width: clamp(240px, 19vw, 330px); }
-  .fan .lcard:nth-child(3) { right: -2%; }
+  .bt-head { border-bottom: 0; border-radius: 20px 20px 0 0; }
+  .hero-notes {
+    position: relative; z-index: 1; margin-top: calc(-1 * clamp(14px, 1.4vw, 20px)); padding: 16px clamp(28px, 3vw, 46px) 24px;
+    background: var(--card) var(--grain); border: 2px solid var(--text); border-top: 0; border-radius: 0 0 20px 20px; box-shadow: 5px 6px 0 var(--primary);
+  }
+  .hero-notes::before { content: ""; position: absolute; left: clamp(28px, 3vw, 46px); right: clamp(28px, 3vw, 46px); top: 0; border-top: 1.5px dashed var(--rosa-deep); }
+}
+/* 1000-1279: the headline card runs across the top (h1 left, words and buttons right), the four photos sit in a row under it */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "h h h h" "n n n n" "t a b k"; }
+  .bt-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(28px, 3.4vw, 56px); align-items: start; padding-top: 66px; padding-bottom: 18px; }
+  .bt-head > * { grid-column: 2; }
+  .bt-head h1 { grid-column: 1; grid-row: 1 / 4; max-width: none; font-size: clamp(2.6rem, 5.8cqi, 3.5rem); }
+  .bt-head .lede { margin-top: 4px; }
+  .hero-notes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding-top: 18px; }
+  .hero-notes .proof { max-width: 42ch; }
+  .hero-notes .paywith { margin-top: 0; max-width: 34ch; }
+  .hero-notes .gift-tag { margin: 0 0 0 auto; }
+}
+/* 1280 and up: the full bento, headline card on the left, a tall photo, two small, one wide */
+@media (min-width: 1280px) {
+  .bento {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.3fr) minmax(0, .85fr) minmax(0, .85fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, .5fr) auto;
+    grid-template-areas: "h t a b" "h t k k" "n t k k";
+    height: clamp(600px, calc(100svh - 196px), 780px);
+  }
+  .bt-pic { aspect-ratio: auto; }
+  .bt-head { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 60px; padding-bottom: 14px; }
+  .bt-head h1 { font-size: clamp(2.6rem, 11cqi, 4.2rem); }
+  .bt-head .lede { margin-top: 14px; }
+  .hero-notes .paywith { max-width: 46ch; }
+  .hero-notes .gift-tag { position: absolute; z-index: 3; right: -40px; top: -19px; margin: 0; box-shadow: none; } /* tied on across the fold, over the edge of the card */
 }
 
 /* ---------- facts strip ---------- */

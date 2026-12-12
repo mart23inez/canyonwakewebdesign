@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#FFF3F7">
 <link rel="preload" href="fonts/shrikhand-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=es1">
+<link rel="stylesheet" href="styles.css?v=hero1">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 </head>
 <body>
@@ -76,30 +76,39 @@
 </header>
 <main id="main">
 
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <h1 data-es="Regalos hechos a mano para fans, desde <span class=&quot;pop&quot;>Charlotte, NC</span>" id="hero-title">Handmade fan gifts from <span class="pop">Charlotte, NC</span></h1>
-    <p data-es="Forros para tarjeta, fundas para celular, tumblers, ramos de papel y juegos de lotería, hechos a mano por Yaneth y enviados a tu puerta." class="lede">Card skins, phone cases, tumblers, paper ramos and lotería sets, made by hand by Yaneth and shipped to your door.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="https://yanysshop.square.site/s/shop"><svg aria-hidden="true"><use href="#i-bag"/></svg><span data-es="Comprar ahora">Shop now</span></a>
-      <a class="textlink" href="https://yanysshop.square.site/" target="_blank" rel="noopener" data-textus><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-es="Mándanos un texto">Text us</span></a>
+<!-- HERO (layout H, bento gift collage, 2026-12-12): the headline lives in one cream "card" tile; four of Yaneth's own product photos fill the rest.
+     Desktop: 4 columns, 2 rows. Phone: headline tile first, then a 2x2 grid. Each photo tile opens its shelf on shop.html. -->
+<section class="hero hero-bento" aria-labelledby="hero-title">
+  <div class="bento">
+    <div class="bt bt-head">
+      <h1 data-es="Regalos hechos a mano para fans, desde <span class=&quot;pop&quot;>Charlotte, NC</span>" id="hero-title">Handmade fan gifts from <span class="pop">Charlotte, NC</span></h1>
+      <p data-es="Forros para tarjeta, fundas para celular, tumblers, ramos de papel y juegos de lotería, hechos a mano por Yaneth y enviados a tu puerta." class="lede">Card skins, phone cases, tumblers, paper ramos and lotería sets, made by hand by Yaneth and shipped to your door.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://yanysshop.square.site/s/shop"><svg aria-hidden="true"><use href="#i-bag"/></svg><span data-es="Comprar ahora">Shop now</span></a>
+        <a class="textlink" href="https://yanysshop.square.site/" target="_blank" rel="noopener" data-textus><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-es="Mándanos un texto">Text us</span></a>
+      </div>
     </div>
-    <p class="proof"><svg class="heart" aria-hidden="true"><use href="#i-heart"/></svg><span><q>My daughter really appreciate your magical work!!!</q> Mariela, Charlotte</span></p>
-    <p class="paywith"><svg aria-hidden="true"><use href="#i-card"/></svg><span data-es="Paga con tarjeta, Apple Pay, Google Pay o Cash App en el pago de Square.">Pay with card, Apple Pay, Google Pay or Cash App via Square checkout.</span></p>
-  </div>
-  <div class="hero-art">
-    <div class="fan">
-      <figure class="lcard" style="margin:0"><span class="num" aria-hidden="true">17</span>
-        <img data-es-alt="Ramo de flores de papel en rosa, blanco y rojo, envuelto en papel negro" src="images/web/p41-0-960.webp" srcset="images/web/p41-0-480.webp 480w, images/web/p41-0-960.webp 960w" sizes="(min-width:1000px) 330px, 250px" width="960" height="960" alt="Paper flower bouquet in pink, white and red, wrapped in black paper" fetchpriority="high">
-        <figcaption class="ttl">Las Flores</figcaption></figure>
-      <figure class="lcard" style="margin:0"><span class="num" aria-hidden="true">03</span>
-        <img data-es-alt="Mini ramo buchón de rosas rojas de papel con mariposas blancas y una tiara" src="images/web/p60-0-960.webp" srcset="images/web/p60-0-480.webp 480w, images/web/p60-0-960.webp 960w" sizes="(min-width:1000px) 330px, 250px" width="960" height="960" alt="Mini ramo buchón of red paper roses with white butterflies and a tiara" fetchpriority="high">
-        <figcaption class="ttl">El Ramo</figcaption></figure>
-      <figure class="lcard" style="margin:0"><span class="num" aria-hidden="true">22</span>
-        <img data-es-alt="Juego de lotería Rebelde: tablero y cartas en fundas transparentes" src="images/web/p92-0-960.webp" srcset="images/web/p92-0-480.webp 480w, images/web/p92-0-960.webp 960w" sizes="(min-width:1000px) 330px, 250px" width="960" height="960" alt="Rebelde lotería set: game board and cards in clear sleeves">
-        <figcaption class="ttl">La Rebelde</figcaption></figure>
+    <div class="hero-notes">
+      <p class="proof"><svg class="heart" aria-hidden="true"><use href="#i-heart"/></svg><span><q>My daughter really appreciate your magical work!!!</q> Mariela, Charlotte</span></p>
+      <p class="paywith"><svg aria-hidden="true"><use href="#i-card"/></svg><span data-es="Paga con tarjeta, Apple Pay, Google Pay o Cash App en el pago de Square.">Pay with card, Apple Pay, Google Pay or Cash App via Square checkout.</span></p>
+      <p data-es="Cada pieza hecha a mano" class="gift-tag">Every piece made by hand</p>
     </div>
-    <p data-es="Cada pieza hecha a mano" class="tag">Every piece made by hand</p>
+    <a class="bt bt-pic bt-tall" href="shop.html?cat=loterias">
+      <span class="ph"><img data-es-alt="Juego de lotería de Bad Bunny en su empaque transparente, sostenido frente a una pared rosa" src="images/web/hero-loteria-840.webp" srcset="images/web/hero-loteria-480.webp 480w, images/web/hero-loteria-840.webp 840w" sizes="(min-width:1000px) 24vw, 46vw" width="840" height="1120" alt="Bad Bunny lotería set in its clear pack, held up against a pink wall" fetchpriority="high"></span>
+      <span class="lbl"><span class="no" aria-hidden="true">22</span><span class="nm">La Tabla</span><span data-es="Loterías" class="ct">Lotería sets</span><svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="bt bt-pic bt-a" href="shop.html?cat=paper-crafts">
+      <span class="ph"><img data-es-alt="Ramo de flores de papel en rosa, blanco y rojo, envuelto en papel negro" src="images/web/hero-ramo-506.webp" srcset="images/web/hero-ramo-320.webp 320w, images/web/hero-ramo-506.webp 506w" sizes="(min-width:1000px) 18vw, 46vw" width="506" height="800" alt="Paper flower bouquet in pink, white and red, wrapped in black paper"></span>
+      <span class="lbl"><span class="no" aria-hidden="true">03</span><span class="nm">El Ramo</span><span data-es="Ramos de papel" class="ct">Paper ramos</span><svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="bt bt-pic bt-b" href="shop.html?cat=phone-cases">
+      <span class="ph"><img data-es-alt="Funda lila Tropi para celular, con una muñequita de pelo de fuego, en una mano" src="images/web/hero-funda-760.webp" srcset="images/web/hero-funda-400.webp 400w, images/web/hero-funda-760.webp 760w" sizes="(min-width:1000px) 18vw, 46vw" width="760" height="760" alt="Lavender Tropi phone case with a flame-haired doll design, held in a hand"></span>
+      <span class="lbl"><span class="no" aria-hidden="true">17</span><span class="nm">La Funda</span><span data-es="Fundas para celular" class="ct">Phone cases</span><svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="bt bt-pic bt-wide" href="shop.html?cat=card-skin-covers">
+      <span class="ph"><img data-es-alt="Forro azul de Karol G con brillos para tarjeta bancaria, en una mano" src="images/web/hero-tarjeta-960.webp" srcset="images/web/hero-tarjeta-480.webp 480w, images/web/hero-tarjeta-960.webp 960w" sizes="(min-width:1000px) 36vw, 46vw" width="960" height="960" alt="Sparkly blue Karol G card skin for a bank card, held in a hand"></span>
+      <span class="lbl"><span class="no" aria-hidden="true">09</span><span class="nm">La Tarjeta</span><span data-es="Forros para tarjeta" class="ct">Card skins</span><svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
   </div>
 </section>
 
