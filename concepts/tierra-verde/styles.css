@@ -2245,3 +2245,89 @@ html[lang="es"] .season.is-now .s-months::after { content: "Ahora"; }
 @media (min-width: 1500px) and (max-width: 1619px) { html[lang="es"] .season-now { display: none; } }
 .how .lede { color: var(--ink-2); }
 .hs-n { color: #7f3a1f; }
+
+/* =====================================================================
+   HERO v3 (2026-12-12): layout I, the mirrored split.
+   Desktop: one example yard bleeds off the left edge (55% of the width, full hero height) and feathers
+   into the dusk-green ground; the promise, the two actions and the proof sit on the right.
+   Phones and tablets (900 px and under): the photo runs full width on top, then the copy.
+   ===================================================================== */
+.hero.hero-m { padding: 0; min-height: 0; }
+.hero-m .hero-photo { position: relative; margin: 0; overflow: hidden; background: #2a3a2f; }
+.hero-m .hero-photo picture, .hero-m .hero-photo img { display: block; width: 100%; height: 100%; }
+.hero-m .hero-photo img { object-fit: cover; object-position: 46% 55%; }
+/* a dusk wash keeps the photo in the same light as the ground beside it */
+.hero-m .hero-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 30, 24, .18) 0%, rgba(20, 30, 24, 0) 26%, rgba(20, 30, 24, 0) 62%, rgba(20, 30, 24, .42) 100%); }
+.hero-m .show-tag { position: absolute; z-index: 2; margin: 0; background: linear-gradient(135deg, rgba(16, 24, 19, .86), rgba(16, 24, 19, .74)); }
+.hero-m .hero-copy { position: relative; z-index: 1; }
+.hero-m .hero-proof .smp { white-space: nowrap; }
+
+@media (min-width: 901px) {
+  .hero.hero-m { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); min-height: clamp(600px, calc(100svh - 116px), 1040px); }
+  .hero-m .hero-photo { grid-column: 1; grid-row: 1; height: 100%; min-height: 100%;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 70%, rgba(0, 0, 0, .86) 79%, rgba(0, 0, 0, .55) 88%, rgba(0, 0, 0, .2) 95%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 70%, rgba(0, 0, 0, .86) 79%, rgba(0, 0, 0, .55) 88%, rgba(0, 0, 0, .2) 95%, transparent 100%); }
+  .hero-m .hero-photo picture { position: absolute; inset: 0; }
+  /* the tag sits on the wrap's left line, clear of the ridge */
+  .hero-m .show-tag { left: var(--gutter); bottom: calc(clamp(70px, 8vw, 130px) + 22px); }
+  .hero-m .hero-side { grid-column: 2; grid-row: 1; display: flex; align-items: center;
+    padding: clamp(40px, 5vh, 72px) max(var(--gutter), calc((100vw - var(--maxw)) / 2)) calc(clamp(70px, 8vw, 130px) + clamp(28px, 4vh, 56px)) clamp(28px, 3.4vw, 64px); }
+  .hero-m h1 { font-size: clamp(42px, 4.4vw, 84px); line-height: 1.02; max-width: 12ch; text-wrap: balance; }
+  .hero-m .hero-lede { margin-top: clamp(18px, 2.2vh, 28px); font-size: clamp(18px, 1.42vw, 24px); max-width: 30em; }
+  .hero-m .hero-actions { margin-top: clamp(24px, 3.6vh, 40px); }
+  .hero-m .hero-proof { margin-top: clamp(20px, 2.8vh, 30px); }
+  .hero-m .ridge { z-index: 1; }
+  /* the leaf shadow now falls on the copy side */
+  .hero-m .hero-bg::before { opacity: .4; }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .hero.hero-m { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); }
+  .hero-m h1 { font-size: clamp(38px, 4.3vw, 50px); }
+  .hero-m .hero-lede { font-size: 18px; }
+  .hero-m .show-tag { max-width: calc(100% - 2 * var(--gutter) - 24px); padding: 14px 18px; }
+  .hero-m .st-v { font-size: 21px; }
+}
+
+@media (max-width: 900px) {
+  .hero.hero-m { padding-bottom: clamp(84px, 12vw, 110px); }
+  .hero-m .hero-photo { width: 100%; aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0, #000 82%, transparent 100%); }
+  .hero-m .show-tag { left: var(--gutter); bottom: 14%; max-width: min(440px, calc(100% - 2 * var(--gutter))); }
+  .hero-m .hero-side { width: min(var(--maxw), 100% - 2 * var(--gutter)); margin: 2px auto 0; }
+  .hero-m h1 { max-width: 14ch; text-wrap: balance; }
+}
+@media (max-width: 640px) {
+  .hero-m .hero-photo { aspect-ratio: 4 / 3; }
+  /* phones: a small label chip low on the photo, over the part that fades out, so the yard itself stays clear */
+  .hero-m .show-tag { bottom: 8px; padding: 7px 12px 8px 14px; gap: 1px; border-radius: 10px; }
+  .hero-m .show-tag::before { top: 9px; bottom: 9px; }
+  .hero-m .st-k { font-size: 11.5px; }
+  .hero-m .st-v { display: none; }
+  .hero-m .st-f { display: block; font-size: 13px; line-height: 1.3; }
+  .hero-m .hero-lede { margin-top: 14px; }
+  .hero-m .hero-actions { margin-top: 22px; }
+}
+@media (max-width: 360px) {
+  .hero-m .hero-photo { aspect-ratio: 3 / 2; }
+}
+
+/* one calm entrance: the photo settles out of a slight zoom while the copy rises in once */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-m .hero-photo img { animation: tvPhotoIn 1.5s cubic-bezier(.22, .75, .25, 1) both; }
+  .js .hero-m .show-tag { animation: tvRise .9s cubic-bezier(.22, .75, .25, 1) .55s both; }
+  .js .hero-m .hero-copy > * { animation: tvRise .85s cubic-bezier(.22, .75, .25, 1) both; }
+  .js .hero-m .hero-copy > :nth-child(2) { animation-delay: .08s; }
+  .js .hero-m .hero-copy > :nth-child(3) { animation-delay: .16s; }
+  .js .hero-m .hero-copy > :nth-child(4) { animation-delay: .24s; }
+}
+@keyframes tvPhotoIn { from { transform: scale(1.045); } to { transform: none; } }
+@keyframes tvRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* the secondary text link is a 44 px target at every width, its underline kept close under the words */
+.hero-m .hero-actions .tlink { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; padding: 10px 0 12px; background-position: 0 calc(100% - 9px); }
+.hero-m .show-tag { max-width: min(560px, calc(100% - 2 * var(--gutter))); }
+.hero-m .st-v { text-wrap: balance; }
+@media (max-width: 900px) { .hero-m h1 { font-size: clamp(36px, 6.4vw, 56px); } }
+/* phones have no plant palette (round 13), so its hero link stays hidden there */
+@media (max-width: 699px) { .hero-m .hero-actions a[href="#plants"] { display: none; } }
