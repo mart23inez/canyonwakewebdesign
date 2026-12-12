@@ -22,11 +22,12 @@
       document.head.appendChild(s);
     });
   }
+  // the runtime promise is shared with rive-icons.js (window.__rvRuntimeP), so rive.js is fetched and run once
   function runtime() {
-    if (!runtimeP) runtimeP = loadScript('rive/vendor/rive.js').then(function () {
+    if (!runtimeP) runtimeP = window.__rvRuntimeP || (window.__rvRuntimeP = loadScript('rive/vendor/rive.js').then(function () {
       rive.RuntimeLoader.setWasmUrl('rive/vendor/rive.wasm');
       if (rive.RuntimeLoader.setWasmFallbackUrl) rive.RuntimeLoader.setWasmFallbackUrl(null);
-    });
+    }));
     return runtimeP;
   }
   function riv() {

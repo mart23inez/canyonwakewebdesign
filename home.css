@@ -2325,3 +2325,14 @@ html { scroll-padding-top: 76px; }
 @media (prefers-reduced-motion: reduce) { .cw-pm:not([hidden]) { animation: none; } }
 
 @media (max-width: 400px) { html.cw-es .cw .cw-links .cw-nav-ask { padding-inline: .6rem; font-size: .76rem; } }
+
+/* Canyon Wake homepage icons v2 (2026-12-12). Add to home.css (index) and pages.css (other root pages). */
+.rvi { position: relative; display: inline-flex; flex: none; line-height: 0; }
+.rvi > canvas { position: absolute; pointer-events: none; opacity: 0; }
+.rvi.is-live > canvas { opacity: 1; }
+.rvi.is-live > svg > * { visibility: hidden; }  /* the svg box keeps its tile (padding, background, radius) */
+/* Slot rules that were written for the svg and now belong to the wrapper: */
+.cw-assure-list .rvi { grid-row: 1 / span 2; }
+.cw-ledger dt > .rvi { padding-top: 0; }  /* the wrapper is a span: pages.css gives `dt > span` a top padding */
+/* the posters carry their own paint: undo the old slot rules (stroke, width, fill:none on the svg) so poster = Rive rest frame */
+.rvi[data-rvi] > svg { fill: #000; stroke: none; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter; }
