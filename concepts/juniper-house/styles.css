@@ -1105,7 +1105,7 @@ html::after { content: ""; position: fixed; inset: 0; z-index: 69; pointer-event
   :root { --hdr: 92px; }
   .brand .rv-logo { width: 60px; height: 60px; }
   .wordmark b { font-size: 31px; }
-  .wordmark i { font-size: 11px; letter-spacing: .38em; margin-top: 7px; color: #d9a35c; }
+  .wordmark i { font-size: var(--t-label); letter-spacing: .38em; margin-top: 7px; color: #d9a35c; }
   .nav a { font-size: var(--t-body); letter-spacing: .02em; }
   .nav a::after { height: 2px; bottom: 8px; box-shadow: 0 0 10px rgba(240, 180, 92, .8); }
   .nav a:hover { color: var(--cream); text-shadow: 0 0 18px rgba(240, 180, 92, .45); }
