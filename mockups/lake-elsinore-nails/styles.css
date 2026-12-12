@@ -562,3 +562,26 @@ html.menu-open { overflow: hidden; }
 .faq-more .ic { transition: transform .4s var(--ease); }
 .faq-more.is-less .ic { transform: rotate(45deg); }
 html.menu-open .site-head { background: var(--porcelain); border-bottom-color: var(--line); }
+
+/* ---------- round 5 ---------- */
+/* phone menu: one fixed full-height screen, no inner scroll */
+.drawer { height: calc(100dvh - var(--head-h)); overflow: hidden; }
+.drawer-in { height: 100%; min-height: 0; gap: 12px; padding: clamp(8px, 2.2dvh, 22px) var(--gut) calc(clamp(10px, 2.2dvh, 24px) + env(safe-area-inset-bottom)); justify-content: space-between; }
+.drawer-links a { min-height: 48px; padding: clamp(4px, 1.2dvh, 12px) 0; font-size: clamp(1.3rem, 3.6dvh, 1.75rem); align-items: center; }
+.drawer-foot { grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr-line { min-height: 48px; padding: 6px 12px; gap: 10px; font-size: .98rem; border-radius: 14px; }
+.dr-line small { font-size: .62rem; }
+.dr-line .ic { width: 18px; height: 18px; }
+.dr-line:last-child { grid-column: 1 / -1; }
+.dr-line .ig { width: 30px; height: 30px; }
+@media (max-width: 359px) { .dr-line { font-size: .88rem; padding: 6px 10px; gap: 8px; } .dr-line .ic { display: none; } }
+
+/* reviews: glide only, never dragged or swiped */
+.rev-row { cursor: default; touch-action: pan-y; overscroll-behavior-x: none; }
+.rev-track { pointer-events: auto; }
+.rev { -webkit-user-drag: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rev-row { overflow: hidden; }
+  .rev-track { width: auto; flex-wrap: wrap; gap: 14px; padding: 0 var(--gut); }
+  .rev-track .rev { margin-right: 0; flex: 1 1 280px; width: auto; }
+}
