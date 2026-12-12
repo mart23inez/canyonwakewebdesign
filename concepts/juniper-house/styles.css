@@ -2609,3 +2609,92 @@ html { background: #0b080d; }
   .nav a { min-height: 44px; font-size: 15.5px; }
   main { padding-top: 44px; }
 }
+
+/* ==========================================================================
+   Upgrade pass 2026-12-12 (Canyon Wake "upgrade everything")
+   EN/ES switch, poster art for the acoustic and soul nights, the gliding review row.
+   ========================================================================== */
+.es-pending body { opacity: 0; }
+
+/* EN / ES switch: a small brass pill, same family as the header lamp */
+.lang { display: inline-flex; flex: none; align-items: stretch; border: 1px solid rgba(240, 180, 92, .45); border-radius: 999px; padding: 2px; background: rgba(20, 15, 23, .55); }
+.lang-btn { min-width: 40px; min-height: 40px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--on-dark-2); font: 700 12.5px/1 var(--f-body); letter-spacing: .12em; cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease); }
+.lang-btn:hover { color: var(--on-dark); background: rgba(240, 180, 92, .12); }
+.lang-btn[aria-pressed="true"] { background: var(--amber); color: #20140a; }
+.lang-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.lang-btn:active { transform: translateY(1px); }
+.site-header .lang { margin-left: clamp(4px, .8vw, 12px); }
+.foot-lang-h { margin-top: 22px; }
+.lang-foot .lang-btn { min-height: 44px; min-width: 48px; }
+@media (max-width: 899px) {
+  .site-header .lang { margin-left: auto; }
+}
+@media (max-width: 1399px) and (min-width: 900px) {
+  /* make room for the switch: the call link keeps its label, the sub-line goes (it already did under 1400) */
+  .site-header .hdr-call i { display: none; }
+}
+
+/* Poster art: the acoustic night gets a drawn dusk-over-the-ridge scene, the soul night the low-lit keys */
+.poster-art.has-art .pa-art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: transform 1.2s var(--ease); }
+.poster-art.pa-acoustic.has-art::before { border-color: rgba(244, 228, 200, .32); z-index: 0; pointer-events: none; }
+.poster-art.pa-acoustic.has-art::after { left: 0; right: 0; top: 0; bottom: 0; height: auto; transform: none; z-index: -1;
+  background: linear-gradient(180deg, rgba(20, 10, 18, .55) 0%, rgba(20, 10, 18, 0) 26%, rgba(20, 10, 18, 0) 48%, rgba(18, 8, 7, .78) 82%, rgba(14, 7, 6, .94)); }
+.show:hover .pa-art { transform: scale(1.03); }
+.pa-soul.has-photo .pa-photo { opacity: .62; object-position: 50% 55%; filter: sepia(.35) saturate(1.3) brightness(1.15); mix-blend-mode: screen; }
+.pa-soul.has-photo::after { background: radial-gradient(80% 70% at 50% 115%, rgba(224, 160, 74, .38), transparent 60%), linear-gradient(180deg, rgba(126, 29, 54, .35), rgba(58, 15, 28, .1) 42%, rgba(30, 8, 14, .9)); }
+.show:hover .pa-soul .pa-photo { opacity: .7; }
+.pa-name, .pa-sub, .pa-day { text-shadow: 0 1px 14px rgba(10, 6, 8, .55); }
+
+/* Reviews: an endless glide. upgrade.js clones the cards once; reduced motion keeps the still grid */
+.rev-glide { position: relative; margin-inline: calc(var(--gutter) * -1); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent); }
+.rev-list.is-gliding { display: flex; grid-template-columns: none; gap: 0; width: max-content; overflow: visible; margin: 0; padding: 6px 0 14px var(--gutter); scroll-snap-type: none;
+  animation: rev-glide var(--glide-dur, 60s) linear infinite; }
+.rev-list.is-gliding > li { flex: none; width: clamp(272px, 22vw, 340px); margin-right: clamp(12px, 1.2vw, 20px); scroll-snap-align: none; }
+.rev-glide:hover .rev-list.is-gliding, .rev-glide:focus-within .rev-list.is-gliding, .rev-glide.is-held .rev-list.is-gliding { animation-play-state: paused; }
+@keyframes rev-glide { to { transform: translateX(-50%); } }
+.rev-list.is-gliding .rev { transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+@media (hover: hover) { .rev-list.is-gliding .rev:hover { transform: translateY(-4px); box-shadow: 0 36px 70px -34px rgba(0, 0, 0, .95); } }
+@media (prefers-reduced-motion: reduce) { .rev-list.is-gliding { animation: none; } }
+/* the switch lives in the top strip on laptops (the header is full there) and in the header on phones and tablets */
+.notice .n-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.notice .n-row > p { display: flex; align-items: center; gap: 10px; min-height: 34px; padding-block: 5px; margin: 0; min-width: 0; }
+.notice .lang { padding: 1px; }
+.notice .lang-btn { min-height: 34px; min-width: 42px; font-size: 11.5px; }
+.lang-hdr { display: none !important; }
+@media (max-width: 899px) {
+  .lang-top { display: none !important; }
+  .lang-hdr { display: inline-flex !important; margin-left: auto; }
+  .lang-hdr .lang-btn { min-height: 44px; min-width: 44px; }
+}
+@media (max-width: 359px) {
+  .lang-hdr { padding: 1px; }
+  .lang-hdr .lang-btn { min-width: 40px; padding: 0 6px; }
+}
+
+/* ADDENDUM 2 (Derick, 2026-12-12): the EN/ES switch sits in the header on desktop and never in the phone header bar.
+   Juniper has no phone menu (its five links are an always-open row under the logo, approved in round 10),
+   so on phones and tablets the switch moves to the top "Concept" strip above the header, and to the footer. */
+.lang-hdr { display: none !important; }
+.lang-top { display: none !important; }
+@media (min-width: 900px) {
+  .lang-hdr { display: inline-flex !important; margin-left: clamp(6px, .8vw, 14px); }
+  .lang-hdr .lang-btn { min-height: 40px; min-width: 42px; }
+  /* room for the switch: the next-night ticker shows from 1500 wide (the hero and the bottom bar carry it below that) */
+  .site-header .hdr-next { display: none; }
+}
+@media (min-width: 1500px) { .site-header .hdr-next { display: inline-flex; } }
+@media (min-width: 900px) and (max-width: 1199px) {
+  /* call link becomes its icon; the words stay for screen readers */
+  .site-header .hdr-call { padding-left: 14px; }
+  .site-header .hdr-call span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 899px) {
+  .lang-top { display: inline-flex !important; }
+  .notice .lang-top .lang-btn { min-height: 44px; min-width: 44px; }
+  .notice .n-row { gap: 10px; }
+}
+/* credits: 13 cards; the last one ("Shows and seats") closes the grid as a full-width row instead of sitting alone */
+.credits-page .help-list > li:last-child { grid-column: 1 / -1; }
+.nav a { min-width: 24px; text-align: center; }

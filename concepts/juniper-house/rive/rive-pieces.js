@@ -100,5 +100,17 @@
     if (!e.matches) return;
     live.forEach(function (p) { try { p.r.cleanup(); } catch (err) {} p.el.classList.remove('is-live'); });
   });
-  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  // upgrade 2026-12-12: the runtime (about 1.4 MB raw) waits for the visitor's first scroll, touch, pointer move
+  // or key press, or 8 s of quiet, so it is not part of the first load. The drawn posters are on screen meanwhile.
+  var armed = false, evs = ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel'];
+  function arm() {
+    if (armed) return; armed = true;
+    evs.forEach(function (n) { window.removeEventListener(n, arm, true); });
+    go();
+  }
+  function wait() {
+    evs.forEach(function (n) { window.addEventListener(n, arm, { capture: true, passive: true }); });
+    setTimeout(arm, 8000);
+  }
+  if (document.readyState === 'complete') wait(); else window.addEventListener('load', wait);
 })();

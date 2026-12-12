@@ -11,22 +11,25 @@
 <link rel="preload" href="fonts/bodoni-moda-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)/.exec(location.search),l=m?m[1]:localStorage.getItem('jh-lang');if(l==='es'){d.lang='es';d.className+=' es-pending';var p=document.createElement('link');p.rel='preload';p.as='script';p.href='es.js?v=80';document.head.appendChild(p);setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=72">
-<script src="script.js?v=70" defer></script>
+<link rel="stylesheet" href="styles.css?v=81">
+<script src="script.js?v=80" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
 <script src="box-office.js?v=68" defer></script>
 <script src="motion.js?v=68" defer></script>
-<script src="rive/rive-pieces.js?v=67" defer></script>
+<script src="rive/rive-pieces.js?v=80" defer></script>
+<script src="upgrade.js?v=80" defer></script>
+<script src="lang.js?v=81" defer></script>
 </head>
 <body>
 <div class="safe-top" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="notice" role="note">
-  <p class="wrap"><span class="n-chip">Concept</span><span class="n-long">Juniper House is a fictional business: a design concept by Canyon Wake Web Design. Shows, seats and forms are samples and send nothing.</span><span class="n-short">Fictional venue, design concept. Nothing here is sent.</span></p>
+<div class="notice">
+  <div class="wrap n-row"><p role="note"><span class="n-chip">Concept</span><span class="n-long">Juniper House is a fictional business: a design concept by Canyon Wake Web Design. Shows, seats and forms are samples and send nothing.</span><span class="n-short">Fictional venue, design concept. Nothing here is sent.</span></p><div class="lang lang-top" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div></div>
 </div>
 
 <header class="site-header" id="top">
@@ -49,6 +52,7 @@
     </nav>
     <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night · sample</small><b>See the calendar</b></span></a>
     <a class="hdr-call" href="index.html#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>Ask the box office</b><i>Questions, groups, access</i></span></a>
+    <div class="lang lang-hdr" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
   </div>
 </header>
 
@@ -219,7 +223,7 @@
       <div><p class="foot-name">Juniper House</p><p>A fictional 96-seat listening room. Concept only.</p><div class="foot-social" role="group" aria-label="Social links (sample, not live)"><span class="fs-i" role="img" aria-label="Instagram (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg></span><span class="fs-i" role="img" aria-label="Facebook (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7h3l.5-3.5H14V8.6c0-1 .4-1.8 1.9-1.8h1.7V3.7c-.6-.1-1.6-.2-2.6-.2-2.6 0-4.3 1.6-4.3 4.4v2.6H8V14h2.7v7"/></svg></span><span class="fs-i" role="img" aria-label="Google (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9.5A8 8 0 1 0 20 12h-8"/></svg></span><small class="smp">Sample links</small></div></div>
       <div><p class="foot-h">Visit</p><ul role="list"><li>Main Street, Lake Elsinore, CA <small class="smp">sample</small></li><li>Box office Tue to Sat, 2 to 8 PM <small class="smp">sample</small></li></ul></div>
       <div><p class="foot-h">Pages</p><ul role="list"><li><a href="index.html#shows">Shows</a></li><li><a href="index.html#room">The room</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
-      <div><p class="foot-h">Made by</p><ul role="list"><li>Canyon Wake Web Design</li><li><a href="credits.html">Photo &amp; font credits</a></li></ul></div>
+      <div><p class="foot-h">Made by</p><ul role="list"><li>Canyon Wake Web Design</li><li><a href="credits.html">Photo &amp; font credits</a></li></ul><p class="foot-h foot-lang-h">Language · Idioma</p><div class="lang lang-foot" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div></div>
     </div>
     <p class="credits">Photos are illustrative stock, not the venue or its performers: stage by Priyanka Chechi (Unsplash); crowd by donterase (StockSnap, CC0); bar and microphone via rawpixel (CC0); saxophone by Image Catalog and piano keys via Flickr (CC0). Full list on the <a href="credits.html">credits page</a>. Fonts: Bodoni Moda, Commissioner, Source Serif 4 and Just Another Hand (SIL Open Font License), self-hosted.</p>
   </div>
