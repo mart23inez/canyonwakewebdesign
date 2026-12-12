@@ -13,7 +13,7 @@
 <link rel="preload" as="image" href="images/hero-760.webp" media="(max-width: 760px)" fetchpriority="high">
 <link rel="preload" as="image" href="images/hero-1920.webp" media="(min-width: 761px)" fetchpriority="high">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="styles.css?v=ll1">
+<link rel="stylesheet" href="styles.css?v=upA1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b0d'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23ff6a1a' stroke-width='2.4'/%3E%3Cpath d='M16 10 22 16 16 22' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -33,7 +33,7 @@
     <a data-es="Precios" href="#packages">Pricing</a>
     <a data-es="Preguntas" href="#faq">FAQ</a>
   </nav>
-  <a class="btn btn-ghost btn-sm" href="#quote"><span data-es="Precio por texto" class="long">Text for a price</span><span data-es="Textéanos" class="short">Text us</span></a>
+  <a class="head-link" href="#quote"><span data-es="Precio por texto" class="long">Text for a price</span><span data-es="Textéanos" class="short">Text us</span></a>
   <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
   <button type="button" class="menu-btn" aria-expanded="false" aria-controls="phoneMenu"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span><span data-es="Menú" class="menu-t">Menu</span></button>
   <div class="phone-menu" id="phoneMenu" hidden>
@@ -346,21 +346,24 @@
         <span class="ba-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
       </div>
     </div>
-    <p data-es="Ilustración: el “antes” está simulado." class="ba-cap mono">Illustration: the "before" is simulated.</p>
+    <p data-es="Ilustración: el “antes” está simulado." class="ba-cap mono">Illustration: the “before” is simulated.</p>
   </div>
 
   <div class="reviews" aria-labelledby="reviewsTitle">
     <div class="wrap reviews-head">
       <h3 data-es="Lo que dicen los dueños" class="h3" id="reviewsTitle">What owners say</h3>
-      <p data-es="Reseñas de muestra<span class=&quot;owner-note&quot;> · escritas para este concepto</span>" class="mono tag-sample">Sample reviews<span class="owner-note"> · written for this concept</span></p>
+      <div class="rv-meta">
+        <p data-es="Reseñas de muestra<span class=&quot;owner-note&quot;> · escritas para este concepto</span>" class="mono tag-sample">Sample reviews<span class="owner-note"> · written for this concept</span></p>
+        <button type="button" class="rv-pause" id="rvPause" aria-label="Pause reviews" aria-controls="reviewsTrack"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path class="i-pause" d="M3.5 2.5v7M8.5 2.5v7"/><path class="i-play" d="M3.5 1.8v8.4L10.2 6z"/></svg></button>
+      </div>
     </div>
     <div class="reviews-strip">
       <ul class="reviews-track" id="reviewsTrack">
-        <li class="review"><p data-es="&quot;Pensé que la pintura estaba vieja. Resultó que eran remolinos. Ahora se ve más profunda que el día que lo compré.&quot;">"I thought the paint was just old. Turns out it was swirls. It looks deeper now than the day I bought it."</p><span class="mono">Marisol R. · Model 3, Lake Elsinore</span></li>
-        <li class="review"><p data-es="&quot;Me enseñaron las lecturas del medidor panel por panel antes de tocar nada. Ahí fue cuando supe.&quot;">"They showed me the gauge readings panel by panel before touching anything. That's when I knew."</p><span class="mono">Dante K. · 911 Carrera, Canyon Lake</span></li>
-        <li class="review"><p data-es="&quot;Seis meses después y la troca todavía perla el agua como en el primer lavado. La caca de pájaro se quita al instante.&quot;">"Six months in and the truck still beads like the first wash. Bird drops wipe right off."</p><span class="mono">Jess T. · F-150, Wildomar</span></li>
-        <li class="review"><p data-es="&quot;Me dieron una respuesta honesta sobre un rayón que no pudieron quitar del todo. No me vendieron de más. Lo demás es puro cristal.&quot;">"Straight answer on a scratch they couldn't fully remove. Didn't oversell it. The rest is glass."</p><span class="mono">Arturo M. · Camaro SS, Menifee</span></li>
-        <li class="review"><p data-es="&quot;Mandé una foto por texto, me regresaron un precio y lo dejé el viernes. Lo más fácil de tener un carro negro.&quot;">"Texted a photo, got a price back, dropped it off Friday. Easiest part of owning a black car."</p><span class="mono">Priya S. · GLE, Murrieta</span></li>
+        <li class="review"><p data-es="“Pensé que la pintura estaba vieja. Resultó que eran remolinos. Ahora se ve más profunda que el día que lo compré.”">“I thought the paint was just old. Turns out it was swirls. It looks deeper now than the day I bought it.”</p><span class="mono">Marisol R. · Model 3, Lake Elsinore</span></li>
+        <li class="review"><p data-es="“Me enseñaron las lecturas del medidor panel por panel antes de tocar nada. Ahí fue cuando supe.”">“They showed me the gauge readings panel by panel before touching anything. That's when I knew.”</p><span class="mono">Dante K. · 911 Carrera, Canyon Lake</span></li>
+        <li class="review"><p data-es="“Seis meses después y la troca todavía perla el agua como en el primer lavado. La caca de pájaro se quita al instante.”">“Six months in and the truck still beads like the first wash. Bird drops wipe right off.”</p><span class="mono">Jess T. · F-150, Wildomar</span></li>
+        <li class="review"><p data-es="“Me dieron una respuesta honesta sobre un rayón que no pudieron quitar del todo. No me vendieron de más. Lo demás es puro cristal.”">“Straight answer on a scratch they couldn't fully remove. Didn't oversell it. The rest is glass.”</p><span class="mono">Arturo M. · Camaro SS, Menifee</span></li>
+        <li class="review"><p data-es="“Mandé una foto por texto, me regresaron un precio y lo dejé el viernes. Lo más fácil de tener un carro negro.”">“Texted a photo, got a price back, dropped it off Friday. Easiest part of owning a black car.”</p><span class="mono">Priya S. · GLE, Murrieta</span></li>
       </ul>
     </div>
   </div>
@@ -426,14 +429,16 @@
 
 <!-- FAQ -->
 <section class="sec faq" id="faq" aria-labelledby="faqTitle">
-  <div class="faq-grid wrap">
+  <div class="sec-head wrap">
     <div>
       <h2 data-es="Respuestas directas." class="h2" id="faqTitle">Straight answers.</h2>
       <p data-es="Las preguntas que la gente nos manda por texto antes de agendar." class="lede">The questions people text us before they book.</p>
     </div>
+  </div>
+  <div class="faq-grid wrap">
     <div class="faq-list" id="faqList">
       <details class="qa"><summary data-es="¿Se van a quitar todos los rayones?">Will it take out every scratch?</summary><p data-es="Remolinos, neblina, hologramas y rayones ligeros, normalmente sí. Si un rayón se atora en tu uña, probablemente llegó más allá del barniz. Te mostramos cuáles se pueden quitar y cuáles te costarían demasiado barniz.">Swirls, haze, holograms and light scratches, usually yes. If a scratch catches your fingernail, it's likely through the clear coat. We'll show you which ones can come out and which ones would cost you too much clear coat to chase.</p></details>
-      <details class="qa"><summary data-es="¿Qué hace realmente un recubrimiento cerámico?">What does a ceramic coating actually do?</summary><p data-es="Es una capa dura y resbalosa que se une a la pintura. El agua se perla y resbala, la suciedad se suelta en un lavado normal y el brillo dura. No es una armadura: las piedritas todavía necesitan película.">It's a hard, slick layer that bonds to the paint. Water beads and sheets off, dirt lets go in a normal wash, and the gloss lasts. It is not armour: rock chips still need film.</p></details>
+      <details class="qa"><summary data-es="¿Qué hace realmente un recubrimiento cerámico?">What does a ceramic coating actually do?</summary><p data-es="Es una capa dura y resbalosa que se une a la pintura. El agua se perla y resbala, la suciedad se suelta en un lavado normal y el brillo dura. No es una armadura: las piedritas todavía necesitan película.">It's a hard, slick layer that bonds to the paint. Water beads and sheets off, dirt lets go in a normal wash, and the gloss lasts. It is not armor: rock chips still need film.</p></details>
       <details class="qa"><summary data-es="¿Cuánto tiempo me quedo sin el carro?">How long will I be without the car?</summary><p data-es="Un día para una Mejora, dos para Una etapa + Recubrimiento, tres o cuatro para una Corrección completa. El recubrimiento tiene que curarse bajo techo antes de que le toquen los aspersores o la lluvia.">One day for an Enhancement, two for One-step + Coating, three to four for a Full Correction. The coating needs to cure indoors before it sees sprinklers or rain.</p></details>
       <details class="qa qa-extra"><summary data-es="¿Cómo lo lavo después?">How do I wash it afterwards?</summary><p data-es="Lávalo a mano con jabón de pH neutro cada una o dos semanas, evita el lavado de túnel y sécalo con una toalla limpia. Con las llaves te damos una tarjeta de cuidados de una página.">Hand wash with a pH-neutral soap every week or two, skip the tunnel wash, and dry with a clean towel. You get a one-page care card with the keys.</p></details>
       <details class="qa qa-extra"><summary data-es="¿Van a donde estoy?">Do you come to me?</summary><p data-es="No. La corrección necesita luz controlada y el curado con IR necesita un espacio limpio y sin polvo, así que todo el trabajo se hace en el estudio de Lake Elsinore.">No. Correction needs controlled light and IR curing needs a clean, dust-free bay, so all work happens at the studio in Lake Elsinore.</p></details>
@@ -444,11 +449,15 @@
 
 <!-- 06 QUOTE -->
 <section class="sec quote" id="quote" data-rail="06" aria-labelledby="quoteTitle">
-  <div class="quote-grid wrap">
-    <div class="quote-intro">
-      <p class="sec-num mono">06</p>
+  <div class="sec-head wrap">
+    <p class="sec-num mono">06</p>
+    <div>
       <h2 data-es="Pide precio por texto." class="h2" id="quoteTitle">Get a price by text.</h2>
       <p data-es="Cuéntanos el carro y qué te molesta de la pintura. Te mandamos por texto un rango de precio y una hora para verlo en persona." class="lede">Tell us the car and what bugs you about the paint. We text back a price range and a time to look at it in person.</p>
+    </div>
+  </div>
+  <div class="quote-grid wrap">
+    <div class="quote-intro">
       <div class="sms-preview" aria-hidden="true">
         <p data-es="Para: Glasswork · (951) 555-0186" class="sms-to mono">To: Glasswork · (951) 555-0186</p>
         <p class="sms-bubble" id="smsPreview">Hi Glasswork, I'd like a price for my car.</p>
@@ -523,8 +532,13 @@
   <a href="#quote" data-for="quote"><span class="mono">06</span><em data-es="Cotizar">Quote</em></a>
 </nav>
 
+<nav data-es-aria="Llamar o mandar texto a Glasswork" class="mbar" id="mbar" aria-label="Call or text Glasswork">
+  <a href="tel:+19515550186"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a12 12 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span data-es="Llamar">Call</span></a>
+  <a id="mbarText" href="sms:+19515550186?&amp;body=Hi%20Glasswork%2C%20can%20I%20get%20a%20price%3F%20I%27ll%20text%20a%20photo%20of%20the%20paint."><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4Z"/></svg><span data-es="Texto">Text</span></a>
+</nav>
+
 <div class="grain" aria-hidden="true"></div>
 <script src="i18n.js?v=1" defer></script>
-<script src="script.js?v=flowmenu-m1" defer></script>
+<script src="script.js?v=upA1" defer></script>
 </body>
 </html>

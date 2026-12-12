@@ -508,6 +508,19 @@
   /* =================== REVIEWS: duplicate for a seamless glide =================== */
   const rt = $('#reviewsTrack');
   $$('li', rt).forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); rt.appendChild(c); });
+  // one small pause control (2026-12-13): touch and keyboard users can stop the glide too
+  const rvPause = $('#rvPause'), rvStrip = $('.reviews-strip');
+  const paintPause = () => rvPause.setAttribute('aria-label', rvStrip.classList.contains('is-paused') ? L('Play reviews', 'Reproducir reseñas') : L('Pause reviews', 'Pausar reseñas'));
+  rvPause.addEventListener('click', () => { rvPause.classList.toggle('is-paused', rvStrip.classList.toggle('is-paused')); paintPause(); });
+  paintPause(); I.on(paintPause);
+
+  /* =================== PHONE BAR (2026-12-13): Call · Text, in after the hero =================== */
+  const mbar = $('#mbar'), mbarText = $('#mbarText');
+  const paintMbar = () => { mbarText.href = 'sms:+19515550186?&body=' + encodeURIComponent(L("Hi Glasswork, can I get a price? I'll text a photo of the paint.", 'Hola Glasswork, ¿me pueden dar un precio? Les mando una foto de la pintura.')); };
+  paintMbar(); I.on(paintMbar);
+  const mbarUpdate = () => mbar.classList.toggle('is-on', reduced || hero.getBoundingClientRect().bottom < vh * 0.6);
+  document.addEventListener('focusin', ev => { if (ev.target.matches('input, textarea')) mbar.classList.add('is-kb'); });
+  document.addEventListener('focusout', ev => { if (ev.target.matches('input, textarea')) mbar.classList.remove('is-kb'); });
 
   /* =================== FAQ =================== */
   const faqList = $('#faqList'), faqMore = $('#faqMore');
@@ -586,6 +599,7 @@
     clearUpdate();
     processUpdate();
     railUpdate();
+    mbarUpdate();
   }
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   window.addEventListener('scroll', req, { passive: true });

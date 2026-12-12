@@ -1,5 +1,8 @@
 /* Glasswork — concept site by Canyon Wake Web Design */
 @font-face{font-family:"Archivo";src:url("fonts/archivo-var-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* A7 (2026-12-13): Arial sized to Archivo's widths (measured 0.981 regular, 0.975 bold) and Archivo's ascent/descent, so text wraps the same before the webfont lands */
+@font-face{font-family:"Archivo Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:100 550;size-adjust:98.1%;ascent-override:89.5%;descent-override:21.4%;line-gap-override:0%}
+@font-face{font-family:"Archivo Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:551 900;size-adjust:97.5%;ascent-override:90%;descent-override:21.5%;line-gap-override:0%}
 @font-face{font-family:"JB Mono";src:url("fonts/jetbrains-mono.woff2") format("woff2");font-weight:400;font-display:swap}
 
 :root{
@@ -18,12 +21,20 @@
   --pr:var(--pad);
   --maxw:1360px;
   --ease:cubic-bezier(.2,.7,.1,1);
+  /* upgrade section A (2026-12-13): type tokens for running text and labels; designed objects keep their own lettering */
+  --t-lead:clamp(17px,1.4vw,20px);
+  --t-body:17px;
+  --t-small:15px;
+  --t-label:12px;
+  --t-h3:clamp(28px,2.6vw,38px);
+  /* one section rhythm (the value .sec already used) */
+  --sec-pad:clamp(84px,14vw,200px);
   --mono:"JB Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sans:"Archivo","Archivo Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.55;font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:var(--t-body);line-height:1.55;font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -64,11 +75,14 @@ h1,h2,h3{margin:0;font-weight:800}
 .nav a{font-size:14.5px;font-weight:500;color:#d5d9df;text-decoration:none;position:relative;padding:6px 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .nav a:hover{color:#fff}.nav a:hover::after{transform:scaleX(1)}
-.site-head .btn{margin-left:auto;white-space:nowrap}
-.btn-sm .short{display:none}
+.site-head .head-link{margin-left:auto;white-space:nowrap}
+.head-link .short{display:none}
+/* A6 (2026-12-13): "Text for a price" is a plain header link like the nav (the big buttons stay hero + form) */
+.head-link{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:500;color:#fff;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1.5px;text-underline-offset:6px;transition:text-decoration-color .3s,color .3s}
+.head-link:hover,.head-link:focus-visible{text-decoration-color:var(--accent)}
 @media (max-width:370px){.site-head{gap:12px}.brand-word{font-size:15px!important;letter-spacing:.04em}.brand-mark{width:24px;height:24px}.btn-sm{padding:0 13px}}
-@media (max-width:520px){.btn-sm .long{display:none}.btn-sm .short{display:inline}.brand-word{font-size:17px}.concept-note{font-size:10.5px;letter-spacing:0;padding:6px 12px}}
-@media (min-width:1024px){.nav{display:flex}.site-head .btn{margin-left:8px}}
+@media (max-width:520px){.head-link .long{display:none}.head-link .short{display:inline}.brand-word{font-size:17px}.concept-note{font-size:10.5px;letter-spacing:0;padding:6px 12px}}
+@media (min-width:1024px){.nav{display:flex}.site-head .head-link{margin-left:8px}}
 
 /* HERO */
 .hero{position:relative;height:260vh;height:260svh}
@@ -93,6 +107,9 @@ h1,h2,h3{margin:0;font-weight:800}
 .hero-b .w{opacity:0;transform:translate3d(0,.35em,0)}
 .hero-foot{display:flex;flex-direction:column;gap:22px;margin-top:clamp(18px,3vh,32px);max-width:640px}
 .hero-sub{color:#d5d9df;font-size:clamp(16px,1.35vw,19px);max-width:46ch}
+/* A7 (2026-12-13): the hero's ch widths written in em (Archivo's "0" is .573em regular, .702em at 800/112%), so the fallback face gets the same box and the copy can't re-wrap when Archivo lands. Same pixels once loaded. */
+.hero-sub{max-width:26.36em}
+.hero-title,.hero-b{max-width:7.72em}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
 .hero-meter{position:absolute;right:var(--pr);top:calc(50% - 20px);display:none;flex-direction:column;align-items:flex-end;gap:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c8cdd4}
 .hero-meter-bar{display:block;width:160px;height:2px;background:rgba(255,255,255,.18);overflow:hidden}
@@ -111,15 +128,15 @@ h1,h2,h3{margin:0;font-weight:800}
 @keyframes fadeUp{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 
 /* section scaffolding */
-.sec{position:relative;padding:clamp(84px,14vw,200px) 0}
+.sec{position:relative;padding:var(--sec-pad) 0}
 .sec-head{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:clamp(40px,6vw,84px)}
-.sec-num{font-size:13px;color:var(--accent);letter-spacing:.14em;display:flex;align-items:center;gap:12px}
+.sec-num{font-size:var(--t-label);color:var(--accent);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
 .sec-num::after{content:"";width:48px;height:1px;background:var(--accent);opacity:.6}
 .h2{font-size:clamp(40px,7.6vw,118px);line-height:.94;font-stretch:110%;letter-spacing:-.035em;text-wrap:balance}
-.h3{font-size:clamp(24px,2.6vw,36px);font-stretch:108%;letter-spacing:-.02em;line-height:1.05}
-.lede{margin-top:22px;max-width:56ch;color:var(--muted);font-size:clamp(17px,1.4vw,20px)}
-@media (min-width:1024px){.sec-head{grid-template-columns:200px 1fr}.sec-num{padding-top:.9em}}
-.tag-sample{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.h3{font-size:var(--t-h3);font-stretch:110%;letter-spacing:-.02em;line-height:1.05}
+.lede{margin-top:22px;max-width:56ch;color:var(--muted);font-size:var(--t-lead);line-height:1.45}
+@media (min-width:1024px){.sec-head{grid-template-columns:200px 1fr}.sec-num{padding-top:.9em}.sec-head>div:only-child{grid-column:2}}
+.tag-sample{font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 
 /* reveal */
 .js .rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -155,7 +172,7 @@ h1,h2,h3{margin:0;font-weight:800}
 .readout-num small{font-size:.42em;color:var(--accent);margin-left:4px}
 .readout-track{height:2px;background:rgba(255,255,255,.14);overflow:hidden;align-self:end;margin-bottom:12px}
 .readout-track i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .2s linear}
-.reset{grid-column:1/-1;justify-self:start;font-size:15px}
+.reset{grid-column:1/-1;justify-self:start;font-size:var(--t-small)}
 @media (min-width:700px){.polish-bar{grid-template-columns:auto 1fr auto}.reset{grid-column:auto;align-self:end;margin-bottom:2px}}
 
 /* 02 CLEAR COAT */
@@ -261,11 +278,19 @@ h1,h2,h3{margin:0;font-weight:800}
 .reviews{margin-top:clamp(80px,10vw,140px)}
 .reviews-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 30px;margin-bottom:28px}
 .reviews-strip{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.reviews-track{list-style:none;margin:0;padding:0;display:flex;gap:18px;width:max-content;animation:glide 60s linear infinite}
-.reviews-strip:hover .reviews-track{animation-play-state:paused}
+.reviews-track{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-rows:1fr auto;column-gap:18px;width:max-content;animation:glide 60s linear infinite}
+.reviews-strip:hover .reviews-track,.reviews-strip:focus-within .reviews-track,.reviews-strip.is-paused .reviews-track{animation-play-state:paused}
+/* A6 (2026-12-13): one small pause control for the glide (touch and keyboard can't hover) */
+.rv-meta{display:flex;align-items:center;gap:12px}
+.rv-pause{display:inline-grid;place-items:center;width:44px;height:44px;margin:-8px -8px -8px 0;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rv-pause svg{width:28px;height:28px;padding:8px;border-radius:50%;border:1px solid var(--line-2);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:border-color .2s}
+.rv-pause .i-play{display:none;fill:currentColor;stroke:none}
+.rv-pause.is-paused .i-play{display:inline}.rv-pause.is-paused .i-pause{display:none}
+.rv-pause:hover{color:#fff}.rv-pause:hover svg{border-color:var(--accent)}
+.rv-pause:focus-visible{outline:none}.rv-pause:focus-visible svg{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes glide{to{transform:translate3d(calc(-50% - 9px),0,0)}}
-.review{width:min(78vw,420px);flex:none;padding:26px 26px 22px;border-radius:20px;background:var(--graphite);border:1px solid var(--line)}
-.review p{font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:#eef0f3}
+.review{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;width:min(78vw,420px);padding:26px 26px 22px;border-radius:20px;background:var(--graphite);border:1px solid var(--line)}
+.review p{font-size:var(--t-lead);line-height:1.45;color:#eef0f3}
 .review span{display:block;margin-top:18px;font-size:12px;color:var(--muted);letter-spacing:.04em}
 
 /* 05 PACKAGES */
@@ -277,9 +302,9 @@ h1,h2,h3{margin:0;font-weight:800}
 @media (min-width:960px){.pkg{padding:44px 40px 48px;border-bottom:0;border-left:1px solid var(--line)}.pkg:first-child{border-left:0;padding-left:0}.pkg:last-child{padding-right:0}}
 .pkg-feature::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--accent)}
 @media (min-width:960px){.pkg-feature{background:linear-gradient(180deg,rgba(255,106,26,.07),transparent 60%)}}
-.pkg-time{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.pkg-time{font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
 .nowrap{white-space:nowrap}
-.pkg-name{font-size:clamp(28px,2.6vw,38px);font-stretch:110%;letter-spacing:-.02em;line-height:1.05;margin-top:10px}
+.pkg-name{font-size:var(--t-h3);font-stretch:110%;letter-spacing:-.02em;line-height:1.05;margin-top:10px}
 .pkg-price{margin-top:16px;font-size:clamp(46px,5vw,72px);font-weight:800;font-stretch:104%;letter-spacing:-.03em;line-height:1}
 .pkg-price small{font-size:14px;font-weight:500;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;font-family:var(--mono);margin-right:6px;vertical-align:.9em}
 .pkg-line{color:var(--muted)}
@@ -287,11 +312,13 @@ h1,h2,h3{margin:0;font-weight:800}
 .pkg-list li{position:relative;padding-left:24px;color:#dde0e5}
 .pkg-list li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:1.5px;background:var(--accent)}
 .pkg .btn{margin-top:auto;align-self:flex-start}
+/* A4 (2026-12-13): the three cards share rows, so price, line and list start level even when a name wraps */
+@media (min-width:960px){.pkgs{grid-template-rows:repeat(4,auto)}.pkg{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:20px}.pkg header{display:grid;grid-template-rows:auto auto 1fr}.pkg-price{align-self:end}}
 
 /* FAQ */
 .faq{background:var(--bg-2);border-top:1px solid var(--line)}
 .faq-grid{display:grid;gap:40px}
-@media (min-width:1024px){.faq-grid{grid-template-columns:1fr 1.25fr;gap:80px}}
+@media (min-width:1024px){.faq-grid{grid-template-columns:200px 1fr;gap:18px}.faq-list{grid-column:2}}
 .faq-list{border-top:1px solid var(--line-2)}
 .qa{border-bottom:1px solid var(--line)}
 .qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-weight:700;font-size:clamp(18px,1.7vw,23px);font-stretch:104%;letter-spacing:-.01em}
@@ -307,38 +334,38 @@ h1,h2,h3{margin:0;font-weight:800}
 /* 06 QUOTE */
 .quote{background:radial-gradient(70% 70% at 85% 20%,rgba(255,106,26,.11),transparent 60%),var(--bg);border-top:1px solid var(--line)}
 .quote-grid{display:grid;gap:48px}
-@media (min-width:1024px){.quote-grid{grid-template-columns:1fr 1fr;gap:88px;align-items:start}}
+@media (min-width:1024px){.quote-grid{grid-template-columns:200px minmax(0,1fr) minmax(0,1.2fr);column-gap:18px;align-items:start}.quote-intro{grid-column:2}.quote-form{grid-column:3;margin-left:clamp(24px,4vw,64px)}}
 .quote-intro .sec-num{margin-bottom:18px}
-.sms-preview{margin-top:40px;max-width:420px}
+.sms-preview{margin-top:0;max-width:420px}
 .sms-to{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
 .sms-bubble{position:relative;display:inline-block;max-width:100%;padding:14px 18px;border-radius:22px 22px 6px 22px;background:#2b6ff7;color:#fff;font-size:16px;line-height:1.4;overflow-wrap:anywhere;transition:transform .25s var(--ease)}
 .sms-bubble.bump{transform:scale(1.02)}
 .quote-form{display:grid;gap:26px;padding:clamp(22px,3vw,40px);border-radius:28px;background:var(--graphite);border:1px solid var(--line)}
 .field{margin:0;padding:0;border:0;min-width:0}
-.field label,.field legend{display:block;font-weight:700;font-size:16px;margin-bottom:10px;padding:0}
-.opt{font-weight:400;color:var(--dim);font-size:14px;margin-left:6px}
+.field label,.field legend{display:block;font-weight:700;font-size:var(--t-body);margin-bottom:10px;padding:0}
+.opt{font-weight:400;color:var(--dim);font-size:var(--t-small);margin-left:6px}
 .field input,.field textarea{width:100%;font:inherit;font-size:17px;color:var(--text);background:#0e1013;border:1px solid var(--line-2);border-radius:14px;padding:15px 16px;transition:border-color .2s,box-shadow .2s}
 .field textarea{resize:vertical;min-height:96px}
 .field input::placeholder,.field textarea::placeholder{color:#7f8691}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,106,26,.22)}
-.field-err{margin-top:8px;color:#ff9a66;font-size:14px}
+.field-err{margin-top:8px;color:#ff9a66;font-size:var(--t-small)}
 .pills{display:flex;flex-wrap:wrap;gap:10px}
-.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:#0e1013;color:#dfe2e7;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:#0e1013;color:#dfe2e7;font-size:var(--t-small);font-weight:600;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,transform .2s var(--ease)}
 @media (hover:hover){.pill:hover{border-color:rgba(255,106,26,.7)}}
-@media (max-width:520px){.pills{gap:8px}.pill{font-size:14px;padding:0 13px;min-height:44px}}
+@media (max-width:520px){.pills{gap:8px}}
 .pill:active{transform:scale(.96)}
 .pill[aria-pressed="true"]{background:rgba(255,106,26,.16);border-color:var(--accent);color:#fff}
 .pill[aria-pressed="true"]::before{content:"✓ ";color:var(--accent-ink)}
-.form-note{font-size:14px;color:var(--dim);margin-top:-10px}
+.form-note{font-size:var(--t-small);color:var(--dim);margin-top:-10px}
 
 /* footer */
 .foot{border-top:1px solid var(--line);padding:72px 0 36px;background:#08090a}
 .foot-grid{display:grid;gap:32px}
 @media (min-width:900px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr 1.4fr}}
-.foot p{color:var(--muted);font-size:15.5px}
+.foot p{color:var(--muted);font-size:var(--t-small)}
 .foot a{color:#e7e9ec;text-decoration-color:rgba(255,106,26,.6);text-underline-offset:4px}
 .foot-brand p{margin-top:16px}
-.foot-h{font-size:11px!important;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)!important;margin-bottom:10px!important}
+.foot-h{font-size:var(--t-label)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)!important;margin-bottom:10px!important}
 .foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line)}
 .foot-base p{font-size:12px;color:var(--dim)}
 
@@ -378,6 +405,7 @@ h1,h2,h3{margin:0;font-weight:800}
   .reviews-strip{overflow-x:auto;mask-image:none;-webkit-mask-image:none}
   .reviews-track{animation:none;padding-inline:var(--pad)}
   .reviews-track li[aria-hidden="true"]{display:none}
+  .rv-pause{display:none}
   .js .rv{opacity:1;transform:none}
   .js .lyr{opacity:1}
 }
@@ -394,7 +422,7 @@ html.i18n-wait body{visibility:hidden}
 @media (max-width:370px){.site-head{padding-inline:16px;gap:6px}.brand{gap:7px}.brand-word{font-size:13.5px!important;letter-spacing:.02em}.btn-sm{padding:0 10px;font-size:13px}}
 @media (max-width:350px){.site-head{padding-inline:12px;gap:5px}.brand-word{font-size:12.5px!important}.btn-sm{padding:0 8px;font-size:12.5px}}
 /* Flow fixes 2026-12-12: package cards hand over with a quiet text link (the big buttons stay hero + form); it pre-picks the package in the form. */
-.pkg .pkg-link{margin-top:auto;align-self:flex-start;min-height:44px;font-size:15px}
+.pkg .pkg-link{margin-top:auto;align-self:flex-start;min-height:44px;font-size:var(--t-small)}
 .pkg .pkg-link::after{content:"";width:.5em;height:.5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:.15em;transition:transform .25s}
 .pkg .pkg-link:hover::after{transform:translateX(3px) rotate(-45deg)}
 @media (prefers-reduced-motion:reduce){.pkg .pkg-link::after{transition:none}}
@@ -417,7 +445,7 @@ html.i18n-wait body{visibility:hidden}
   .pm-links{display:grid}
   .pm-links a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--line);color:#f2f3f5;font-size:22px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
   .pm-links a::after{content:"";width:7px;height:7px;margin-left:auto;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg)}
-  .pm-label{margin:0 0 10px;color:#9aa1ab;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .pm-label{margin:0 0 10px;color:#9aa1ab;font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase}
   .lang.lang-menu .lang-btn{min-width:112px;min-height:48px;padding:0 16px;font-size:14px;letter-spacing:.02em}
 }
 @media (max-width:400px){.menu-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.menu-btn{width:44px;padding:0;justify-content:center}}
@@ -435,3 +463,18 @@ html.i18n-wait body{visibility:hidden}
 }
 /* launch look (2026-12-12): the top concept bar is an owner note, so the fixed header sits at the very top from the first frame (no slide up when script.js measures the hidden bar) */
 html:not(.show-notes) .site-head{top:0}
+/* Phone bar (2026-12-13, upgrade A6): the trades Call · Text utility on phones. It slides in once the hero has passed
+   (always shown under reduced motion), hides while a field has the keyboard, and the footer takes its height as bottom padding. */
+.mbar{display:none}
+@media (max-width:899px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr 1fr;padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(10,11,13,.92);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s .3s}
+  .mbar.is-on{transform:none;visibility:visible;transition:transform .3s var(--ease),visibility 0s}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;color:#f4f5f7;font-size:16px;font-weight:700;font-stretch:108%;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .mbar a+a{border-left:1px solid var(--line)}
+  .mbar svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .mbar a:active{background:rgba(255,106,26,.1)}
+  .mbar a:focus-visible{outline-offset:-4px}
+  .foot{padding-bottom:calc(36px + 49px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:899px) and (prefers-reduced-motion:reduce){.mbar{transform:none;visibility:visible}}
+@media (max-width:899px){.mbar.is-kb{transform:translateY(110%);visibility:hidden}}
