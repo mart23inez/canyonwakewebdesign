@@ -147,6 +147,7 @@ window.CW_ES = {
   'Based in Redlands, CA · serving Redlands, Yucaipa, Loma Linda, Highland, Mentone and the surrounding Inland Empire': 'Con sede en Redlands, CA · atendemos Redlands, Yucaipa, Loma Linda, Highland, Mentone y el resto del Inland Empire',
   'Photos: CP Elite Painting’s own jobs.': 'Fotos: trabajos propios de CP Elite Painting.',
   'Concept mockup by Canyon Wake Web Design. Not the live CP Elite Painting site.': 'Maqueta de concepto de Canyon Wake Web Design. No es el sitio oficial de CP Elite Painting.',
+  'Concept mockup by Canyon Wake Web Design · not the live CP Elite Painting site · reviews are samples': 'Maqueta de concepto de Canyon Wake Web Design · no es el sitio oficial de CP Elite Painting · las reseñas son de ejemplo',
   'Painters in Redlands & Yucaipa, CA | CP Elite Painting': 'Pintores en Redlands y Yucaipa, CA | CP Elite Painting',
   'Licensed painting contractor (CSLB #1151228) serving Redlands, Yucaipa, Loma Linda, Highland and Mentone. Free estimates: (951) 903-3841.': 'Contratista de pintura con licencia (CSLB #1151228) en Redlands, Yucaipa, Loma Linda, Highland y Mentone. Cotizaciones gratis: (951) 903-3841.',
   // estimate page
