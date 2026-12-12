@@ -1,0 +1,21 @@
+Stand-in photos (Unsplash license), self-hosted as WebP. Replace with the restaurant's own photos at launch.
+hero-*.webp      photo-1687881063470-a78e6ea2590e  tacos with guacamole and pico
+m-tacos          photo-1768716575089-7ba787da9afb
+m-burritos       photo-1731090389603-d63060ee08a6
+m-breakfast      photo-1711488735428-27c6757beb5c
+m-fries          photo-1639744210631-209fce3e256c
+m-plates         photo-1779414518295-b03b6c60921b
+m-tortas         photo-1599974912757-e14942b9db2f
+m-caldos         photo-1695088220737-9a6d901db8f1
+m-more           photo-1796000877007-88437d06bbcc
+m-drinks         photo-1766391237554-6d7042d7fbc8
+s-guac           photo-1680992071073-cb1696ba8d3e
+s-avocado        photo-1782928637789-8cee768257e4
+s-salsas         photo-1648437595584-62d15da353b7
+s-fajitas        photo-1636552550485-d18a8ca38daf
+s-tacos          photo-1683062332605-4e1209d75346
+s-nachos         photo-1513456852971-30c0b8199d4d
+s-menudo         photo-1730243338482-78d6ffd943df
+s-cocktail       photo-1726514727700-404de26f3a01
+salsa-bar        photo-1634233822146-5cd9c24fdab0
+terrazzo*.svg    drawn for this mockup (speckle taken from the restaurant's own counter in their Instagram food photos)
