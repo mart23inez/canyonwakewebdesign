@@ -12,7 +12,7 @@
 <link rel="preload" as="image" href="images/hero-760.webp" media="(max-width: 760px)" fetchpriority="high">
 <link rel="preload" as="image" href="images/hero-1920.webp" media="(min-width: 761px)" fetchpriority="high">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="styles.css?v=es1">
+<link rel="stylesheet" href="styles.css?v=flowmenu">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b0d'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23ff6a1a' stroke-width='2.4'/%3E%3Cpath d='M16 10 22 16 16 22' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -34,6 +34,19 @@
   </nav>
   <a class="btn btn-ghost btn-sm" href="#quote"><span data-es="Precio por texto" class="long">Text for a price</span><span data-es="Textéanos" class="short">Text us</span></a>
   <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="phoneMenu"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span><span data-es="Menú" class="menu-t">Menu</span></button>
+  <div class="phone-menu" id="phoneMenu" hidden>
+    <nav data-es-aria="Menú" class="pm-links" aria-label="Menu">
+      <a data-es="Pulido" href="#polish">Polish</a>
+      <a data-es="Barniz" href="#layers">Clear coat</a>
+      <a data-es="Proceso" href="#process">Process</a>
+      <a data-es="Precios" href="#packages">Pricing</a>
+      <a data-es="Preguntas" href="#faq">FAQ</a>
+    </nav>
+    <div class="pm-lang"><p class="pm-label mono" aria-hidden="true">Language · Idioma</p>
+      <div class="lang lang-menu" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">Español</button></div>
+    </div>
+  </div>
 </header>
 
 <main id="main">
@@ -374,7 +387,7 @@
         <li data-es="Pulido de una etapa que suaviza remolinos ligeros y neblina">Single-stage polish that softens light swirls and haze</li>
         <li data-es="Sellador de pintura por seis meses">Six-month paint sealant</li>
       </ul>
-      <a data-es="Preguntar por Mejora" class="btn btn-ghost" href="#quote" data-pick="Enhancement polish">Ask about Enhancement</a>
+      <a data-es="Preguntar por Mejora" class="text-link pkg-link" href="#quote" data-pick="Enhancement polish">Ask about Enhancement</a>
     </article>
     <article class="pkg pkg-feature">
       <header>
@@ -389,7 +402,7 @@
         <li data-es="Recubrimiento cerámico de 3 años, curado con IR">3-year ceramic coating, IR cured</li>
         <li data-es="Rines y vidrios recubiertos">Wheel faces and glass coated</li>
       </ul>
-      <a data-es="Preguntar por Una etapa" class="btn btn-ghost" href="#quote" data-pick="One-step + coating">Ask about One-step</a>
+      <a data-es="Preguntar por Una etapa" class="text-link pkg-link" href="#quote" data-pick="One-step + coating">Ask about One-step</a>
     </article>
     <article class="pkg">
       <header>
@@ -404,7 +417,7 @@
         <li data-es="Recubrimiento cerámico de 5 años, dos capas, curado con IR">5-year ceramic coating, two layers, IR cured</li>
         <li data-es="Rines fuera: barriles, calipers y caras">Wheels off: barrels, calipers and faces</li>
       </ul>
-      <a data-es="Preguntar por Corrección completa" class="btn btn-ghost" href="#quote" data-pick="Full correction + 5-yr coating">Ask about Full Correction</a>
+      <a data-es="Preguntar por Corrección completa" class="text-link pkg-link" href="#quote" data-pick="Full correction + 5-yr coating">Ask about Full Correction</a>
     </article>
   </div>
 </section>
@@ -509,6 +522,6 @@
 
 <div class="grain" aria-hidden="true"></div>
 <script src="i18n.js?v=1" defer></script>
-<script src="script.js" defer></script>
+<script src="script.js?v=flowmenu" defer></script>
 </body>
 </html>

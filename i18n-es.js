@@ -7,6 +7,7 @@ window.CW_ES = {
   "Skip to content": "Saltar al contenido",
   "Main navigation": "Navegación principal",
   "Moneymaker": "Moneymaker",
+  "Menu": "Menú",
   "Examples": "Ejemplos",
   "Pricing": "Precios",
   "FAQ": "Preguntas",

@@ -427,3 +427,14 @@ html[lang=en] .hours tr.today th::after{content:" · today"}
 .js .rv-in.rv-r{transform:translateX(26px)}
 .js .rv-in.in{opacity:1;transform:none}
 main>section{overflow-x:clip}
+
+/* Flow fixes 2026-12-12: on phones EN/ES lives inside the opened menu (Derick's rule); desktop keeps the header pill. */
+.drawer-lang { display: grid; gap: 8px; margin: 18px 0 6px; }
+.dl-label { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; opacity: .72; }
+.lang.lang-drawer { width: fit-content; }
+.lang-drawer .lang-btn { min-height: 48px; min-width: 104px; padding: 0 18px; font-size: .92rem; letter-spacing: .02em; }
+@media (max-width: 1179px) { header .lang:not(.lang-drawer) { display: none !important; } }
+.drawer .lang-drawer { border-color: rgba(255, 255, 255, .55); }
+.drawer .lang-drawer .lang-btn { color: #fff; }
+.drawer .lang-drawer .lang-btn[aria-pressed="true"] { background: var(--yellow); color: var(--ink); }
+.drawer .lang-drawer .lang-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }

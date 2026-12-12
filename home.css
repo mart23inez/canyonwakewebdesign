@@ -2284,3 +2284,44 @@ html { scroll-padding-top: 76px; }
 }
 /* Spanish "Maqueta gratis" is wider than "Free mockup": keep it on the brand row on small phones */
 @media (max-width:374px){html.cw-es .cw .cw-links .cw-nav-ask{padding-inline:.5rem;font-size:.72rem}}
+
+/* Phone menu (2026-12-12): on phones the links, socials and EN | ES fold into one panel under the bar,
+   so the bar is one calm row: mark, "Free mockup", Menu. Same dark green, grain and lime hairlines as the bar. */
+.cw-pm-btn, .cw-pm { display: none; }
+@media (max-width: 760px) {
+  .cw-bar .cw-links > a:not(.cw-nav-ask), .cw-bar .cw-hsoc-group, .cw-bar .cw-nav > .cw-lang { display: none !important; }
+  .cw-nav::before { display: none; }
+  .cw-nav { flex-wrap: nowrap; gap: .5rem; min-height: 68px; padding-block: .6rem; }
+  .cw-brand { margin-right: auto; min-width: 0; }
+  .cw .cw-links .cw-nav-ask { margin-left: 0; }
+  .cw-pm-btn {
+    order: 2; display: inline-flex; align-items: center; gap: .5rem; flex: none; min-height: 44px; padding: 0 .9rem 0 .8rem;
+    border: 1px solid #d9fa8866; border-radius: 999px; background: transparent; color: var(--paper);
+    font-family: inherit; font-size: .86rem; font-weight: 720; line-height: 1; cursor: pointer; transition: background-color var(--slow) var(--ease);
+  }
+  .cw-pm-btn:hover { background: #d9fa881a; }
+  .cw-pm-ico { position: relative; display: block; width: 16px; height: 10px; }
+  .cw-pm-ico i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: var(--lime); transition: transform .3s var(--ease), top .3s var(--ease); }
+  .cw-pm-ico i:first-child { top: 0; } .cw-pm-ico i:last-child { top: 8px; }
+  .cw-pm-btn[aria-expanded="true"] .cw-pm-ico i:first-child { top: 4px; transform: rotate(45deg); }
+  .cw-pm-btn[aria-expanded="true"] .cw-pm-ico i:last-child { top: 4px; transform: rotate(-45deg); }
+  .cw-bar.menu-open::before { opacity: 1; }
+  .cw-pm:not([hidden]) { display: block; position: absolute; top: 100%; left: 0; right: 0; background: var(--grain-light), #142b24; box-shadow: 0 1px 0 #d9fa8826, 0 24px 40px -20px #000c; animation: cw-pm-in .28s var(--ease) both; }
+  .cw-pm-in { display: grid; gap: 1.4rem; padding-block: .4rem 1.5rem; }
+  .cw-pm-links { display: grid; }
+  .cw-pm-links a { display: flex; align-items: center; min-height: 54px; border-bottom: 1px solid #d9fa881f; color: var(--paper); font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+  .cw-pm-links a::after { content: ""; width: 7px; height: 7px; margin-left: auto; border-top: 2px solid var(--lime); border-right: 2px solid var(--lime); transform: rotate(45deg); }
+  .cw-pm-label { margin: 0 0 .55rem; color: #c6d8cb; font-size: .68rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+  .cw-lang.cw-lang-menu { --cwl-fg: var(--paper); --cwl-line: #d9fa8866; --cwl-on: var(--lime); --cwl-on-fg: #142b24; --cwl-h: 48px; }
+  .cw-lang.cw-lang-menu button { min-width: 112px; font-size: .9rem; letter-spacing: .02em; }
+  .cw-pm-soc { display: flex; gap: 1.4rem; margin: 0; }
+  .cw-pm-soc a { display: inline-flex; align-items: center; min-height: 44px; color: var(--lime); font-weight: 700; font-size: .92rem; }
+}
+@media (max-width: 400px) { .cw-pm-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .cw-pm-btn { width: 44px; padding: 0; justify-content: center; } }
+@media (max-width: 760px) { .cw-bar .cw-word { white-space: nowrap; } }
+@media (max-width: 420px) { html.cw-es .cw-bar .cw-word small { display: none; } }
+@media (max-width: 374px) { .cw-bar .cw-word { display: none; } }
+@keyframes cw-pm-in { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .cw-pm:not([hidden]) { animation: none; } }
+
+@media (max-width: 400px) { html.cw-es .cw .cw-links .cw-nav-ask { padding-inline: .6rem; font-size: .76rem; } }

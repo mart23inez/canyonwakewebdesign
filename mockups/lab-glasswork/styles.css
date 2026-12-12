@@ -393,3 +393,33 @@ html.i18n-wait body{visibility:hidden}
 @media (max-width:440px){.site-head{gap:8px}.brand{gap:8px}.brand-word{font-size:15px;letter-spacing:.04em}.btn-sm{padding:0 12px}}
 @media (max-width:370px){.site-head{padding-inline:16px;gap:6px}.brand{gap:7px}.brand-word{font-size:13.5px!important;letter-spacing:.02em}.btn-sm{padding:0 10px;font-size:13px}}
 @media (max-width:350px){.site-head{padding-inline:12px;gap:5px}.brand-word{font-size:12.5px!important}.btn-sm{padding:0 8px;font-size:12.5px}}
+/* Flow fixes 2026-12-12: package cards hand over with a quiet text link (the big buttons stay hero + form); it pre-picks the package in the form. */
+.pkg .pkg-link{margin-top:auto;align-self:flex-start;min-height:44px;font-size:15px}
+.pkg .pkg-link::after{content:"";width:.5em;height:.5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:.15em;transition:transform .25s}
+.pkg .pkg-link:hover::after{transform:translateX(3px) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.pkg .pkg-link::after{transition:none}}
+
+/* Phone menu (2026-12-12): under 1024px the nav, and EN | ES, fold into one panel under the bar:
+   Glasswork, Text us, Menu. Same dark glass as the solid bar, the orange accent only on the pressed language. */
+.menu-btn,.phone-menu{display:none}
+@media (max-width:1023px){
+  .site-head>.lang:not(.lang-menu){display:none}
+  .menu-btn{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 14px 0 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(10,11,13,.5);color:#f2f3f5;font-family:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;transition:background-color .3s,border-color .3s}
+  .menu-btn:hover{border-color:rgba(255,255,255,.45)}
+  .menu-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .menu-ico{position:relative;display:block;width:16px;height:10px}
+  .menu-ico i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:#f2f3f5;transition:transform .3s var(--ease),top .3s var(--ease)}
+  .menu-ico i:first-child{top:0}.menu-ico i:last-child{top:8px}
+  .menu-btn[aria-expanded="true"] .menu-ico i{top:4px;transform:rotate(45deg)}
+  .menu-btn[aria-expanded="true"] .menu-ico i:last-child{transform:rotate(-45deg)}
+  .site-head.menu-open{background:rgba(10,11,13,.94);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+  .phone-menu:not([hidden]){display:grid;gap:26px;position:absolute;top:100%;left:0;right:0;padding:6px var(--pad) 28px;background:#0b0c0e;border-bottom:1px solid var(--line);box-shadow:0 30px 40px -24px rgba(0,0,0,.8);animation:pm-in .28s var(--ease) both}
+  .pm-links{display:grid}
+  .pm-links a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--line);color:#f2f3f5;font-size:22px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+  .pm-links a::after{content:"";width:7px;height:7px;margin-left:auto;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg)}
+  .pm-label{margin:0 0 10px;color:#9aa1ab;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .lang.lang-menu .lang-btn{min-width:112px;min-height:48px;padding:0 16px;font-size:14px;letter-spacing:.02em}
+}
+@media (max-width:400px){.menu-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.menu-btn{width:44px;padding:0;justify-content:center}}
+@keyframes pm-in{from{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.phone-menu:not([hidden]){animation:none}}

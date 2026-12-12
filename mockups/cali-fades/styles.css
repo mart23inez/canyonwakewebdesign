@@ -673,3 +673,114 @@ html { scroll-padding-top: calc(var(--head-h, 76px) + 12px); }
   .offer-big { justify-items: start; }
   .offer-copy { border-left: 0; padding-left: 0; }
 }
+
+/* ==========================================================================
+   Flow pass, 2026-12-12: the hero is centered and symmetric, so the page below
+   carries the same spine (masthead header, centered heads with the gold rule,
+   one centered quote, the address set as type, a centered form).
+   ========================================================================== */
+
+/* masthead header (desktop): language left, name centered, call right, links on a ruled second line */
+@media (min-width: 1181px) {
+  .head-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "lang brand call" "nav nav nav"; align-items: center; row-gap: 0; padding-top: 8px; padding-bottom: 0; min-height: 0; }
+  .brand { grid-area: brand; margin-right: 0; }
+  .head-row > .lang { grid-area: lang; justify-self: start; }
+  .head-call { grid-area: call; justify-self: end; }
+  .main-nav { grid-area: nav; margin-top: 8px; border-top: 1px solid var(--line); }
+  .main-nav ul { justify-content: center; gap: clamp(22px, 3vw, 52px); }
+  .main-nav a { padding: 11px 2px; font-size: .92rem; }
+}
+
+/* centered section heads */
+.sec-head { margin-inline: auto; justify-items: center; text-align: center; }
+.sec-head .plate { justify-self: center; }
+.sec-head .sec-sub { margin-inline: auto; }
+.svc-note { justify-content: center; text-align: center; }
+.svc-foot { padding-left: 0; text-align: center; }
+.ch-head-a, .ch-head-b { justify-items: center; }
+.addon-tag { justify-self: center; }
+@media (min-width: 1181px) {
+  .ch-head { grid-template-columns: minmax(0, 1fr); }
+  .ch-head-b { justify-items: center; padding-bottom: 0; }
+}
+
+/* reviews: one centered quote on the shop photo, four short ones on a ruled line */
+.reviews { background: var(--black); isolation: isolate; padding-block: clamp(96px, 11vw, 180px); }
+.rv-bg { position: absolute; inset: 0; z-index: -2; }
+.rv-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.reviews::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--char) 0, rgba(11,11,12,0) 22%, rgba(11,11,12,0) 70%, var(--black) 100%), radial-gradient(75% 60% at 50% 42%, rgba(11,11,12,.74), rgba(11,11,12,.9) 72%); }
+.rv-standin { left: auto; right: 10px; }
+.reviews .sec-sub { color: #cfcdc8; }
+.reviews .stub-label { font: 700 .64rem "Cinzel", serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.reviews .stub-who { padding: 0; border: 0; font: 400 1.15rem "Rye", serif; color: var(--white); }
+.reviews .stub-who span { font: 600 .86rem "Figtree", sans-serif; color: var(--grey); }
+.rv-feature { margin: 0 auto; display: grid; justify-items: center; gap: 18px; text-align: center; }
+.rv-feature::before { content: "“"; display: block; height: .5em; font: 400 clamp(4.5rem, 3rem + 4vw, 7.5rem)/1 "Rye", serif; color: var(--gold); }
+.rv-feature blockquote { margin: 0; max-width: 34ch; font: 600 clamp(1.45rem, 1rem + 1.6vw, 2.35rem)/1.32 "Figtree", sans-serif; letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+.rv-feature .stub-who { font-size: clamp(1.2rem, 1.05rem + .5vw, 1.5rem); }
+.rv-more { margin: clamp(56px, 7vw, 110px) auto 0; max-width: 1320px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(201, 178, 124, .4); }
+.rv-q { display: grid; gap: 12px; align-content: start; padding: 26px clamp(16px, 1.8vw, 30px) 4px; }
+.rv-q + .rv-q { border-left: 1px solid rgba(244, 242, 238, .14); }
+.rv-q blockquote { margin: 0; color: #dedcd8; font-size: 1rem; line-height: 1.55; }
+@media (max-width: 1000px) {
+  .rv-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rv-q:nth-child(odd) { border-left: 0; }
+  .rv-q:nth-child(n+3) { border-top: 1px solid rgba(244, 242, 238, .14); padding-bottom: 24px; }
+}
+@media (max-width: 600px) {
+  /* phone: the four short quotes become a swipe row (native scroll, no arrows) */
+  .rv-more { display: flex; gap: 14px; margin-inline: calc(var(--gut) * -1); padding: 0 var(--gut) 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; overscroll-behavior-x: contain; border-top: 0; }
+  .rv-more::-webkit-scrollbar { display: none; }
+  .rv-q, .rv-q + .rv-q, .rv-q:nth-child(n+3) { flex: 0 0 84%; scroll-snap-align: start; padding: 20px 18px; border: 1px solid rgba(201, 178, 124, .35); border-radius: 8px; background: rgba(11, 11, 12, .55); }
+}
+
+/* visit: the address set as type (no map embed), hours and the shop photo below */
+.addr-type { display: grid; justify-items: center; gap: 12px; margin: 0 auto clamp(48px, 6vw, 96px); text-align: center; }
+.addr-type address { display: grid; justify-items: center; gap: 8px; font-style: normal; }
+.at-name { font: 700 .78rem "Cinzel", serif; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+.at-street { font: 400 clamp(2.5rem, 1.1rem + 6.2vw, 7.6rem)/1 "Rye", serif; letter-spacing: .01em; text-shadow: 0 4px 0 rgba(0, 0, 0, .45); text-wrap: balance; }
+.at-city { font-weight: 650; font-size: clamp(1.05rem, .95rem + .5vw, 1.4rem); color: #dcdad6; letter-spacing: .02em; }
+.at-near { color: var(--grey); font-size: .95rem; }
+.addr-type .addr-links { justify-content: center; margin-top: 6px; }
+.visit-grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); max-width: 1240px; margin-inline: auto; }
+.visit-photo { min-height: 440px; }
+@media (max-width: 1180px) { .visit-grid { grid-template-columns: 1fr 1fr; } .visit-photo { grid-column: auto; min-height: 380px; } }
+@media (max-width: 760px) { .visit-grid { grid-template-columns: 1fr; } .visit-photo { min-height: 300px; } }
+
+/* contact: the chair as an emblem, then a centered head and form */
+.contact { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; }
+.ct-art { order: -1; }
+.ct-art::before { top: 8%; width: 120%; }
+.ct-copy { width: min(100%, 860px); }
+.contact .ct-chair { width: clamp(190px, 20vw, 300px); margin-bottom: -6px; }
+
+/* Derick's review 2026-12-12: no half-empty frames.
+   Services: one price board, a single column of 7 rows, as tall as the photo beside it (the photo stretches to the board). */
+@media (min-width: 1001px) {
+  .svc-grid { align-items: stretch; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(24px, 3vw, 56px); }
+  .svc-photo { position: relative; top: auto; display: flex; }
+  .svc-frame { flex: 1; aspect-ratio: auto; min-height: 100%; }
+  .svc-list, .svc-list[class] { grid-template-columns: 1fr !important; align-content: stretch; padding: clamp(18px, 1.8vw, 30px) clamp(20px, 2.4vw, 40px); background: var(--black); color: #F3F0E8; border-radius: 4px; box-shadow: var(--sh-light), inset 0 0 0 1px rgba(201, 178, 124, .55), inset 0 0 0 7px var(--black), inset 0 0 0 8px rgba(201, 178, 124, .25); }
+  .svc-list .svc { grid-template-columns: auto 1fr !important; align-items: center; padding: clamp(10px, 1vw, 16px) clamp(8px, .8vw, 14px); border-bottom: 1px solid rgba(201, 178, 124, .2); border-radius: 0; }
+  .svc-list .svc:last-child { border-bottom: 0; }
+  .svc-list .svc::before { color: var(--gold); }
+  .svc-list .svc h3 { font-size: clamp(1.35rem, .9rem + 1vw, 2rem); color: #F7F3EA; }
+  .svc-list .svc p { margin-top: 3px; font-size: .92rem; color: #B9B5AC; max-width: 60ch; }
+  .svc-list .svc-lead { border-bottom-color: rgba(201, 178, 124, .45); }
+  .svc-list .svc-price { grid-column: auto !important; color: var(--gold); }
+  .svc-list .svc.is-on { background: rgba(201, 178, 124, .1); box-shadow: inset 3px 0 0 var(--gold); }
+  .svc-list .svc:hover { background: rgba(201, 178, 124, .07); }
+  .svc-list .svc:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+}
+
+/* FAQ: stacked and centred like the rest of the page, the rows given more presence; the tools photo becomes a slim band under the heading */
+@media (min-width: 1001px) {
+  .faq { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: clamp(28px, 3vw, 48px); }
+  .faq-side { position: static; justify-items: center; text-align: center; max-width: 760px; gap: 14px; }
+  .faq-side .orn { margin-inline: auto; }
+  .faq-photo { width: min(100%, 760px); aspect-ratio: 760 / 220; margin-top: 8px; }
+  .faq-photo img { object-position: 50% 55%; }
+  .faq-list { width: min(100%, 900px); gap: 12px; }
+  .faq-list .q summary { min-height: 76px; font-size: 1.14rem; }
+  .faq-more { justify-self: center; }
+}

@@ -236,7 +236,7 @@
     waiting.push(cb);
     if (!document.querySelector('script[data-cw-es]')) {
       var s = document.createElement('script');
-      s.src = '/i18n-es.js?v=1'; s.async = true; s.setAttribute('data-cw-es', '');
+      s.src = '/i18n-es.js?v=2'; s.async = true; s.setAttribute('data-cw-es', '');
       s.onerror = reveal;
       document.head.appendChild(s);
     }

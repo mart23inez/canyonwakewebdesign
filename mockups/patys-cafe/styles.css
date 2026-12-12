@@ -834,3 +834,10 @@ html.i18n-wait body { visibility: hidden; }
   @keyframes frill-settle { from { transform: scale(1.06); } to { transform: none; } }
   @keyframes frill-pop { from { opacity: 0; translate: 0 14px; scale: .94; } to { opacity: 1; translate: none; scale: none; } }
 }
+
+/* Flow fixes 2026-12-12: on phones EN/ES lives inside the opened menu (Derick's rule); desktop keeps the header pill. */
+.drawer-lang { display: grid; gap: 8px; margin: 18px 0 6px; }
+.dl-label { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; opacity: .72; }
+.lang.lang-drawer { width: fit-content; }
+.lang-drawer .lang-btn { min-height: 48px; min-width: 104px; padding: 0 18px; font-size: .92rem; letter-spacing: .02em; }
+@media (max-width: 959px) { header .lang:not(.lang-drawer) { display: none !important; } }

@@ -605,3 +605,18 @@
   }
   polishLayout(); baLayout(); updatePct(); req();
 })();
+
+// Phone menu (2026-12-12): the Menu button opens the panel under the bar (sections + EN | ES).
+// Closes on a link, Escape (focus back to the button), a tap outside, or growing to desktop width.
+(function () {
+  var btn = document.querySelector('.menu-btn'), panel = document.getElementById('phoneMenu');
+  if (!btn || !panel) return;
+  var head = btn.closest('.site-head');
+  function open(v) { btn.setAttribute('aria-expanded', String(v)); panel.hidden = !v; head.classList.toggle('menu-open', v); }
+  btn.addEventListener('click', function () { open(panel.hidden); });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (!panel.hidden && !head.contains(e.target)) open(false); });
+  var mq = window.matchMedia('(min-width: 1024px)');
+  (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function (e) { if (e.matches) open(false); });
+})();

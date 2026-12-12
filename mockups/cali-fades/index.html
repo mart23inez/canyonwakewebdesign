@@ -55,7 +55,7 @@
 <link rel="preload" href="fonts/rye-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=hero10">
+<link rel="stylesheet" href="styles.css?v=flow2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -77,9 +77,9 @@
     <nav class="main-nav" aria-label="Main">
       <ul role="list">
         <li><a href="#services">Services</a></li>
-        <li><a href="#chooser">Pick your cut</a></li>
         <li><a href="#barbers">Barbers</a></li>
-        <li><a href="#visit">Hours &amp; map</a></li>
+        <li><a href="#chooser">Pick your cut</a></li>
+        <li><a href="#visit">Hours &amp; directions</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -98,10 +98,10 @@
       <nav aria-label="Mobile">
         <ul role="list">
           <li><a href="#services"><span>01</span>Services</a></li>
-          <li><a href="#chooser"><span>02</span>Pick your cut</a></li>
-          <li><a href="#barbers"><span>03</span>Barbers</a></li>
-          <li><a href="#visit"><span>04</span>Hours &amp; map</a></li>
-          <li><a href="#reviews"><span>05</span>Reviews</a></li>
+          <li><a href="#barbers"><span>02</span>Barbers</a></li>
+          <li><a href="#chooser"><span>03</span>Pick your cut</a></li>
+          <li><a href="#reviews"><span>04</span>Reviews</a></li>
+          <li><a href="#visit"><span>05</span>Hours &amp; directions</a></li>
           <li><a href="#faq"><span>06</span>FAQ</a></li>
           <li><a href="#contact"><span>07</span>Contact</a></li>
         </ul>
@@ -290,12 +290,43 @@
 </section>
 
 
-<!-- VISIT -->
+<!-- REVIEWS (flow pass 2026-12-12, layout G): one centered quote on the shop photo, four short ones under it -->
+<section class="reviews" id="reviews" aria-labelledby="rv-h">
+  <div class="rv-bg" aria-hidden="true"><img src="images/p/1585747860715-2ba37e788b70-1000x1200.avif" srcset="images/p/1585747860715-2ba37e788b70-600x720.avif 600w, images/p/1585747860715-2ba37e788b70-1000x1200.avif 1000w" sizes="100vw" width="1000" height="1200" alt="" loading="lazy" decoding="async"></div>
+  <p class="standin rv-standin">Stand-in photo</p>
+  <div class="sec-head">
+    <p class="plate">From the chair</p>
+    <h2 id="rv-h">What a good cut <span class="accent">feels like</span></h2>
+    <svg class="orn" aria-hidden="true" focusable="false"><use href="#orn"/></svg>
+    <p class="sec-sub">These are sample reviews written for this mockup. At launch they’re replaced with real ones, with permission.</p>
+  </div>
+  <figure class="rv-feature">
+    <p class="stub-label">Sample review · fictional, for this mockup</p>
+    <blockquote>“Got lined up the day before my cousin’s wedding. The edges were still crisp in every photo, and the beard looked like it was drawn on with a ruler.”</blockquote>
+    <figcaption class="stub-who">Eddie V. <span>· fade + beard</span></figcaption>
+  </figure>
+  <ul class="rv-more" role="list" tabindex="0" aria-label="More sample reviews">
+      <li class="rv-q"><p class="stub-label">Sample review · fictional, for this mockup</p><blockquote>“Squeezed a cut into my lunch break and was back at my desk with time to spare. The blend on the sides is so smooth that two coworkers asked where I went.”</blockquote><p class="stub-who">Devin R. <span>· mid fade</span></p></li>
+      <li class="rv-q"><p class="stub-label">Sample review · fictional, for this mockup</p><blockquote>“Took my nephew in for a back-to-school taper. He showed them a photo on his phone and they matched it, part line and all. He hasn’t stopped checking the mirror.”</blockquote><p class="stub-who">Tasha M. <span>· kids’ cut</span></p></li>
+      <li class="rv-q"><p class="stub-label">Sample review · fictional, for this mockup</p><blockquote>“First visit, so the 10% came off without me having to ask twice. They talked me through the guard numbers, so now I know exactly what to ask for.”</blockquote><p class="stub-who">Kenji O. <span>· crew cut</span></p></li>
+      <li class="rv-q"><p class="stub-label">Sample review · fictional, for this mockup</p><blockquote>“Told them I wanted something I could grow out over the summer. Low taper, a bit of texture on top, and it still looks right three weeks later.”</blockquote><p class="stub-who">Brandon S. <span>· low taper</span></p></li>
+  </ul>
+</section>
+
+<!-- VISIT (flow pass 2026-12-12, layout H): the address set as type, no map embed; hours card and the shop photo under it -->
 <section class="visit" id="visit" aria-labelledby="vs-h">
   <div class="sec-head on-dark">
     <p class="plate plate-dark">Walk in, sit down</p>
     <h2 id="vs-h">Hours &amp; <span class="accent">directions</span></h2>
     <svg class="orn" aria-hidden="true" focusable="false"><use href="#orn"/></svg>
+  </div>
+  <div class="addr-type">
+    <address><span class="at-name" translate="no">Cali Fades Barbershop</span><span class="at-street">29280 Central Ave</span><span class="at-city">Ste D · Lake Elsinore, CA 92532</span></address>
+    <p class="at-near">Near Central Ave &amp; Allan St</p>
+    <div class="addr-links">
+      <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=29280+Central+Ave+Ste+D+Lake+Elsinore+CA+92532" target="_blank" rel="noopener">Open in Google Maps <span class="sr-only">(opens in a new tab)</span></a>
+      <a class="pill" href="tel:+19514093076">(951) 409-3076</a>
+    </div>
   </div>
   <div class="visit-grid">
     <div class="hours-card">
@@ -319,44 +350,12 @@
         <li><b>Prefer to book?</b> Cali Fades is listed on Fresha. <em>The booking link goes here at launch.</em></li>
       </ul>
     </div>
-    <div class="map-card">
-      <div class="map-wrap">
-        <iframe title="Map showing Cali Fades Barbershop at 29280 Central Ave, Lake Elsinore" src="https://www.google.com/maps?q=29280+Central+Ave+Ste+D,+Lake+Elsinore,+CA+92532&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-      <div class="addr">
-        <address><strong>Cali Fades Barbershop</strong>29280 Central Ave, Ste D<br>Lake Elsinore, CA 92532</address>
-        <div class="addr-links">
-          <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=29280+Central+Ave+Ste+D+Lake+Elsinore+CA+92532" target="_blank" rel="noopener">Open in Google Maps <span class="sr-only">(opens in a new tab)</span></a>
-          <a class="pill" href="tel:+19514093076">(951) 409-3076</a>
-        </div>
-      </div>
-    </div>
     <figure class="frame visit-photo">
-      <img src="images/p/1747832802200-7aaceb517e0c-900x1125.avif" srcset="images/p/1747832802200-7aaceb517e0c-600x750.avif 600w, images/p/1747832802200-7aaceb517e0c-900x1125.avif 900w, images/p/1747832802200-7aaceb517e0c-1400x1750.avif 1400w" sizes="(min-width: 1181px) 24vw, (min-width: 761px) 92vw, 92vw" width="900" height="1125" alt="A barber with long curls cutting a client’s hair by a sunny, plant-filled window" loading="lazy" decoding="async">
+      <img src="images/p/1747832802200-7aaceb517e0c-900x1125.avif" srcset="images/p/1747832802200-7aaceb517e0c-600x750.avif 600w, images/p/1747832802200-7aaceb517e0c-900x1125.avif 900w, images/p/1747832802200-7aaceb517e0c-1400x1750.avif 1400w" sizes="(min-width: 1001px) 50vw, 92vw" width="900" height="1125" alt="A barber with long curls cutting a client’s hair by a sunny, plant-filled window" loading="lazy" decoding="async">
       <figcaption class="standin">Stand-in photo</figcaption>
       <p class="visit-quote"><span class="accent">Pull up</span> a chair.</p>
     </figure>
   </div>
-</section>
-
-<!-- REVIEWS -->
-<section class="reviews" id="reviews" aria-labelledby="rv-h">
-  <div class="sec-head">
-    <p class="plate">From the chair</p>
-    <h2 id="rv-h">What a good cut <span class="accent">feels like</span></h2>
-    <svg class="orn" aria-hidden="true" focusable="false"><use href="#orn"/></svg>
-    <p class="sec-sub">These are sample reviews written for this mockup. At launch they’re replaced with real ones, with permission.</p>
-  </div>
-  <div class="rv-row" tabindex="0" aria-label="Sample reviews, scrollable">
-    <ul class="rv-track" role="list">
-      <li class="stub"><p class="stub-label">Sample review · fictional, for this mockup</p><blockquote>“Squeezed a cut into my lunch break and was back at my desk with time to spare. The blend on the sides is so smooth that two coworkers asked where I went.”</blockquote><p class="stub-who">Devin R. <span>· mid fade</span></p></li>
-      <li class="stub"><p class="stub-label">Sample review · fictional, for this mockup</p><blockquote>“Took my nephew in for a back-to-school taper. He showed them a photo on his phone and they matched it, part line and all. He hasn’t stopped checking the mirror.”</blockquote><p class="stub-who">Tasha M. <span>· kids’ cut</span></p></li>
-      <li class="stub"><p class="stub-label">Sample review · fictional, for this mockup</p><blockquote>“Got lined up the day before my cousin’s wedding. The edges were still crisp in every photo, and the beard looked like it was drawn on with a ruler.”</blockquote><p class="stub-who">Eddie V. <span>· fade + beard</span></p></li>
-      <li class="stub"><p class="stub-label">Sample review · fictional, for this mockup</p><blockquote>“First visit, so the 10% came off without me having to ask twice. They talked me through the guard numbers, so now I know exactly what to ask for.”</blockquote><p class="stub-who">Kenji O. <span>· crew cut</span></p></li>
-      <li class="stub"><p class="stub-label">Sample review · fictional, for this mockup</p><blockquote>“Told them I wanted something I could grow out over the summer. Low taper, a bit of texture on top, and it still looks right three weeks later.”</blockquote><p class="stub-who">Brandon S. <span>· low taper</span></p></li>
-    </ul>
-  </div>
-  <p class="rv-hint" aria-hidden="true">Drag or swipe</p>
 </section>
 
 <!-- FAQ -->
@@ -372,7 +371,7 @@
     <details class="q"><summary><span class="q-n">01</span><span class="q-t">Do you take walk-ins?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p>Yes, walk-ins are welcome Tuesday to Saturday, 9 am to 5 pm. Weekends are usually the busiest time at any barbershop, so a quick call first can save you a wait.</p></div></details>
     <details class="q"><summary><span class="q-n">02</span><span class="q-t">Is there a discount for first-time clients?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p>Yes. First-time clients get 10% off any service. Let your barber know it’s your first visit.</p></div></details>
     <details class="q"><summary><span class="q-n">03</span><span class="q-t">What are your hours?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p>Tuesday to Saturday, 9 am to 5 pm. Closed Sunday and Monday. Hours confirmed at launch.</p></div></details>
-    <details class="q"><summary><span class="q-n">04</span><span class="q-t">Where is the shop?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p>29280 Central Ave, Ste D, Lake Elsinore, CA 92532. <a href="#visit">See the map</a> or <a href="https://www.google.com/maps/search/?api=1&amp;query=29280+Central+Ave+Ste+D+Lake+Elsinore+CA+92532" target="_blank" rel="noopener">open it in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>.</p></div></details>
+    <details class="q"><summary><span class="q-n">04</span><span class="q-t">Where is the shop?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p>29280 Central Ave, Ste D, Lake Elsinore, CA 92532. <a href="#visit">See directions</a> or <a href="https://www.google.com/maps/search/?api=1&amp;query=29280+Central+Ave+Ste+D+Lake+Elsinore+CA+92532" target="_blank" rel="noopener">open it in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>.</p></div></details>
     <details class="q"><summary><span class="q-n">05</span><span class="q-t">Can I book online?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p>Cali Fades is listed on Fresha, and the direct booking link goes on this page at launch. Until then, call (951) 409-3076 or just walk in.</p></div></details>
     <details class="q"><summary><span class="q-n">06</span><span class="q-t">How often should I get my fade touched up?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p>As a general guide, a sharp skin or low fade looks best touched up every 2 to 3 weeks. Tapers and classic cuts usually go 3 to 4 weeks. A line-up in between keeps the edges clean.</p></div></details>
     <details class="q"><summary><span class="q-n">07</span><span class="q-t">Do you cut kids’ hair?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p>Kids’ cuts are on the menu. Ages and prices are confirmed at launch.</p></div></details>
@@ -441,7 +440,7 @@
   </div>
 </footer>
 
-<script src="es.js?v=hero1" defer></script>
+<script src="es.js?v=flow1" defer></script>
 <script src="lang.js?v=1" defer></script>
 <script src="script.js?v=up1" defer></script>
 <script src="rive/cf-rive.js?v=4" defer></script>

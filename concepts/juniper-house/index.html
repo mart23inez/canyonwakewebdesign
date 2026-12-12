@@ -15,7 +15,7 @@
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <script>(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)/.exec(location.search),l=m?m[1]:localStorage.getItem('jh-lang');if(l==='es'){d.lang='es';d.className+=' es-pending';var p=document.createElement('link');p.rel='preload';p.as='script';p.href='es.js?v=80';document.head.appendChild(p);setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=82">
+<link rel="stylesheet" href="styles.css?v=flow2">
 <script src="script.js?v=82" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
@@ -23,7 +23,7 @@
 <script src="motion.js?v=68" defer></script>
 <script src="rive/rive-pieces.js?v=80" defer></script>
 <script src="upgrade.js?v=80" defer></script>
-<script src="lang.js?v=81" defer></script>
+<script src="lang.js?v=82" defer></script>
 </head>
 <body>
 <div class="safe-top" aria-hidden="true"></div>
@@ -348,10 +348,27 @@
   </section>
 
   <!-- ===================== HOUSE MANNERS ===================== -->
-  <section class="manners" aria-labelledby="manners-h">
-    <img class="bg-photo" src="images/crowd.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
+  <!-- ===================== SAMPLE REVIEWS ===================== -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-h">
     <div class="wrap">
-      <h2 id="manners-h" class="vh">House manners</h2>
+      <div class="rev-head">
+        <p class="kicker">From the seats</p>
+        <h2 id="reviews-h">What a quiet room <span class="hl">sounds like.</span></h2>
+        <p class="rev-note">Sample reviews, written for this concept. Real ones from real guests replace them at launch.</p>
+      </div>
+      <figure class="rev-feature"><p class="rev-seat">Row B · Thursday Standards Trio</p><blockquote>&ldquo;Row B for the trio. I could hear the brushes on the snare, and nobody talked through a single song.&rdquo;</blockquote><figcaption><b>Marisol</b><span>Sample review · fictional, for this concept</span></figcaption></figure>
+      <ul class="rev-list" role="list">
+        <li><figure class="rev"><p class="rev-seat">Row E · a night out for two</p><blockquote>&ldquo;We picked our two seats on the map at lunch. They were exactly where the map said they would be.&rdquo;</blockquote><figcaption><b>Dev</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
+        <li><figure class="rev"><p class="rev-seat">Row H · wheelchair space</p><blockquote>&ldquo;Wheelchair space at the end of the back row, the companion seat right beside it. I did not have to ask twice.&rdquo;</blockquote><figcaption><b>Ren&eacute;e</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
+        <li><figure class="rev"><p class="rev-seat">Row C · Velvet Static</p><blockquote>&ldquo;Small enough that the singer thanked people between songs. I am coming back for the soul nights.&rdquo;</blockquote><figcaption><b>Tom&aacute;s</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
+        <li><figure class="rev"><p class="rev-seat">Row G · by the bar rail</p><blockquote>&ldquo;We sat near the back and still heard every word of the stories between songs.&rdquo;</blockquote><figcaption><b>Priya</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="manners programme" aria-labelledby="manners-h">
+    <div class="wrap">
+      <h2 id="manners-h" class="mn-title">House manners</h2>
       <ul role="list">
         <li><span class="mn-k">one</span><b>Quiet during the set</b><span>Talk between songs. During them, the room listens.</span></li>
         <li><span class="mn-k">two</span><b>Phones down</b><span>One photo is fine. Filming the whole set is not.</span></li>
@@ -361,33 +378,15 @@
     </div>
   </section>
 
-  <!-- ===================== SAMPLE REVIEWS ===================== -->
-  <section class="reviews" id="reviews" aria-labelledby="reviews-h">
-    <div class="wrap">
-      <div class="rev-head">
-        <p class="kicker">From the seats</p>
-        <h2 id="reviews-h">What a quiet room <span class="hl">sounds like.</span></h2>
-        <p class="rev-note">Sample reviews, written for this concept. Real ones from real guests replace them at launch.</p>
-      </div>
-      <ul class="rev-list" role="list">
-        <li><figure class="rev"><p class="rev-seat">Row B · Thursday Standards Trio</p><blockquote>&ldquo;Row B for the trio. I could hear the brushes on the snare, and nobody talked through a single song.&rdquo;</blockquote><figcaption><b>Marisol</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
-        <li><figure class="rev"><p class="rev-seat">Row E · a night out for two</p><blockquote>&ldquo;We picked our two seats on the map at lunch. They were exactly where the map said they would be.&rdquo;</blockquote><figcaption><b>Dev</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
-        <li><figure class="rev"><p class="rev-seat">Row H · wheelchair space</p><blockquote>&ldquo;Wheelchair space at the end of the back row, the companion seat right beside it. I did not have to ask twice.&rdquo;</blockquote><figcaption><b>Ren&eacute;e</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
-        <li><figure class="rev"><p class="rev-seat">Row C · Velvet Static</p><blockquote>&ldquo;Small enough that the singer thanked people between songs. I am coming back for the soul nights.&rdquo;</blockquote><figcaption><b>Tom&aacute;s</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
-        <li><figure class="rev"><p class="rev-seat">Row G · by the bar rail</p><blockquote>&ldquo;We sat near the back and still heard every word of the stories between songs.&rdquo;</blockquote><figcaption><b>Priya</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
-      </ul>
-    </div>
-  </section>
 
   <!-- ===================== FAQ ===================== -->
-  <section class="faq paper" id="faq" aria-labelledby="faq-h">
-    <div class="wrap faq-grid" id="visit">
+  <section class="faq programme" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
       <div class="faq-side">
         <p class="kicker">Visit</p>
         <h2 id="faq-h">Before you <span class="hl">come.</span></h2>
         <p>The ones people ask most are first. Anything else, ask the box office below.</p>
       </div>
-      <figure class="faq-piano is-photo"><img src="images/piano-grand.webp" width="1024" height="792" alt="A walnut grand piano with its lid up and a candle at each end of the music stand, in warm light on a dark floor." loading="lazy" decoding="async"><figcaption>Stand-in photo: a grand piano, not the venue's own.</figcaption></figure>
       <div class="q-list" id="q-list">
         <details class="qa"><summary>How do I get tickets?</summary><p class="a">Pick your seats on the seat map and send them as a hold request. The box office replies by email to confirm, and ticket prices are added at launch.</p></details>
         <details class="qa"><summary>Can I choose exactly where I sit?</summary><p class="a">Yes. Every seat on the map is a numbered seat in the room, and you can hold up to four at once.</p></details>
@@ -402,6 +401,22 @@
         </div>
         <button class="more-btn" type="button" id="q-more" aria-expanded="false" aria-controls="q-rest">More questions <span>(3)</span></button>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== BOX-OFFICE CARD (visit) ===================== -->
+  <section class="bo-visit" id="visit" aria-label="Box office details (sample)">
+    <div class="wrap">
+      <div class="ask-card">
+            <p class="ac-h">Box office <span class="ac-tag">Sample details</span></p>
+            <dl class="ask-facts">
+              <div><dt>Phone</dt><dd>(951) 555-0147 <small>sample</small></dd></div>
+              <div><dt>Email</dt><dd>boxoffice@juniperhouse.example <small>sample</small></dd></div>
+              <div><dt>Hours</dt><dd>Tuesday to Saturday, 2 to 8 PM<br>Show nights until the set starts <small>sample</small></dd></div>
+              <div><dt>Address</dt><dd>Main Street, Lake Elsinore, CA <small>sample</small></dd></div>
+            </dl>
+            <p class="ac-note">Made-up details for this concept. The real number, hours and address replace them at launch.</p>
+          </div>
     </div>
   </section>
 
@@ -464,19 +479,6 @@
         <p class="form-status" id="ask-status" role="status" tabindex="-1"></p>
       </form>
         </div>
-        <aside class="ask-side" aria-label="Box office details (sample)">
-          <figure class="ask-pic"><img src="images/mic.webp" width="1024" height="701" alt="A microphone on its stand in a single spotlight, on a dark stage." loading="lazy" decoding="async"><figcaption>Stand-in photo, not the venue's stage.</figcaption></figure>
-          <div class="ask-card">
-            <p class="ac-h">Box office <span class="ac-tag">Sample details</span></p>
-            <dl class="ask-facts">
-              <div><dt>Phone</dt><dd>(951) 555-0147 <small>sample</small></dd></div>
-              <div><dt>Email</dt><dd>boxoffice@juniperhouse.example <small>sample</small></dd></div>
-              <div><dt>Hours</dt><dd>Tuesday to Saturday, 2 to 8 PM<br>Show nights until the set starts <small>sample</small></dd></div>
-              <div><dt>Address</dt><dd>Main Street, Lake Elsinore, CA <small>sample</small></dd></div>
-            </dl>
-            <p class="ac-note">Made-up details for this concept. The real number, hours and address replace them at launch.</p>
-          </div>
-        </aside>
       </div>
     </div>
   </section>

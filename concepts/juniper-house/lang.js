@@ -150,7 +150,8 @@
     try { var q = /[?&]lang=(es|en)\b/.exec(location.search); l = q ? q[1] : (localStorage.getItem(KEY) || 'en'); if (q) localStorage.setItem(KEY, l); } catch (e) {}
     [].forEach.call(document.querySelectorAll('.lang-btn'), function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-lang'), true); }); });
     set(l, false);
-    doc.classList.remove('es-pending');
+    // Spanish still loading: set() lifts the guard itself once the Spanish is on the page, so it never paints in English first
+    if (l !== 'es' || ready) doc.classList.remove('es-pending');
   }
   // deferred scripts run before DOMContentLoaded, so script.js and box-office.js have built their DOM by then
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

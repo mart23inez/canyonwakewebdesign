@@ -38,6 +38,8 @@ window.CW_ES = {
   'barbers in': 'de barrio en',
   'Four barbers': 'Cuatro barberos',
   'Four barbers, every kind of hair. Each one has a specialty, so find yours below, then book a time in a minute, or walk in when a chair is free.': 'Cuatro barberos, todo tipo de cabello. Cada uno tiene su especialidad: encuentra la tuya aquí abajo y aparta tu hora en un minuto, o llega sin cita cuando haya silla libre.',
+  'On the bill': 'En el cartel',
+  'Cuts and shaves': 'Cortes y afeitadas',
   'Book a cut': 'Reservar un corte',
   'Book a shave': 'Reservar una afeitada',
   '"Told Mateo what I wanted and he got it first try. The line-up held for two weeks."': '"Le dije a Mateo lo que quería y le atinó a la primera. El perfilado me duró dos semanas."',
