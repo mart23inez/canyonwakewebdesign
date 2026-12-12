@@ -14,10 +14,10 @@
 <link rel="preload" href="fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,l='en',k='cw-bc-lang';try{var m=/[?&]lang=(es|en)\b/.exec(location.search);if(m){l=m[1];try{localStorage.setItem(k,l)}catch(e){}}else if(localStorage.getItem(k)==='es')l='es'}catch(e){}d.lang=l;if(l==='es'){d.className+=' i18n-wait';setTimeout(function(){d.className=d.className.replace(' i18n-wait','')},2500)}})()</script>
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="styles.css?v=up1">
-<script src="i18n-es.js?v=up1" defer></script>
+<link rel="stylesheet" href="styles.css?v=hero1">
+<script src="i18n-es.js?v=hero1" defer></script>
 <script src="i18n.js?v=up1" defer></script>
-<script src="script.js?v=up1" defer></script>
+<script src="script.js?v=hero1" defer></script>
 <link rel="stylesheet" href="vendor/lenis.css?v=141">
 <script src="vendor/gsap.min.js?v=141" defer></script>
 <script src="vendor/ScrollTrigger.min.js?v=141" defer></script>
@@ -63,32 +63,46 @@
 
 <main id="main">
 
-  <!-- 1. HERO: photo-led. A finisher spraying ceiling texture in a room sealed in plastic. -->
-  <section class="hero" aria-labelledby="hero-title">
-    <picture class="hero-ph">
-      <source media="(max-width: 699px)" srcset="images/hero-spray-phone.webp" width="800" height="866">
-      <img src="images/hero-spray-2000.webp" srcset="images/hero-spray-1000.webp 1000w, images/hero-spray-2000.webp 2000w" sizes="100vw" width="2000" height="1208" alt="A drywall finisher in a protective suit sprays texture onto a ceiling; the walls and floor are sealed off in plastic sheeting." fetchpriority="high">
-    </picture>
-    <p class="hero-cap"><span class="cap-l">Stand-in photo: texture sprayed on a ceiling. Not a Bluechalk job.</span><span class="cap-s">Stand-in photo, not a Bluechalk job</span></p>
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <h1 id="hero-title" class="hero-h"><span>Drywall repair</span> <span>that disappears<i class="dot" aria-hidden="true">.</i></span> <span class="hero-where">In Lake Elsinore &amp; nearby towns</span></h1>
-        <p class="hero-lead">A door handle punched through. A wall that took a hit during the move. A ceiling stain after a leak. Bluechalk patches it, matches your texture so nobody can find the repair, and leaves the room clean.</p>
-        <div class="hero-act">
-          <a class="btn" href="#estimate" data-go-form>Get a free estimate <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
-          <div class="hero-proof">
-            <p class="hp-k">CSLB license #</p>
-            <p class="hp-v"><em>Added at launch</em></p>
-            <a class="hp-a" href="https://www.cslb.ca.gov/onlineservices/checklicenseII/checklicense.aspx" target="_blank" rel="noopener">Look it up on CSLB.ca.gov<span class="vh"> (opens in a new tab)</span> <span aria-hidden="true">&#8599;</span></a>
-          </div>
-        </div>
-        <div class="hero-towns">
-          <p class="ht-k">Serving</p>
-          <ul class="city-chips" role="list"><li><a href="services.html#areas">Lake Elsinore</a></li><li><a href="services.html#areas">Wildomar</a></li><li><a href="services.html#areas">Canyon Lake</a></li><li><a href="services.html#areas">Menifee</a></li><li><a href="services.html#areas">Murrieta</a></li><li><a href="services.html#areas">Temecula</a></li></ul>
-          <p class="ht-x">Perris or Corona? Ask.</p>
-        </div>
-        <p class="hero-more"><a class="text-link on-dark" href="about.html#check">See how a patch is checked</a></p>
+  <!-- 1. HERO (layout C, hero rebuild 2026-12-12): the before/after slider IS the hero. Headline on a dark band at the
+       top that feathers into the wall; one wall, hole on the left of the chalk line, the same wall patched on the right.
+       Art = placeholder blueprint until Derick's ChatGPT finish arrives. Straight file swap, fixed names:
+       images/hero-before.webp + hero-after.webp (1600), -800 / -2400, -phone (1170x1462) / -phone-780.
+       Regenerate them all with cw-sample-upgrades/bluechalk/hero-2026-12-12/swap-hero-art.sh. -->
+  <section class="hero hero--ba" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="hero-h"><span>Drywall repair</span> <span>that disappears<i class="dot" aria-hidden="true">.</i></span> <span class="hero-where">In Lake Elsinore &amp; nearby towns</span></h1>
+    <p class="hero-lead">A door handle punched through. A wall that took a hit during the move. A ceiling stain after a leak. Bluechalk patches it, matches your texture so nobody can find the repair, and leaves the room clean.</p>
+    <div class="hero-act">
+      <a class="btn" href="#estimate" data-go-form>Get a free estimate <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+      <div class="hero-proof">
+        <p class="hp-k">CSLB license #</p>
+        <p class="hp-v"><em>Added at launch</em></p>
+        <a class="hp-a" href="https://www.cslb.ca.gov/onlineservices/checklicenseII/checklicense.aspx" target="_blank" rel="noopener">Look it up on CSLB.ca.gov<span class="vh"> (opens in a new tab)</span> <span aria-hidden="true">&#8599;</span></a>
       </div>
+    </div>
+    <div class="ba" data-ba>
+      <div class="ba-stage">
+        <picture class="ba-pic ba-after">
+          <source media="(max-width: 699px)" srcset="images/hero-after-phone-780.webp 780w, images/hero-after-phone.webp 1170w" sizes="100vw" width="1170" height="1462">
+          <img src="images/hero-after.webp" srcset="images/hero-after-800.webp 800w, images/hero-after.webp 1600w, images/hero-after-2400.webp 2400w" sizes="100vw" width="1600" height="700" alt="After: the same wall patched, textured and painted, with no sign of the hole." fetchpriority="high" decoding="async">
+        </picture>
+        <picture class="ba-pic ba-before">
+          <source media="(max-width: 699px)" srcset="images/hero-before-phone-780.webp 780w, images/hero-before-phone.webp 1170w" sizes="100vw" width="1170" height="1462">
+          <img src="images/hero-before.webp" srcset="images/hero-before-800.webp 800w, images/hero-before.webp 1600w, images/hero-before-2400.webp 2400w" sizes="100vw" width="1600" height="700" alt="Before: a painted wall with a ragged hole punched through it, torn paper and broken gypsum around the edge and a wood stud inside." fetchpriority="high" decoding="async">
+        </picture>
+        <p class="ba-tag ba-tag-b" aria-hidden="true">Before</p>
+        <p class="ba-tag ba-tag-a" aria-hidden="true">After</p>
+        <p class="ba-chip"><span class="cap-l">Illustration, not a real job photo</span><span class="cap-s">Illustration</span></p>
+        <span class="ba-line" aria-hidden="true"></span>
+        <div class="ba-knob" role="slider" tabindex="0" aria-label="Before and after: move the divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Divider at 50%. Before on the left, after on the right."><svg viewBox="0 0 32 20" aria-hidden="true" focusable="false"><path d="M10 4 4 10l6 6M22 4l6 6-6 6"/></svg></div>
+      </div>
+    </div>
+    <div class="ba-foot">
+      <div class="hero-towns">
+        <p class="ht-k">Serving</p>
+        <ul class="city-chips" role="list"><li><a href="services.html#areas">Lake Elsinore</a></li><li><a href="services.html#areas">Wildomar</a></li><li><a href="services.html#areas">Canyon Lake</a></li><li><a href="services.html#areas">Menifee</a></li><li><a href="services.html#areas">Murrieta</a></li><li><a href="services.html#areas">Temecula</a></li></ul>
+        <p class="ht-x">Perris or Corona? Ask.</p>
+      </div>
+      <p class="hero-more"><a class="text-link on-dark" href="about.html#check">See how a patch is checked</a></p>
     </div>
   </section>
 

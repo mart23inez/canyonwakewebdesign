@@ -514,3 +514,94 @@ var T = function (en, es) { return window.CWI18N ? window.CWI18N.t(en, es) : en;
     reduce.addEventListener('change', function (e) { if (e.matches) user = true; });
   });
 })();
+
+/* Hero rebuild 2026-12-12 (layout C): the before/after slider. Pointer (mouse/pen: press anywhere on the wall;
+   touch: drag sideways, vertical swipes still scroll), keyboard on the handle (arrows, PageUp/Down, Home/End).
+   Position moves by transform + clip-path only. One hint on load (the handle eases out and back once, after the
+   art has decoded), skipped under reduced motion and cancelled by any touch of the slider. */
+(function () {
+  var ba = document.querySelector('[data-ba]');
+  if (!ba) return;
+  var stage = ba.querySelector('.ba-stage'), before = ba.querySelector('.ba-before'),
+      knob = ba.querySelector('.ba-knob'), line = ba.querySelector('.ba-line'),
+      tagB = ba.querySelector('.ba-tag-b'), tagA = ba.querySelector('.ba-tag-a');
+  var p = 50, w = stage.clientWidth, raf = 0, drag = null, used = false, hint = 0;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function T(en, es) { return window.CWI18N ? CWI18N.t(en, es) : en; }
+  function say() {
+    var n = Math.round(p);
+    knob.setAttribute('aria-valuenow', n);
+    knob.setAttribute('aria-valuetext', T('Divider at ' + n + '%. Before on the left, after on the right.', 'Divisor al ' + n + '%. Antes a la izquierda, después a la derecha.'));
+  }
+  function paint() {
+    raf = 0;
+    var x = w * p / 100;
+    before.style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
+    line.style.transform = knob.style.transform = 'translateX(' + x + 'px)';
+    tagB.classList.toggle('is-off', p < 14);
+    tagA.classList.toggle('is-off', p > 86);
+  }
+  function set(v, quiet) {
+    p = Math.max(0, Math.min(100, v));
+    if (!raf) raf = requestAnimationFrame(paint);
+    if (!quiet) say();
+  }
+  function stopHint() { used = true; if (hint) { cancelAnimationFrame(hint); hint = 0; } }
+  function fromX(cx) { var r = stage.getBoundingClientRect(); return (cx - r.left) / r.width * 100; }
+
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || (e.target.closest && e.target.closest('.ba-chip'))) return;
+    stopHint();
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, live: e.pointerType !== 'touch' || e.target === knob || knob.contains(e.target) };
+    if (drag.live) { try { stage.setPointerCapture(e.pointerId); } catch (er) {} ba.classList.add('is-drag'); set(fromX(e.clientX)); }
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.live) { // touch on the wall: only a sideways drag takes over; a vertical one is left to the page scroll
+      if (Math.abs(e.clientX - drag.x) < 6 || Math.abs(e.clientX - drag.x) < Math.abs(e.clientY - drag.y)) return;
+      drag.live = true; try { stage.setPointerCapture(e.pointerId); } catch (er) {} ba.classList.add('is-drag');
+    }
+    set(fromX(e.clientX));
+  });
+  function end(e) { if (drag && e.pointerId === drag.id) { drag = null; ba.classList.remove('is-drag'); } }
+  stage.addEventListener('pointerup', end);
+  stage.addEventListener('pointercancel', end);
+
+  knob.addEventListener('keydown', function (e) {
+    var k = e.key, v = null;
+    if (k === 'ArrowLeft' || k === 'ArrowDown') v = p - 5;
+    else if (k === 'ArrowRight' || k === 'ArrowUp') v = p + 5;
+    else if (k === 'PageDown') v = p - 20;
+    else if (k === 'PageUp') v = p + 20;
+    else if (k === 'Home') v = 0;
+    else if (k === 'End') v = 100;
+    if (v === null) return;
+    e.preventDefault(); stopHint(); set(v);
+  });
+
+  if ('ResizeObserver' in window) new ResizeObserver(function () { w = stage.clientWidth; paint(); }).observe(stage);
+  else window.addEventListener('resize', function () { w = stage.clientWidth; paint(); });
+  if (window.CWI18N && CWI18N.on) CWI18N.on(say);
+  paint(); say();
+
+  // the one entrance cue: once both pictures have decoded and the headline has settled, the line eases right
+  // (more of the patched wall) and back to the middle. Explanation only; it never runs twice.
+  if (reduce) return;
+  var imgs = [].map.call(ba.querySelectorAll('img'), function (i) { return i.decode ? i.decode().catch(function () {}) : null; });
+  Promise.all(imgs).then(function () {
+    setTimeout(function () {
+      if (used) return;
+      var t0 = 0, D = 1500;
+      function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      function step(ts) {
+        if (used) return;
+        if (!t0) t0 = ts;
+        var t = Math.min(1, (ts - t0) / D), s = t < .5 ? ease(t * 2) : ease((1 - t) * 2);
+        p = 50 + 16 * s; paint();
+        hint = t < 1 ? requestAnimationFrame(step) : 0;
+        if (t === 1) { p = 50; paint(); }
+      }
+      hint = requestAnimationFrame(step);
+    }, 500);
+  });
+})();
