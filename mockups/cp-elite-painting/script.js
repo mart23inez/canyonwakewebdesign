@@ -39,6 +39,7 @@
   var steps = $('#steps');
   if (steps) {
     var stage = $('.step-stage', steps), track = $('.track', steps), thumb = $('.track-thumb', steps), tag = $('.st-tag', steps);
+    var tls = $$('.tl', steps);
     var btns = $$('.step-btn', steps), names = ['Before', 'Prep', 'After'], t = 0, anim = 0;
     function render(v) {
       t = Math.max(0, Math.min(2, v));
@@ -49,6 +50,7 @@
       tag.textContent = names[i]; tag.classList.toggle('is-after', i === 2);
       thumb.setAttribute('aria-valuenow', i); thumb.setAttribute('aria-valuetext', names[i]);
       btns.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      tls.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     }
     function go(target) {
       cancelAnimationFrame(anim);
@@ -85,8 +87,49 @@
       e.preventDefault(); go(v);
     });
     btns.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.i); }); });
+    tls.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.i); }); });
     render(0);
   }
+
+
+  /* ---- inline video: plays muted while on screen, pauses off screen; sound + pause toggles in the corner.
+     Reduced motion: never autoplays; the poster shows with a play button that plays inline. ---- */
+  var vbox = $('#vid');
+  if (vbox) {
+    var v = $('video', vbox), vPlay = $('.vc-play', vbox), vSnd = $('.vc-snd', vbox), big = $('.vid-big', vbox);
+    var userPaused = reduce, onScreen = false;
+    function syncV() {
+      var paused = v.paused;
+      vPlay.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      vPlay.setAttribute('aria-label', paused ? 'Play the video' : 'Pause the video');
+      big.hidden = !(paused && userPaused);
+    }
+    function tryPlay() { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { userPaused = true; syncV(); }); }
+    v.addEventListener('play', syncV); v.addEventListener('pause', syncV);
+    vPlay.addEventListener('click', function () { if (v.paused) { userPaused = false; tryPlay(); } else { userPaused = true; v.pause(); } });
+    big.addEventListener('click', function () { userPaused = false; tryPlay(); });
+    vSnd.addEventListener('click', function () {
+      v.muted = !v.muted;
+      vSnd.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
+      vSnd.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+      if (!v.muted && v.paused) { userPaused = false; tryPlay(); }
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        onScreen = es[0].isIntersecting;
+        if (onScreen && !userPaused) tryPlay(); else if (!onScreen && !v.paused) v.pause();
+      }, { threshold: .4 }).observe(vbox);
+    }
+    syncV();
+  }
+  /* cabinets still: tap swaps before and after (hover does it with a mouse) */
+  $$('.swap').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', on ? 'Cabinets: show the before photo' : 'Cabinets: show the after photo');
+    });
+  });
 
   /* ---- drag-to-scroll rows (mouse); touch uses native swipe. Reviews drift slowly, pausing on hover, focus, touch and drag ---- */
   $$('.drag-row').forEach(function (row) {
