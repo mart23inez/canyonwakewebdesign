@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* EN|ES: apply the saved choice or ?lang=es before first paint, see i18n.js */(function(h){var l=/[?&]lang=(es|en)\b/.exec(location.search);l=l&&l[1];try{if(l)localStorage.setItem("cw-lang",l);else l=localStorage.getItem("cw-lang")}catch(e){}if(l!=="es")return;h.lang="es";h.className+=" cw-es cw-wait";var d=document,s=d.createElement("script");s.src="/i18n-es.js?v=1";s.async=true;s.setAttribute("data-cw-es","");d.head.appendChild(s);s=d.createElement("style");s.textContent=".cw-wait body{visibility:hidden}";d.head.appendChild(s);setTimeout(function(){h.classList.remove("cw-wait")},3000)})(document.documentElement)</script>
+<script defer src="/i18n.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://canyonwakewebdesign.com/privacy">
 <title>Privacy policy | Canyon Wake Web Design</title>
@@ -12,14 +14,15 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="cw-lang-top"><div class="cw-lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" lang="en" aria-pressed="true" title="English">EN</button><button type="button" data-lang="es" lang="es" aria-pressed="false" title="Español">ES</button></div></div>
 <main id="main" tabindex="-1" class="wrap section privacy-page">
 <p><a href="./">Back to Canyon Wake</a></p>
 <h1>Privacy policy</h1>
 <p>Effective date: 2026-12-07</p>
-<p>Canyon Wake Web Design uses the information you send to reply to your inquiry, prepare a mockup or quote, and follow up about the services you requested. The form asks for your name, business name, email, and what you want your website to do. You can also share a phone number, package preference, website link, and notes. Please don’t send passwords, payment details, or other sensitive information.</p>
-<p>Web3Forms processes submissions and delivers them to our business email inbox. It may record the submitting IP address and retain submissions according to the form’s settings and its privacy policy at https://web3forms.com/privacy. We keep email correspondence as needed to respond and maintain business records.</p>
-<p>Cloudflare hosts and protects the website and may process IP addresses and request information to deliver and secure it. See https://www.cloudflare.com/privacypolicy/. The current site build does not include advertising or cross-site tracking scripts and does not change its behavior in response to Do Not Track signals. External sites have their own privacy practices. The sample booking, quote, and ticketing tools are demos and do not send requests or take payments.</p>
-<p>To ask about, review, or request a correction to information you submitted, email hello@canyonwakewebdesign.com. If this notice changes materially, we’ll post the updated notice and effective date on this page.</p>
+<p lang="en" data-i18n-skip>Canyon Wake Web Design uses the information you send to reply to your inquiry, prepare a mockup or quote, and follow up about the services you requested. The form asks for your name, business name, email, and what you want your website to do. You can also share a phone number, package preference, website link, and notes. Please don’t send passwords, payment details, or other sensitive information.</p>
+<p lang="en" data-i18n-skip>Web3Forms processes submissions and delivers them to our business email inbox. It may record the submitting IP address and retain submissions according to the form’s settings and its privacy policy at https://web3forms.com/privacy. We keep email correspondence as needed to respond and maintain business records.</p>
+<p lang="en" data-i18n-skip>Cloudflare hosts and protects the website and may process IP addresses and request information to deliver and secure it. See https://www.cloudflare.com/privacypolicy/. The current site build does not include advertising or cross-site tracking scripts and does not change its behavior in response to Do Not Track signals. External sites have their own privacy practices. The sample booking, quote, and ticketing tools are demos and do not send requests or take payments.</p>
+<p lang="en" data-i18n-skip>To ask about, review, or request a correction to information you submitted, email hello@canyonwakewebdesign.com. If this notice changes materially, we’ll post the updated notice and effective date on this page.</p>
 </main>
 <footer class="wrap footer"><a href="./">Canyon Wake Web Design</a><a href="/credits">Photo credits</a><a href="https://www.instagram.com/canyonwakewebdesign/" target="_blank" rel="noopener" aria-label="Canyon Wake Web Design on Instagram" style="display:inline-flex;align-items:center;gap:6px;min-height:44px"><svg width="20" height="20" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle style="fill:currentColor;stroke:none" cx="17.1" cy="6.9" r="1.1"/></svg><span>Instagram</span></a><a href="https://www.facebook.com/canyonwakewebdesign" target="_blank" rel="noopener" aria-label="Canyon Wake Web Design on Facebook" style="display:inline-flex;align-items:center;gap:6px;min-height:44px"><svg width="20" height="20" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.6 21v-7.4h2.6l.5-3.1h-3.1V8.6c0-.9.4-1.6 1.7-1.6h1.5V4.3c-.4-.1-1.4-.2-2.4-.2-2.6 0-4 1.5-4 4.1v2.3H7.6v3.1h2.8V21z"/></svg><span>Facebook</span></a></footer>
 </body></html>

@@ -2271,3 +2271,16 @@ html { scroll-padding-top: 76px; }
 /* ---------- Speed: the hero paragraph is the first big paint, so it is never hidden. It only drifts up 14px. */
 @keyframes cw-nudge { from { transform: translateY(14px); } }
 .cw-motion .cw-hero .lede { animation-name: cw-nudge; animation-delay: 0s; }
+
+/* EN | ES switch in the site header (i18n.js). Desktop: after the links. Phones: in the top row, or in its
+   own slim row above it on the narrowest screens, so the header never scrolls sideways. */
+.cw-bar .cw-lang{--cwl-fg:var(--paper);--cwl-line:#d9fa8866;--cwl-on:var(--lime);--cwl-on-fg:#142b24;order:5}
+.cw-bar .cw-links{margin-left:auto}
+@media (min-width:761px) and (max-width:1099px){.cw-bar .cw-hsoc-group{display:none}}
+@media (max-width:760px){.cw-bar .cw-lang{order:1;margin-left:.6rem}}
+@media (max-width:459px){
+  .cw-bar .cw-lang{order:-1;flex-basis:100%;justify-content:flex-end;margin:0 0 .15rem;--cwl-h:30px}
+  .cw-bar.is-stuck .cw-lang{--cwl-h:26px}
+}
+/* Spanish "Maqueta gratis" is wider than "Free mockup": keep it on the brand row on small phones */
+@media (max-width:374px){html.cw-es .cw .cw-links .cw-nav-ask{padding-inline:.5rem;font-size:.72rem}}
