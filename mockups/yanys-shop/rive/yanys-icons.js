@@ -17,6 +17,8 @@
   if (!els.length || !window.fetch || !window.Promise) return;
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches) return;
+  // hover icons: desktop only (Art Manager, 2026-12-13, Fresh Eyes site-18). Phones and touch keep the posters and never load the runtime for them.
+  if (!window.matchMedia('(min-width: 1080px) and (hover: hover) and (pointer: fine)').matches) return;
   var cn = navigator.connection; // posters only on Save-Data or 2G
   if (cn && (cn.saveData || /2g/.test(cn.effectiveType || ''))) return;
   var RIV = 'rive/yanys-icons.riv?v=1', SRC = 'rive/vendor/rive.js', fileP = null, live = [];
