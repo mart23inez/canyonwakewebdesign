@@ -841,3 +841,6 @@ html.i18n-wait body { visibility: hidden; }
 .lang.lang-drawer { width: fit-content; }
 .lang-drawer .lang-btn { min-height: 48px; min-width: 104px; padding: 0 18px; font-size: .92rem; letter-spacing: .02em; }
 @media (max-width: 959px) { header .lang:not(.lang-drawer) { display: none !important; } }
+
+/* launch look (2026-12-12): with owner notes off, the reviews label is one quiet small-caps line (no dashed box); ?notes=1 brings back the full note in its box */
+html:not(.show-notes) .revs__label { border: 0; padding: 0; border-radius: 0; font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
