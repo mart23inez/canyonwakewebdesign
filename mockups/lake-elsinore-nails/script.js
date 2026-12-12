@@ -112,15 +112,39 @@
     function setDur() { box.style.setProperty('--mq-dur', Math.max(20, (track.scrollWidth / 2) / (box.dataset.marquee === 'right' ? 34 : 42)) + 's'); }
     setDur(); window.addEventListener('resize', setDur);
     box.classList.add('mq-on'); if (box.dataset.marquee === 'right') box.classList.add('mq-right');
-    var t = 0;
+    var t = 0, hold = false;
     function pause() { clearTimeout(t); box.classList.add('is-paused'); }
-    function resume(ms) { clearTimeout(t); t = setTimeout(function () { box.classList.remove('is-paused'); }, ms || 0); }
+    function resume(ms) { clearTimeout(t); if (hold) return; t = setTimeout(function () { box.classList.remove('is-paused'); }, ms || 0); }
+    /* type-snap follow-up (2026-12-13): one tiny pause/play control for the review glide (WCAG 2.2.2); the label swaps, no aria-pressed */
+    var pb = box.id ? document.querySelector('.rev-pause[aria-controls="' + box.id + '"]') : null;
+    if (pb) {
+      var pbLabel = $('span', pb);
+      var pbSet = function () { pbLabel.textContent = hold ? L('Play reviews', 'Reanudar reseñas') : L('Pause reviews', 'Pausar reseñas'); pb.classList.toggle('is-paused', hold); };
+      pb.addEventListener('click', function () { hold = !hold; if (hold) pause(); else resume(0); pbSet(); });
+      I.on(pbSet); pbSet();
+    }
     box.addEventListener('mouseenter', pause); box.addEventListener('mouseleave', function () { resume(150); });
     box.addEventListener('focusin', pause); box.addEventListener('focusout', function () { resume(300); });
     box.addEventListener('touchstart', pause, { passive: true });
     box.addEventListener('touchend', function () { resume(2200); }, { passive: true });
     box.addEventListener('touchcancel', function () { resume(2200); }, { passive: true });
   });
+
+  /* ---------- live map: a keyboard ring on its frame (type-snap follow-up, 2026-12-13) ----------
+     Once focus is inside the cross-origin map, Chrome matches neither :focus nor :focus-visible on the <iframe>,
+     and the iframe's own ring is clipped by the rounded frame. So the frame gets .is-focus while the map holds
+     keyboard focus (a Tab pressed just before), and loses it when focus comes back to the page. A pointer click into
+     the map draws no ring (its pointerdown happens inside the map, so no Tab is recent). */
+  var mapF = $('.map-frame'), mapI = mapF && $('iframe', mapF), tabAt = 0;
+  if (mapI) {
+    document.addEventListener('keydown', function (e) { if (e.key === 'Tab') tabAt = Date.now(); }, true);
+    window.addEventListener('blur', function () { var k = Date.now() - tabAt < 400; setTimeout(function () { mapF.classList.toggle('is-focus', k && document.activeElement === mapI); }, 0); });
+    window.addEventListener('focus', function () { mapF.classList.remove('is-focus'); });
+    /* the embed's own labels ("Open in Maps") follow the page language */
+    var mapSrc = mapI.getAttribute('src').replace(/&hl=[a-z]+/, '');
+    var mapLang = function (l) { var u = mapSrc + (l === 'es' ? '&hl=es' : ''); if (mapI.getAttribute('src') !== u) mapI.setAttribute('src', u); };
+    I.on(mapLang); mapLang(I.lang);
+  }
 
   /* ---------- salon hotspots ---------- */
   var hots = $$('.hot');

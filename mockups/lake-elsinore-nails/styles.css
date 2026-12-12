@@ -705,3 +705,43 @@ html.i18n-wait body { visibility: hidden; }
 /* A9 one content-card radius, the service tiles' (22); pills, the nail-tip shapes, the hero pills and the map card keep theirs.
    The call lines sit nested inside the visit card and stay at 16 so the corners stay concentric. */
 .rev, .v-card, .qa, .salon-notes li { border-radius: var(--r); }
+
+/* ============================================================
+   Type-snap follow-up, 2026-12-13 (after B b85faa1). Spec: cw-site-maps/upgrade/lake-elsinore-nails.md,
+   "Site Architect calls on section A build 4671f0c" and the reviewer's must-fixes.
+   ============================================================ */
+/* one size per near-duplicate cluster: 11.5 / 11.8 -> the 12.2 label size; nav 15.4 -> 15.2; the 17.3 intro joins the 17 body
+   (the intro stays muted, so it still reads as the lead); the FAQ questions at 390 and the "More questions" button follow */
+:root { --t-lead: var(--t-body); }
+.svc-tags li, .bg-n, .qa-n, .ig-link small { font-size: var(--t-label); }
+/* the map card's address bar is a card, so it takes the running-text tokens (17 / 14.7–15.2) */
+.mc-txt strong { font-size: var(--t-body); }
+.mc-txt span, .map-card span { font-size: var(--t-small); }
+/* the Source Serif italic voice (review quotes, the footer tag line) and the desktop FAQ questions share one size, 19.2 */
+.rev blockquote p, .f-tag { font-size: 1.2rem; }
+/* the lake photo's lettering (43.2, 3.8% over the fresh band title) takes the band title's own clamp; it keeps its italic */
+.lake-word { font-size: clamp(1.6rem, 3.4vw, 2.6rem); }
+.main-nav a { font-size: var(--t-small); }
+.faq-more { font-size: var(--t-small); }
+@media (max-width: 999px) { .qa-q { font-size: var(--t-body); } }
+/* at 390 the visit H3s and call numbers (21.6) sat 4% under the service H3s (22.4): one H3 size */
+.v-card h3, .v-line span { font-size: 1.4rem; }
+
+/* ES: the hours table's today pill */
+html[lang="es"] .hours tr.today th::after { content: "Hoy"; }
+
+/* the review glide gets one tiny pause/play control (WCAG 2.2.2). It sits in the reviews section's own bottom padding
+   (a zero-height holder), so nothing moves; it only exists while the glide runs (JS on, motion on) */
+.rev-ctl { position: relative; height: 0; }
+.rev-pause { position: absolute; right: var(--gut); top: -14px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 550 var(--t-small)/1 "Commissioner", system-ui, sans-serif; cursor: pointer; }
+.rev-pause:hover { color: var(--ink); }
+.rev-pause svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.rev-pause .ic-play { fill: currentColor; stroke: none; display: none; }
+.rev-pause.is-paused .ic-play { display: block; }
+.rev-pause.is-paused .ic-pause { display: none; }
+html:not(.js) .rev-ctl, .rev-row:not(.mq-on) + .rev-ctl { display: none; }
+@media (prefers-reduced-motion: reduce) { .rev-ctl { display: none; } }
+
+/* the live map: the iframe's own ring is clipped by its rounded frame, so the frame carries the ring (lake on the white card, 6.5:1).
+   Chrome matches neither :focus nor :focus-visible on the iframe once the map holds focus, so script.js sets .is-focus on a Tab */
+.map-frame.is-focus, .map-frame:has(iframe:focus-visible) { outline: 3px solid var(--lake); outline-offset: 2px; }

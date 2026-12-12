@@ -12,7 +12,7 @@
 <link rel="preload" href="fonts/source-serif-4-italic-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=upB1">
+<link rel="stylesheet" href="styles.css?v=upTS1">
 <script>document.documentElement.classList.add('js')</script>
 <meta name="theme-color" content="#F4F6F5">
 <!-- LAUNCH: swap to real domain -->
@@ -328,7 +328,7 @@
     <p data-es="Reseñas de muestra" class="rev-sample">Sample reviews</p>
     <p data-es="Reseñas de muestra para esta maqueta. Al lanzar se convierten en reseñas reales que tú eliges, con un enlace a tu perfil de Google." class="sec-lede owner-note">Sample reviews for this mockup. At launch, these become real reviews you choose, with a link to your Google profile.</p>
   </div>
-  <div data-es-aria="Reseñas de muestra, deslizándose despacio. Pasa el cursor, enfoca o toca para pausar." class="rev-row" data-marquee="right" tabindex="0" aria-label="Sample reviews, gliding slowly. Hover, focus or touch to pause.">
+  <div data-es-aria="Reseñas de muestra, deslizándose despacio. Pasa el cursor, enfoca o toca para pausar." class="rev-row" id="rev-row" data-marquee="right" tabindex="0" aria-label="Sample reviews, gliding slowly. Hover, focus or touch to pause.">
     <div class="rev-track">
     <figure class="rev"><blockquote><p data-es="“Todo súper limpio y el estilo barra está padrísimo. Mi set de gel almendrado todavía se ve nuevo.”">“So clean, and the bar setup is such a vibe. My gel almond set still looks brand new.”</p></blockquote><figcaption><span class="rv-name">Marisol R.</span><span data-es="Reseña de muestra · ficticia, para esta maqueta" class="rv-tag owner-note">Sample review · fictional, for this mockup</span></figcaption></figure>
     <figure class="rev"><blockquote><p data-es="“Fui por mani y pedi con mi hermana. Se tomaron su tiempo con la forma y el masaje fue lo mejor.”">“Booked a mani and pedi with my sister. They took their time on shaping and the massage was the best part.”</p></blockquote><figcaption><span class="rv-name">Jenna T.</span><span data-es="Reseña de muestra · ficticia, para esta maqueta" class="rv-tag owner-note">Sample review · fictional, for this mockup</span></figcaption></figure>
@@ -337,6 +337,7 @@
     <figure class="rev"><blockquote><p data-es="“Fui por un relleno y salí con florecitas pintadas a mano en dos uñas. Ya estoy planeando mi próximo set.”">“Came in for a fill, left with tiny hand-painted flowers on two nails. Already planning my next set.”</p></blockquote><figcaption><span class="rv-name">Krystal V.</span><span data-es="Reseña de muestra · ficticia, para esta maqueta" class="rv-tag owner-note">Sample review · fictional, for this mockup</span></figcaption></figure>
     </div>
   </div>
+  <div class="rev-ctl"><button class="rev-pause" type="button" aria-controls="rev-row"><svg class="ic-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9M11 3.5v9"/></svg><svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3.2v9.6L12.8 8z"/></svg><span>Pause reviews</span></button></div>
 </section>
 
 <!-- ================= VISIT ================= -->
@@ -426,7 +427,7 @@
 </footer>
 
 <script src="i18n.js?v=1" defer></script>
-<script src="script.js?v=upA1" defer></script>
+<script src="script.js?v=upTS1" defer></script>
 <script src="rive/len-rive.js?v=3" defer></script>
 <!-- Salon icons (Rive, B3 2026-12-13): the posters above are the finished rest frames. After Derick publishes
      chatgpt-handoffs/lake-elsinore-nails/rive-icons (rive . --publish) and build/len-icons.riv is copied to rive/len-icons.riv, add:
