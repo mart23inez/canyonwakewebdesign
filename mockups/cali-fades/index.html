@@ -55,7 +55,7 @@
 <link rel="preload" href="fonts/rye-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=up5">
+<link rel="stylesheet" href="styles.css?v=hero9">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -118,40 +118,31 @@
 
 <main id="main">
 
-<!-- HERO -->
+<!-- HERO (layout B, 2026-12-12): full-bleed dark shop-interior photo, big centered vintage type, 10% ticket under the buttons -->
 <section class="hero" aria-labelledby="h1">
+  <picture class="hero-bg">
+    <source media="(max-aspect-ratio: 1/1)" srcset="images/hero-shop-560x763.webp 560w, images/hero-shop-800x1090.webp 800w" sizes="100vw" width="800" height="1090">
+    <img src="images/hero-shop-1000x600.webp" srcset="images/hero-shop-760x456.webp 760w, images/hero-shop-1000x600.webp 1000w" sizes="100vw" width="1000" height="600" alt="A black leather barber chair in a dark, brick-walled shop under hanging lamps" fetchpriority="high" loading="eager" decoding="async">
+  </picture>
+  <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-hex" aria-hidden="true"><span class="hex-lines"></span><span class="hex-glow"></span></div>
-  <div class="hero-grid">
-    <div class="hero-copy">
+  <p class="standin hero-standin">Stand-in photo</p>
+  <div class="hero-inner">
       <h1 id="h1"><span class="h1-a">Fresh fades,</span> <span class="h1-b">Cali style.</span> <span class="h1-c">Barbershop on Central Ave, Lake Elsinore</span></h1>
       <svg class="orn orn-hero" aria-hidden="true" focusable="false"><use href="#orn"/></svg>
-      <figure class="frame hero-strip"><picture><source media="(min-width: 720px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" sizes="1px"><img src="images/p/1747832802200-7aaceb517e0c-800x360.avif" srcset="images/p/1747832802200-7aaceb517e0c-640x290.avif 640w, images/p/1747832802200-7aaceb517e0c-1100x480.avif 1100w" sizes="92vw" width="800" height="360" alt="" fetchpriority="high" decoding="async"></picture><figcaption class="standin">Stand-in photo</figcaption></figure>
-      <div class="offer" role="note" aria-label="First-time clients get 10 percent off any service">
-        
-        <span class="offer-big"><span class="ob-num">10%</span><b>off</b></span>
-        <span class="offer-copy"><strong>Your first cut at Cali Fades</strong>First-time clients save 10% on any service. Just tell your barber it’s your first visit.</span>
-      </div>
       <p class="lede">A neighborhood barbershop on Central Ave.<span class="lede-more"> Skin fades, tapers, line-ups, beard work and kids’ cuts, done clean and never rushed.</span> Walk in Tuesday to Saturday, or call ahead and we’ll have a chair ready.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="tel:+19514093076"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.2l1.6 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.6V17a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Call the shop</a>
         <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=29280+Central+Ave+Ste+D+Lake+Elsinore+CA+92532" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg> Get directions<span class="sr-only"> (opens Google Maps in a new tab)</span></a>
       </div>
+      <div class="offer-wrap"><div class="offer" role="note" aria-label="First-time clients get 10 percent off any service">
+        <span class="offer-big"><span class="ob-num">10%</span><b>off</b></span>
+        <span class="offer-copy"><strong>Your first cut at Cali Fades</strong>First-time clients save 10% on any service. Just tell your barber it’s your first visit.</span>
+      </div></div>
       <ul class="chips" role="list">
         <li class="chip chip-live"><span class="live-dot" aria-hidden="true"></span><span data-status>Walk-ins welcome Tue–Sat, 9–5</span></li>
         <li class="chip">Se habla español <em>· confirm at launch</em></li>
       </ul>
-    </div>
-    <div class="hero-media">
-      <figure class="frame frame-main">
-        <picture><source media="(max-width: 719px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" sizes="1px"><img src="images/p/1747832802200-7aaceb517e0c-900x1125.avif" srcset="images/p/1747832802200-7aaceb517e0c-600x750.avif 600w, images/p/1747832802200-7aaceb517e0c-900x1125.avif 900w, images/p/1747832802200-7aaceb517e0c-1400x1750.avif 1400w" sizes="(min-width: 1000px) 34vw, 86vw" width="900" height="1125" alt="A barber with long curls cutting a client’s hair by a sunny, plant-filled window" fetchpriority="high" decoding="async"></picture>
-        <figcaption class="standin">Stand-in photo</figcaption>
-      </figure>
-      <figure class="frame frame-side">
-        <picture><source media="(max-width: 719px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" sizes="1px"><img src="images/p/1705976062088-5433328c2dcd-700x700.avif" srcset="images/p/1705976062088-5433328c2dcd-400x400.avif 400w, images/p/1705976062088-5433328c2dcd-700x700.avif 700w" sizes="(min-width: 1000px) 16vw, 40vw" width="700" height="700" alt="A barber lining up a client’s beard with clippers" decoding="async"></picture>
-        <figcaption class="standin">Stand-in photo</figcaption>
-      </figure>
-      <p class="hero-stamp" aria-hidden="true"><span>Central Ave</span><span class="hs-big">Lake Elsinore</span><span>The 951</span></p>
-    </div>
   </div>
 </section>
 
@@ -341,7 +332,7 @@
       </div>
     </div>
     <figure class="frame visit-photo">
-      <img src="images/p/1585747860715-2ba37e788b70-1000x1200.avif" srcset="images/p/1585747860715-2ba37e788b70-600x720.avif 600w, images/p/1585747860715-2ba37e788b70-1000x1200.avif 1000w" sizes="(min-width: 1181px) 24vw, (min-width: 761px) 92vw, 92vw" width="1000" height="1200" alt="Black leather barber chairs under warm pendant lights" loading="lazy" decoding="async">
+      <img src="images/p/1747832802200-7aaceb517e0c-900x1125.avif" srcset="images/p/1747832802200-7aaceb517e0c-600x750.avif 600w, images/p/1747832802200-7aaceb517e0c-900x1125.avif 900w, images/p/1747832802200-7aaceb517e0c-1400x1750.avif 1400w" sizes="(min-width: 1181px) 24vw, (min-width: 761px) 92vw, 92vw" width="900" height="1125" alt="A barber with long curls cutting a client’s hair by a sunny, plant-filled window" loading="lazy" decoding="async">
       <figcaption class="standin">Stand-in photo</figcaption>
       <p class="visit-quote"><span class="accent">Pull up</span> a chair.</p>
     </figure>
@@ -450,7 +441,7 @@
   </div>
 </footer>
 
-<script src="es.js?v=up2" defer></script>
+<script src="es.js?v=hero1" defer></script>
 <script src="lang.js?v=1" defer></script>
 <script src="script.js?v=up1" defer></script>
 <script src="rive/cf-rive.js?v=4" defer></script>

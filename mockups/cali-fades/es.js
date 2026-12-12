@@ -44,6 +44,7 @@ window.CW_ES = {
   'Se habla español': 'Se habla español',
   '· confirm at launch': '· por confirmar al lanzar el sitio',
   'A barber with long curls cutting a client’s hair by a sunny, plant-filled window': 'Un barbero de pelo rizado largo cortándole el pelo a un cliente junto a una ventana soleada llena de plantas',
+  'A black leather barber chair in a dark, brick-walled shop under hanging lamps': 'Una silla de barbero de piel negra en una barbería oscura con paredes de ladrillo y lámparas colgantes',
   'A barber lining up a client’s beard with clippers': 'Un barbero delineando la barba de un cliente con la máquina',
   'Central Ave': 'Central Ave',
   'The 951': 'El 951',
