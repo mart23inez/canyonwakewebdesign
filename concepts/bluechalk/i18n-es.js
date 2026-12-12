@@ -1,5 +1,6 @@
 // Bluechalk: hand-written Spanish (Mexican-American, "usted"), keyed by the English text. Upgrade 2026-12-12.
-window.BC_ES = {"Concept by Canyon Wake Web Design · fictional drywall contractor · photos are stand-ins · reviews are samples · nothing here takes payment or sends a request.":"Concepto de Canyon Wake Web Design · contratista de drywall ficticio · fotos de muestra · reseñas de ejemplo · este sitio no cobra ni envía solicitudes.",
+window.BC_ES = {"Call or text":"Llame o mande un mensaje al",
+"Concept by Canyon Wake Web Design · fictional drywall contractor · photos are stand-ins · reviews are samples · nothing here takes payment or sends a request.":"Concepto de Canyon Wake Web Design · contratista de drywall ficticio · fotos de muestra · reseñas de ejemplo · este sitio no cobra ni envía solicitudes.",
 "Sample reviews":"Reseñas de muestra",
 "Bluechalk Drywall is a drywall repair and texture contractor":"Bluechalk Drywall es un contratista de reparación de drywall y texturas",
 "(CSLB license #":"(licencia CSLB #",
@@ -263,7 +264,7 @@ window.BC_ES = {"Concept by Canyon Wake Web Design · fictional drywall contract
 "verify it at cslb.ca.gov":"verifíquela en cslb.ca.gov",
 "© 2026 Bluechalk Drywall (fictional concept) · Website by":"© 2026 Bluechalk Drywall (concepto ficticio) · Sitio web por",
 "Call":"Llamar",
-"Text":"Texto",
+"Text":"Mensaje",
 "Free estimate":"Presupuesto gratis",
 "Top":"Arriba",
 "Stand-in photo: joint tape and taping knives on drywall offcuts. Not a Bluechalk job.":"Foto de muestra: cinta para uniones y espátulas sobre recortes de tablaroca. No es un trabajo de Bluechalk.",
@@ -434,7 +435,8 @@ window.BC_ES = {"Concept by Canyon Wake Web Design · fictional drywall contract
 "Play reviews":"Reanudar reseñas",
 "Sending…":"Enviando…",
 "Get my free estimate":"Pida su presupuesto gratis"};
-window.BC_ES_ATTR = {"Before and after: move the divider":"Antes y después: mueva el divisor",
+window.BC_ES_ATTR = {"Call Bluechalk, (951) 555-0129":"Llamar a Bluechalk, (951) 555-0129","Text Bluechalk, (951) 555-0129":"Mandar mensaje a Bluechalk, (951) 555-0129",
+"Before and after: move the divider":"Antes y después: mueva el divisor",
 "After: the same wall patched, textured and painted, with no sign of the hole.":"Después: la misma pared parchada, con textura y pintada, sin rastro del hoyo.",
 "Before: a painted wall with a ragged hole punched through it, torn paper and broken gypsum around the edge and a wood stud inside.":"Antes: una pared pintada con un hoyo disparejo, el papel rasgado y el yeso quebrado alrededor, y un poste de madera adentro.",
 "Drawing of a 10-inch taping knife with a blue handle, a roll of paper joint tape and a dab of compound on a scrap of drywall, with a blue chalk line snapped across it.":"Dibujo de una espátula de 10 pulgadas con mango azul, un rollo de cinta de papel para juntas y un poco de masilla sobre un pedazo de drywall, con una línea de tiza azul marcada encima.","A drywall finisher in a protective suit sprays texture onto a ceiling; the walls and floor are sealed off in plastic sheeting.":"Un acabador con traje protector rocía textura en un techo; las paredes y el piso están sellados con plástico.",
