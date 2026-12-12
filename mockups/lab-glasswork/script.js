@@ -522,6 +522,10 @@
   const headText = $('#headText');
   const paintHeadText = () => { headText.href = 'sms:+19515550186?&body=' + encodeURIComponent(L('Hi Glasswork, can I get a price?', 'Hola Glasswork, ¿me pueden dar un precio?')); };
   paintHeadText(); I.on(paintHeadText);
+  // menu "Text" link: same body as the header, in the page language (Fresh Eyes site-10, 2026-12-13)
+  const pmText = $('#pmText');
+  const paintPmText = () => { if (pmText) pmText.href = 'sms:+19515550186?&body=' + encodeURIComponent(L('Hi Glasswork, can I get a price?', 'Hola Glasswork, ¿me pueden dar un precio?')); };
+  paintPmText(); I.on(paintPmText);
   const mbarUpdate = () => mbar.classList.toggle('is-on', reduced || hero.getBoundingClientRect().bottom < vh * 0.6);
   document.addEventListener('focusin', ev => { if (ev.target.matches('input, textarea')) mbar.classList.add('is-kb'); });
   document.addEventListener('focusout', ev => { if (ev.target.matches('input, textarea')) mbar.classList.remove('is-kb'); });
