@@ -1089,7 +1089,7 @@ body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 .kit-cap { position: absolute; left: clamp(16px, 1.6vw, 26px); right: clamp(16px, 1.6vw, 26px); bottom: clamp(16px, 1.6vw, 26px); z-index: 2; margin: 0; color: #fff; font: 600 clamp(1.05rem, 1.1vw, 1.3rem)/1.3 var(--text); text-shadow: 0 1px 2px rgb(0 0 0 / .6); }
 .kit-svc { display: block; margin-bottom: 6px; font: 700 .75rem/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--saffron-hi); }
 .rv-badge { position: absolute; z-index: 2; top: clamp(12px, 1.2vw, 20px); right: clamp(12px, 1.2vw, 20px); width: clamp(68px, 5vw, 92px); height: clamp(68px, 5vw, 92px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #34312D, #141312 70%); box-shadow: 0 0 0 2px rgb(241 181 58 / .65), 0 10px 24px rgb(0 0 0 / .5); }
-.rv-badge canvas, .rv-badge .rv-poster { inset: 6%; width: 88%; height: 88%; }
+.rv-badge canvas, .rv-badge .rv-poster { inset: 3.8%; width: 92.4%; height: 92.4%; }
 @media (prefers-reduced-motion: no-preference) {
   .kit-tile > img { transition: transform .8s var(--swing), filter .8s; }
   .kit-tile:hover > img { transform: scale(1.05); }

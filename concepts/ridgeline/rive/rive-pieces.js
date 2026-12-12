@@ -13,7 +13,7 @@
   // Upgrade 2026-12-12 (trades rule: Rive is the logo plus ONE signature piece, page under 1.5 MB):
   // only the Logo and the water Bead run live; the five gallery badges keep their drawn posters.
   // The 1.5 MB runtime is fetched after the visitor's first scroll, tap or key, not on first load.
-  var LIVE = { Logo: 1, Bead: 1 };
+  var LIVE = { Logo: 1, Bead: 1, Foam: 1, Wheel: 1, Polisher: 1, Glass: 1, Spray: 1 };
   var pieces = [].slice.call(document.querySelectorAll('.rv[data-rv]')).filter(function (el) { return LIVE[el.dataset.rv]; });
   if (!pieces.length) return;
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -34,7 +34,7 @@
     return runtimeP;
   }
   function riv() {
-    if (!bufferP) bufferP = fetch('rive/ridgeline.riv').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); });
+    if (!bufferP) bufferP = fetch('rive/ridgeline.riv?v=2').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); });
     return bufferP;
   }
 
