@@ -12,10 +12,11 @@
 <link rel="stylesheet" href="fonts/gfonts.css">
 <link rel="preload" href="fonts/dela-gothic-one-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bitter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="styles.css?v=24">
-<script src="script.js?v=23" defer></script>
-<script src="rive/rive-pieces.js" defer></script>
+<script>document.documentElement.className += " js";(function(){var d=document.documentElement,l='en',k='cw-ridgeline-lang';try{var m=/[?&]lang=(es|en)\b/.exec(location.search);if(m){l=m[1];try{localStorage.setItem(k,l)}catch(e){}}else if(localStorage.getItem(k)==='es')l='es'}catch(e){}d.lang=l;if(l==='es'){d.className+=' i18n-wait';setTimeout(function(){d.className=d.className.replace(' i18n-wait','')},3000)}})();</script>
+<link rel="stylesheet" href="styles.css?v=27">
+<script src="i18n.js?v=3" defer></script>
+<script src="script.js?v=25" defer></script>
+<script src="rive/rive-pieces.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +42,8 @@
         <li><a href="#request">Request</a></li>
       </ul>
     </nav>
-    <a class="header-call" href="tel:PHONE_PLACEHOLDER"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call or text</span></a>
+    <a class="header-call" href="tel:PHONE_PLACEHOLDER" title="Phone number added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call or text</span></a>
+    <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pmenu" hidden><span class="mb-ico" aria-hidden="true"><i></i><i></i></span><span class="mb-t">Menu</span></button>
   </div>
 </header>
@@ -59,7 +61,8 @@
       <li style="--i:5"><a href="#request"><span class="pm-n" aria-hidden="true">06</span>Request</a></li>
     </ol>
   </nav>
-  <p class="pm-foot" style="--i:6">Driveway and office-lot detailing<br>Southwest Riverside County</p>
+  <div class="lang lang-pm" role="group" aria-label="Language / Idioma" style="--i:6"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">Espa&ntilde;ol</button></div>
+  <p class="pm-foot" style="--i:7">Driveway and office-lot detailing<br>Southwest Riverside County</p>
 </div>
 
 <main id="main">
@@ -86,6 +89,7 @@
           <li>Water and power on board</li>
           <li>Your driveway or office lot</li>
           <li>Six towns, Lake Elsinore to Temecula</li>
+          <li>A text when the rig is on the way</li>
         </ul>
       </div>
     </div>
@@ -106,10 +110,10 @@
         <div class="sr-stick">
         <figure class="sr-media" aria-hidden="true">
           <div class="sr-frame">
-            <img class="is-on" data-slide="0" src="images/photos/1694678505383-676d78ea3b96-1400x1100-b7d962.webp" width="1400" height="1100" decoding="async" alt="" style="--focus:40% 45%">
-            <img data-slide="1" src="images/photos/5233285-1400x1100-f9ccc5.webp" width="1400" height="1100" loading="lazy" decoding="async" alt="" style="--focus:50% 55%">
-            <img data-slide="2" src="images/photos/1780558852670-3f49298ecc1f-1400x1100-3e7663.webp" width="1400" height="1100" loading="lazy" decoding="async" alt="" style="--focus:55% 85%">
-            <img data-slide="3" src="images/photos/1758219944336-c164e8d05892-1400x1100-a56e23.webp" width="1400" height="1100" loading="lazy" decoding="async" alt="" style="--focus:55% 55%">
+            <img class="is-on" data-slide="0" src="images/photos/1694678505383-676d78ea3b96-1400x1100-b7d962.webp" srcset="images/photos/1694678505383-676d78ea3b96-1400x1100-b7d962-w720.webp 720w, images/photos/1694678505383-676d78ea3b96-1400x1100-b7d962.webp 1400w" sizes="(min-width: 1080px) 50vw, 94vw" width="1400" height="1100" decoding="async" loading="lazy" alt="" style="--focus:40% 45%">
+            <img data-slide="1" src="images/photos/5233285-1400x1100-f9ccc5.webp" srcset="images/photos/5233285-1400x1100-f9ccc5-w720.webp 720w, images/photos/5233285-1400x1100-f9ccc5.webp 1400w" sizes="(min-width: 1080px) 50vw, 94vw" width="1400" height="1100" loading="lazy" decoding="async" alt="" style="--focus:50% 55%">
+            <img data-slide="2" src="images/photos/1780558852670-3f49298ecc1f-1400x1100-3e7663.webp" srcset="images/photos/1780558852670-3f49298ecc1f-1400x1100-3e7663-w720.webp 720w, images/photos/1780558852670-3f49298ecc1f-1400x1100-3e7663.webp 1400w" sizes="(min-width: 1080px) 50vw, 94vw" width="1400" height="1100" loading="lazy" decoding="async" alt="" style="--focus:55% 85%">
+            <img data-slide="3" src="images/photos/1758219944336-c164e8d05892-1400x1100-a56e23.webp" srcset="images/photos/1758219944336-c164e8d05892-1400x1100-a56e23-w720.webp 720w, images/photos/1758219944336-c164e8d05892-1400x1100-a56e23.webp 1400w" sizes="(min-width: 1080px) 50vw, 94vw" width="1400" height="1100" loading="lazy" decoding="async" alt="" style="--focus:55% 55%">
             <div class="sr-segs"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
           </div>
           <figcaption class="tape" data-caption>Illustrative photo: hand wash after the foam</figcaption>
@@ -192,28 +196,28 @@
     </div>
     <ul class="kit-rail" data-inview tabindex="0" aria-label="Detailing photos; scroll sideways on small screens" role="list">
         <li class="kit-tile" data-rv-host>
-          <img src="images/photos/1781890424630-ea9e1f931f08-900x1100-021af1.webp" width="900" height="1100" loading="lazy" decoding="async" alt="A gray car buried under thick white foam pre-wash, parked on cobbles." style="--fp:50% 60%">
-          <span class="rv rv-badge" data-rv="Foam" aria-hidden="true"><img class="rv-poster" src="rive/poster-foam.png" width="240" height="240" alt="" decoding="async"><canvas width="120" height="120"></canvas></span>
+          <img src="images/photos/1781890424630-ea9e1f931f08-900x1100-021af1.webp" srcset="images/photos/1781890424630-ea9e1f931f08-900x1100-021af1-w480.webp 480w, images/photos/1781890424630-ea9e1f931f08-900x1100-021af1.webp 900w" sizes="(min-width: 1000px) 20vw, 72vw" width="900" height="1100" loading="lazy" decoding="async" alt="A gray car buried under thick white foam pre-wash, parked on cobbles." style="--fp:50% 60%">
+          <span class="rv rv-badge" data-rv="Foam" aria-hidden="true"><img class="rv-poster" src="rive/poster-foam.png" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
           <p class="kit-cap"><span class="kit-svc">Maintenance wash</span>Foam pre-wash, then a hand wash</p>
         </li>
         <li class="kit-tile" data-rv-host>
-          <img src="images/photos/1708805282683-50a060eba80f-900x1100-40f928.webp" width="900" height="1100" loading="lazy" decoding="async" alt="A gloved hand scrubbing a tire sidewall with a soft brush." style="--fp:50% 50%">
-          <span class="rv rv-badge" data-rv="Wheel" aria-hidden="true"><img class="rv-poster" src="rive/poster-wheel.png" width="240" height="240" alt="" decoding="async"><canvas width="120" height="120"></canvas></span>
+          <img src="images/photos/1708805282683-50a060eba80f-900x1100-40f928.webp" srcset="images/photos/1708805282683-50a060eba80f-900x1100-40f928-w480.webp 480w, images/photos/1708805282683-50a060eba80f-900x1100-40f928.webp 900w" sizes="(min-width: 1000px) 20vw, 72vw" width="900" height="1100" loading="lazy" decoding="async" alt="A gloved hand scrubbing a tire sidewall with a soft brush." style="--fp:50% 50%">
+          <span class="rv rv-badge" data-rv="Wheel" aria-hidden="true"><img class="rv-poster" src="rive/poster-wheel.png" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
           <p class="kit-cap"><span class="kit-svc">Maintenance wash</span>Wheels, tires and wheel wells</p>
         </li>
         <li class="kit-tile" data-rv-host>
-          <img src="images/photos/1658244500543-47f32dc51dc2-900x1100-92d926.webp" width="900" height="1100" loading="lazy" decoding="async" alt="A dual-action polisher with an orange pad working on a black car beside its headlight." style="--fp:55% 50%">
-          <span class="rv rv-badge" data-rv="Polisher" aria-hidden="true"><img class="rv-poster" src="rive/poster-polisher.png" width="240" height="240" alt="" decoding="async"><canvas width="120" height="120"></canvas></span>
+          <img src="images/photos/1658244500543-47f32dc51dc2-900x1100-92d926.webp" srcset="images/photos/1658244500543-47f32dc51dc2-900x1100-92d926-w480.webp 480w, images/photos/1658244500543-47f32dc51dc2-900x1100-92d926.webp 900w" sizes="(min-width: 1000px) 20vw, 72vw" width="900" height="1100" loading="lazy" decoding="async" alt="A dual-action polisher with an orange pad working on a black car beside its headlight." style="--fp:55% 50%">
+          <span class="rv rv-badge" data-rv="Polisher" aria-hidden="true"><img class="rv-poster" src="rive/poster-polisher.png" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
           <p class="kit-cap"><span class="kit-svc">Paint correction</span>Machine polishing in stages</p>
         </li>
         <li class="kit-tile" data-rv-host>
-          <img src="images/photos/1761934657948-708146148588-900x1100-269656.webp" width="900" height="1100" loading="lazy" decoding="async" alt="A folded gray microfiber towel resting on glossy black paint." style="--fp:50% 45%">
-          <span class="rv rv-badge" data-rv="Glass" aria-hidden="true"><img class="rv-poster" src="rive/poster-glass.png" width="240" height="240" alt="" decoding="async"><canvas width="120" height="120"></canvas></span>
+          <img src="images/photos/1761934657948-708146148588-900x1100-269656.webp" srcset="images/photos/1761934657948-708146148588-900x1100-269656-w480.webp 480w, images/photos/1761934657948-708146148588-900x1100-269656.webp 900w" sizes="(min-width: 1000px) 20vw, 72vw" width="900" height="1100" loading="lazy" decoding="async" alt="A folded gray microfiber towel resting on glossy black paint." style="--fp:50% 45%">
+          <span class="rv rv-badge" data-rv="Glass" aria-hidden="true"><img class="rv-poster" src="rive/poster-glass.png" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
           <p class="kit-cap"><span class="kit-svc">Maintenance wash</span>Glass, inside and out</p>
         </li>
         <li class="kit-tile" data-rv-host>
-          <img src="images/photos/1771491237218-cbd4a707497e-900x1100-c026ee.webp" width="900" height="1100" loading="lazy" decoding="async" alt="A gloved hand brushing dust out of a classic car dashboard." style="--fp:50% 50%">
-          <span class="rv rv-badge" data-rv="Spray" aria-hidden="true"><img class="rv-poster" src="rive/poster-spray.png" width="240" height="240" alt="" decoding="async"><canvas width="120" height="120"></canvas></span>
+          <img src="images/photos/1771491237218-cbd4a707497e-900x1100-c026ee.webp" srcset="images/photos/1771491237218-cbd4a707497e-900x1100-c026ee-w480.webp 480w, images/photos/1771491237218-cbd4a707497e-900x1100-c026ee.webp 900w" sizes="(min-width: 1000px) 20vw, 72vw" width="900" height="1100" loading="lazy" decoding="async" alt="A gloved hand brushing dust out of a classic car dashboard." style="--fp:50% 50%">
+          <span class="rv rv-badge" data-rv="Spray" aria-hidden="true"><img class="rv-poster" src="rive/poster-spray.png" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
           <p class="kit-cap"><span class="kit-svc">Interior deep clean</span>Vents, seams and cup holders brushed out</p>
         </li>
     </ul>
@@ -222,13 +226,13 @@
   <!-- 3. PROCESS (round 4): five steps in a centred grid (5 across on wide screens, 3 + 2 in the middle, a single
        column on phones). No sideways track, no scroll capture; a soft tonal band and one ridge line sit behind it. -->
   <section class="process" id="process" aria-labelledby="process-title">
-    <img class="sec-photo proc-photo" src="images/photos/1761934658112-80095148fe87-2000x1000-71e1f4.webp" width="2000" height="1000" loading="lazy" decoding="async" alt="" aria-hidden="true">
+    <img class="sec-photo proc-photo" src="images/photos/1761934658112-80095148fe87-2000x1000-71e1f4.webp" srcset="images/photos/1761934658112-80095148fe87-2000x1000-71e1f4-w800.webp 800w, images/photos/1761934658112-80095148fe87-2000x1000-71e1f4-w1200.webp 1200w, images/photos/1761934658112-80095148fe87-2000x1000-71e1f4.webp 2000w" sizes="100vw" width="2000" height="1000" loading="lazy" decoding="async" alt="" aria-hidden="true">
     <div class="proc-bg" aria-hidden="true"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false"><path d="M0 320V214L140 186L230 206L360 140L430 166L560 104L650 146L720 128L840 176L960 120L1040 148L1120 136L1250 184L1340 162L1440 174V320Z"/></svg></div>
     <div class="wrap">
       <div class="band-head">
         <div class="head-panel">
           <p class="kicker">Five steps, message to keys</p>
-          <h2 id="process-title" class="proc-h sec-h" data-inview><span class="h-it">How a</span> driveway detail <span class="h-it">goes</span></h2>
+          <h2 id="process-title" class="proc-h sec-h" data-inview>How a driveway detail goes</h2>
         </div>
         <p class="lede">Nothing to hook up and nothing to move. You keep working while the car gets done where it's parked.</p>
       </div>
@@ -295,28 +299,20 @@
         </li>
         <li class="step">
           <div class="step-frame">
-            <div class="stop-art stop-rig" aria-hidden="true">
-              <svg viewBox="0 0 480 300" focusable="false">
-                <path class="rig-ground" d="M10 258 H470"/>
-                <path class="rig-body" d="M36 232 V122 Q36 98 60 94 L306 90 Q332 90 350 110 L398 160 Q440 166 446 192 V232 Z"/>
-                <path class="rig-glass" d="M332 104 L382 158 H332 Z"/>
-                <rect class="rig-cut" x="56" y="110" width="256" height="108" rx="4"/>
-                <rect class="rig-tank" x="70" y="134" width="118" height="74" rx="12"/>
-                <path class="rig-wave" d="M78 160 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 M78 176 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                <rect class="rig-power" x="200" y="150" width="56" height="58" rx="4"/>
-                <path class="rig-bolt" d="M232 160 L220 182 H230 L224 200 L240 174 H230 Z"/>
-                <rect class="rig-sup" x="266" y="166" width="36" height="42" rx="3"/><path class="rig-sup-l" d="M266 180 H302 M266 194 H302"/>
-                <circle class="rig-wheel" cx="118" cy="234" r="24"/><circle class="rig-wheel" cx="368" cy="234" r="24"/>
-                <circle class="rig-hub" cx="118" cy="234" r="9"/><circle class="rig-hub" cx="368" cy="234" r="9"/>
-                <path class="rig-lead" d="M129 134 V58 M228 150 V58 M284 166 V86"/>
-                <text x="129" y="48" text-anchor="middle">Water tank</text><text x="228" y="48" text-anchor="middle">Power</text><text x="284" y="76" text-anchor="middle">Supplies</text>
-                <text class="rig-note" x="470" y="286" text-anchor="end">Illustration</text>
-              </svg>
+            <div class="stop-art stop-ping" aria-hidden="true">
+              <div class="ping-clock"><b>8:52</b><span>Tuesday</span></div>
+              <div class="ping-card">
+                <p class="ping-from"><i class="ping-ico"></i>Ridgeline Mobile Detail<span>now</span></p>
+                <p class="ping-t">On the way</p>
+                <p class="ping-m">About 15 minutes out. Water and power are on the rig.</p>
+              </div>
+              <div class="ping-eta"><span class="ping-dot"></span><span class="ping-road"></span><span class="ping-pin"></span></div>
+              <p class="bubble-note">Example only</p>
             </div>
           </div>
           <div class="step-body">
             <h3>The rig pulls up</h3>
-            <p>Water tank and power on board. No hose, no outlet, no extension cord running out of your garage.</p>
+            <p>Water tank and power on board. No hose, no outlet, no extension cord running out of your garage. You get a text when the detailer sets off, so you are never waiting on a maybe.</p>
             <p class="stop-you"><strong>You:</strong> nothing; carry on with your day</p>
           </div>
         </li>
@@ -366,7 +362,7 @@
 
   <!-- 4. STAR: the service tag -->
   <section class="tagbuilder" id="tag" aria-labelledby="tag-title" data-dark>
-    <img class="tb-bg" src="images/photos/1608506375591-b90e1f955e4b-2000x1300-164461.webp" width="2000" height="1300" loading="lazy" decoding="async" alt="" aria-hidden="true">
+    <img class="tb-bg" src="images/photos/1608506375591-b90e1f955e4b-2000x1300-164461.webp" srcset="images/photos/1608506375591-b90e1f955e4b-2000x1300-164461-w800.webp 800w, images/photos/1608506375591-b90e1f955e4b-2000x1300-164461-w1200.webp 1200w, images/photos/1608506375591-b90e1f955e4b-2000x1300-164461.webp 2000w" sizes="100vw" width="2000" height="1300" loading="lazy" decoding="async" alt="" aria-hidden="true">
     <div class="wrap">
       <div class="band-head on-dark">
         <h2 id="tag-title" class="sec-h" data-inview>A service tag for your car</h2>
@@ -397,7 +393,7 @@
               <svg class="veh-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><radialGradient id="vt-tyre"><stop offset=".62" stop-color="#27292B"/><stop offset=".9" stop-color="#18191A"/><stop offset="1" stop-color="#0D0E0F"/></radialGradient><linearGradient id="vt-lip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F3F4"/><stop offset=".45" stop-color="#A9AFB4"/><stop offset=".7" stop-color="#6E747A"/><stop offset="1" stop-color="#C5CACE"/></linearGradient><linearGradient id="vt-spoke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A5056"/><stop offset=".45" stop-color="#B9BFC4"/><stop offset=".55" stop-color="#DDE1E4"/><stop offset="1" stop-color="#43494F"/></linearGradient><linearGradient id="vt-wshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient><radialGradient id="vt-disc"><stop offset=".3" stop-color="#5C6166"/><stop offset=".85" stop-color="#7D8287"/><stop offset="1" stop-color="#4A4E52"/></radialGradient><linearGradient id="vt-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4650"/><stop offset=".55" stop-color="#1B2228"/><stop offset="1" stop-color="#0F1317"/></linearGradient><linearGradient id="vt-refl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="vt-sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".22" stop-color="#fff" stop-opacity=".0"/><stop offset=".55" stop-color="#fff" stop-opacity=".10"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient><linearGradient id="vt-head" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#D9E7EF"/><stop offset="1" stop-color="#8FA3AF"/></linearGradient><linearGradient id="vt-tail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2554A"/><stop offset=".6" stop-color="#9C1F18"/><stop offset="1" stop-color="#5E120E"/></linearGradient><radialGradient id="vt-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset=".6" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><linearGradient id="vt-paint-sedan" gradientUnits="userSpaceOnUse" x1="0" y1="96" x2="0" y2="352"><stop offset="0" stop-color="#A7AFB5"/><stop offset="0.25" stop-color="#7C858B"/><stop offset="0.42" stop-color="#5F676D"/><stop offset="0.45" stop-color="#C9CFD3"/><stop offset="0.49" stop-color="#6A7278"/><stop offset="0.75" stop-color="#40464B"/><stop offset="1" stop-color="#25292C"/></linearGradient><path id="vb-sedan" d="M82 322L164.2 322A75 75 0 1 1 299.8 322L720.2 322A75 75 0 1 1 855.8 322L928 322C940 320 946 304 946 286C946 268 942 254 930 246C886 232 790 218 716 210C676 174 634 134 600 114C570 100 500 96 452 98C410 100 372 118 342 140C312 164 282 180 236 184C186 188 136 190 98 194C86 208 78 232 76 256C74 290 75 310 82 322Z"/><path id="vg-sedan" d="M702 209C670 180 638 148 607 124C596 118 566 114 534 113L531 202Z M516 113C480 112 458 114 442 119C414 133 386 156 352 186L517 200Z"/><path id="vs-sedan" d="M592 202L573 152Q569 142 560 144L551 147Q543 150 546 161L563 202Z M550 138a10 9 -15 1 0 20 -5a10 9 -15 1 0 -20 5Z M426 198L408 152Q404 142 395 144L388 147Q380 150 384 160L399 198Z M387 137a9 8 -15 1 0 18 -5a9 8 -15 1 0 -18 5Z M640 198C632 188 628 172 632 158C635 152 640 152 642 158C644 172 644 186 648 198Z"/><path id="vl-sedan" d="M342 140C312 164 282 180 236 184C186 188 136 190 98 194C86 208 78 232 76 256L156 256C170 232 196 216 232 216C270 216 298 234 308 256L330 256L344 190Z"/><path id="vw-sedan" d="M170 290a62 62 0 1 0 124 0a62 62 0 1 0 -124 0Z M726 290a62 62 0 1 0 124 0a62 62 0 1 0 -124 0Z"/><clipPath id="vc-sedan"><use href="#vg-sedan"/></clipPath><linearGradient id="vt-paint-suv" gradientUnits="userSpaceOnUse" x1="0" y1="78" x2="0" y2="352"><stop offset="0" stop-color="#A7AFB5"/><stop offset="0.16" stop-color="#7C858B"/><stop offset="0.33" stop-color="#5F676D"/><stop offset="0.36" stop-color="#C9CFD3"/><stop offset="0.40" stop-color="#6A7278"/><stop offset="0.66" stop-color="#40464B"/><stop offset="1" stop-color="#25292C"/></linearGradient><path id="vb-suv" d="M84 314L173.2 314A84 84 0 1 1 326.8 314L705.2 314A84 84 0 1 1 858.8 314L928 314C941 312 946 298 946 282L946 214C946 200 941 192 930 189C884 182 806 176 730 172C702 142 672 110 646 92C636 85 622 82 604 81C520 78 360 78 236 84C196 86 166 90 148 98C126 110 110 132 100 156C88 186 82 222 82 256C82 290 80 306 84 314Z"/><path id="vg-suv" d="M716 172C696 148 670 118 646 102C638 96 626 94 612 94L530 93L528 168Z M514 93L384 93L378 165L514 167Z M368 93L246 95C226 96 212 100 204 108L184 160L364 164Z"/><path id="vs-suv" d="M596 168L580 124Q576 114 567 116L558 119Q550 122 553 133L568 168Z M556 108a10 9 -12 1 0 20 -4a10 9 -12 1 0 -20 4Z M466 165L450 121Q446 111 437 113L430 116Q422 119 425 130L439 165Z M427 105a9 8 -12 1 0 18 -4a9 8 -12 1 0 -18 4Z M656 168C648 158 644 142 648 128C651 122 656 122 658 128C660 142 660 156 664 168Z"/><path id="vl-suv" d="M372 80L372 236L356 248C340 216 300 196 250 196C206 196 176 218 164 248L82 248C82 216 88 186 100 156C110 132 126 110 148 98C166 90 196 86 236 84Z"/><path id="vw-suv" d="M178 280a72 72 0 1 0 144 0a72 72 0 1 0 -144 0Z M710 280a72 72 0 1 0 144 0a72 72 0 1 0 -144 0Z"/><clipPath id="vc-suv"><use href="#vg-suv"/></clipPath><linearGradient id="vt-paint-pickup" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="352"><stop offset="0" stop-color="#A7AFB5"/><stop offset="0.26" stop-color="#7C858B"/><stop offset="0.43" stop-color="#5F676D"/><stop offset="0.46" stop-color="#C9CFD3"/><stop offset="0.50" stop-color="#6A7278"/><stop offset="0.76" stop-color="#40464B"/><stop offset="1" stop-color="#25292C"/></linearGradient><path id="vb-pickup" d="M56 312L157.6 312A76 76 0 1 1 302.4 312L697.6 312A76 76 0 1 1 842.4 312L930 312C938 310 941 300 941 290L941 252L935 248L935 172C935 164 931 160 923 158L714 150C690 118 664 86 646 70C642 64 634 62 624 62L436 62C426 62 420 68 418 76L408 168L60 170C54 170 52 174 52 180L52 300C52 308 52 312 56 312Z"/><path id="vg-pickup" d="M705 152C686 124 664 96 649 80C645 76 639 74 631 74L562 74L560 151Z M546 74L448 74C440 74 436 78 434 86L428 149L546 151Z"/><path id="vs-pickup" d="M622 152L606 106Q602 96 593 98L584 101Q576 104 579 115L594 152Z M582 90a10 9 -12 1 0 20 -4a10 9 -12 1 0 -20 4Z M506 150L490 106Q486 96 477 98L470 101Q462 104 465 115L479 150Z M467 90a9 8 -12 1 0 18 -4a9 8 -12 1 0 -18 4Z M672 150C664 140 660 124 664 110C667 104 672 104 674 110C676 124 676 138 680 150Z"/><path id="vl-pickup" d="M54 172L408 170L410 312L302.4 312A76 76 0 1 0 157.6 312L56 312C52 312 52 308 52 300L52 180C52 175 53 172 54 172Z"/><path id="vw-pickup" d="M167 289a63 63 0 1 0 126 0a63 63 0 1 0 -126 0Z M707 289a63 63 0 1 0 126 0a63 63 0 1 0 -126 0Z"/><clipPath id="vc-pickup"><use href="#vg-pickup"/></clipPath><linearGradient id="vt-paint-van" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="352"><stop offset="0" stop-color="#A7AFB5"/><stop offset="0.28" stop-color="#7C858B"/><stop offset="0.45" stop-color="#5F676D"/><stop offset="0.48" stop-color="#C9CFD3"/><stop offset="0.52" stop-color="#6A7278"/><stop offset="0.78" stop-color="#40464B"/><stop offset="1" stop-color="#25292C"/></linearGradient><path id="vb-van" d="M122 322L222.0 322A56 56 0 1 1 328.0 322L702.0 322A56 56 0 1 1 808.0 322L874 322C884 320 888 310 888 298L888 262C888 246 882 236 868 230L792 212C774 172 748 112 726 72C716 52 704 40 690 34C680 30 668 28 650 28L150 26C134 26 124 34 122 48L118 300C118 312 118 318 122 322Z"/><path id="vg-van" d="M786 213C768 177 748 131 730 99C726 93 720 90 712 90L674 90L672 206Z"/><path id="vs-van" d="M746 210L732 164Q728 154 719 156L711 159Q703 162 706 173L720 210Z M708 148a10 9 -12 1 0 20 -4a10 9 -12 1 0 -20 4Z M770 206C762 196 758 182 762 168C765 162 770 162 772 168C774 182 774 196 778 206Z"/><path id="vl-van" d="M150 26L658 28L658 322L328.0 322A56 56 0 1 0 222.0 322L122 322C118 318 118 312 118 300L122 48C124 34 134 26 150 26Z"/><path id="vw-van" d="M227 304a48 48 0 1 0 96 0a48 48 0 1 0 -96 0Z M707 304a48 48 0 1 0 96 0a48 48 0 1 0 -96 0Z"/><clipPath id="vc-van"><use href="#vg-van"/></clipPath><linearGradient id="vt-paint-coupe" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="352"><stop offset="0" stop-color="#A7AFB5"/><stop offset="0.23" stop-color="#7C858B"/><stop offset="0.40" stop-color="#5F676D"/><stop offset="0.43" stop-color="#C9CFD3"/><stop offset="0.47" stop-color="#6A7278"/><stop offset="0.73" stop-color="#40464B"/><stop offset="1" stop-color="#25292C"/></linearGradient><path id="vb-coupe" d="M76 326L187.7 326A73 73 0 1 1 312.3 326L707.7 326A73 73 0 1 1 832.3 326L924 326C936 324 945 314 945 300C945 284 942 272 934 262C904 224 860 206 816 204C776 202 740 210 706 220C664 182 624 146 590 128C566 116 540 110 510 110C470 110 436 118 408 132C350 160 270 190 170 206C130 212 100 214 86 218C76 236 72 264 72 290C72 310 72 322 76 326Z"/><path id="vg-coupe" d="M690 219C654 188 618 154 588 140C566 130 542 124 514 124C480 124 450 130 426 142C400 156 372 176 344 196C460 204 580 210 690 219Z"/><path id="vs-coupe" d="M570 212L556 166Q552 156 543 158L535 161Q527 164 530 175L544 212Z M532 150a10 9 -12 1 0 20 -4a10 9 -12 1 0 -20 4Z M626 214C618 204 614 190 618 176C621 170 626 170 628 176C630 190 630 204 634 214Z"/><path id="vl-coupe" d="M398 138C350 162 270 190 170 206C130 212 100 214 86 218C78 234 74 250 73 264L178 264C192 238 218 222 250 222C282 222 308 238 322 264L352 264L358 200Z"/><path id="vw-coupe" d="M184 288a66 66 0 1 0 132 0a66 66 0 1 0 -132 0Z M704 288a66 66 0 1 0 132 0a66 66 0 1 0 -132 0Z"/><clipPath id="vc-coupe"><use href="#vg-coupe"/></clipPath></defs></svg>
               <div class="car car-big car-photos">
                 <div class="veh veh-sedan" data-veh="sedan" style="--w:92%;--x:49%;--y:49%">
-                  <img class="veh-photo" src="images/vehicles/1280px-Lexus_ES_300h_AXZH10_Nebula_Gray_Pearl_2-000113.webp" width="1280" height="960" alt="A gray Lexus ES sedan, side view, parked by a low wall." decoding="async">
+                  <img class="veh-photo" src="images/vehicles/1280px-Lexus_ES_300h_AXZH10_Nebula_Gray_Pearl_2-000113.webp" width="1280" height="960" alt="A gray Lexus ES sedan, side view, parked by a low wall." decoding="async" loading="lazy">
                   <span class="z z-paint" data-zone="paint" style="--px:58%;--py:63%" aria-label="Paint and body"><span class="pin-i"></span></span>
                   <span class="z z-glass" data-zone="glass" style="--px:32%;--py:47%" aria-label="Glass"><span class="pin-i"></span></span>
                   <span class="z z-interior" data-zone="interior" style="--px:51%;--py:50%" aria-label="Interior"><span class="pin-i"></span></span>
@@ -585,7 +581,7 @@
     </div>
 
     <div class="loupe-band">
-    <img class="loupe-photo" src="images/photos/1550565076-b2371ea1a324-2400x1200-a42510.webp" width="2400" height="1200" loading="lazy" decoding="async" alt="" aria-hidden="true">
+    <img class="loupe-photo" src="images/photos/1550565076-b2371ea1a324-2400x1200-a42510.webp" srcset="images/photos/1550565076-b2371ea1a324-2400x1200-a42510-w800.webp 800w, images/photos/1550565076-b2371ea1a324-2400x1200-a42510-w1200.webp 1200w, images/photos/1550565076-b2371ea1a324-2400x1200-a42510.webp 2400w" sizes="100vw" width="2400" height="1200" loading="lazy" decoding="async" alt="" aria-hidden="true">
     <p class="tape tape-loupe" aria-hidden="true">Stock photo: water standing on dark paint</p>
     <div class="wrap cmp-below">
       <div class="bleed-card">
@@ -595,42 +591,135 @@
           <p class="lede">On sealed paint, sprinkler overspray pulls into tight beads and rolls off instead of drying into hard-water spots. That's the point of the coating: less sticks, and the next driveway wash takes less work.</p>
           <div class="bead-stage" data-rv-host>
             <span class="bead-panel-l" aria-hidden="true">Coated test panel</span>
-            <span class="rv rv-bead" data-rv="Bead" aria-hidden="true"><img class="rv-poster" src="rive/poster-bead.png" width="400" height="320" alt="" decoding="async"><canvas width="200" height="160"></canvas></span>
+            <span class="rv rv-bead" data-rv="Bead" aria-hidden="true"><img class="rv-poster" src="rive/poster-bead.png" width="400" height="320" alt="" decoding="async" loading="lazy"><canvas width="200" height="160"></canvas></span>
             <p class="bead-cap"><b>The bead you want</b> Round, tall and barely touching the paint, so it rolls off instead of drying where it sits.</p>
           </div>
         </div>
         <div class="drops" aria-hidden="true">
           <div class="drop-row">
           <figure class="drop-fig drop-unc">
-            <svg viewBox="0 0 280 150" focusable="false">
-              <defs>
-                <linearGradient id="dl-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E666C"/><stop offset=".45" stop-color="#8C959B"/><stop offset="1" stop-color="#596167"/></linearGradient>
-                <linearGradient id="dl-flat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE6F0"/><stop offset="1" stop-color="#86B7CF"/></linearGradient>
-                <radialGradient id="dl-bead" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#F4FBFE"/><stop offset=".35" stop-color="#B7DAEA"/><stop offset="1" stop-color="#5C97B5"/></radialGradient>
-              </defs>
-              <g class="dl-stack"><rect class="dl-primer" x="0" y="128" width="280" height="22"/><rect class="dl-base" x="0" y="110" width="280" height="18" fill="url(#dl-metal)"/><rect class="dl-clear" x="0" y="102" width="280" height="8"/><path class="dl-clear-hi" d="M0 102.8H280"/></g>
-              <path class="dl-water" d="M34 102C46 88 92 84 140 84S234 88 246 102Z" fill="url(#dl-flat)"/>
-              <path class="dl-hi" d="M70 91C100 87 150 86 196 90"/>
-              <path class="dl-angle" d="M34 102 A22 22 0 0 0 54 93"/>
-              <g class="dl-crust"><ellipse cx="34" cy="101" rx="5" ry="2.4"/><ellipse cx="246" cy="101" rx="5" ry="2.4"/><circle cx="118" cy="101" r="1.6"/><circle cx="160" cy="101" r="1.3"/><circle cx="196" cy="101.2" r="1.5"/></g>
-              <text class="dl-t" x="8" y="22">Wide, flat contact</text>
-              <path class="dl-lead" d="M40 26 L40 86"/>
-            </svg>
+            <svg viewBox="0 0 560 300" focusable="false"><defs>
+<linearGradient id="wutop" x1="0" y1="172" x2="0" y2="192" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#AEB4B8"/><stop offset=".55" stop-color="#7E868C"/><stop offset="1" stop-color="#5D656B"/></linearGradient>
+<linearGradient id="wusky" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="wucoat" x1="0" y1="192" x2="0" y2="198" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD98A"/><stop offset="1" stop-color="#D99A22"/></linearGradient>
+<linearGradient id="wuclear" x1="0" y1="192" x2="0" y2="218" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EAF3F7"/><stop offset=".6" stop-color="#C3D5DE"/><stop offset="1" stop-color="#9FB3BE"/></linearGradient>
+<linearGradient id="wubase" x1="0" y1="218" x2="0" y2="244" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B9C1C6"/><stop offset=".45" stop-color="#7D868C"/><stop offset="1" stop-color="#4C5459"/></linearGradient>
+<linearGradient id="wuprimer" x1="0" y1="244" x2="0" y2="262" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B7AD98"/><stop offset="1" stop-color="#857C6B"/></linearGradient>
+<linearGradient id="wusteel" x1="0" y1="262" x2="0" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A4E52"/><stop offset="1" stop-color="#26292C"/></linearGradient>
+<linearGradient id="wuao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+<linearGradient id="wufadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A2724"/><stop offset=".07" stop-color="#2A2724" stop-opacity="0"/><stop offset=".93" stop-color="#2A2724" stop-opacity="0"/><stop offset="1" stop-color="#2A2724"/></linearGradient>
+<pattern id="wuflake" width="9" height="7" patternUnits="userSpaceOnUse"><rect x="1" y="1.5" width="1.3" height=".9" fill="#E9EEF1" opacity=".75"/><rect x="5.6" y="4.4" width="1" height=".8" fill="#fff" opacity=".55"/><rect x="3.4" y="5.6" width=".9" height=".7" fill="#2B3135" opacity=".5"/></pattern>
+<pattern id="wuhatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#5E5749" stroke-width=".9" opacity=".55"/></pattern>
+<radialGradient id="wuwater" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#F2FAFE" stop-opacity=".92"/><stop offset=".32" stop-color="#BFDDEB" stop-opacity=".62"/><stop offset=".7" stop-color="#6E9DB5" stop-opacity=".55"/><stop offset="1" stop-color="#2F5468" stop-opacity=".78"/></radialGradient>
+<linearGradient id="wurefr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2230" stop-opacity="0"/><stop offset=".55" stop-color="#0E2230" stop-opacity="0"/><stop offset=".8" stop-color="#0E2230" stop-opacity=".38"/><stop offset="1" stop-color="#0E2230" stop-opacity=".12"/></linearGradient>
+<radialGradient id="wucaus" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".45" stop-color="#F3F8FA" stop-opacity=".45"/><stop offset="1" stop-color="#F3F8FA" stop-opacity="0"/></radialGradient>
+<filter id="wub1" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>
+<filter id="wub3" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3.2"/></filter>
+<filter id="wugrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
+</defs>
+<g filter="url(#wugrain)">
+<path d="M0 172H560V192H0Z" fill="url(#wutop)"/>
+<path d="M0 172H560V192H0Z" fill="url(#wusky)"/>
+<path d="M0 172.5H560" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>
+<path d="M318.2 181.2l9.1 0.2M255.9 175.7l17.1 -0.7M29.2 185.4l11.4 0.2M161 189.9l7.3 -0.7M31.8 182.7l9.5 -0.4M405.4 182.7l8.2 0.1M115.3 184.3l11.2 -0.7M46.8 185.5l20.7 -0.9M148.9 180.5l17.8 -0.3M182.3 189.6l13.8 0.4M465.8 175.5l15.3 -0.2M98.2 180.8l19.3 0M527.9 184.2l19.6 -0.5M337.8 181.8l6.7 0.4M187.4 178.5l13.4 0.3M268.4 184.2l19.4 0.3M308.5 176.5l17.4 0.4M406.8 177.7l11.9 -0.3M47.2 175l6 -0.8M323.5 188.8l11.9 -0.2M510.2 181.3l19.5 0.5M226 177.3l15.4 0" stroke="#E8EEF1" stroke-opacity=".45" stroke-width=".7" fill="none"/>
+<rect x="0" y="192" width="560" height="26" fill="url(#wuclear)"/><path d="M0 192.6H560" stroke="#fff" stroke-opacity=".28" stroke-width="1"/><path d="M0 217.6H560" stroke="#141618" stroke-opacity=".55" stroke-width=".8"/>
+<rect x="0" y="218" width="560" height="26" fill="url(#wubase)"/><rect x="0" y="218" width="560" height="26" fill="url(#wuflake)"/><path d="M0 218.6H560" stroke="#fff" stroke-opacity=".28" stroke-width="1"/><path d="M0 243.6H560" stroke="#141618" stroke-opacity=".55" stroke-width=".8"/>
+<rect x="0" y="244" width="560" height="18" fill="url(#wuprimer)"/><rect x="0" y="244" width="560" height="18" fill="url(#wuhatch)"/><path d="M0 244.6H560" stroke="#fff" stroke-opacity=".28" stroke-width="1"/><path d="M0 261.6H560" stroke="#141618" stroke-opacity=".55" stroke-width=".8"/>
+<rect x="0" y="262" width="560" height="38" fill="url(#wusteel)"/><path d="M143.7 273.7h79.2M371.9 268.4h148.5M373.2 268.7h44.5M409.6 272.8h67.9M184.7 277.5h102.6M204.1 286.5h97M207.6 287.4h47.8M401.9 289.5h35M65.2 275.7h110.7M188 267.6h159.4M378.8 291.8h165.4M188.4 267.5h138.6M111.5 267h150.3M147 271.7h152M487.7 290h131.6M240.3 270.9h113.1" stroke="#7A8086" stroke-opacity=".35" stroke-width=".8" fill="none"/><path d="M0 262.6H560" stroke="#fff" stroke-opacity=".28" stroke-width="1"/><path d="M0 299.6H560" stroke="#141618" stroke-opacity=".55" stroke-width=".8"/>
+<rect x="0" y="262" width="560" height="38" fill="url(#wuao)"/>
+<path d="M0 192H560" stroke="#F4F7F8" stroke-opacity=".7" stroke-width="1.2"/>
+</g>
+<rect x="0" y="172" width="560" height="128" fill="url(#wufadeL)"/>
+<ellipse cx="478" cy="181" rx="38" ry="5.2" fill="#E9E1CF" fill-opacity=".14" stroke="#F1EADB" stroke-width="2.4" stroke-dasharray="7 2 3 2" stroke-opacity=".92"/>
+<ellipse cx="478.8" cy="181.9" rx="38" ry="5.2" fill="none" stroke="#2C3135" stroke-opacity=".4" stroke-width=".8"/>
+<g fill="#F1EADB" opacity=".85"><circle cx="479.8" cy="184" r="1.1"/><circle cx="481.3" cy="178.5" r="1.1"/><circle cx="466" cy="179.1" r="0.5"/><circle cx="478.3" cy="179.2" r="1.1"/><circle cx="452.6" cy="180" r="1"/><circle cx="489.4" cy="180.1" r="0.8"/><circle cx="474.9" cy="183.2" r="0.9"/><circle cx="480.3" cy="183.6" r="0.8"/><circle cx="462.9" cy="183.4" r="1"/><circle cx="503.4" cy="178.9" r="1.2"/><circle cx="494.2" cy="182.7" r="0.7"/><circle cx="482.6" cy="182.8" r="0.8"/><circle cx="488.3" cy="184" r="1"/><circle cx="497.1" cy="181.1" r="1"/></g><ellipse cx="46" cy="183" rx="24" ry="3.8" fill="#E9E1CF" fill-opacity=".14" stroke="#F1EADB" stroke-width="2.4" stroke-dasharray="7 2 3 2" stroke-opacity=".92"/>
+<ellipse cx="46.8" cy="183.9" rx="24" ry="3.8" fill="none" stroke="#2C3135" stroke-opacity=".4" stroke-width=".8"/>
+<g fill="#F1EADB" opacity=".85"><circle cx="46.4" cy="184" r="0.7"/><circle cx="61.9" cy="182.4" r="0.9"/><circle cx="51.2" cy="179.9" r="0.9"/><circle cx="57.7" cy="183.5" r="0.7"/><circle cx="34.1" cy="183.9" r="1.1"/><circle cx="46.8" cy="186.1" r="0.8"/><circle cx="48.4" cy="180.4" r="0.5"/><circle cx="62.3" cy="183.7" r="1.1"/><circle cx="62.7" cy="182.2" r="1"/><circle cx="45.9" cy="179.9" r="0.6"/><circle cx="55.4" cy="183.4" r="0.6"/><circle cx="47.2" cy="184.3" r="0.5"/><circle cx="29.7" cy="183.6" r="0.6"/><circle cx="45.4" cy="181.9" r="0.6"/></g>
+<ellipse cx="266.554336156451" cy="188" rx="129.1" ry="5" fill="#0B1013" opacity=".3" filter="url(#wub3)"/>
+<path d="M135.4 184A300 300 0 0 1 388.6 184A126.6 8.9 0 0 1 135.4 184Z" fill="url(#wuwater)"/>
+<path d="M135.4 184A300 300 0 0 1 388.6 184A126.6 8.9 0 0 1 135.4 184Z" fill="url(#wurefr)"/>
+<path d="M262 156A300 300 0 0 1 379 179.7" fill="none" stroke="#1D3A4A" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M149.9 177.7A300 300 0 0 1 264.6 156" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="224" cy="162" rx="55.9" ry="3.4" transform="rotate(-4 224 162)" fill="#fff" opacity=".92" filter="url(#wub1)"/>
+<ellipse cx="289.8" cy="161" rx="16.8" ry="1.5" transform="rotate(-4 289.8 161)" fill="#fff"/>
+<path d="M160.8 180C222 182 322 182 365.8 179" stroke="#E9F6FB" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M135.4 184A34 34 0 0 0 168.4 177" fill="none" stroke="#F1B53A" stroke-width="3.2" stroke-linecap="round"/>
+<text class="dx-t" x="16" y="44">Wide, flat contact</text>
+<path d="M70 60V150Q70 183 131.4 183" fill="none" stroke="#A39C90" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="135.4" cy="183" r="3.6" fill="#F1B53A"/>
+<text class="dx-s" x="548" y="140" text-anchor="end">dried ring</text><path d="M508 146L490 172" stroke="#A39C90" stroke-width="1.3"/>
+</svg>
             <figcaption><b>Uncoated</b> Water spreads flat and sits. As it dries, the minerals stay behind as a ring.</figcaption>
           </figure>
           <figure class="drop-fig drop-coat">
-            <svg viewBox="0 0 280 150" focusable="false">
-              <g class="dl-stack"><rect class="dl-primer" x="0" y="128" width="280" height="22"/><rect class="dl-base" x="0" y="110" width="280" height="18" fill="url(#dl-metal)"/><rect class="dl-clear" x="0" y="102" width="280" height="8"/><path class="dl-clear-hi" d="M0 102.8H280"/></g>
-              <rect class="dl-coat" x="0" y="99" width="280" height="3.4"/>
-              <ellipse class="dl-shadow" cx="112" cy="101" rx="30" ry="3"/>
-              <path class="dl-water" d="M94 101C80 100 76 74 86 58C96 42 128 42 138 58C148 74 144 100 130 101Z" fill="url(#dl-bead)"/>
-              <ellipse class="dl-spec" cx="100" cy="60" rx="7" ry="4.5" transform="rotate(-30 100 60)"/>
-              <path class="dl-caustic" d="M100 96Q112 99 124 96"/>
-              <g class="dl-trail"><circle cx="186" cy="96" r="5" fill="url(#dl-bead)"/><circle cx="210" cy="98" r="3.4" fill="url(#dl-bead)"/><circle cx="228" cy="99" r="2.2" fill="url(#dl-bead)"/></g>
-              <path class="dl-arrow" d="M160 70H246M236 62L246 70L236 78"/>
-              <text class="dl-t" x="8" y="22">Small contact, tall bead</text>
-              <text class="dl-t dl-t-coat" x="272" y="94" text-anchor="end">coating</text>
-            </svg>
+            <svg viewBox="0 0 560 300" focusable="false"><defs>
+<linearGradient id="wctop" x1="0" y1="172" x2="0" y2="192" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C9CED2"/><stop offset=".55" stop-color="#8C949A"/><stop offset="1" stop-color="#5D656B"/></linearGradient>
+<linearGradient id="wcsky" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="wccoat" x1="0" y1="192" x2="0" y2="198" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD98A"/><stop offset="1" stop-color="#D99A22"/></linearGradient>
+<linearGradient id="wcclear" x1="0" y1="192" x2="0" y2="218" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EAF3F7"/><stop offset=".6" stop-color="#C3D5DE"/><stop offset="1" stop-color="#9FB3BE"/></linearGradient>
+<linearGradient id="wcbase" x1="0" y1="218" x2="0" y2="244" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B9C1C6"/><stop offset=".45" stop-color="#7D868C"/><stop offset="1" stop-color="#4C5459"/></linearGradient>
+<linearGradient id="wcprimer" x1="0" y1="244" x2="0" y2="262" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B7AD98"/><stop offset="1" stop-color="#857C6B"/></linearGradient>
+<linearGradient id="wcsteel" x1="0" y1="262" x2="0" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A4E52"/><stop offset="1" stop-color="#26292C"/></linearGradient>
+<linearGradient id="wcao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+<linearGradient id="wcfadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A2724"/><stop offset=".07" stop-color="#2A2724" stop-opacity="0"/><stop offset=".93" stop-color="#2A2724" stop-opacity="0"/><stop offset="1" stop-color="#2A2724"/></linearGradient>
+<pattern id="wcflake" width="9" height="7" patternUnits="userSpaceOnUse"><rect x="1" y="1.5" width="1.3" height=".9" fill="#E9EEF1" opacity=".75"/><rect x="5.6" y="4.4" width="1" height=".8" fill="#fff" opacity=".55"/><rect x="3.4" y="5.6" width=".9" height=".7" fill="#2B3135" opacity=".5"/></pattern>
+<pattern id="wchatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#5E5749" stroke-width=".9" opacity=".55"/></pattern>
+<radialGradient id="wcwater" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#F2FAFE" stop-opacity=".92"/><stop offset=".32" stop-color="#BFDDEB" stop-opacity=".62"/><stop offset=".7" stop-color="#6E9DB5" stop-opacity=".55"/><stop offset="1" stop-color="#2F5468" stop-opacity=".78"/></radialGradient>
+<linearGradient id="wcrefr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2230" stop-opacity="0"/><stop offset=".55" stop-color="#0E2230" stop-opacity="0"/><stop offset=".8" stop-color="#0E2230" stop-opacity=".38"/><stop offset="1" stop-color="#0E2230" stop-opacity=".12"/></linearGradient>
+<radialGradient id="wccaus" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".45" stop-color="#F3F8FA" stop-opacity=".45"/><stop offset="1" stop-color="#F3F8FA" stop-opacity="0"/></radialGradient>
+<filter id="wcb1" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>
+<filter id="wcb3" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3.2"/></filter>
+<filter id="wcgrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
+</defs>
+<g filter="url(#wcgrain)">
+<path d="M0 172H560V192H0Z" fill="url(#wctop)"/>
+<path d="M0 172H560V192H0Z" fill="url(#wcsky)"/>
+<path d="M0 172.5H560" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>
+<rect x="0" y="192" width="560" height="6" fill="url(#wccoat)"/><path d="M0 192.6H560" stroke="#fff" stroke-opacity=".28" stroke-width="1"/><path d="M0 197.6H560" stroke="#141618" stroke-opacity=".55" stroke-width=".8"/>
+<rect x="0" y="198" width="560" height="20" fill="url(#wcclear)"/><path d="M0 198.6H560" stroke="#fff" stroke-opacity=".28" stroke-width="1"/><path d="M0 217.6H560" stroke="#141618" stroke-opacity=".55" stroke-width=".8"/>
+<rect x="0" y="218" width="560" height="26" fill="url(#wcbase)"/><rect x="0" y="218" width="560" height="26" fill="url(#wcflake)"/><path d="M0 218.6H560" stroke="#fff" stroke-opacity=".28" stroke-width="1"/><path d="M0 243.6H560" stroke="#141618" stroke-opacity=".55" stroke-width=".8"/>
+<rect x="0" y="244" width="560" height="18" fill="url(#wcprimer)"/><rect x="0" y="244" width="560" height="18" fill="url(#wchatch)"/><path d="M0 244.6H560" stroke="#fff" stroke-opacity=".28" stroke-width="1"/><path d="M0 261.6H560" stroke="#141618" stroke-opacity=".55" stroke-width=".8"/>
+<rect x="0" y="262" width="560" height="38" fill="url(#wcsteel)"/><path d="M472.7 273.9h124.7M370 289.7h72.8M108.4 293h66.5M496.5 273.9h113.6M253.7 296.2h118M77.6 267h135.3M187.9 267.4h109.3M435.3 293.6h75.7M40.5 279.3h81M488.2 293.4h35M270.8 278.3h73M267.8 296.8h83.9M5.4 280.4h34.4M243.2 292h153.8M497.2 292.3h113.5M316.1 270.4h162.8" stroke="#7A8086" stroke-opacity=".35" stroke-width=".8" fill="none"/><path d="M0 262.6H560" stroke="#fff" stroke-opacity=".28" stroke-width="1"/><path d="M0 299.6H560" stroke="#141618" stroke-opacity=".55" stroke-width=".8"/>
+<rect x="0" y="262" width="560" height="38" fill="url(#wcao)"/>
+<path d="M0 192H560" stroke="#F4F7F8" stroke-opacity=".7" stroke-width="1.2"/>
+</g>
+<rect x="0" y="172" width="560" height="128" fill="url(#wcfadeL)"/>
+<ellipse cx="222" cy="187" rx="70" ry="7" fill="#0B1013" opacity=".5" filter="url(#wcb3)"/>
+<ellipse cx="182" cy="185" rx="54" ry="2.8" fill="#0B1013" opacity=".6" filter="url(#wcb1)"/>
+<ellipse cx="270" cy="186" rx="24" ry="3.6" fill="url(#wccaus)"/>
+<path d="M124 184A66 66 0 1 1 232 184A54 3.8 0 0 1 124 184Z" fill="url(#wcwater)"/>
+<path d="M124 184A66 66 0 1 1 232 184A54 3.8 0 0 1 124 184Z" fill="url(#wcrefr)"/>
+<path d="M178 80A66 66 0 0 1 233.3 182.1" fill="none" stroke="#1D3A4A" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M122.1 181.1A66 66 0 0 1 167.1 80.9" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="147.2" cy="115.2" rx="18.3" ry="10.8" transform="rotate(-38 147.2 115.2)" fill="#fff" opacity=".92" filter="url(#wcb1)"/>
+<ellipse cx="145.5" cy="104.4" rx="5.5" ry="4.9" transform="rotate(-38 145.5 104.4)" fill="#fff"/>
+<ellipse cx="196" cy="168" rx="26" ry="9" fill="url(#wccaus)" opacity=".75"/>
+<path d="M312 150h34M298 164h48M322 136h24" stroke="#D9D4CA" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="10 6"/>
+<ellipse cx="399.1" cy="186" rx="24.7" ry="4.8" fill="#0B1013" opacity=".5" filter="url(#wcb1)"/>
+<ellipse cx="414.3" cy="185.2" rx="10.5" ry="3" fill="url(#wccaus)"/>
+<path d="M366.5 184A19 19 0 1 1 397.5 184A15.5 2 0 0 1 366.5 184Z" fill="url(#wcwater)"/>
+<path d="M366.5 184A19 19 0 1 1 397.5 184A15.5 2 0 0 1 366.5 184Z" fill="url(#wcrefr)"/>
+<path d="M382 154A19 19 0 0 1 397.9 183.5" fill="none" stroke="#1D3A4A" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M366 183.2A19 19 0 0 1 378.8 154.2" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="373.2" cy="164.1" rx="5.3" ry="3.1" transform="rotate(-38 373.2 164.1)" fill="#fff" opacity=".92" filter="url(#wcb1)"/>
+<ellipse cx="372.6" cy="161" rx="1.6" ry="1.4" transform="rotate(-38 372.6 161)" fill="#fff"/><ellipse cx="455.7" cy="186" rx="16.9" ry="3.6" fill="#0B1013" opacity=".5" filter="url(#wcb1)"/>
+<ellipse cx="466.1" cy="185.2" rx="7.2" ry="2.3" fill="url(#wccaus)"/>
+<path d="M433.4 184A13 13 0 1 1 454.6 184A10.6 2 0 0 1 433.4 184Z" fill="url(#wcwater)"/>
+<path d="M433.4 184A13 13 0 1 1 454.6 184A10.6 2 0 0 1 433.4 184Z" fill="url(#wcrefr)"/>
+<path d="M444 163.5A13 13 0 0 1 454.8 183.6" fill="none" stroke="#1D3A4A" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M433 183.4A13 13 0 0 1 441.8 163.6" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="437.9" cy="170.4" rx="3.6" ry="2.1" transform="rotate(-38 437.9 170.4)" fill="#fff" opacity=".92" filter="url(#wcb1)"/>
+<ellipse cx="437.6" cy="168.3" rx="1.1" ry="0.9" transform="rotate(-38 437.6 168.3)" fill="#fff"/><ellipse cx="499.7" cy="186" rx="11.1" ry="2.7" fill="#0B1013" opacity=".5" filter="url(#wcb1)"/>
+<ellipse cx="506.5" cy="185.2" rx="4.7" ry="1.7" fill="url(#wccaus)"/>
+<path d="M485.1 184A8.5 8.5 0 1 1 498.9 184A6.9 2 0 0 1 485.1 184Z" fill="url(#wcwater)"/>
+<path d="M485.1 184A8.5 8.5 0 1 1 498.9 184A6.9 2 0 0 1 485.1 184Z" fill="url(#wcrefr)"/>
+<path d="M492 170.6A8.5 8.5 0 0 1 499.1 183.8" fill="none" stroke="#1D3A4A" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M484.8 183.6A8.5 8.5 0 0 1 490.6 170.7" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="488" cy="175.1" rx="3" ry="1.6" transform="rotate(-38 488 175.1)" fill="#fff" opacity=".92" filter="url(#wcb1)"/>
+<ellipse cx="487.8" cy="173.7" rx="0.9" ry="0.7" transform="rotate(-38 487.8 173.7)" fill="#fff"/>
+<path d="M380 96H522M508 85L523 96L508 107" fill="none" stroke="#F2F0EA" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="dx-t" x="16" y="44">Small contact, tall bead</text>
+<text class="dx-s dx-coat" x="548" y="238" text-anchor="end">coating</text><path d="M500 228L478 199" stroke="#F1B53A" stroke-width="1.5"/><circle cx="476" cy="196" r="2.8" fill="#F1B53A"/>
+</svg>
             <figcaption><b>Coated</b> Water stands up in a bead with little contact, so it rolls off.</figcaption>
           </figure>
           </div>
@@ -729,7 +818,7 @@
         </div>
 
         <figure class="town-photo">
-          <img src="images/photos/1781890256746-ac21b0f9c7c3-1100x800-e9e1ce.webp" width="1100" height="800" loading="lazy" decoding="async" alt="A detailer bending over the front of a black car covered in suds, parked in a paved courtyard.">
+          <img src="images/photos/1781890256746-ac21b0f9c7c3-1100x800-e9e1ce.webp" srcset="images/photos/1781890256746-ac21b0f9c7c3-1100x800-e9e1ce-w600.webp 600w, images/photos/1781890256746-ac21b0f9c7c3-1100x800-e9e1ce.webp 1100w" sizes="(min-width: 1100px) 60vw, 94vw" width="1100" height="800" loading="lazy" decoding="async" alt="A detailer bending over the front of a black car covered in suds, parked in a paved courtyard.">
           <figcaption class="tape">Stock photo: a wash where the car is parked</figcaption>
         </figure>
       </div>
@@ -738,7 +827,7 @@
 
   <!-- 7. QUESTIONS: thirteen short answers (five shown on desktop, three on phones, the rest behind "More questions") in an even grid (equal-height rows, questions grouped by length); phones fold them. -->
   <section class="faq" id="questions" aria-labelledby="faq-title">
-    <img class="sec-photo faq-photo" src="images/photos/1781890424630-ea9e1f931f08-2000x900-fbfec4.webp" width="2000" height="900" loading="lazy" decoding="async" alt="" aria-hidden="true">
+    <img class="sec-photo faq-photo" src="images/photos/1781890424630-ea9e1f931f08-2000x900-fbfec4.webp" srcset="images/photos/1781890424630-ea9e1f931f08-2000x900-fbfec4-w800.webp 800w, images/photos/1781890424630-ea9e1f931f08-2000x900-fbfec4-w1200.webp 1200w, images/photos/1781890424630-ea9e1f931f08-2000x900-fbfec4.webp 2000w" sizes="100vw" width="2000" height="900" loading="lazy" decoding="async" alt="" aria-hidden="true">
     <div class="wrap">
       <div class="band-head faq-head">
         <div class="head-panel">
@@ -836,15 +925,15 @@
   <!-- 8. CLOSE: the work order on the shop counter, the clipped service tag and the "before the rig arrives" reminder -->
   <section class="close" id="request" aria-labelledby="request-title" data-dark>
     <div class="close-glow" aria-hidden="true"></div>
-    <img class="close-bg" src="images/photos/1708805282676-0c15476eb8a2-2000x1100-b11fcc.webp" width="2000" height="1100" loading="lazy" decoding="async" alt="" aria-hidden="true">
+    <img class="close-bg" src="images/photos/1708805282676-0c15476eb8a2-2000x1100-b11fcc.webp" srcset="images/photos/1708805282676-0c15476eb8a2-2000x1100-b11fcc-w800.webp 800w, images/photos/1708805282676-0c15476eb8a2-2000x1100-b11fcc-w1200.webp 1200w, images/photos/1708805282676-0c15476eb8a2-2000x1100-b11fcc.webp 2000w" sizes="100vw" width="2000" height="1100" loading="lazy" decoding="async" alt="" aria-hidden="true">
     <div class="wrap">
       <div class="close-head">
         <h2 id="request-title" class="close-title sec-h" data-inview>Tell Ridgeline about your&nbsp;car.</h2>
         <p class="close-lead lede">Fill in the work order the way you'd say it in the driveway. Clip a service tag first and Ridgeline sees what it's walking up to.</p>
         <dl class="facts">
           <div><dt>Area</dt><dd>Menifee, Canyon Lake, Lake Elsinore, Wildomar, Murrieta and Temecula</dd></div>
-          <div><dt>Phone</dt><dd class="ph">Added at launch</dd></div>
-          <div><dt>Hours</dt><dd class="ph">Added at launch</dd></div>
+          <div><dt>Call or text</dt><dd class="ph">Number added at launch</dd></div>
+          <div><dt>Hours</dt><dd>Mon&ndash;Sat, 7 am&ndash;6 pm <span class="foot-sample">(sample)</span></dd></div>
         </dl>
       </div>
 
@@ -864,7 +953,7 @@
             </div>
           </div>
           <figure class="close-photo">
-            <img src="images/photos/1796704237865-892ef36442e7-900x1100-48bc57.webp" width="900" height="1100" loading="lazy" decoding="async" alt="A man rinsing foam off a white SUV parked in front of a garage.">
+            <img src="images/photos/1796704237865-892ef36442e7-900x1100-48bc57.webp" srcset="images/photos/1796704237865-892ef36442e7-900x1100-48bc57-w480.webp 480w, images/photos/1796704237865-892ef36442e7-900x1100-48bc57.webp 900w" sizes="(min-width: 1000px) 20vw, 72vw" width="900" height="1100" loading="lazy" decoding="async" alt="A man rinsing foam off a white SUV parked in front of a garage.">
             <figcaption class="tape">Stock photo: foam and rinse at home</figcaption>
           </figure>
         </div>
@@ -887,6 +976,7 @@
 
           <fieldset class="wo-sec">
             <legend>Customer <span class="wo-reqkey"><span class="req" aria-hidden="true">*</span> required</span></legend>
+            <p class="wo-reach" id="h-reach"><span class="req" aria-hidden="true">*</span> A phone or an email, whichever you check more. One is enough.</p>
             <div class="wo-row wo-row-3">
               <div class="cell">
                 <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
@@ -894,13 +984,13 @@
                 <p class="err" id="e-name" hidden></p>
               </div>
               <div class="cell">
-                <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="h-reach e-email">
                 <p class="err" id="e-email" hidden></p>
               </div>
               <div class="cell">
-                <label for="f-phone">Phone <span class="opt">(optional)</span></label>
-                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
+                <label for="f-phone">Phone</label>
+                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="h-reach">
               </div>
             </div>
           </fieldset>
@@ -1002,9 +1092,23 @@
   <div class="wrap">
     <p class="foot-mark" aria-hidden="true"><span class="foot-mark-fill">Ridgeline</span><span class="foot-mark-reflect">Ridgeline</span></p>
     <div class="foot-cols">
-      <div>
+      <div class="foot-card">
         <p class="foot-name">Ridgeline Mobile Detail</p>
-        <p>Driveway and office-lot detailing, Menifee to Temecula, with water and power on the rig.<br>Phone, email and hours are added at launch.</p>
+        <p>Driveway and office-lot detailing, Menifee to Temecula, with water and power on the rig.</p>
+        <dl class="foot-facts">
+          <div><dt>Hours</dt><dd>Mon&ndash;Sat, 7 am&ndash;6 pm <span class="foot-sample">(sample)</span></dd></div>
+          <div><dt>Based in</dt><dd>Menifee, CA. A mobile service: no shop to visit.</dd></div>
+          <div><dt>Goes to</dt><dd>Menifee, Canyon Lake, Lake Elsinore, Wildomar, Murrieta and Temecula</dd></div>
+          <div><dt>Call or text</dt><dd>Number added at launch</dd></div>
+        </dl>
+        <div class="foot-social">
+          <ul role="list" aria-label="Instagram, Facebook and TikTok (added at launch)">
+            <li><span class="soc" title="Instagram, added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.2" cy="6.8" r="1.1"/></svg><span class="sr-only">Instagram</span></span></li>
+            <li><span class="soc" title="Facebook, added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21"/></svg><span class="sr-only">Facebook</span></span></li>
+            <li><span class="soc" title="TikTok, added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5c.4 2.4 1.9 3.9 4.3 4.1v2.9a7.3 7.3 0 0 1-4.2-1.3v5.7a5.3 5.3 0 1 1-5.3-5.3c.3 0 .6 0 .9.1v3a2.4 2.4 0 1 0 1.6 2.2V3.5z"/></svg><span class="sr-only">TikTok</span></span></li>
+          </ul>
+          <p>Ridgeline&rsquo;s own Instagram, Facebook and TikTok link here at launch.</p>
+        </div>
       </div>
       <nav aria-label="Footer">
         <ul>
@@ -1018,12 +1122,17 @@
       </nav>
       <p class="credits">Illustrative stock photography, to be replaced with Ridgeline's own. Unsplash: <a href="https://unsplash.com/@luaybarani">Luay Barani</a>, <a href="https://unsplash.com/photos/phP5Qa0CauQ">Nik</a>, <a href="https://unsplash.com/photos/BdJXhC-a1XA">Dan Williams</a>, <a href="https://unsplash.com/photos/GqSVfquxyoo">Christian Lue</a>, <a href="https://unsplash.com/photos/tbHzrVqZzbA">Vitalii Abakumov</a>, <a href="https://unsplash.com/photos/tGM8nCQdnq0">Sem Ramon</a>, <a href="https://unsplash.com/photos/jVm9stv6UpE">Sem Ramon</a>, <a href="https://unsplash.com/photos/SzzlgwpNuxs">Sem Ramon</a>, <a href="https://unsplash.com/photos/-ucl21VYOtc">Luke Miller</a>, <a href="https://unsplash.com/photos/RnqhjxG9hMM">Deniz Demirci</a>, <a href="https://unsplash.com/photos/Ce_gQ7Z0eAc">Adrian Dascal</a>, <a href="https://unsplash.com/photos/8k_T1EwTySs">Zac Nielson</a>, <a href="https://unsplash.com/photos/wTW51lUpC6k">Zac Nielson</a>, <a href="https://unsplash.com/photos/CsZjHjFN3N8">Zac Nielson</a>, <a href="https://unsplash.com/photos/B7hVEFTFUWs">Vitali Adutskevich</a>, <a href="https://unsplash.com/photos/Df9XCGX9Y2U">GoGoNano</a>, <a href="https://unsplash.com/photos/_5kMK55CK9M">GoGoNano</a>, <a href="https://unsplash.com/photos/pRppMPh4Zho">Andre Tan</a>, <a href="https://unsplash.com/photos/fi9zsbf3f5Y">Tuomas Nylund</a>, <a href="https://unsplash.com/photos/zxG1ITBpakc">Rana Singh</a>, <a href="https://unsplash.com/photos/5SmPnmCjwcU">Luay Barani</a>. Pexels: <a href="https://www.pexels.com/photo/4876654/">Erik Mclean</a>, <a href="https://www.pexels.com/photo/4870702/">Karola G</a>, <a href="https://www.pexels.com/photo/5233285/">Khunkorn Laowisit</a>, <a href="https://www.pexels.com/photo/15040066/">Zechen Li</a>. Service-tag vehicles, from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Lexus_ES_300h_AXZH10_Nebula_Gray_Pearl_(3).jpg">Damian B Oh</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:%2713_BMW_E70_X5_xDrive_40d.jpg">Mark König</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:2014_Washington_Auto_Show_(12089868535).jpg">U.S. Department of Energy</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:2024_Mercedes-Benz_Sprinter_311_CDI_(Argentina).jpg">Just a Man</a> (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Ferrari-Monaco-4071008.jpg">ermell</a> (CC BY-SA 4.0); the makes shown belong to their makers, and none of them endorse Ridgeline. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Animated marks made with Rive. Concept by Canyon Wake Web Design. Ridgeline Mobile Detail is fictional.</p>
     </div>
+    <div class="foot-base">
+      <p class="foot-lic">Business licence and liability insurance numbers are listed here at launch.</p>
+      <div class="lang lang-foot" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">Espa&ntilde;ol</button></div>
+      <p class="foot-credit">&copy; 2026 &middot; Concept site by <a href="https://canyonwakewebdesign.com/">Canyon Wake Web Design</a></p>
+    </div>
   </div>
 </footer>
 
 <nav class="utility" aria-label="Quick links">
   <a href="tel:PHONE_PLACEHOLDER">Call</a>
-  <a href="sms:PHONE_PLACEHOLDER">Text</a>
+  <a href="sms:PHONE_PLACEHOLDER?&amp;body=Hi%20Ridgeline%2C%20I%27d%20like%20a%20detail.%20Car%3A%20%20Town%3A%20" data-href-es="sms:PHONE_PLACEHOLDER?&amp;body=Hola%20Ridgeline%2C%20quisiera%20un%20detallado.%20Auto%3A%20%20Ciudad%3A%20">Text</a>
   <a href="#tag">Service tag</a>
 </nav>
 </body>

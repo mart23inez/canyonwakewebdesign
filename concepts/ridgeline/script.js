@@ -278,8 +278,8 @@
     out.time.textContent = times[s.service];
     out.why.textContent = s.why;
     out.note.textContent = spotNotes[state.spot] || '';
-    if (out.service.textContent !== s.service) {
-      out.service.textContent = s.service;
+    if (out.service.getAttribute('data-en') !== s.service) {
+      out.service.textContent = s.service; out.service.setAttribute('data-en', s.service);
       if (announce && !reduce) { out.service.classList.remove('is-new'); void out.service.offsetWidth; out.service.classList.add('is-new'); }
     }
     AREAS.forEach(function (z) {
@@ -575,7 +575,8 @@
   var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
   var checks = {
     'f-name': function () { return nameField.value.trim() ? '' : 'Add your name so Ridgeline knows who to ask for!'; },
-    'f-email': function () { var v = email.value.trim(); return !v ? 'Add an email so Ridgeline can reply!' : emailOk(v) ? '' : 'Check the email address, like name@example.com!'; },
+    /* trades rule (2026-12-12): a phone OR an email, at least one; texting is the trade's main channel */
+    'f-email': function () { var v = email.value.trim(), ph = phone.value.replace(/\D/g, ''); if (!v) return ph.length >= 7 ? '' : 'Add a phone or an email so Ridgeline can reply. One is enough!'; return emailOk(v) ? '' : 'Check the email address, like name@example.com!'; },
     'f-town': function () { return townField.value.trim() ? '' : 'Add the town the car will be in. Outside the six is fine!'; },
     'f-msg': function () { return msg.value.trim() || tagField.value ? '' : 'Say what the car needs, or clip a service tag; one line is enough!'; }
   };
@@ -592,7 +593,7 @@
     var el = document.getElementById(key);
     el.addEventListener('input', function () { if (!document.getElementById(errFor[key]).hidden) run(key); done.hidden = true; });
   });
-  phone.addEventListener('input', function () { done.hidden = true; });
+  phone.addEventListener('input', function () { done.hidden = true; if (!document.getElementById('e-email').hidden) run('f-email'); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var first = null;
@@ -1204,18 +1205,43 @@
   });
 })();
 
-/* Round 21: sample reviews are a drag row on desktop (no arrows, no counter, nothing moves by itself) */
+/* Upgrade 2026-12-12: sample reviews glide as one seamless loop (Derick, 2026-12-12). It pauses on hover, focus
+   and touch, and one small Pause button stops it for good (WCAG 2.2.2; trades rule). No arrows, no pager.
+   Under reduced motion, or with JS off, the row stays a plain swipe/scroll row. */
 (function () {
   var row = document.querySelector('.rv-grid'); if (!row) return;
-  var down = false, moved = false, x0 = 0, s0 = 0;
-  row.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = false; x0 = e.clientX; s0 = row.scrollLeft; });
-  window.addEventListener('pointermove', function (e) {
-    if (!down) return;
-    var dx = e.clientX - x0;
-    if (!moved && Math.abs(dx) > 4) { moved = true; row.classList.add('is-drag'); }
-    if (moved) { row.scrollLeft = s0 - dx; e.preventDefault(); }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches) return;
+  var cards = [].slice.call(row.children);
+  cards.forEach(function (li) {
+    var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', ''); c.classList.add('rv-clone');
+    row.appendChild(c);
   });
-  var end = function () { if (!down) return; down = false; row.classList.remove('is-drag'); };
-  window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
-  row.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  var vp = document.createElement('div'); vp.className = 'rv-viewport';
+  row.parentNode.insertBefore(vp, row); vp.appendChild(row);
+  row.classList.add('is-glide'); row.removeAttribute('tabindex');
+  row.setAttribute('aria-label', 'Sample reviews');
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'rv-pause'; btn.setAttribute('aria-pressed', 'false');
+  btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3.2v9.6L13 8z"/></svg><span class="rv-pause-t">Pause reviews</span>';
+  var head = document.querySelector('.rv-head');
+  if (head) head.appendChild(btn); else vp.parentNode.insertBefore(btn, vp.nextSibling);
+  var label = btn.querySelector('.rv-pause-t');
+  var setLabel = function () {
+    var es = document.documentElement.lang === 'es', off = btn.getAttribute('aria-pressed') === 'true';
+    label.textContent = off ? (es ? 'Mover reseñas' : 'Play reviews') : (es ? 'Pausar reseñas' : 'Pause reviews');
+  };
+  btn.addEventListener('click', function () {
+    var off = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(off)); row.classList.toggle('is-stopped', off); setLabel();
+  });
+  if (window.CWI18N) window.CWI18N.on(setLabel);
+  /* touch holds it still; it carries on a moment after the finger lifts */
+  var t = 0;
+  vp.addEventListener('touchstart', function () { clearTimeout(t); row.classList.add('is-held'); }, { passive: true });
+  vp.addEventListener('touchend', function () { clearTimeout(t); t = setTimeout(function () { row.classList.remove('is-held'); }, 2400); }, { passive: true });
+  /* speed: about 38 px a second, whatever the card count or language */
+  var speed = function () { var w = row.scrollWidth / 2; row.style.setProperty('--rv-dur', Math.max(30, Math.round(w / 38)) + 's'); };
+  speed(); window.addEventListener('resize', speed);
+  reduce.addEventListener && reduce.addEventListener('change', function (e) { if (e.matches) { row.classList.add('is-stopped'); } });
 })();
