@@ -1846,6 +1846,16 @@ html[lang="es"] .rota-t thead th.is-today::after { content: "Hoy"; }
 /* type-scale check (10 sizes or fewer): near-duplicates snap to their token */
 .lang-btn, .lang-menu .lang-btn { font-size: var(--t-label); }
 .faq-more, .foot-base .credits summary { font-size: var(--t-act); }
+/* type-snap follow-up (2026-12-13): 10 sizes or fewer with the tight skip list (spec: "Type-count exclusions").
+   The reel and review photo tags are UI, so they take the label token (they were 9.6, 9.9 and 10.6); each keeps its
+   own weight and tracking. The hair chips keep their logged 10.2 hold. One H3 size for the barber names, the reel
+   titles and the footer name (24 / 21.6; they were 26.1, 24 and 21.6). The reel's specialty line steps down to the
+   label size (12.8 -> 12.2; at 13.44 three Spanish lines wrapped at 390), and the FAQ numerals to the review-name
+   size (20 -> 19.2). */
+:root { --t-h3: clamp(1.35rem, 1rem + .7vw, 1.5rem); }
+.cat small, .by, .rev-ref, .cat em { font-size: var(--t-label); }
+.barber h3, .cat, .foot-brand b { font-size: var(--t-h3); }
+.qa-n { font-size: 1.2rem; }
 
 /* A4: barber cards share rows across the crew (photo, known line, name, bio, chips, actions) */
 .crew { grid-auto-rows: auto; }
