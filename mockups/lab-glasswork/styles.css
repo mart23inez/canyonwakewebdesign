@@ -391,3 +391,8 @@ html.i18n-wait body{visibility:hidden}
 @media (max-width:440px){.site-head{gap:8px}.brand{gap:8px}.brand-word{font-size:15px;letter-spacing:.04em}.btn-sm{padding:0 12px}}
 @media (max-width:370px){.site-head{padding-inline:16px;gap:6px}.brand{gap:7px}.brand-word{font-size:13.5px!important;letter-spacing:.02em}.btn-sm{padding:0 10px;font-size:13px}}
 @media (max-width:350px){.site-head{padding-inline:12px;gap:5px}.brand-word{font-size:12.5px!important}.btn-sm{padding:0 8px;font-size:12.5px}}
+/* Flow fixes 2026-12-12: package cards hand over with a quiet text link (the big buttons stay hero + form); it pre-picks the package in the form. */
+.pkg .pkg-link{margin-top:auto;align-self:flex-start;min-height:44px;font-size:15px}
+.pkg .pkg-link::after{content:"";width:.5em;height:.5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:.15em;transition:transform .25s}
+.pkg .pkg-link:hover::after{transform:translateX(3px) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.pkg .pkg-link::after{transition:none}}
