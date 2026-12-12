@@ -296,6 +296,17 @@
 
   /* ---------- EN / ES ---------- */
   var enCache = new WeakMap();
+  // marquee clones (aria-hidden copies) are refreshed from their originals whenever the language is set, so ?lang=es
+  // on load and every EN/ES toggle reach them; the copies carry no data-es of their own
+  var mqPairs = [];
+  function syncClones() {
+    mqPairs.forEach(function (p) {
+      var k = p[1]; k.innerHTML = p[0].innerHTML;
+      $$('[data-es]', k).forEach(function (x) { x.removeAttribute('data-es'); });
+      $$('[data-es-alt]', k).forEach(function (x) { x.removeAttribute('data-es-alt'); });
+      $$('img', k).forEach(function (im) { im.alt = ''; });
+    });
+  }
   function setLang(l, save) {
     lang = l; doc.lang = l;
     $$('[data-es]').forEach(function (el) { if (!enCache.has(el)) enCache.set(el, el.innerHTML); el.innerHTML = l === 'es' ? el.dataset.es : enCache.get(el); });
@@ -304,7 +315,7 @@
     });
     $$('.lang-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
     document.title = l === 'es' ? 'Aguacates Mexican Food #2 | Comida mexicana en Lake Elsinore' : 'Aguacates Mexican Food #2 | Mexican Food in Lake Elsinore';
-    catLabels(); renderBoard(); renderSlip(); paintHours(); faqLabel();
+    catLabels(); renderBoard(); renderSlip(); paintHours(); faqLabel(); syncClones();
     copyTxt.textContent = t('copy');
     if (save) { try { localStorage.setItem('ag-lang', l); } catch (e) {} }
   }
@@ -318,7 +329,7 @@
       var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true');
       $$('[data-es]', k).forEach(function (x) { x.removeAttribute('data-es'); });
       $$('[data-es-alt]', k).forEach(function (x) { x.removeAttribute('data-es-alt'); x.alt = ''; });
-      track.appendChild(k);
+      track.appendChild(k); mqPairs.push([c, k]);
     });
     function setDur() { box.style.setProperty('--mq-dur', Math.max(24, (track.scrollWidth / 2) / (box.dataset.marquee === 'right' ? 30 : 40)) + 's'); }
     setDur(); window.addEventListener('resize', setDur);
@@ -330,14 +341,6 @@
     box.addEventListener('focusin', pause); box.addEventListener('focusout', function () { resume(300); });
     box.addEventListener('touchstart', pause, { passive: true });
     box.addEventListener('touchend', function () { resume(2200); }, { passive: true });
-  });
-  // cloned slides keep the language of the moment they were cloned; refresh their text on toggle
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('.lang-btn')) return;
-    $$('[data-marquee]').forEach(function (box) {
-      var items = [].slice.call(box.firstElementChild.children), half = items.length / 2;
-      for (var i = 0; i < half; i++) { var c = items[i + half]; if (c) { c.innerHTML = items[i].innerHTML; c.setAttribute('aria-hidden', 'true'); $$('img', c).forEach(function (im) { im.alt = ''; }); } }
-    });
   });
 
   /* ---------- FAQ: 3 on phone, 5 on desktop, then More / Fewer ---------- */

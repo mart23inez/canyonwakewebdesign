@@ -690,3 +690,23 @@ html { touch-action: manipulation; -webkit-tap-highlight-color: rgba(31, 90, 51,
 .menu h2, .patio h2, .visit h2, .reviews h2, .faq h2, .contact h2 { font-size: clamp(2.1rem, 5.6vw, 4.4rem); }
 /* phone drop-down nav: 24.8 -> 25.6, the Lilita phone-number step */
 @media (max-width: 1099.98px) { .main-nav a { font-size: 1.6rem; } }
+
+/* ==========================================================================
+   Type-snap follow-up 2 (2026-12-13, strict skip list: --hero ".hero" --exclude ".salsa-sign, .board-name,
+   .brand-word, .foot-word, .map-frame svg"). The review tickets, the open sign and the lake lettering now count.
+   ========================================================================== */
+/* "Lake Elsinore" is a type moment, not a sign: it rides the H2 clamp (70.4 at 1440, 33.6 at 390, under the H1 at every
+   width). Face, weight and line-height are unchanged. */
+.lk-big { font-size: clamp(2.1rem, 5.6vw, 4.4rem); }
+/* review tickets: quote 16.32 -> 17, meta 13.6 -> 14.4, name 19.2 -> 21.6 (the footer H2 / Lilita step) */
+.rv blockquote { font-size: var(--t-body); }
+.rv-who span { font-size: var(--t-ui); }
+.rv-who { font-size: 1.35rem; }
+/* open sign: 20.8 -> 21.6 on phones (27.2 at desktop unchanged) */
+.open-now { font-size: clamp(1.35rem, 3vw, 1.7rem); }
+/* review meta never splits mid-phrase ("· tacos / de adobada" in the 1440 ES grid): it drops whole under the name */
+.rv-who span { white-space: nowrap; }
+/* form errors (Fresh Eyes site-01): a long error no longer stretches its neighbours; inputs keep one height and one top,
+   and each error hangs under its own input */
+.ct-form { align-items: start; }
+.fld { align-content: start; }
