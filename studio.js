@@ -672,3 +672,17 @@ document.querySelectorAll('.cw-faq .question-group').forEach(g => {
   if (!open) g.scrollIntoView({ block: 'nearest' });
  });
 });
+
+// Phone menu (2026-12-12): the Menu button opens the panel under the bar (links, socials, EN | ES).
+// Closes on a link, Escape, a tap outside, or when the window grows past phone width.
+(() => {
+ const btn = document.querySelector('.cw-pm-btn'), panel = document.getElementById('cw-pm');
+ if (!btn || !panel) return;
+ const bar = btn.closest('.cw-bar');
+ const open = v => { btn.setAttribute('aria-expanded', String(v)); panel.hidden = !v; bar.classList.toggle('menu-open', v); };
+ btn.addEventListener('click', () => open(panel.hidden));
+ panel.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+ addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
+ document.addEventListener('click', e => { if (!panel.hidden && !bar.contains(e.target)) open(false); });
+ matchMedia('(min-width: 761px)').addEventListener('change', e => { if (e.matches) open(false); });
+})();
