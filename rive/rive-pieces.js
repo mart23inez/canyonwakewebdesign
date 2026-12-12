@@ -30,7 +30,7 @@
     return runtimeP;
   }
   function riv() {
-    if (!bufferP) bufferP = fetch('rive/canyonwake.riv?v=r11').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); });
+    if (!bufferP) bufferP = fetch('rive/canyonwake.riv?v=r12').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); });
     return bufferP;
   }
   function sizeCanvas(p) {
