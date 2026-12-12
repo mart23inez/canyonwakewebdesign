@@ -139,7 +139,7 @@ p { margin: 0; }
 .soc-wide span { font-size: .98rem; }
 
 /* ---------- layout helpers ---------- */
-.section { padding: clamp(56px, 8vw, 120px) var(--gutter); position: relative; }
+.section { padding: var(--sec-pad) var(--gutter); position: relative; }
 .kicker-row { display: flex; align-items: end; justify-content: space-between; gap: 18px 40px; flex-wrap: wrap; margin-bottom: clamp(26px, 4vw, 48px); }
 .kicker-row .lede { margin-top: 12px; }
 
@@ -915,3 +915,70 @@ html.i18n-wait body { visibility: hidden; }
 
 /* launch look (2026-12-12): with owner notes off, the sample-reviews label is one quiet small-caps line on the plum band (no marigold tag); ?notes=1 brings back the full note in its tag */
 html:not(.show-notes) .sample-label { background: none; padding: 0; border-radius: 0; color: #E8C9DA; font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
+/* ============================================================
+   Upgrade pass, section A (structure), 2026-12-13
+   Spec: cw-site-maps/upgrade/yanys-shop.A.md. Designed objects keep their own lettering: the hero bento,
+   the lotería tabla and deck, the custom price list, the polaroids, Mariela's quote card, Yaneth's pull-quote,
+   the order slips' lettering, the FAQ ticket stubs, the ship card, the footer wordmark, the no-photo placeholder tiles.
+   ============================================================ */
+:root {
+  --sec-pad: clamp(56px, 8vw, 115.2px);
+  --t-lead: clamp(1.08rem, 1rem + .45vw, 1.3rem);  /* 17.8 / 20.8, the .lede */
+  --t-body: 1.0625rem;  /* 17 */
+  --t-small: .92rem;    /* 14.7 */
+  --t-label: .8rem;     /* 12.8, Figtree 800 UC .14em */
+}
+
+/* A1 four text sizes outside the objects (pass mark: 10 rendered sizes a page or fewer) */
+.lede { font-size: var(--t-lead); }
+.textlink:not(.hero .textlink), .follow h3, .inc-h, .faq-item summary, .hs-n, .story .prose p, .cb-note, .pcard .pr { font-size: var(--t-body); }
+.ship-steps span, .rev-grid .who, .cat small, .fine, .facts p, .soc-wide, .menu-btn .mb-l, .field .opt, .cb-meta span,
+.pcard .nm, .pcard .pr s, .result-count, .tools-row label span, .checkout-note, .rev-grid .stars, .soc-wide span { font-size: var(--t-small); }
+.site-footer h3, .tl-when { font-size: var(--t-label); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.chip span, .pcard .badge { font-size: var(--t-label); }
+@media (min-width: 1200px) { .cat b { font-size: var(--t-body); } }
+/* A1 two H3 tiers: "Talk to Yany" matches "From Charlotte to your door"; about's steps match custom's */
+.contact-card h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); }
+.timeline h3 { font-size: 1.35rem; }
+
+/* A2 one page-hero top (84 / 36) */
+.about-top { padding-top: clamp(36px, 6vw, 84px); }
+
+/* A4 review names share one line per row: the quote takes the slack */
+.rev-grid li { display: flex; flex-direction: column; }
+.rev-grid li > p { flex: 1 0 auto; }
+
+/* A4 category arches: arch / name / price on shared rows, the name sits on its row's floor, so every "from $" lines up */
+.cats { row-gap: 0; }
+.cat { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; padding-bottom: 22px; }
+.cat a { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; row-gap: 0; }
+.cat b { align-self: end; }
+@media (min-width: 1200px) { .cat { padding-bottom: 26px; } }
+/* A5 an odd last arch on phones sits centred at its column width, never alone at the left */
+@media (max-width: 639px) { .cat:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); } }
+
+/* A4 order slips (stacked layouts): photo / title / price / note / actions on shared rows */
+@media (max-width: 719px), (min-width: 1240px) {
+  .slips { row-gap: 0; }
+  .slip { grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 12px; }
+  .slip-body { display: contents; }
+  .slip-body > * { padding-inline: 10px; }
+  .slip h3 { padding-top: 10px; }
+  .slip-pr { padding-top: 4px; }
+  .slip-body > p:not(.slip-pr) { padding-top: 4px; }
+  .slip-acts { align-self: end; margin-top: 0; padding-bottom: 12px; }
+}
+@media (min-width: 1240px) {
+  .slip { margin-bottom: 20px; }
+  .slip-body > * { padding-inline: 16px; }
+  .slip h3 { padding-top: 14px; }
+  .slip-pr, .slip-body > p:not(.slip-pr) { padding-top: 6px; }
+  .slip-acts { padding-bottom: 16px; }
+}
+
+/* A5 the polaroid strip's first photo starts on the gutter, allowing for its tilt */
+.strip figure:first-child { margin-left: clamp(3px, .3vw, 4px); }
+
+/* A9 one content-card radius (14, the slips'): review cards and next cards; tiles, polaroids, bento and pills keep theirs */
+.rev-grid li, .next-card { border-radius: 14px; }

@@ -76,14 +76,43 @@
          and on phones while scrolling down (it returns on scroll up) ---- */
   var tu = $('#textus');
   if (tu && 'IntersectionObserver' in window) {
-    var seen = [], down = false, lastY = window.scrollY;
-    var upd = function () { tu.classList.toggle('tucked', (seen.length > 0 || (down && !desktop.matches)) && !(panel && panel.classList.contains('open'))); };
+    var seen = [], down = false, lastY = window.scrollY, over = false;
+    var upd = function () { tu.classList.toggle('tucked', (seen.length > 0 || over || (down && !desktop.matches)) && !(panel && panel.classList.contains('open'))); };
     var cio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { var i = seen.indexOf(e.target); if (e.isIntersecting && i < 0) seen.push(e.target); if (!e.isIntersecting && i > -1) seen.splice(i, 1); });
       upd();
     });
     $$('.hero-actions, .draw-row, .custom-actions, .contact-card, .order-form button[type=submit], .confirm, .alt-contact, .site-footer, .follow-strip').forEach(function (el) { cio.observe(el); });
     window.addEventListener('scroll', function () { var y = window.scrollY; if (Math.abs(y - lastY) > 12) { down = y > lastY && y > 300; lastY = y; upd(); } }, { passive: true });
+    /* upgrade A (2026-12-13): on desktop, also tuck the pill while any page text sits under it, so it never covers words;
+       it comes back in the gaps. The box is measured untucked (offset size + its fixed right/bottom), so the tuck can't flicker. */
+    var cands = $$('main p, main h1, main h2, main h3, main h4, main li, main figcaption, main label, main summary, main span, main b, main small, main a, main dd, main dt, main td');
+    var hitText = function (el, z) {
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+      while ((n = w.nextNode())) {
+        if (!n.data.trim()) continue;
+        rg.selectNodeContents(n);
+        var rs = rg.getClientRects();
+        for (var i = 0; i < rs.length; i++) { var q = rs[i]; if (q.width > 1 && q.height > 1 && q.left < z.R && q.right > z.L && q.top < z.B && q.bottom > z.T) return true; }
+      }
+      return false;
+    };
+    var chk = function () {
+      var o = false;
+      if (desktop.matches) {
+        var cs = getComputedStyle(tu), R = window.innerWidth - parseFloat(cs.right), B = window.innerHeight - parseFloat(cs.bottom);
+        var z = { L: R - tu.offsetWidth - 12, T: B - tu.offsetHeight - 12, R: R + 4, B: B + 4 };
+        for (var i = 0; i < cands.length && !o; i++) {
+          var r = cands[i].getBoundingClientRect();
+          if (r.width > 1 && r.top < z.B && r.bottom > z.T && r.left < z.R && r.right > z.L) o = hitText(cands[i], z);
+        }
+      }
+      if (o !== over) { over = o; upd(); }
+    };
+    I.on(function () { setTimeout(chk, 0); });
+    var chkQ = false, chkT = 0;
+    window.addEventListener('scroll', function () { if (!chkQ) { chkQ = true; requestAnimationFrame(function () { chkQ = false; chk(); }); } clearTimeout(chkT); chkT = setTimeout(chk, 700); }, { passive: true });  /* the late check catches cards that slide in on reveal */
+    window.addEventListener('resize', chk); chk();
   }
 
   /* ---- loteria: draw a card ---- */
