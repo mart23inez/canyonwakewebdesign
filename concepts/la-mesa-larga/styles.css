@@ -5,7 +5,20 @@
    Type: Alfa Slab One (sign-painter slab, headings only) + Rosario (humanist text, italic ledes). */
 
 @font-face { font-family: "Alfa Fallback"; src: local("Rockwell Extra Bold"), local("Rockwell"), local("Georgia"); size-adjust: 104%; ascent-override: 92%; descent-override: 26%; line-gap-override: 0%; }
-@font-face { font-family: "Rosario Fallback"; src: local("Segoe UI"), local("Arial"); size-adjust: 98%; ascent-override: 98%; descent-override: 26%; line-gap-override: 0%; }
+/* Rosario fallbacks, one face per style and per local font, so text keeps its line breaks when Rosario swaps in.
+   The ledes are italic, and Rosario italic is ~6% narrower than the roman: a single roman fallback (slanted by the
+   browser) set the order-page lede one line longer until the italic file landed, then everything below jumped up 27px.
+   One face per weight too (regular, semibold, bold), since Rosario bold is ~11% narrower than Segoe UI Bold.
+   size-adjust = Rosario width / local width, measured with canvas measureText over the page copy (EN + ES), 2026-12-12.
+   Overrides = Rosario's ascent .98 / descent .24 divided by size-adjust. If Segoe UI is missing, the whole first family
+   fails and the Arial-tuned family is used. */
+@font-face { font-family: "Rosario Fallback"; font-style: normal; font-weight: 300 500; src: local("Segoe UI"), local("SegoeUI"); size-adjust: 95%; ascent-override: 103%; descent-override: 25%; line-gap-override: 0%; }
+@font-face { font-family: "Rosario Fallback"; font-style: normal; font-weight: 600; src: local("Segoe UI Semibold"), local("SegoeUI-Semibold"); size-adjust: 93%; ascent-override: 105%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Rosario Fallback"; font-style: normal; font-weight: 700 900; src: local("Segoe UI Bold"), local("SegoeUI-Bold"); size-adjust: 91%; ascent-override: 107.5%; descent-override: 26.5%; line-gap-override: 0%; }
+@font-face { font-family: "Rosario Fallback"; font-style: italic; font-weight: 300 700; src: local("Segoe UI Italic"), local("SegoeUI-Italic"); size-adjust: 91.5%; ascent-override: 107%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Rosario Fallback Arial"; font-style: normal; font-weight: 300 500; src: local("Arial"), local("ArialMT"); size-adjust: 93%; ascent-override: 105%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Rosario Fallback Arial"; font-style: normal; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 87.5%; ascent-override: 112%; descent-override: 27.5%; line-gap-override: 0%; }
+@font-face { font-family: "Rosario Fallback Arial"; font-style: italic; font-weight: 300 700; src: local("Arial Italic"), local("Arial-ItalicMT"); size-adjust: 88%; ascent-override: 111%; descent-override: 27%; line-gap-override: 0%; }
 
 :root {
   --masa: #F1E3C3;
@@ -26,7 +39,7 @@
   --foil: #CDD1D4;
 
   --display: "Alfa Slab One", "Alfa Fallback", Rockwell, Georgia, serif;
-  --font-text: "Rosario", "Rosario Fallback", "Segoe UI", Arial, sans-serif;
+  --font-text: "Rosario", "Rosario Fallback", "Rosario Fallback Arial", "Segoe UI", Arial, sans-serif;
 
   --ease: cubic-bezier(.22,.75,.25,1);
   --shade: 28 30% 10%;

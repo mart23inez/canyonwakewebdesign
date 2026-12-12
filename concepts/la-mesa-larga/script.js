@@ -548,7 +548,8 @@
     };
     /* On phones the illustrated table moves up to sit right after "How many people?" and folds into a one-line
        summary that opens on tap. Moving the node does not touch the form inputs, so picks survive open and close. */
-    var side = $('.table-side'), sideHome = side && side.parentNode, tsBtn = $('[data-ts-toggle]'), tsBody = $('#ts-body'), tsLbl = $('[data-ts-lbl]');
+    /* sideHome is the two-column layout, not side.parentNode: on phones an inline script in order.html has already moved the side into the form */
+    var side = $('.table-side'), sideHome = side && $('.order-layout'), tsBtn = $('[data-ts-toggle]'), tsBody = $('#ts-body'), tsLbl = $('[data-ts-lbl]');
     var setOpen = function (open) {
       tsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       tsBody.hidden = !open; side.classList.toggle('is-open', open);
