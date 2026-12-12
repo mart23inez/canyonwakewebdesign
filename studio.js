@@ -12,6 +12,7 @@ const form = document.querySelector('#mockup-form');
 // Pricing links and goal cards prefill the real form fields (names unchanged).
 document.querySelectorAll('[data-plan]').forEach(link => link.addEventListener('click', () => {
  form.elements.plan.value = link.dataset.plan;
+ const more = form.querySelector('.mockup-more'); if (more) more.open = true;
 }));
 const goalLinks = [...document.querySelectorAll('[data-studio-goal]')];
 goalLinks.forEach(link => link.addEventListener('click', () => {
@@ -551,8 +552,20 @@ function onScreen(el, cb) {
   if (!on || userPaused || hover || !visible) return;
   autoTimer = setTimeout(() => { if (target == null) setActive((active + 1) % cards.length); auto(); }, AUTO_MS);
  }
+ // Upgrade A5 (2026-12-13): when the cards sit in the static 4-column grid (wide screen, reduced motion),
+ // 7 cards leave an empty eighth cell, so the existing scope note moves into it. The same node moves back
+ // under the grid for the spotlight row and the phone swipe row; nothing is duplicated.
+ const scope = work.querySelector('.demo-scope'), foot = work.querySelector('.cw-work-foot');
+ function placeScope() {
+  if (!scope || !foot) return;
+  const inGrid = !on && wide.matches && cards.length % 4 === 3;
+  if (inGrid && scope.parentNode !== track) track.append(scope);
+  else if (!inGrid && scope.parentNode === track) foot.prepend(scope);
+  work.classList.toggle('has-scope-cell', inGrid);
+ }
  function enable() {
   on = wide.matches && !reduceMotion.matches;
+  placeScope();
   track.classList.toggle('is-spot', on);
   work.classList.toggle('has-spot', on);
   if (on) { setActive(active); auto(); } else { clearTimeout(autoTimer); clearTimeout(stepTimer); cards.forEach(c => c.classList.remove('is-active')); }

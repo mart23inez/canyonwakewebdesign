@@ -5,6 +5,7 @@
 window.CW_ES = {
 // ---- index
   "Skip to content": "Saltar al contenido",
+  "Add details (optional)": "Agregar detalles (opcional)",
   "Main navigation": "Navegación principal",
   "Moneymaker": "Moneymaker",
   "Menu": "Menú",
