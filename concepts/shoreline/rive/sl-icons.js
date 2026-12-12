@@ -46,15 +46,23 @@
     var pl = parseFloat(cs.paddingLeft) || 0, pt = parseFloat(cs.paddingTop) || 0, pr = parseFloat(cs.paddingRight) || 0, pb = parseFloat(cs.paddingBottom) || 0;
     var x = (b.left - h.left) / k + pl, y = (b.top - h.top) / k + pt, w = b.width / k - pl - pr, hh = b.height / k - pt - pb;
     if (w <= 0 || hh <= 0) return;
-    // snap to whole device pixels (position and size), so the bitmap is never resampled: a 37.6 px clock face would
-    // otherwise be drawn at 38 device px and scaled, and a fractional left edge blurs every stroke
+    // snap the size to whole device pixels, so the bitmap is never resampled: a 37.6 px clock face would
+    // otherwise be drawn at 38 device px and scaled
     var dpr = window.devicePixelRatio || 1, W = Math.round(w * dpr), H = Math.round(hh * dpr);
-    var ax = b.left + (x - (b.left - h.left) / k) * k, ay = b.top + (y - (b.top - h.top) / k) * k; // content box, viewport px
-    x += (Math.round((ax + (w - W / dpr) / 2) * dpr) / dpr - ax) / k; y += (Math.round((ay + (hh - H / dpr) / 2) * dpr) / dpr - ay) / k;
+    // Position: Chrome paints the poster's box and the canvas by its own snapping rule, so only a glyph that sits in padding
+    // (the About coaster, the clock face) is snapped to whole device pixels here; a glyph that fills its box (the glance
+    // icons) keeps its exact offset, because rounding it put the live glyph 1 css px off the poster at 2x and 4x.
+    if (pl || pt || pr || pb) {
+      var ax = b.left + (x - (b.left - h.left) / k) * k, ay = b.top + (y - (b.top - h.top) / k) * k; // content box, viewport px
+      x += (Math.round((ax + (w - W / dpr) / 2 * k) * dpr) / dpr - ax) / k; y += (Math.round((ay + (hh - H / dpr) / 2 * k) * dpr) / dpr - ay) / k;
+    } else { x += (w - W / dpr) / 2; y += (hh - H / dpr) / 2; }
     w = W / dpr; hh = H / dpr;
     var c = p.canvas.style; c.left = x + 'px'; c.top = y + 'px'; c.width = w + 'px'; c.height = hh + 'px';
+    var moved = p.canvas.width !== W || p.canvas.height !== H || p.last !== c.left + c.top + c.width + c.height;
+    p.last = c.left + c.top + c.width + c.height;
     if (p.canvas.width !== W || p.canvas.height !== H) { p.canvas.width = W; p.canvas.height = H; }
     if (p.r) p.r.resizeDrawingSurfaceToCanvas(dpr);
+    return moved;
   }
   function start(el) {
     if (el.dataset.rviState) return; el.dataset.rviState = 'loading'; el.classList.add('rvi');
@@ -62,7 +70,9 @@
     canvas.setAttribute('aria-hidden', 'true'); el.appendChild(canvas);
     var p = { el: el, svg: svg, canvas: canvas, r: null, timer: 0 };
     el._rvi = p; place(p);
-    p.wake = function () { if (!p.r) return; p.r.play(); clearTimeout(p.timer); p.timer = setTimeout(function () { p.r.pause(); }, 700); };
+    // Before pausing, re-measure once: a reveal that is still tilting or scaling its panel skews the rects read at "seen" time
+    // (a 34 px glyph came out 33.3 px), so the canvas is re-fitted after the motion settles; if it moved, render a little more.
+    p.wake = function () { if (!p.r) return; p.r.play(); clearTimeout(p.timer); p.timer = setTimeout(function () { if (place(p)) { p.wake(); } else p.r.pause(); }, 700); };
     // the stagger is applied when "seen" is set (not before start), so icons that finish loading together still step
     p.see = function () { if (!p.seen) { p.pendingSeen = true; return; } if (p.seen.value || p.seeT) return;
       p.seeT = setTimeout(function () { place(p); p.seen.value = true; p.wake(); }, p.delay || 0); };

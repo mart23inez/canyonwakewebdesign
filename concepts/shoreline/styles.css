@@ -536,6 +536,8 @@ button, input, select, textarea { font: inherit; }
 .plan .lbl { font: 600 17px var(--text); fill: var(--roast); }
 .plan .street { font: 700 20px var(--text); letter-spacing: .18em; text-transform: uppercase; fill: #F3EADD; }
 .plan-cap { margin-top: .75rem; font-size: .85rem; color: var(--roast); display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; align-items: center; }
+/* (Art Manager, 2026-12-13): plan labels unreadable at phone size; zone buttons carry the names. The plan has no leader lines or dots for these labels, so only the text goes. */
+@media (max-width: 559px) { .plan .lbl, .plan .street { display: none; } }
 .plan-cap .k { display: inline-flex; align-items: center; gap: .4rem; }
 .plan-cap .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--crema); border: 1.5px solid var(--espresso); }
 .zones { border-top: 1px solid var(--line-2); }
