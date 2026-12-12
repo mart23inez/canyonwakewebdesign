@@ -14,8 +14,8 @@
 <link rel="icon" href="rive/paty-mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/lilitaone-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="images/cafe-pink-latte-1600.webp" imagesrcset="images/cafe-pink-latte-800.webp 800w, images/cafe-pink-latte-1600.webp 1600w, images/cafe-pink-latte-2400.webp 2400w" imagesizes="(min-width: 900px) 48vw, 100vw">
-<link rel="stylesheet" href="styles.css?v=es1">
+<link rel="preload" as="image" href="images/cafe-pink-latte-1600.webp" imagesrcset="images/cafe-pink-latte-800.webp 800w, images/cafe-pink-latte-1600.webp 1600w, images/cafe-pink-latte-2400.webp 2400w" imagesizes="(min-width: 900px) 78vw, 100vw">
+<link rel="stylesheet" href="styles.css?v=hero3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -49,10 +49,19 @@
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-h">
+  <section class="hero hero--frill" aria-labelledby="hero-h">
     <div class="hero__grid">
-      <div class="hero__photo">
-        <div class="arch"><img data-es-alt="Un latte rosa helado en un vaso de Paty’s Café, frente al arco de flores y las paredes rojas del café" src="images/cafe-pink-latte-800.webp" srcset="images/cafe-pink-latte-800.webp 800w, images/cafe-pink-latte-1600.webp 1600w, images/cafe-pink-latte-2400.webp 2400w" sizes="(min-width: 900px) 48vw, 100vw" width="1600" height="1200" alt="An iced pink latte in a Paty’s Café cup, held up in front of the flower arch and red walls inside the café" fetchpriority="high"></div>
+      <div class="hero__media">
+        <div class="hero__frill" aria-hidden="true"></div>
+        <div class="hero__shot"><img data-es-alt="Un latte rosa helado en un vaso de Paty’s Café, frente al arco de flores y las paredes rojas del café" src="images/cafe-pink-latte-800.webp" srcset="images/cafe-pink-latte-800.webp 800w, images/cafe-pink-latte-1600.webp 1600w, images/cafe-pink-latte-2400.webp 2400w" sizes="(min-width: 900px) 78vw, 100vw" width="1600" height="1200" alt="An iced pink latte in a Paty’s Café cup, held up in front of the flower arch and red walls inside the café" fetchpriority="high" decoding="async"></div>
+        <svg class="hero__seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <defs><path id="seal-ring" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs>
+          <circle cx="60" cy="60" r="57" fill="#C21D6B"/>
+          <circle cx="60" cy="60" r="51" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="2 4"/>
+          <text font-family="Figtree, sans-serif" font-weight="800" font-size="11" fill="#fff"><textPath href="#seal-ring" textLength="252" lengthAdjust="spacing">¡BIENVENIDOS! · PATY’S CAFÉ ·</textPath></text>
+          <g transform="translate(60 61)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-15 -4h24v8a12 12 0 0 1-24 0Z" fill="#fff" fill-opacity=".18"/><path d="M9 -1h3a5 5 0 0 1 0 10h-4"/><path d="M-7 -11c-2-3 2-4 0-7M1 -11c-2-3 2-4 0-7"/></g>
+        </svg>
+        <figure class="hero__snap"><img data-es-alt="Un latte de matcha y un latte rosa en tazas de vidrio sobre el mostrador rosa de Paty’s" src="images/matcha-pink-mugs-crop-280.webp" srcset="images/matcha-pink-mugs-crop-280.webp 280w, images/matcha-pink-mugs-crop-480.webp 480w" sizes="(min-width: 1300px) 15rem, 12rem" width="480" height="600" alt="A matcha latte and a pink latte in glass mugs on Paty’s pink counter" loading="lazy" decoding="async"></figure>
       </div>
       <div class="hero__copy" data-enter>
         <h1 data-es="Lattes rosas y cafecito en <span class=&quot;pk&quot;>Kannapolis</span>" id="hero-h">Pink lattes &amp; cafecito in <span class="pk">Kannapolis</span></h1>
