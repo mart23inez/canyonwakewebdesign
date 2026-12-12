@@ -109,10 +109,10 @@
 .cw-asks p { margin: 0; color: #3f5247; line-height: 1.6; }
 
 /* Small data table (drives, seasons, textures) */
-.cw-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.cw-table { width: 100%; border-collapse: collapse; font-size: var(--t-small); }
 .cw-table caption { margin-bottom: .8rem; color: #3f5247; font-size: .9rem; text-align: left; }
 .cw-table th, .cw-table td { padding: .8rem .6rem .8rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.5; }
-.cw-table thead th { color: #3f5247; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1.5px solid var(--forest); }
+.cw-table thead th { color: #3f5247; font-size: var(--t-label); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1.5px solid var(--forest); }
 .cw-table tbody th { font-weight: 760; white-space: nowrap; }
 .cw-table td { color: #26392f; }
 
@@ -120,7 +120,7 @@
 .cw-concept { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.6rem, 4vw, 4rem); }
 .cw-concept-copy p { color: #26392f; line-height: 1.65; }
 .cw-concept-copy .cw-textlink { display: inline-flex; align-items: center; min-height: 44px; color: #1f5a3c; font-weight: 750; }
-.cw-concept-copy .cw-fict-note { display: inline-block; margin: 0 0 1rem; padding: .25rem .7rem; border-radius: 6px; background: var(--forest); color: var(--lime); font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
+.cw-concept-copy .cw-fict-note { display: inline-block; margin: 0 0 1rem; padding: .25rem .7rem; border-radius: 6px; background: var(--forest); color: var(--lime); font-size: var(--t-label); font-weight: 800; letter-spacing: .12em; }
 
 /* FAQ on inner pages: one column, 5 questions on desktop, 3 on phones, then "More questions" */
 .cw .cw-sub-faq { padding-block: 0 clamp(3.2rem, 6.5vw, 5.8rem); }
@@ -353,9 +353,9 @@
 .cw-deed-list li::before { width: 1.2rem; height: 1.2rem; margin-top: .12rem; border-radius: 50%; content: "";
   background: #2f6b4a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
 .cw-deed-n { min-width: 0; }
-.cw-deed-n b { display: block; color: var(--ink); font-size: 1.02rem; font-weight: 760; }
+.cw-deed-n b { display: block; color: var(--ink); font-size: var(--t-body); font-weight: 760; }
 .cw-deed-n small { display: block; margin-top: .2rem; color: #3f5247; font-size: .9rem; line-height: 1.5; }
-.cw-deed-when { padding-top: .1rem; color: #2f6b4a; font: italic 580 .98rem/1.3 "Source Serif 4", Georgia, serif; white-space: nowrap; text-align: right; }
+.cw-deed-when { padding-top: .1rem; color: #2f6b4a; font: italic 580 var(--t-body)/1.3 "Source Serif 4", Georgia, serif; white-space: nowrap; text-align: right; }
 .cw-deed-sign { display: flex; align-items: baseline; gap: .8rem; margin: 1.4rem 0 0; padding-right: clamp(6.5rem, 9vw, 8rem); color: #3f5247; font-size: .7rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
 .cw-deed-sign em { flex: 1; padding: 0 .3rem .15rem; border-bottom: 1.5px solid var(--forest); color: var(--ink); font: italic 560 1.4rem/1.1 "Source Serif 4", Georgia, serif; letter-spacing: -.01em; text-transform: none; }
 .cw-deed .cw-deed-stamp { right: clamp(1.1rem, 2.4vw, 2rem); bottom: clamp(.9rem, 2vw, 1.6rem); width: clamp(86px, 7.6vw, 104px); height: auto; color: #2f6b4a; opacity: .82; mix-blend-mode: multiply; }
@@ -502,7 +502,7 @@
 @keyframes cw-ask-look { 40% { transform: translateX(3px) rotate(-8deg); } }
 .cw-ask-q span { position: relative; }
 .cw-ask-body { display: flex; flex-direction: column; gap: .6rem; padding: 1.2rem 1.3rem 1.4rem; }
-.cw-ask-k { display: flex; align-items: center; gap: .55rem; margin: 0; color: #3f5247; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.cw-ask-k { display: flex; align-items: center; gap: .55rem; margin: 0; color: #3f5247; font-size: var(--t-label); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .cw-ask-k span { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--sage); color: #2f6b4a; font: italic 600 .9rem/1 "Source Serif 4", Georgia, serif; letter-spacing: 0; text-transform: none; }
 .cw-asks .cw-ask-body h3 { margin: .1rem 0 0; font-size: var(--t-h3); background: linear-gradient(var(--lime), var(--lime)) 0 88% / 0 .32em no-repeat; transition: background-size .7s var(--ease); width: fit-content; max-width: 100%; }
 .cw-ask-card:hover .cw-ask-body h3 { background-size: 100% .32em; }
@@ -523,7 +523,7 @@
 .cw-spec-sheet::before, .cw-spec-sheet::after { position: absolute; inset: 10px -8px -10px 8px; z-index: -1; border-radius: 18px; content: ""; background: #e9e8dc; box-shadow: 6px 20px 40px -20px #0008; transform: rotate(1.6deg); }
 .cw-spec-sheet::after { inset: 4px 4px -4px -4px; background: #d9fa88; transform: rotate(-1.2deg); opacity: .9; }
 .cw-sheet-top { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; padding-bottom: .7rem; border-bottom: 1.5px dashed #9fb39a; color: #3f5247; font-size: .68rem; font-weight: 800; letter-spacing: .15em; }
-.cw-spec-sheet .cw-table caption { color: var(--ink); font: italic 580 1.1rem/1.35 "Source Serif 4", Georgia, serif; }
+.cw-spec-sheet .cw-table caption { color: var(--ink); font: italic 580 var(--t-lead)/1.35 "Source Serif 4", Georgia, serif; }
 .cw-spec-sheet .cw-table tbody tr { transition: background-color .3s var(--ease); }
 .cw-spec-sheet .cw-table tbody tr:hover { background: #e4ebdc99; }
 .cw-spec-sheet .cw-table tbody th { padding-left: .4rem; }
@@ -533,8 +533,8 @@
 .cw-work2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 5vw, 5rem); }
 .cw-work-copy h2 { margin-bottom: clamp(1.2rem, 2vw, 1.6rem); }
 .cw-straight { position: relative; margin: 1.6rem 0 0; padding: 1.3rem 1.4rem 1.2rem calc(1.5rem + 4px); border-radius: 16px; background: var(--sage); box-shadow: inset 0 0 0 1px #c3cfbd; } /* B4 2026-12-13: whole card with one hairline, no side stripe; the 4px moved into the padding */
-.cw-straight p { margin: 0; color: var(--ink); font: italic 540 1.2rem/1.45 "Source Serif 4", Georgia, serif; }
-.cw-straight footer { margin-top: .7rem; color: #3f5247; font-size: .82rem; font-weight: 700; }
+.cw-straight p { margin: 0; color: var(--ink); font: italic 540 var(--t-lead)/1.5 "Source Serif 4", Georgia, serif; }
+.cw-straight footer { margin-top: .7rem; color: #3f5247; font-size: var(--t-small); font-weight: 700; }
 .cw-steps-card { padding: clamp(1.4rem, 2.6vw, 2.2rem); border-radius: 24px; color: var(--on-dark); background: var(--grain-light), url("img/contours-dark.svg") center / cover, var(--forest); box-shadow: 15px 50px 70px -40px #0b1a13cc; }
 .cw-steps-kicker { margin: 0 0 1.1rem; padding-bottom: .9rem; border-bottom: 1px solid #d9fa8840; color: var(--lime); font: italic 580 1.05rem/1.3 "Source Serif 4", Georgia, serif; }
 .cw-steps { position: relative; display: grid; gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: st; }
@@ -606,7 +606,7 @@
 .cw-price-tag-k a { color: #1f5a3c; font-weight: 700; text-underline-offset: .22em; }
 .cw-price-tag-row { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; color: #3f5247; font-weight: 650; }
 .cw-price-tag-row b { margin-right: .25rem; color: var(--ink); font-size: 1.9rem; font-weight: 860; letter-spacing: -.05em; }
-.cw-price-tag-note { color: #2f6b4a; font: italic 560 .98rem/1.3 "Source Serif 4", Georgia, serif; }
+.cw-price-tag-note { color: #2f6b4a; font: italic 560 var(--t-body)/1.3 "Source Serif 4", Georgia, serif; }
 .cw-samples-card { padding: clamp(1.2rem, 2.4vw, 2rem); border: 1px solid #d3dbcb; border-radius: 24px; background: var(--grain), #fffef8; box-shadow: 0 1px 0 #fff inset, 9px 30px 50px -38px #14281f77; }
 .cw-samples-card header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; margin-bottom: .6rem; padding-bottom: .9rem; border-bottom: 1.5px solid var(--forest); }
 .cw-samples-card h3 { margin: 0; }
@@ -768,8 +768,8 @@
 .cw-deed-list li { gap: .1rem .7rem; padding: .55rem 0; }
 .cw-deed-list li::before { width: 1.05rem; height: 1.05rem; margin-top: .1rem; }
 .cw-deed-list li { grid-template-columns: 1.05rem minmax(0, 1fr) auto; }
-.cw-deed-n b { font-size: .95rem; }
-.cw-deed-n small { margin-top: .08rem; font-size: .83rem; line-height: 1.42; }
+.cw-deed-n b { font-size: var(--t-body); }
+.cw-deed-n small { margin-top: .08rem; font-size: var(--t-small); line-height: 1.42; }
 .cw-deed-when { padding-top: 0; font-size: .9rem; }
 .cw-deed-sign { margin-top: .95rem; padding-right: clamp(3.4rem, 5vw, 4.6rem); font-size: .62rem; }
 .cw-deed-sign em { font-size: 1.2rem; }
@@ -784,7 +784,7 @@
   .cw-deed-key svg { width: 1.25rem; height: 1.25rem; }
   .cw-deed-head h3 { font-size: 1.25rem; }
   .cw-deed-list li { grid-template-columns: 1.05rem minmax(0, 1fr); padding: .5rem 0; }
-  .cw-deed-when { font-size: .84rem; }
+  .cw-deed-when { font-size: var(--t-small); }
   .cw-deed:hover { transform: none; }
 }
 @media (max-width: 760px) { .cw-deed-sign { padding-right: 4.6rem; } }
@@ -980,8 +980,8 @@
 .cw-price-tag-list { display: grid; gap: 0; margin: .2rem 0 .1rem; }
 .cw-price-tag-list > div { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr); align-items: baseline; gap: .2rem 1rem; padding: .6rem 0; border-top: 1px dashed #c8d2c1; }
 .cw-price-tag-list dt { color: #3f5247; font-weight: 650; white-space: nowrap; }
-.cw-price-tag-list dt b { margin-right: .25rem; color: var(--ink); font-size: 1.75rem; font-weight: 860; letter-spacing: -.05em; }
-.cw-price-tag-list dd { margin: 0; color: #26392f; font-size: .92rem; line-height: 1.5; }
+.cw-price-tag-list dt b { margin-right: .25rem; color: var(--ink); font-size: var(--t-h3-panel); font-weight: 860; letter-spacing: -.05em; }
+.cw-price-tag-list dd { margin: 0; color: #26392f; font-size: var(--t-small); line-height: 1.5; }
 .cw-price-tag-note { padding-top: .6rem; border-top: 1px dashed #c8d2c1; }
 @media (max-width: 480px) { .cw-price-tag-list > div { grid-template-columns: minmax(0, 1fr); } }
 /* Samples: longer notes, so the rows read full */
