@@ -33,6 +33,10 @@ window.CW_ES = {
 
   // hero
   'Neighborhood barbers in': 'Barbería de barrio en',
+  // hero poster (2026-12-12): the headline is set in three poster lines
+  'Neighborhood': 'Barbería',
+  'barbers in': 'de barrio en',
+  'Four barbers': 'Cuatro barberos',
   'Four barbers, every kind of hair. Each one has a specialty, so find yours below, then book a time in a minute, or walk in when a chair is free.': 'Cuatro barberos, todo tipo de cabello. Cada uno tiene su especialidad: encuentra la tuya aquí abajo y aparta tu hora en un minuto, o llega sin cita cuando haya silla libre.',
   'Book a cut': 'Reservar un corte',
   'Book a shave': 'Reservar una afeitada',

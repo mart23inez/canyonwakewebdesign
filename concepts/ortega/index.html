@@ -11,19 +11,19 @@
 <link rel="icon" href="rive/ortega-mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/ultra-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/librefranklin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="images/hero-shop.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
-<link rel="preload" href="images/hero-shop-mobile.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-art-1600.webp" imagesrcset="images/hero-art-800.webp 800w, images/hero-art-1600.webp 1600w, images/hero-art.webp 2400w" imagesizes="calc(100vw - 88px)" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-art-phone-800.webp" imagesrcset="images/hero-art-phone-800.webp 800w, images/hero-art-phone.webp 1560w" imagesizes="calc(100vw - 48px)" media="(max-width: 760px)" fetchpriority="high">
 <script>document.documentElement.classList.add('js');(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)/.exec(location.search),l=m?m[1]:localStorage.getItem('os-lang');if(l==='es'){d.lang='es';d.classList.add('es-pending');setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=63">
+<link rel="stylesheet" href="styles.css?v=64">
 <!-- GSAP 3.15.1 + ScrollTrigger (GreenSock standard license) and Lenis 1.3 (MIT): local copies in vendor/, no CDN -->
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="vendor/lenis.min.js"></script>
 <script defer src="script.js?v=33"></script>
 <script defer src="motion.js?v=7"></script>
-<script defer src="rive/rive-pieces.js?v=25"></script>
-<script defer src="es.js?v=2"></script>
+<script defer src="rive/rive-pieces.js?v=35"></script>
+<script defer src="es.js?v=3"></script>
 <script defer src="lang.js?v=1"></script>
 <script defer src="menu.js?v=1"></script>
 </head>
@@ -70,34 +70,42 @@
 
 <main id="main">
 
-<!-- HERO: one barber's mirror on the wall: an even steel frame with screws and a small nameplate, seated on its own shadow -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-wall" aria-hidden="true"><span class="hero-grain"></span></div>
-  <div class="hero-copy">
-    <h1 id="hero-title" class="chrome"><span class="chrome-line">Neighborhood barbers in</span> <span class="chrome-line"><span class="pole-u">Lake Elsinore</span></span></h1>
-    <p class="hero-lede">Four barbers, every kind of hair. Each one has a specialty, so find yours below, then book a time in a minute, or walk in when a chair is free.</p>
-    <div class="hero-act">
-      <button class="btn" type="button" data-book>Book a cut <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button>
-      <button class="tlink" type="button" data-book data-service="Hot-towel shave">Book a shave</button>
-    </div>
-    <figure class="proof">
-      <blockquote class="proof-q">"Told Mateo what I wanted and he got it first try. The line-up held for two weeks."</blockquote>
-      <figcaption class="proof-c"><b>Marcus</b><span class="sample-tag">Sample review · fictional, for this concept</span><a href="#reviews">Read more</a></figcaption>
-    </figure>
-  </div>
-  <figure class="station">
-    <div class="station-plate">
-      <span class="screw s1" aria-hidden="true"></span><span class="screw s2" aria-hidden="true"></span><span class="screw s3" aria-hidden="true"></span><span class="screw s4" aria-hidden="true"></span>
-      <div class="station-glass">
+<!-- HERO (layout F, 2026-12-12): a vintage shop poster pasted on the subway-tile wall. Cream paper, a printed double rule
+     with red corner diamonds, brass tacks, one inset picture, letterpress type, and a printed footer band (review + imprint).
+     ART SLOT: images/hero-art.webp (2400x1500, + -1600 / -800) and images/hero-art-phone.webp (1560x1950 at 4:5, + -800).
+     Until the ChatGPT poster art arrives these files hold a placeholder made from the stand-in photo (chatgpt-handoffs/barbershop-ortega/hero-poster).
+     When the art lands: swap the files, then change the label in .pst-note to say it is an illustration. -->
+<section class="hero poster" aria-labelledby="hero-title">
+  <div class="pst-sheet">
+    <span class="pst-tack t1" aria-hidden="true"></span><span class="pst-tack t2" aria-hidden="true"></span><span class="pst-tack t3" aria-hidden="true"></span><span class="pst-tack t4" aria-hidden="true"></span>
+    <div class="pst-frame">
+      <i class="pst-dia d1" aria-hidden="true"></i><i class="pst-dia d2" aria-hidden="true"></i><i class="pst-dia d3" aria-hidden="true"></i><i class="pst-dia d4" aria-hidden="true"></i>
+      <div class="pst-art">
         <picture>
-          <img class="station-photo" src="images/hero-shop.webp" width="933" height="1400" alt="A barber brushing off a client's neck after a cut, in a lamp-lit barbershop" fetchpriority="high">
+          <source media="(max-width: 760px)" srcset="images/hero-art-phone-800.webp 800w, images/hero-art-phone.webp 1560w" sizes="calc(100vw - 48px)" width="1560" height="1950">
+          <img class="pst-img" src="images/hero-art-1600.webp" srcset="images/hero-art-800.webp 800w, images/hero-art-1600.webp 1600w, images/hero-art.webp 2400w" sizes="calc(100vw - 88px)" width="2400" height="1500" alt="A barber brushing off a client's neck after a cut, in a lamp-lit barbershop" fetchpriority="high" loading="eager" decoding="async">
         </picture>
-        <span class="station-sheen" aria-hidden="true"></span>
       </div>
-      <span class="station-name" aria-hidden="true">Ortega Street</span>
+      <h1 id="hero-title" class="pst-h"><span class="pst-l1">Neighborhood</span> <span class="pst-l2"><span class="pst-l2-w">barbers in</span></span> <span class="pst-l3"><span class="pole-u">Lake Elsinore</span></span></h1>
+      <div class="pst-body">
+        <p class="pst-lede">Four barbers, every kind of hair. Each one has a specialty, so find yours below, then book a time in a minute, or walk in when a chair is free.</p>
+        <div class="pst-act">
+          <button class="btn" type="button" data-book>Book a cut <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button>
+          <button class="tlink" type="button" data-book data-service="Hot-towel shave">Book a shave</button>
+        </div>
+      </div>
     </div>
-    <figcaption class="photo-note">Illustrative photo: a neck brush-off after a cut, in a lamp-lit shop. Not an Ortega Street barber or shop.</figcaption>
-  </figure>
+    <div class="pst-foot">
+      <figure class="pst-proof">
+        <blockquote class="pst-q">"Told Mateo what I wanted and he got it first try. The line-up held for two weeks."</blockquote>
+        <figcaption class="pst-c"><b>Marcus</b><span class="sample-tag">Sample review · fictional, for this concept</span><a href="#reviews">Read more</a></figcaption>
+      </figure>
+      <div class="pst-imprint">
+        <p class="pst-mark"><span>Ortega Street Barbers</span> <span>Four barbers</span> <span>Lake Elsinore</span></p>
+        <p class="pst-note">Illustrative photo: a neck brush-off after a cut, in a lamp-lit shop. Not an Ortega Street barber or shop.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- MEET THE BARBERS: four square face cards on a white-tile wall -->
