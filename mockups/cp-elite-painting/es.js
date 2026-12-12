@@ -22,6 +22,12 @@ window.CW_ES = {
   'Real Paint.': 'Pintura de verdad.',
   'Real People.': 'Gente de verdad.',
   'Commercial and residential painting for Redlands, Yucaipa, Loma Linda, Highland, Mentone and the surrounding Inland Empire. Interior, exterior and commercial jobs, including a current contract with the local school district.': 'Pintura comercial y residencial para Redlands, Yucaipa, Loma Linda, Highland, Mentone y el resto del Inland Empire. Trabajos de interior, exterior y comerciales, incluido un contrato vigente con el distrito escolar local.',
+  // work: More jobs, static pairs (2026-12-12)
+  'More jobs. Before and after.': 'Más trabajos. Antes y después.',
+  'A patch-and-paint job, photographed by the CP Elite crew. Every hole was patched first, then the wall got its finish coat.': 'Un trabajo de resane y pintura, fotografiado por la cuadrilla de CP Elite. Primero se resanó cada agujero y luego la pared recibió su mano final.',
+  // hero, layout C (2026-12-12)
+  'Commercial and residential painting for Redlands, Yucaipa, Loma Linda, Highland and Mentone, including a current contract with the local school district.': 'Pintura comercial y residencial para Redlands, Yucaipa, Loma Linda, Highland y Mentone, incluido un contrato vigente con el distrito escolar local.',
+  'Compare before and after': 'Compare el antes y el después',
   'Straight talk, solid work, fair prices. No sales pitch.': 'Hablamos claro, trabajamos bien y cobramos precios justos. Sin presiones de venta.',
   'Get a free estimate': 'Pida su cotización gratis',
   'or call': 'o llame al',

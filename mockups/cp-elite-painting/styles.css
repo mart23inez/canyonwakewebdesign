@@ -1200,3 +1200,104 @@ html[lang="es"] .map figcaption::before { content: none; }
 .drawer-lang .lang-btn { min-width: 0; height: 44px; padding: 0 16px; font-size: .9rem; letter-spacing: .02em; }
 @media (max-width: 1079px) { .head-lang { display: none; } }
 @media (min-width: 1080px) { .drawer-lang { display: none; } }
+
+/* ===================== hero rebuild 2026-12-12: layout C, the before/after drag slider IS the hero =====================
+   Phones (<600): headline, licence line and the estimate button first, then the full-width slider (portrait crop), then the rest.
+   Tablets (600-979): the same order, the slider in the wide crop.  Desktop (980+): the slider fills the first screen and the
+   headline sits on a dark band over its top. Only CP Elite's own supply-closet photos. */
+.hero.hx { position: relative; display: flex; flex-direction: column; padding: 0; overflow: clip; background-color: #0E0F10; }
+.hx-band, .hx-head, .hx-copy { display: contents; }
+.hx .h1-wrap { order: 1; margin: clamp(18px, 4vw, 30px) var(--gut) 0; justify-self: start; width: fit-content; max-width: calc(100% - 2 * var(--gut)); }
+.hx h1 { font-size: clamp(3.1rem, 1.5rem + 8vw, 5.2rem); }
+.hx-lic { order: 2; margin: 2px var(--gut) 14px; font-size: .84rem; font-weight: 760; letter-spacing: .12em; text-transform: uppercase; line-height: 1.35; }
+.hx-lic a { display: inline-flex; align-items: center; min-height: 44px; color: #DADDE1; text-decoration: none; border-bottom: 1px solid transparent; }
+.hx-lic a:hover { color: #fff; }
+.hx-lic a::before { content: ""; flex: none; width: 22px; height: 3px; margin-right: 10px; border-radius: 2px; background: var(--hot); }
+.hx-cta { order: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin: 0 var(--gut) clamp(18px, 3vw, 26px); }
+.hx-stage { order: 4; }
+.hx-lede { order: 5; margin: clamp(22px, 4vw, 30px) var(--gut) 14px; max-width: 54ch; font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); color: var(--fg-2); }
+.hx-voice { order: 6; align-self: flex-start; margin: 0 var(--gut) 20px; font-size: clamp(1.02rem, .98rem + .3vw, 1.2rem); }
+.hx-proof { order: 7; display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0 var(--gut) clamp(34px, 6vw, 56px); }
+.hx-proof li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 4px; background: #ECEDEF; color: var(--ink); font-weight: 640; font-size: .95rem; }
+.hx-proof .ic { color: var(--red); }
+
+/* the slider */
+.hx-stage { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 78svh; overflow: hidden; background: #1A1B1E; cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.hx-pic, .hx-pic img, .hx-clip { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hx-pic img { object-fit: cover; -webkit-user-drag: none; }
+.hx-before img { object-position: 50% 58%; }
+.hx-after img { object-position: 50% 62%; }
+.hx-clip { clip-path: inset(0 calc(100% - var(--p) * 1%) 0 0); }
+/* shade top and bottom so the tags and the job note read on the bright after-photo */
+.hx-stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(14,15,16,.55), transparent 20%, transparent 70%, rgba(14,15,16,.82)); }
+.hx-seam { position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 1%); z-index: 2; width: 4px; translate: -50% 0; background: linear-gradient(90deg, #8A9097, #F4F5F6 45%, #C9CDD2 70%, #8A9097); box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 0 18px rgba(0,0,0,.55); pointer-events: none; }
+.hx-knob { position: absolute; top: 50%; left: calc(var(--p) * 1%); z-index: 3; display: grid; place-items: center; width: 64px; height: 64px; translate: -50% -50%; border-radius: 50%; color: #EF5A50; background: radial-gradient(circle at 50% 50%, #141517 0 58%, transparent 59%), var(--chrome); box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 10px 22px rgba(0,0,0,.6); cursor: grab; touch-action: none; transition: box-shadow .3s var(--ease), scale .3s var(--ease); }
+.hx-knob svg { width: 34px; height: 34px; }
+.hx-knob:hover { scale: 1.06; }
+.hx-stage.dragging .hx-knob { cursor: grabbing; scale: 1.06; box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 0 0 8px rgba(179,32,26,.35), 0 10px 22px rgba(0,0,0,.6); }
+.hx-knob:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 50%; }
+.hx-stage.glide .hx-clip, .hx-stage.glide .hx-seam, .hx-stage.glide .hx-knob { transition: clip-path .45s var(--ease), left .45s var(--ease), box-shadow .3s var(--ease), scale .3s var(--ease); }
+.hx-tag { position: absolute; top: 14px; z-index: 2; padding: 6px 14px; border-radius: 3px; font-weight: 820; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; box-shadow: 0 0 0 1px rgba(255,255,255,.25), 0 6px 12px rgba(0,0,0,.4); pointer-events: none; transition: opacity .25s linear; }
+.hx-tag-b { left: 14px; background: #141517; color: #F1F2F4; }
+.hx-tag-a { right: 14px; background: var(--red); color: #fff; }
+.hx-stage.no-b .hx-tag-b, .hx-stage.no-a .hx-tag-a { opacity: 0; }
+.hx-note { position: absolute; left: 50%; bottom: 14px; z-index: 2; translate: -50% 0; width: max-content; max-width: calc(100% - 28px); margin: 0; padding: 7px 14px; border-radius: 4px; background: rgba(14,15,16,.88); border: 1px solid var(--line-2); color: #DADDE1; font-size: .86rem; line-height: 1.35; text-align: center; pointer-events: none; }
+.hx-note span { font-weight: 780; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .hx-stage.glide .hx-clip, .hx-stage.glide .hx-seam, .hx-stage.glide .hx-knob, .hx-knob, .hx-tag { transition: none; } .hx-knob:hover { scale: none; } }
+
+/* tablets: the wide crop, a shorter stage */
+@media (min-width: 600px) {
+  .hx-stage { aspect-ratio: 1100 / 640; max-height: none; }
+  .hx-before img, .hx-after img { object-position: 50% 50%; }
+  .hx-tag { top: 18px; } .hx-tag-b { left: 18px; } .hx-tag-a { right: 18px; } .hx-note { bottom: 18px; }
+}
+@media (min-width: 600px) and (max-width: 979px) { .hx h1 { font-size: clamp(4rem, 9vw, 6rem); } }
+
+/* desktop: the slider fills the first screen; the headline sits on a dark band over its top */
+@media (min-width: 980px) {
+  .hero.hx { display: block; height: clamp(600px, calc(100svh - var(--head-h)), 1040px); }
+  .hx-stage { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; }
+  .hx-before img { object-position: 50% 100%; }
+  .hx-after img { object-position: 50% 100%; }
+  .hx-stage::after { background: linear-gradient(180deg, transparent 55%, rgba(14,15,16,.85)); }
+  .hx-band { --fade: clamp(64px, 6vw, 110px); position: absolute; top: 0; left: 0; right: 0; z-index: 4; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: end; gap: clamp(32px, 4vw, 90px); padding: clamp(26px, 2.8vw, 46px) var(--gut) var(--fade); background-image: var(--grain), linear-gradient(180deg, #0E0F10 0%, #0E0F10 calc(100% - var(--fade)), rgba(14,15,16,.6) calc(100% - var(--fade) * .45), rgba(14,15,16,0) 100%); pointer-events: none; }
+  .hx-band a, .hx-band h1, .hx-band p, .hx-band li { pointer-events: auto; }
+  .hx-head, .hx-copy { display: block; }
+  .hx-copy { max-width: 40rem; justify-self: end; }
+  .hx .h1-wrap { margin: 0; }
+  .hx h1 { font-size: clamp(4rem, 6.4vw, 8.6rem); }
+  .hx-proof { margin: clamp(14px, 1.4vw, 22px) 0 0; }
+  .hx-lede { margin: 0 0 14px; }
+  .hx-voice { margin: 0 0 20px; }
+  .hx-cta { margin: 0 0 6px; }
+  .hx-lic { margin: 0; }
+  .hx-knob { top: auto; bottom: clamp(150px, 26%, 300px); translate: -50% 50%; width: 72px; height: 72px; }
+  .hx-tag { top: auto; bottom: 26px; } .hx-tag-b { left: var(--gut); } .hx-tag-a { right: var(--gut); }
+  .hx-note { bottom: 22px; }
+}
+
+@media (min-width: 980px) {
+  .hx .h1-wrap { max-width: 100%; }
+  .hx h1 .h1-a, .hx h1 .h1-b { white-space: nowrap; }
+  html[lang="es"] .hx h1 { font-size: clamp(3rem, 4.5vw, 6.2rem); }
+}
+@media (min-width: 980px) and (max-width: 1199px) {
+  .hx-band { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+  .hx h1 { font-size: 5.6vw; }
+  .hx-lede { font-size: 1.02rem; }
+}
+/* short desktop screens (768-820 tall): the tagline steps aside so the photos keep their share of the first screen */
+@media (min-width: 980px) and (max-height: 820px) { .hx-voice { display: none; } }
+@media (max-width: 599px) { .hx-lic { font-size: .8rem; letter-spacing: .09em; } .hx-lic a::before { width: 16px; margin-right: 8px; } }
+
+/* ---- Our work: "More jobs" as static before/after pairs (2026-12-12). The hero is the one slider on the page. ---- */
+.job-pair { margin: 0; }
+.jp-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.6vw, 26px); }
+.jp { position: relative; margin: 0; padding: clamp(5px, .6vw, 10px); background: #F4F5F6; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 24px 44px -24px rgba(0,0,0,.9); overflow: hidden; }
+.jp img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .6s var(--ease); }
+.jp:hover img { transform: scale(1.025); }
+.jp-tag { position: absolute; top: clamp(12px, 1.2vw, 20px); left: clamp(12px, 1.2vw, 20px); z-index: 1; padding: 5px 12px; border-radius: 3px; background: #141517; color: #F1F2F4; font-weight: 820; font-size: clamp(.72rem, .68rem + .25vw, .9rem); letter-spacing: .16em; text-transform: uppercase; box-shadow: 0 0 0 1px rgba(255,255,255,.25), 0 6px 12px rgba(0,0,0,.4); }
+.jp-tag.is-after { background: var(--red); color: #fff; }
+.jp-cap { margin-top: 16px; color: var(--fg-2); font-size: .95rem; }
+@media (min-width: 1000px) { .job-pair { max-width: 980px; justify-self: end; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .jp img { transition: none; } .jp:hover img { transform: none; } }

@@ -57,6 +57,62 @@
     revs.forEach(function (el) { io.observe(el); });
   } else revs.forEach(function (el) { el.classList.add('in'); });
 
+  /* ---- hero (layout C, 2026-12-12): the before/after drag slider. Pointer: press anywhere on the photos and drag.
+     Touch: a sideways swipe moves the seam, an up/down swipe still scrolls the page, a tap glides the seam there.
+     Keyboard: the round handle is a slider (arrows 5%, Page Up/Down 20%, Home/End). ---- */
+  var hx = $('.hx-stage');
+  if (hx) {
+    var hKnob = $('.hx-knob', hx), hp = 50, hDown = null, hx0 = 0, hy0 = 0, hMoved = false, hGlideT = 0;
+    var hRender = function (v) {
+      hp = Math.max(0, Math.min(100, v));
+      hx.style.setProperty('--p', hp.toFixed(2));
+      var r = Math.round(hp);
+      hKnob.setAttribute('aria-valuenow', r);
+      hKnob.setAttribute('aria-valuetext', T('Before') + ' ' + r + '%, ' + T('After') + ' ' + (100 - r) + '%');
+      hx.classList.toggle('no-b', hp < 14);
+      hx.classList.toggle('no-a', hp > 86);
+    };
+    var hGlide = function (v) {
+      clearTimeout(hGlideT);
+      if (!reduce) { hx.classList.add('glide'); hGlideT = setTimeout(function () { hx.classList.remove('glide'); }, 480); }
+      hRender(v);
+    };
+    var hAt = function (e) { var r = hx.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+    hx.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || e.target.closest('a')) return;
+      hDown = e.pointerType; hx0 = e.clientX; hy0 = e.clientY; hMoved = false;
+      clearTimeout(hGlideT); hx.classList.remove('glide');
+      // mouse and pen grab at once; a finger waits to see if the swipe is sideways (so the page can still scroll)
+      if (e.pointerType !== 'touch' || e.target === hKnob) { hMoved = true; hx.classList.add('dragging'); try { hx.setPointerCapture(e.pointerId); } catch (er) {} if (e.target === hKnob) e.preventDefault(); else hGlide(hAt(e)); }
+    });
+    hx.addEventListener('pointermove', function (e) {
+      if (!hDown) return;
+      if (!hMoved) {
+        var dx = Math.abs(e.clientX - hx0), dy = Math.abs(e.clientY - hy0);
+        if (dx > 6 && dx > dy) { hMoved = true; hx.classList.add('dragging'); try { hx.setPointerCapture(e.pointerId); } catch (er) {} }
+        else return;
+      }
+      hRender(hAt(e));
+    });
+    var hEnd = function (e) {
+      if (!hDown) return;
+      if (!hMoved && e.type === 'pointerup') hGlide(hAt(e)); // a tap: glide the seam to the finger
+      hDown = null; hMoved = false; hx.classList.remove('dragging');
+    };
+    hx.addEventListener('pointerup', hEnd);
+    hx.addEventListener('pointercancel', hEnd);
+    hx.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    hKnob.addEventListener('keydown', function (e) {
+      var k = e.key, v;
+      if (k === 'ArrowLeft' || k === 'ArrowDown') v = hp - 5; else if (k === 'ArrowRight' || k === 'ArrowUp') v = hp + 5;
+      else if (k === 'PageDown') v = hp - 20; else if (k === 'PageUp') v = hp + 20;
+      else if (k === 'Home') v = 0; else if (k === 'End') v = 100; else return;
+      e.preventDefault(); hGlide(Math.round(v));
+    });
+    document.addEventListener('cwlang', function () { hRender(hp); });
+    hRender(50);
+  }
+
   /* ---- before -> prep -> after: the work goes on as you drag ----
      t runs 0..2. 0 = before, 1 = prep, 2 = after. Between stages the next photo is laid on from the left through a
      roller-edge mask (images/paint-edge.webp), and the tool for that pass rides the wet edge: a taping knife for the
