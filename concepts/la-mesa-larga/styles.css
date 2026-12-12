@@ -3465,6 +3465,6 @@ p, li, figcaption { text-wrap: pretty; }
 @media (min-width: 761px) { #main :is(.plaque, .glass-card) .fact { grid-template-columns: 132px minmax(0, 1fr); } }
 
 /* ways cards: the three paper cards end on one line, now the body copy is 18 px and one card runs a line longer */
-#main .ways3 .gal-slide { display: grid; }
+#main .ways3 .gal-slide { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
 /* reviews head: at the shared sign size the board sits between the two corner slips with air on both sides */
 @media (min-width: 1081px) { #main #resenas .sec-head--stack { max-width: min(480px, 34vw); } }
