@@ -3210,3 +3210,61 @@ html.es-pending body { visibility: hidden; }
 .film-pause.is-paused .ic-pause { display: none; }
 html:not(.js) .film-pause { display: none; }
 @media (prefers-reduced-motion: reduce) { .film-pause { display: none; } }
+
+/* ===== Type-snap follow-up, 2026-12-13 (strict skip list: at most 10 counted sizes per page) =====
+   Snaps the stray sizes onto the section A tiers (label 12, small 15.2/14.4, body 17/16, lead 18.7/17,
+   h4 21.6/20.8, h3 30.4/24, h3-xl 45.1/30.4, h2 59.5/33.6). Faces, weights and tracking are untouched.
+   The About "1883" is capped under the H1; the lockup's second line takes the h2 / h3 tiers. */
+
+/* label, 12 */
+#said .said-top span, #said .said-order,
+#main .map-frame figcaption, #main .map-frame figcaption a, #main .gh-curbs,
+#main .legend p.legend-h, #main .board figure > figcaption, #main .mh-chalk li span, #main .chalk-strip li span,
+#main .recipe .shot-key,
+#main .work-hero-pics figcaption.cap, #main .seat-chips li a span, #main .zn-b i, #main .zone-btn .zh,
+#main .noise-bar .nb-key, #main .noise-row .lvl, #main .noise-row .t small, #main .plan-cap span, #main .plan-cap .k,
+#main .pk-mk .mk, #main .rc-addr, #main .rc-meta span, #main .rc-fine,
+#main .order-form .field > label, #main .order-form .field > label .req, #main .order-form .field > label .opt { font-size: var(--t-label); }
+
+/* small, 15.2 / 14.4 */
+#said .said-by span, #main .lk-stats span, #main .faq-more > summary span:not(.fq-t),
+#main .item-opt, #main .board-foot, #main .item-desc, #main .board-head > p, #main .mh-chalk li b, #main .chalk-strip li b,
+#main .bean-ask li b, #main .bean-ask li span,
+#main .recipe > dl dt, #main .recipe > dl dd, #main .recipe > .r-steps li,
+#main .seat-chips > p, #main .seat-chips li a, #main .plan-bar span, #main .zones-bar span, #main .noise-bar span,
+#main .noise-row > p, #main .zone-panel dt, #main .zone-panel dd,
+#main .rc-sub span, #main .rc-empty, #main .order-form .hint { font-size: var(--t-small); }
+
+/* the phone ticket bar */
+body .tk-txt span { font-size: var(--t-label); }
+body .tk-go { font-size: var(--t-small); }
+
+/* body, 17 / 16 */
+#said .said-by b, #said blockquote p,
+#main .np-list li > span, #main .price, #main .mini-facts dt, #main .mini-facts dd, #main .zone-panel p { font-size: var(--t-body); }
+
+/* lead, 18.7 / 17 */
+#main .menu-intro .lede, #main .mh-chalk-h, #main .hero-card .lede, #main .vh-copy .lede,
+#main .np-list li b, #main .rc-total span { font-size: var(--t-lead); }
+
+/* h4, 21.6 / 20.8 */
+#main .zone-btn > span:not(.zn-b):not(.zh), #main .noise-row .tn, #main .order-form .qty button, #main .oh-n { font-size: var(--h4); }
+#main .faq-board summary .fq-t { font-size: var(--h4); }
+@media (max-width: 760px) { #main .faq-board summary .fq-t { font-size: var(--t-lead); } }
+
+/* h3, 30.4 / 24 */
+#main .cs-h, #main .recipe h3, #main .bean-body h3, #main .rc-name { font-size: 1.9rem; }
+#main .ns-head h3 { font-size: var(--h3); }
+@media (min-width: 761px) { #main .lake-card .lk-title { font-size: 1.9rem; } #main .bleed-copy p { font-size: 24px; } }
+
+/* h3-xl, 45.1 / 30.4 */
+#main .board-head h2, #main .board-head h2 .bt-name, #main .menu-hero h1 .sub, #main .portrait-mono, #main .recipe .ch-n { font-size: var(--h3-xl); }
+#main .np-title { font-size: 1.9rem; }
+
+/* lockup second line: the h2 tier on desktop, the h4 tier on the phone */
+@media (min-width: 761px) { .phero .lockup .l2 { font-size: var(--h2); } }
+@media (max-width: 760px) { .phero .lockup .l2 { font-size: var(--h4); } }
+
+/* the About "1883" stays a type moment, capped under the H1 (about 0.86 x H1) */
+#main .setting-card .big { font-size: calc(clamp(2.7rem, .2rem + 8.2vw, 10rem) * .86); }
+#main .rc-head .rc-addr { font-size: var(--t-label) !important; }
