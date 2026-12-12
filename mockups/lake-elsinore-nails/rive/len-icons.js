@@ -51,7 +51,9 @@
     var p = { el: el, svg: svg, canvas: canvas, r: null, timer: 0 };
     el._rvi = p; place(p);
     p.wake = function () { if (!p.r) return; p.r.play(); clearTimeout(p.timer); p.timer = setTimeout(function () { p.r.pause(); }, 700); };
-    p.see = function () { if (!p.seen) { p.pendingSeen = true; return; } if (!p.seen.value) { p.seen.value = true; p.wake(); } };
+    // the 0/60/100 ms stagger is applied when "seen" is set, so it survives icons that finish loading together
+    p.see = function () { if (!p.seen) { p.pendingSeen = true; return; } if (p.seen.value || p.seeT) return;
+      p.seeT = setTimeout(function () { p.seen.value = true; p.wake(); }, p.delay || 0); };
     function fail() { el.dataset.rviState = 'error'; el.classList.remove('rvi', 'is-live'); canvas.remove(); }
     file().then(function (src) {
       var opt = { canvas: canvas, artboard: el.dataset.rvi, stateMachine: 'Main', autoplay: true, autoBind: true,
@@ -84,7 +86,7 @@
       es.forEach(function (e) {
         if (!e.isIntersecting) return; seen.unobserve(e.target);
         var el = e.target, d = GAPS[Math.min(n++, GAPS.length - 1)];
-        setTimeout(function () { if (!el._rvi) start(el); el._rvi.see(); }, d);
+        if (!el._rvi) start(el); el._rvi.delay = d; el._rvi.see();
       });
     }, { threshold: 0.5 });
     els.forEach(function (el) { near.observe(el); seen.observe(el); });
