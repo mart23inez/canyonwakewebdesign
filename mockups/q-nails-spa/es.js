@@ -20,8 +20,9 @@ window.CW_ES = {
 
   // hero
   'Lake Elsinore’s nail salon for people who are <span class="swipe">picky</span>.': 'El salón de uñas de Lake Elsinore para los más <span class="swipe">exigentes</span>.',
-  'Manicures, pedicures, gel, acrylic, dip and nail art at 31500 Grape St, Suite 6. Free Wi-Fi and a complimentary drink while you sit.': 'Manicure, pedicure, gel, acrílico, dip y arte en uñas en 31500 Grape St, Suite 6. Wi-Fi gratis y una bebida de cortesía mientras te atienden.',
+  'Manicures, pedicures, gel, acrylic, dip and nail art at 31500 Grape St, Suite 6. Free Wi-Fi and a complimentary drink while you sit.': 'Manicure, pedicure, gel, acrílico, dip y arte en uñas en 31500 Grape St, Suite 6. Wi-Fi gratis y una bebida de cortesía mientras te atienden.',
   'Call to book · (951) 674-8881': 'Llama para agendar · (951) 674-8881',
+  'Call to book ·': 'Llama para agendar ·',
   'Get directions': 'Cómo llegar',
   '4.4 on Google from 229 reviews': '4.4 en Google con 229 reseñas',
   'as of Dec 2026': 'a diciembre de 2026',
@@ -31,6 +32,8 @@ window.CW_ES = {
   'Hours confirmed at launch': 'Horario por confirmar al lanzar el sitio',
   'Mauve, white and silver glitter gel nails resting on a cream knit sweater': 'Uñas de gel en malva, blanco y brillo plateado sobre un suéter de punto color crema',
   'Stand-in photo': 'Foto de muestra',
+  'Stand-in photos': 'Fotos de muestra',
+  'Manicure tools on a soft grey towel: small scissors, a clear top coat, a buffer, a file and orange sticks': 'Herramientas de manicure sobre una toalla gris suave: tijeritas, un top coat transparente, un pulidor, una lima y palitos de naranjo',
   'A nail tech shaping a client\'s nails at a bright salon table': 'Una técnica dando forma a las uñas de una clienta en una mesa luminosa del salón',
 
   // services

@@ -10,7 +10,7 @@
 <link rel="preload" href="fonts/bodoni-moda-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=up5">
+<link rel="stylesheet" href="styles.css?v=hero10">
 <script>document.documentElement.classList.add('js')</script>
 <meta name="theme-color" content="#2A1822">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NailSalon","name":"Q Nails & Spa","telephone":"+1-951-674-8881","address":{"@type":"PostalAddress","streetAddress":"31500 Grape St, Ste 6","addressLocality":"Lake Elsinore","addressRegion":"CA","postalCode":"92532","addressCountry":"US"},"openingHours":"Mo-Sa 09:30-19:00","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free Wi-Fi","value":true}],"sameAs":["https://www.instagram.com/qnails951/","https://www.facebook.com/qnails951"]}</script>
@@ -76,12 +76,13 @@
 <main id="main">
 
 <!-- HERO -->
-<section class="hero" aria-labelledby="hero-h">
+<section class="hero hero-ed" aria-labelledby="hero-h">
+  <span class="alcove" aria-hidden="true"></span>
   <div class="hero-copy">
     <h1 id="hero-h" class="enter" style="--d:0">Lake Elsinore’s nail salon for people who are <span class="swipe">picky</span>.</h1>
-    <p class="lede enter" style="--d:1">Manicures, pedicures, gel, acrylic, dip and nail art at 31500 Grape St, Suite 6. Free Wi-Fi and a complimentary drink while you sit.</p>
+    <p class="lede enter" style="--d:1">Manicures, pedicures, gel, acrylic, dip and nail art at 31500 Grape&nbsp;St, Suite&nbsp;6. Free Wi-Fi and a complimentary drink while you sit.</p>
     <div class="hero-cta enter" style="--d:2">
-      <a class="btn btn-primary" href="tel:+19516748881"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call to book · (951) 674-8881</a>
+      <a class="btn btn-primary" href="tel:+19516748881"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>Call to book · <span class="nw">(951) 674-8881</span></span></a>
       <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Q+Nails+%26+Spa+31500+Grape+St+Ste+6+Lake+Elsinore+CA+92532" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-route"/></svg>Get directions</a>
     </div>
     <ul class="proof enter" style="--d:3">
@@ -89,20 +90,24 @@
       <li id="open-line"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Mon–Sat 9:30 am–7 pm · Sun closed</span><small>Hours confirmed at launch</small></li>
     </ul>
   </div>
-  <div class="hero-art">
-    <span class="arch-line" aria-hidden="true"></span>
-    <figure class="frame f-main enter-art">
-      <img src="images/hero-gel-900.webp" srcset="images/hero-gel-560.webp 560w, images/hero-gel-900.webp 900w, images/hero-gel-1300.webp 1300w" sizes="(min-width: 1000px) 30vw, 72vw" width="900" height="1125" alt="Mauve, white and silver glitter gel nails resting on a cream knit sweater" fetchpriority="high" decoding="async">
+  <!-- three arched niches, like the arched alcoves and fluted columns inside the salon -->
+  <div class="niches">
+    <figure class="niche enter-art" style="--d:0">
+      <img src="images/hero-tech-420.webp" srcset="images/hero-tech-420.webp 420w, images/hero-tech-700.webp 700w" sizes="(min-width: 1000px) 300px, (min-width: 600px) 220px, 31vw" width="420" height="525" alt="A nail tech shaping a client's nails at a bright salon table" loading="eager" decoding="async">
       <figcaption class="stand-in">Stand-in photo</figcaption>
     </figure>
-    <figure class="frame f-side enter-art" style="--d:1">
-      <img src="images/hero-tech-700.webp" srcset="images/hero-tech-420.webp 420w, images/hero-tech-700.webp 700w" sizes="(min-width: 1000px) 17vw, 42vw" width="700" height="875" alt="A nail tech shaping a client's nails at a bright salon table" decoding="async">
+    <span class="pilaster" aria-hidden="true"></span>
+    <figure class="niche enter-art" style="--d:1">
+      <img src="images/hero-gel-560.webp" srcset="images/hero-gel-560.webp 560w, images/hero-gel-900.webp 900w" sizes="(min-width: 1000px) 300px, (min-width: 600px) 220px, 31vw" width="560" height="700" alt="Mauve, white and silver glitter gel nails resting on a cream knit sweater" fetchpriority="high" decoding="async">
       <figcaption class="stand-in">Stand-in photo</figcaption>
     </figure>
-    <ul class="chips" aria-hidden="true">
-      <li style="--c:#E8B9B0"></li><li style="--c:#A3304F"></li><li style="--c:#C9A27A"></li><li style="--c:#45203A"></li><li style="--c:#F1E4DE"></li>
-    </ul>
+    <span class="pilaster" aria-hidden="true"></span>
+    <figure class="niche enter-art" style="--d:2">
+      <img src="images/hero-kit-360.webp" srcset="images/hero-kit-360.webp 360w, images/hero-kit-600.webp 600w" sizes="(min-width: 1000px) 300px, (min-width: 600px) 220px, 31vw" width="360" height="450" alt="Manicure tools on a soft grey towel: small scissors, a clear top coat, a buffer, a file and orange sticks" loading="eager" decoding="async">
+      <figcaption class="stand-in">Stand-in photo</figcaption>
+    </figure>
   </div>
+  <p class="niche-note">Stand-in photos</p>
 </section>
 
 <!-- SERVICES -->
@@ -388,7 +393,7 @@
   <a class="dock-go" href="https://www.google.com/maps/search/?api=1&amp;query=Q+Nails+%26+Spa+31500+Grape+St+Ste+6+Lake+Elsinore+CA+92532" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-route"/></svg>Directions</a>
 </div>
 
-<script src="es.js?v=up4" defer></script>
+<script src="es.js?v=hero3" defer></script>
 <script src="lang.js?v=up1" defer></script>
 <script src="script.js?v=up2" defer></script>
 <script src="rive/qn-rive.js?v=up1" defer></script>
