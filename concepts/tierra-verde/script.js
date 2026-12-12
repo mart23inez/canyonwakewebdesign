@@ -274,101 +274,267 @@
   function shadow(d, r, k) { var o = r * (k || 0.2) + 1.6; return '<path d="' + d + '" transform="translate(' + f(o) + ' ' + f(o * 0.78) + ')" fill="#1d2a20" opacity=".2" filter="url(#soft)"/>'; }
 
   /* ---------- plan symbols by plant type ---------- */
+  /* Tierra Verde planting plan, v2 (2026-12-12, site art agent). Drop-in for concepts/tierra-verde/script.js:
+     replaces everything from this comment down to (not including) the "placing plants" comment, i.e. the old
+     symbol(), miniSym(), BED/ROWS/BOULDERS, boulder() and baseSketch(). BED, ROWS, BOULDERS, the walk, sidewalk,
+     wall and creek geometry are unchanged, so layout(), drawPlan(), the drip overlay, drag/drop and tag keys are
+     untouched. Uses the existing helpers above: rnd, f, P, smooth, blob, scallop, path, circ, line, shadow, INK.
+     Light from the upper left (NW) everywhere; cast shadows to the lower right. Every plant is drawn per species
+     (by p.id) so each reads as that plant from above; positions, sizes (r) and seeds are the caller's. */
+  var LX = -0.7071, LY = -0.7071;
+  function tvHex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  function tvMix(a, b, t) { var A = tvHex(a), B = tvHex(b); return '#' + A.map(function (v, i) { var c = Math.round(v + (B[i] - v) * t); return (c < 16 ? '0' : '') + c.toString(16); }).join(''); }
+  function tvPoly(pts) { return 'M' + pts.map(function (q) { return P(q[0], q[1]); }).join('L') + 'Z'; }
+  function tvRound(pts, k) { // rounded polygon: corner cuts at k of each edge
+    var n = pts.length, d = '';
+    for (var i = 0; i < n; i++) {
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+      var a = [p1[0] + (p0[0] - p1[0]) * k, p1[1] + (p0[1] - p1[1]) * k], b = [p1[0] + (p2[0] - p1[0]) * k, p1[1] + (p2[1] - p1[1]) * k];
+      d += (i ? 'L' : 'M') + P(a[0], a[1]) + 'Q' + P(p1[0], p1[1]) + ' ' + P(b[0], b[1]);
+    }
+    return d + 'Z';
+  }
+  function tvRing(x, y, r, n, seed, jit, sx, sy) { var pts = []; for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2 + rnd(seed) * 0.6, rr = r * (1 - jit + rnd(seed + i * 1.7) * jit * 2); pts.push([x + Math.cos(a) * rr * (sx || 1), y + Math.sin(a) * rr * (sy || 1)]); } return pts; }
+  function tvXf(pts, x, y, s, dx, dy) { return pts.map(function (q) { return [x + dx + (q[0] - x) * s, y + dy + (q[1] - y) * s]; }); }
+  // crescent shading without clip paths: shade = whole shape, body = 0.87 copy nudged NW, lit = 0.5 copy nudged further
+  function tvMound(pts, x, y, r, c, scal) {
+    var mk = scal ? function (q) { return scal(q); } : smooth;
+    return path(mk(pts), c[0]) + path(mk(tvXf(pts, x, y, 0.86, LX * r * 0.1, LY * r * 0.1)), c[1]) + path(mk(tvXf(pts, x, y, 0.5, LX * r * 0.3, LY * r * 0.3)), c[2], null, 0, ' opacity=".9"');
+  }
+  function tvScal(pts) { // a ring of arcs (canopy edge) through pts
+    var n = pts.length, d = 'M' + P(pts[0][0], pts[0][1]);
+    for (var k = 1; k <= n; k++) { var q = pts[k % n], pp = pts[k - 1], ch = Math.hypot(q[0] - pp[0], q[1] - pp[1]); d += 'A' + f(ch * 0.58) + ' ' + f(ch * 0.58) + ' 0 0 1 ' + P(q[0], q[1]); }
+    return d + 'Z';
+  }
+  function tvDots(list, col, w, extra) { if (!list.length) return ''; return '<path d="' + list.map(function (q) { return 'M' + P(q[0], q[1]) + 'h0'; }).join('') + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" fill="none"' + (extra || '') + '/>'; }
+  function tvStrokes(d, col, w, extra) { return d ? '<path d="' + d + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" fill="none"' + (extra || '') + '/>' : ''; }
+  function tvLens(bx, by, a, len, w, at) { // pointed leaf from (bx,by) along angle a, widest at 'at'
+    var ca = Math.cos(a), sa = Math.sin(a), nx = -sa, ny = ca, tx = bx + ca * len, ty = by + sa * len, mx = bx + ca * len * (at || 0.45), my = by + sa * len * (at || 0.45);
+    return { d: 'M' + P(bx, by) + 'Q' + P(mx + nx * w, my + ny * w) + ' ' + P(tx, ty) + 'Q' + P(mx - nx * w, my - ny * w) + ' ' + P(bx, by) + 'Z',
+      half: function (side) { return 'M' + P(bx, by) + 'Q' + P(mx + side * nx * w, my + side * ny * w) + ' ' + P(tx, ty) + 'Z'; },
+      shadeSide: (nx * LX + ny * LY) < 0 ? 1 : -1, tip: [tx, ty] };
+  }
+  // a rosette of lance leaves in rings (agave, aloe): fill, shade half away from the light, midrib, ink edge
+  function tvRosette(x, y, r, rings, c, seed) {
+    var fills = '', shades = '', ribs = '', edges = '';
+    rings.forEach(function (rg, j) {
+      for (var i = 0; i < rg.n; i++) {
+        var a = (i + (j % 2) * 0.5) / rg.n * Math.PI * 2 + rnd(seed + j) * 0.4 + (rnd(seed + i * 3 + j) - 0.5) * 0.12;
+        var L = tvLens(x + Math.cos(a) * r * 0.04, y + Math.sin(a) * r * 0.04, a, r * rg.len * (0.92 + rnd(seed + i + j * 7) * 0.12), r * rg.w, rg.at);
+        var tone = j === rings.length - 1 ? c[3] : c[1];
+        fills += path(L.d, tone); shades += path(L.half(L.shadeSide), c[0], null, 0, ' opacity=".85"');
+        ribs += 'M' + P(x + Math.cos(a) * r * rg.len * 0.12, y + Math.sin(a) * r * rg.len * 0.12) + 'L' + P(L.tip[0] - Math.cos(a) * r * 0.06, L.tip[1] - Math.sin(a) * r * 0.06);
+        edges += L.d;
+        // each ring is drawn over the last, so emit it as we go
+      }
+      fills += shades + tvStrokes(ribs, c[2], Math.max(0.35, r * 0.012), ' opacity=".7"') + '<g class="ol">' + path(edges, 'none', INK, Math.max(0.45, Math.min(0.75, r * 0.022)), ' stroke-linejoin="round"') + '</g>';
+      shades = ''; ribs = ''; edges = '';
+    });
+    return fills;
+  }
+  function tvAround(seed, i, x, y, r, rmin, rmax, sx, sy) { var a = rnd(seed + i * 2.31) * Math.PI * 2, rr = r * (rmin + Math.sqrt(rnd(seed + i * 4.77)) * (rmax - rmin)); return [x + Math.cos(a) * rr * (sx || 1), y + Math.sin(a) * rr * (sy || 1), a, rr]; }
+
   function symbol(p, x, y, r, seed) {
-    var s = '', w = p.wash, k = p.sym, i, a, d, sil;
-    var vol = function (dd) { return path(dd, 'url(#vol)'); };
-    if (k === 'agave' || k === 'aloe') {
-      var nO = k === 'aloe' ? 11 : 9, nI = k === 'aloe' ? 7 : 6, wO = k === 'aloe' ? 0.2 : 0.3, wI = wO * 0.9;
-      var outer = '', inner = '', ribs = '';
-      for (i = 0; i < nO; i++) { a = i / nO * Math.PI * 2 + rnd(seed) * 6; var L1 = r * (0.9 + rnd(seed + i) * 0.1); outer += leaf(x, y, a, r * 0.08, L1, r * wO); ribs += line(x + Math.cos(a) * r * 0.16, y + Math.sin(a) * r * 0.16, x + Math.cos(a) * L1 * 0.84, y + Math.sin(a) * L1 * 0.84, INK, 0.45, ' opacity=".55"'); }
-      for (i = 0; i < nI; i++) { a = (i + 0.5) / nI * Math.PI * 2 + rnd(seed) * 6; inner += leaf(x, y, a, r * 0.04, r * 0.58, r * wI * 0.75); }
-      s += shadow(outer, r, 0.24);
-      s += '<g class="ol">' + path(outer, w, INK, 0.9, ' stroke-linejoin="round"') + '</g>' + vol(outer) + ribs;
-      s += path(inner, w, INK, 0.8, ' stroke-linejoin="round" style="filter:brightness(1.07)"');
-      if (k === 'aloe' && p.dot) for (i = 0; i < 2; i++) { a = -0.8 + i * 1.3 + rnd(seed + 9); var ex = x + Math.cos(a) * r * 1.05, ey = y + Math.sin(a) * r * 1.05; s += line(x, y, ex, ey, '#6b5a35', 0.6); for (var q = 0; q < 5; q++) s += circ(ex - Math.cos(a) * q * 2.4, ey - Math.sin(a) * q * 2.4, 1.6, p.dot); }
-      s += circ(x, y, r * 0.06, INK);
-    } else if (k === 'barrel') {
-      sil = blob(x, y, r, 18, seed, 1, 1, 0.02);
-      s += shadow(sil, r, 0.3) + '<g class="ol">' + path(sil, w, INK, 1.2) + '</g>' + vol(sil);
-      for (i = 0; i < 20; i++) { a = i / 20 * Math.PI * 2; s += line(x + Math.cos(a) * r * 0.2, y + Math.sin(a) * r * 0.2, x + Math.cos(a) * r * 0.97, y + Math.sin(a) * r * 0.97, '#7b6a2e', 0.5, ' opacity=".75"'); for (var t = 1; t < 4; t++) s += circ(x + Math.cos(a) * r * (0.28 + t * 0.2), y + Math.sin(a) * r * (0.28 + t * 0.2), 0.55, '#6b5a22'); }
-      s += circ(x, y, r * 0.2, '#efe5b8', ' stroke="' + INK + '" stroke-width=".5"');
-    } else if (k === 'spoon' || k === 'ocotillo') {
-      var n = k === 'spoon' ? 46 : 12, lines = '', tips = '';
-      sil = blob(x, y, r * 0.95, 14, seed, 1, 1, 0.08);
-      s += shadow(sil, r, k === 'ocotillo' ? 0.4 : 0.24);
-      s += path(sil, w, null, 0, ' opacity="' + (k === 'spoon' ? '.65' : '.42') + '"');
-      for (i = 0; i < n; i++) {
-        a = i / n * Math.PI * 2 + (rnd(seed + i) - 0.5) * (k === 'spoon' ? 0.12 : 0.35);
-        var rr = r * (0.82 + rnd(seed + i * 3) * 0.18), x2 = x + Math.cos(a) * rr, y2 = y + Math.sin(a) * rr;
-        if (k === 'spoon') lines += line(x + Math.cos(a) * r * 0.1, y + Math.sin(a) * r * 0.1, x2, y2, '#4d6763', 0.55);
-        else {
-          lines += line(x + Math.cos(a) * r * 0.06, y + Math.sin(a) * r * 0.06, x2, y2, '#4f5f3a', 1.1);
-          for (var m = 1; m < 6; m++) { var lx = x + Math.cos(a) * rr * m / 6.2, ly = y + Math.sin(a) * rr * m / 6.2; lines += line(lx, ly, lx + Math.cos(a + 0.9) * 3, ly + Math.sin(a + 0.9) * 3, '#6d8048', 0.5) + line(lx, ly, lx + Math.cos(a - 0.9) * 3, ly + Math.sin(a - 0.9) * 3, '#6d8048', 0.5); }
-          if (p.dot) tips += circ(x2, y2, 2, p.dot);
-        }
-      }
-      s += '<g class="ol">' + lines + '</g>' + tips + circ(x, y, r * 0.08, INK);
-    } else if (k === 'yucca') {
-      sil = blob(x, y, r * 0.92, 14, seed, 1, 1, 0.1);
-      s += shadow(sil, r, 0.22) + path(sil, w, null, 0, ' opacity=".5"');
-      var yl = '';
-      for (i = 0; i < 22; i++) {
-        a = i / 22 * Math.PI * 2 + (rnd(seed + i) - 0.5) * 0.25;
-        var yr = r * (0.7 + rnd(seed + i * 5) * 0.28), bend = (rnd(seed + i * 2) - 0.5) * 0.5;
-        yl += '<path d="M' + P(x + Math.cos(a) * 2, y + Math.sin(a) * 2) + 'Q' + P(x + Math.cos(a + bend) * yr * 0.6, y + Math.sin(a + bend) * yr * 0.6) + ' ' + P(x + Math.cos(a + bend * 0.6) * yr, y + Math.sin(a + bend * 0.6) * yr) + '" stroke="#4f6146" stroke-width="1.05" fill="none" stroke-linecap="round"/>';
-      }
-      s += '<g class="ol">' + yl + '</g>' + vol(sil);
-      for (i = 0; i < 3; i++) { a = -0.6 + i * 1.9 + rnd(seed + 4); var sx2 = x + Math.cos(a) * r * 0.85, sy2 = y + Math.sin(a) * r * 0.85; s += line(x, y, sx2, sy2, '#7a5a3a', 0.6); for (var q2 = 0; q2 < 4; q2++) s += circ(x + Math.cos(a) * r * (0.45 + q2 * 0.13), y + Math.sin(a) * r * (0.45 + q2 * 0.13), 1.5, p.dot, ' stroke="#fff" stroke-width=".3"'); }
-      s += circ(x, y, r * 0.07, INK);
-    } else if (k === 'grass') {
-      sil = blob(x, y, r, 16, seed, 1, 1, 0.08);
-      s += shadow(sil, r, 0.22) + path(sil, w, null, 0, ' opacity=".7"') + vol(sil);
-      var g = '';
-      for (i = 0; i < 52; i++) {
-        a = i / 52 * Math.PI * 2 + rnd(seed + i) * 0.1;
-        var R = r * (0.72 + rnd(seed + i * 7) * 0.28), cx = x + Math.cos(a + 0.42) * R * 0.55, cy = y + Math.sin(a + 0.42) * R * 0.55;
-        g += '<path d="M' + P(x + Math.cos(a) * 2, y + Math.sin(a) * 2) + 'Q' + P(cx, cy) + ' ' + P(x + Math.cos(a) * R, y + Math.sin(a) * R) + '" stroke="#5e6234" stroke-width=".55" fill="none" stroke-linecap="round"/>';
-      }
-      s += '<g class="ol">' + g + '</g>';
-    } else if (k === 'shrub') {
-      sil = scallop(x, y, r, Math.max(8, Math.round(r / 3.2)), seed);
-      s += shadow(sil, r, 0.26) + '<g class="ol">' + path(sil, w, INK, 1.1, ' stroke-linejoin="round"') + '</g>' + vol(sil);
-      s += path(scallop(x, y, r * 0.58, 7, seed + 3), 'none', INK, 0.5, ' opacity=".35"');
-      for (i = 0; i < 6; i++) { a = i / 6 * Math.PI * 2 + rnd(seed + 2); s += line(x, y, x + Math.cos(a) * r * 0.46, y + Math.sin(a) * r * 0.46, INK, 0.45, ' opacity=".4"'); }
-      if (p.dot) for (i = 0; i < Math.round(r * 0.9); i++) { a = rnd(seed + i * 5) * Math.PI * 2; var dr = r * (0.2 + rnd(seed + i * 11) * 0.68); s += circ(x + Math.cos(a) * dr, y + Math.sin(a) * dr, 1.5, p.dot, ' stroke="#fff" stroke-width=".35"'); }
-      s += circ(x, y, 1.4, INK);
-    } else if (k === 'flower') {
-      sil = scallop(x, y, r, 7, seed);
-      s += shadow(sil, r, 0.16) + '<g class="ol">' + path(sil, w, INK, 0.8) + '</g>' + vol(sil);
-      for (i = 0; i < 9; i++) { a = i / 9 * Math.PI * 2 + rnd(seed); s += circ(x + Math.cos(a) * r * 0.6, y + Math.sin(a) * r * 0.6, Math.max(1.3, r * 0.17), p.dot, ' stroke="#fff" stroke-width=".4"'); }
-      s += circ(x, y, Math.max(1.2, r * 0.16), p.dot);
-    } else if (k === 'ground') {
-      sil = blob(x, y, r, 11, seed, 1.3, 0.8, 0.16);
-      s += shadow(sil, r, 0.08) + '<g class="ol">' + path(sil, w, INK, 0.6, ' stroke-dasharray="2.5 1.8"') + '</g>' + vol(sil);
-      for (i = 0; i < Math.round(r * 2.2); i++) {
-        a = rnd(seed + i) * Math.PI * 2; var gr = r * Math.sqrt(rnd(seed + i * 3)) * 0.85, gx = x + Math.cos(a) * gr * 1.3, gy = y + Math.sin(a) * gr * 0.8;
-        if (p.dot) s += circ(gx, gy, 1.2, p.dot, ' opacity=".9"');
-        else { var b = rnd(seed + i * 9) * Math.PI; s += line(gx, gy, gx + Math.cos(b) * 2.6, gy + Math.sin(b) * 2.6, '#47727a', 0.7); }
-      }
-    } else if (k === 'vine') {
-      // trained along the house wall: a band of foliage with bracts, trunk at the base
-      var vd = blob(x, y, r, 16, seed, 1, 0.3, 0.1);
-      s += shadow(vd, r, 0.06) + '<g class="ol">' + path(vd, w, INK, 0.9) + '</g>' + vol(vd);
-      s += path(scallop(x, y, r * 0.9, 12, seed + 1, 0.26), 'none', INK, 0.45, ' opacity=".4"');
-      for (i = 0; i < 26; i++) { var vx = x + (rnd(seed + i) - 0.5) * r * 1.7, vy = y + (rnd(seed + i * 4) - 0.5) * r * 0.42; s += circ(vx, vy, 1.6, p.dot, ' stroke="#fff" stroke-width=".35"'); }
-      s += circ(x, y + r * 0.24, 2.2, '#6b5038', ' stroke="' + INK + '" stroke-width=".6"');
-    } else if (k === 'pads') {
-      var pads = '', ar = '';
-      var list2 = [[0, 0, 0.34, 0.27, 0.3]];
-      for (i = 0; i < 6; i++) { a = i / 6 * Math.PI * 2 + rnd(seed) ; list2.push([Math.cos(a) * r * 0.55, Math.sin(a) * r * 0.55, 0.3 + rnd(seed + i) * 0.06, 0.22, a]); }
-      list2.forEach(function (pd, j) {
-        var px = x + pd[0], py = y + pd[1], rx = r * pd[2], ry = r * pd[3], rot = pd[4] * 180 / Math.PI;
-        var e = '<ellipse cx="' + f(px) + '" cy="' + f(py) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" transform="rotate(' + f(rot) + ' ' + f(px) + ' ' + f(py) + ')"';
-        pads += e + ' fill="' + w + '" stroke="' + INK + '" stroke-width=".9"/>' + e + ' fill="url(#vol)"/>';
-        for (var u = -1; u <= 1; u++) for (var v = -1; v <= 1; v += 2) { var ox = u * rx * 0.45, oy = v * ry * 0.35, cr = Math.cos(pd[4]), sr = Math.sin(pd[4]); ar += circ(px + ox * cr - oy * sr, py + ox * sr + oy * cr, 0.7, '#5a5a2a'); }
+    var s = '', i, a, q, pts, d = '', d2 = '', dots = [], dots2 = [], dots3 = [], small = r < 16, id = p.id;
+    if (id === 'agave') {
+      // Agave attenuata: broad, soft, spineless grey-green leaves in overlapping rings, pale new leaves at the heart
+      s += shadow(blob(x, y, r * 0.95, 12, seed, 1, 1, 0.08), r, 0.22);
+      s += tvRosette(x, y, r, [{ n: 10, len: 0.98, w: 0.27, at: 0.55 }, { n: 8, len: 0.74, w: 0.24, at: 0.55 }, { n: 6, len: 0.48, w: 0.2, at: 0.55 }], ['#748f80', '#a3bda0', '#c6d6bd', '#c3d6b6'], seed);
+      s += circ(x, y, r * 0.11, '#d7e2c6', ' stroke="' + INK + '" stroke-width=".5"');
+    } else if (id === 'aloe') {
+      // aloe: narrower, greener, spotted leaves; flower stalks reach past the rosette with orange racemes at the tips
+      s += shadow(blob(x, y, r * 0.9, 12, seed, 1, 1, 0.1), r, 0.2);
+      for (i = 0; i < 2; i++) { a = -0.9 + i * 1.6 + rnd(seed + 9) * 0.6; d += 'M' + P(x, y) + 'L' + P(x + Math.cos(a) * r * 1.28, y + Math.sin(a) * r * 1.28);
+        for (q = 0; q < 7; q++) { var t = 0.86 + q * 0.065; dots.push([x + Math.cos(a) * r * t, y + Math.sin(a) * r * t]); } }
+      s += tvStrokes(d, '#6b5a35', Math.max(0.6, r * 0.04)) + tvDots(dots.map(function (v) { return [v[0] + 0.6, v[1] + 0.6]; }), '#1d2a20', r * 0.15, ' opacity=".2"');
+      s += tvRosette(x, y, r, [{ n: 12, len: 0.95, w: 0.14, at: 0.3 }, { n: 8, len: 0.62, w: 0.13, at: 0.3 }], ['#5f7f62', '#8eac80', '#b9cda6', '#a9c293'], seed);
+      if (!small) { for (i = 0; i < 18; i++) { q = tvAround(seed, i, x, y, r, 0.25, 0.8); dots2.push([q[0], q[1]]); } s += tvDots(dots2, '#e8efd9', 0.9, ' opacity=".8"'); }
+      s += tvDots(dots, p.dot, Math.max(1.5, r * 0.13)) + tvDots(dots.map(function (v) { return [v[0] - 0.4, v[1] - 0.4]; }), '#f3b27a', Math.max(0.6, r * 0.05));
+    } else if (id === 'barrel') {
+      // golden barrel: a ribbed globe; golden spine clusters on every rib, woolly yellow crown
+      var nr = small ? 16 : 22; pts = []; for (i = 0; i < nr; i++) { a = i / nr * Math.PI * 2; pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); }
+      s += shadow(tvScal(pts), r, 0.3) + tvMound(pts, x, y, r, ['#557040', '#7a9550', '#a2b96c'], tvScal);
+      for (i = 0; i < nr; i++) { a = (i + 0.5) / nr * Math.PI * 2; d += 'M' + P(x + Math.cos(a) * r * 0.24, y + Math.sin(a) * r * 0.24) + 'L' + P(x + Math.cos(a) * r * 0.98, y + Math.sin(a) * r * 0.98);
+        var rib = i / nr * Math.PI * 2;
+        for (q = 0; q < (small ? 2 : 4); q++) { var rr2 = r * (0.36 + q * (small ? 0.34 : 0.17)), ax = x + Math.cos(rib) * rr2, ay = y + Math.sin(rib) * rr2;
+          for (var k = 0; k < 3; k++) { var b = rib + (k - 1) * 0.9 + Math.PI * (k === 1 ? 0 : 0); d2 += 'M' + P(ax, ay) + 'l' + P(Math.cos(b) * r * 0.1, Math.sin(b) * r * 0.1); } dots.push([ax, ay]); } }
+      s += tvStrokes(d, '#3d5230', Math.max(0.4, r * 0.025), ' opacity=".55"') + tvStrokes(d2, '#e8c65a', Math.max(0.4, r * 0.022)) + tvDots(dots, '#f3e3a3', Math.max(0.9, r * 0.05));
+      s += '<g class="ol">' + path(tvScal(pts), 'none', INK, small ? 0.6 : 0.9) + '</g>';
+      s += circ(x, y, r * 0.22, '#efe2a8') + tvDots([[x - r * 0.06, y - r * 0.06]], '#fbf4d2', r * 0.18);
+    } else if (id === 'spoon') {
+      // desert spoon: a dense starburst of narrow flat blue-grey leaves with frayed tips
+      var nl = small ? 40 : Math.round(60 + r * 1.2);
+      s += shadow(blob(x, y, r * 0.92, 14, seed, 1, 1, 0.06), r, 0.24) + path(blob(x, y, r * 0.55, 10, seed, 1, 1, 0.1), '#8fa5a2', null, 0, ' opacity=".6"');
+      for (i = 0; i < nl; i++) { a = i / nl * Math.PI * 2 + (rnd(seed + i) - 0.5) * 0.08; var L2 = r * (0.7 + rnd(seed + i * 3) * 0.3), bend = (rnd(seed + i * 5) - 0.5) * 0.08;
+        var seg = 'M' + P(x + Math.cos(a) * r * 0.06, y + Math.sin(a) * r * 0.06) + 'Q' + P(x + Math.cos(a + bend) * L2 * 0.6, y + Math.sin(a + bend) * L2 * 0.6) + ' ' + P(x + Math.cos(a) * L2, y + Math.sin(a) * L2);
+        var lit = Math.cos(a) * LX + Math.sin(a) * LY; if (lit > 0.1) d2 += seg; else d += seg;
+        if (!small && i % 3 === 0) dots.push([x + Math.cos(a) * L2, y + Math.sin(a) * L2]); }
+      s += '<g class="ol">' + tvStrokes(d, '#5d7471', small ? 0.7 : 0.9) + '</g>' + tvStrokes(d2, '#a9bdb9', small ? 0.7 : 0.9) + tvDots(dots, '#e9e1c8', 0.9);
+      s += circ(x, y, r * 0.07, '#4a5c57');
+    } else if (id === 'ocotillo') {
+      // ocotillo: long unbranched canes from one base, small leaves along them, red-orange plumes at the tips
+      var nc = small ? 9 : 12, sh = '', lv = '';
+      for (i = 0; i < nc; i++) { a = i / nc * Math.PI * 2 + (rnd(seed + i) - 0.5) * 0.4; var Lc = r * (0.62 + rnd(seed + i * 3) * 0.38), cb = (rnd(seed + i * 5) - 0.5) * 0.25;
+        var ex = x + Math.cos(a) * Lc, ey = y + Math.sin(a) * Lc, cx2 = x + Math.cos(a + cb) * Lc * 0.55, cy2 = y + Math.sin(a + cb) * Lc * 0.55;
+        d += 'M' + P(x + Math.cos(a) * 1.5, y + Math.sin(a) * 1.5) + 'Q' + P(cx2, cy2) + ' ' + P(ex, ey);
+        sh += 'M' + P(x + 2.2, y + 1.8) + 'Q' + P(cx2 + Lc * 0.12, cy2 + Lc * 0.1) + ' ' + P(ex + Lc * 0.22, ey + Lc * 0.18);
+        for (q = 1; q < (small ? 4 : 7); q++) { var tq = q / (small ? 4.5 : 7.5), lx = x + (ex - x) * tq, ly = y + (ey - y) * tq; lv += 'M' + P(lx, ly) + 'l' + P(Math.cos(a + 1.2) * 2.2, Math.sin(a + 1.2) * 2.2) + 'M' + P(lx, ly) + 'l' + P(Math.cos(a - 1.2) * 2.2, Math.sin(a - 1.2) * 2.2); }
+        for (q = 0; q < 4; q++) dots.push([x + Math.cos(a) * (Lc + q * 1.6 - 2), y + Math.sin(a) * (Lc + q * 1.6 - 2)]); }
+      s += tvStrokes(sh, '#1d2a20', 1.3, ' opacity=".16"') + tvStrokes(lv, '#7d9a4c', 0.7) + '<g class="ol">' + tvStrokes(d, '#4f5a33', small ? 1.1 : 1.5) + '</g>' + tvStrokes(d, '#a2ab78', 0.45, ' transform="translate(-.4 -.4)"');
+      s += tvDots(dots, p.dot, small ? 1.8 : 2.4) + tvDots(dots.filter(function (v, j) { return j % 4 === 3; }), '#f2a35a', 1.2) + circ(x, y, 2, '#5b4a35');
+    } else if (id === 'redyucca') {
+      // red yucca: a fountain of narrow dark leathery leaves, with coral-red bells along long arching stalks
+      var ny = small ? 18 : 30;
+      s += shadow(blob(x, y, r * 0.85, 12, seed, 1, 1, 0.1), r, 0.2);
+      for (i = 0; i < ny; i++) { a = i / ny * Math.PI * 2 + (rnd(seed + i) - 0.5) * 0.2; var Ly = r * (0.62 + rnd(seed + i * 5) * 0.33), by2 = (rnd(seed + i * 2) - 0.5) * 0.45;
+        var sg = 'M' + P(x + Math.cos(a) * 1.5, y + Math.sin(a) * 1.5) + 'Q' + P(x + Math.cos(a + by2) * Ly * 0.6, y + Math.sin(a + by2) * Ly * 0.6) + ' ' + P(x + Math.cos(a + by2 * 0.5) * Ly, y + Math.sin(a + by2 * 0.5) * Ly);
+        if (Math.cos(a) * LX + Math.sin(a) * LY > 0) d2 += sg; else d += sg; }
+      s += '<g class="ol">' + tvStrokes(d, '#465a3e', small ? 1.1 : 1.5) + '</g>' + tvStrokes(d2, '#6f8660', small ? 1.1 : 1.5);
+      var st = '';
+      for (i = 0; i < 3; i++) { a = -0.5 + i * 2.1 + rnd(seed + 4) * 0.5; st += 'M' + P(x, y) + 'Q' + P(x + Math.cos(a + 0.2) * r * 0.7, y + Math.sin(a + 0.2) * r * 0.7) + ' ' + P(x + Math.cos(a) * r * 1.15, y + Math.sin(a) * r * 1.15);
+        for (q = 0; q < (small ? 3 : 6); q++) { var tt = 0.5 + q * (small ? 0.2 : 0.11), side = q % 2 ? 1 : -1; dots.push([x + Math.cos(a) * r * tt - Math.sin(a) * side * 1.8, y + Math.sin(a) * r * tt + Math.cos(a) * side * 1.8]); } }
+      s += tvStrokes(st, '#7c3f34', 0.7) + tvDots(dots, p.dot, small ? 1.7 : 2.2) + tvDots(dots, '#f08a6e', 0.8, ' transform="translate(-.4 -.4)"') + circ(x, y, 1.4, INK);
+    } else if (id === 'deergrass') {
+      // deer grass: a fine fountain tuft, darker on the shade side, with straw flower spikes reaching past it
+      var ng = small ? 46 : 120;
+      s += shadow(blob(x, y, r * 0.9, 16, seed, 1, 1, 0.06), r, 0.22) + path(blob(x, y, r * 0.55, 16, seed, 1, 1, 0.06), '#8f976c', null, 0, ' opacity=".45"');
+      for (i = 0; i < ng; i++) { a = i / ng * Math.PI * 2 + rnd(seed + i) * 0.08; var Lg = r * (0.62 + rnd(seed + i * 7) * 0.3);
+        var gs = 'M' + P(x + Math.cos(a) * 1.2, y + Math.sin(a) * 1.2) + 'Q' + P(x + Math.cos(a + 0.35) * Lg * 0.55, y + Math.sin(a + 0.35) * Lg * 0.55) + ' ' + P(x + Math.cos(a + 0.12) * Lg, y + Math.sin(a + 0.12) * Lg);
+        if (Math.cos(a) * LX + Math.sin(a) * LY > -0.2) d2 += gs; else d += gs; }
+      for (i = 0; i < (small ? 12 : 26); i++) { a = i / (small ? 12 : 26) * Math.PI * 2 + rnd(seed + 40 + i) * 0.2; var Ls = r * (1.0 + rnd(seed + 60 + i) * 0.2);
+        dots.push('M' + P(x + Math.cos(a) * r * 0.3, y + Math.sin(a) * r * 0.3) + 'Q' + P(x + Math.cos(a + 0.1) * Ls * 0.7, y + Math.sin(a + 0.1) * Ls * 0.7) + ' ' + P(x + Math.cos(a + 0.05) * Ls, y + Math.sin(a + 0.05) * Ls)); }
+      s += '<g class="ol">' + tvStrokes(d, '#6c7350', 0.6) + '</g>' + tvStrokes(d2, '#b5ba8e', 0.6) + tvStrokes(dots.join(''), '#dccf98', small ? 0.6 : 0.75);
+    } else if (id === 'opuntia') {
+      // prickly pear: flat pads standing on edge, seen from above as tilted ovals; areoles in diagonal rows
+      var pl = [[0, 0, 0.34, 0.2, 0.4]], sh2 = '', edgeD = '';
+      for (i = 0; i < 6; i++) { a = i / 6 * Math.PI * 2 + rnd(seed); pl.push([Math.cos(a) * r * 0.56, Math.sin(a) * r * 0.56, 0.3 + rnd(seed + i) * 0.08, 0.15 + rnd(seed + i * 2) * 0.06, a]); }
+      pl.sort(function (u, v) { return (u[1] - v[1]); });
+      var padsS = '';
+      pl.forEach(function (pd, j) {
+        var px = x + pd[0], py = y + pd[1], rx = r * pd[2], ry = r * pd[3], ca = Math.cos(pd[4]), sa = Math.sin(pd[4]), pp = [];
+        for (var u = 0; u < 12; u++) { var t2 = u / 12 * Math.PI * 2, w2 = 1 + 0.12 * Math.cos(t2); pp.push([px + (Math.cos(t2) * rx * w2) * ca - (Math.sin(t2) * ry) * sa, py + (Math.cos(t2) * rx * w2) * sa + (Math.sin(t2) * ry) * ca]); }
+        var dd = smooth(pp); sh2 += dd;
+        padsS += path(dd, '#7f9a5c') + path(smooth(tvXf(pp, px, py, 0.84, LX * ry * 0.25, LY * ry * 0.25)), '#a9bd8c') + path(smooth(tvXf(pp, px, py, 0.45, LX * ry * 0.55, LY * ry * 0.4)), '#c6d4a6', null, 0, ' opacity=".8"');
+        padsS += '<g class="ol">' + path(dd, 'none', INK, small ? 0.55 : 0.8) + '</g>';
+        var ar = [];
+        for (var m = -2; m <= 2; m++) for (var n2 = -1; n2 <= 1; n2++) { if (Math.abs(m) === 2 && n2 !== 0) continue; var ox = m * rx * 0.36 + n2 * rx * 0.18, oy = n2 * ry * 0.5; ar.push([px + ox * ca - oy * sa, py + ox * sa + oy * ca]); }
+        padsS += tvDots(ar, '#f1ead0', small ? 0.9 : 1.2) + tvDots(ar, '#6a6a34', small ? 0.35 : 0.5);
       });
-      sil = blob(x, y, r * 0.9, 12, seed, 1, 1, 0.12);
-      s += shadow(sil, r, 0.3) + '<g class="ol">' + pads + '</g>' + ar;
+      s += '<path d="' + sh2 + '" transform="translate(' + f(r * 0.22) + ' ' + f(r * 0.17) + ')" fill="#1d2a20" opacity=".18" filter="url(#soft)"/>' + padsS;
+    } else if (id === 'chalksticks') {
+      // blue chalksticks: a low mat of finger-like blue leaves, seen end-on as packed rounded tips
+      pts = tvRing(x, y, r, 12, seed, 0.14, 1.3, 0.8);
+      s += shadow(smooth(pts), r, 0.08) + path(smooth(pts), '#6f989e');
+      var nf = Math.round(r * (small ? 4 : 6.5));
+      for (i = 0; i < nf; i++) { q = tvAround(seed, i, x, y, r, 0, 0.92, 1.3, 0.8); dots.push([q[0], q[1]]); dots2.push([q[0] - 0.5, q[1] - 0.5]); }
+      s += tvDots(dots.map(function (v) { return [v[0] + 0.6, v[1] + 0.6]; }), '#4e7378', 3) + tvDots(dots, '#8fb8bd', 2.8) + tvDots(dots2, '#cde3e5', 1.2);
+      s += '<g class="ol">' + path(smooth(pts), 'none', INK, 0.5, ' stroke-dasharray="2.5 1.8"') + '</g>';
+    } else if (id === 'lantana') {
+      // trailing lantana: a spreading mat of small dark leaves, dotted with round lavender flower heads
+      pts = tvRing(x, y, r, 12, seed, 0.16, 1.3, 0.8);
+      s += shadow(smooth(pts), r, 0.08) + path(smooth(pts), '#5b7646');
+      for (i = 0; i < Math.round(r * 3); i++) { q = tvAround(seed, i, x, y, r, 0, 0.95, 1.3, 0.8); var la = rnd(seed + i * 9) * Math.PI;
+        (Math.cos(la) > 0 ? function (v) { d += v; } : function (v) { d2 += v; })('M' + P(q[0], q[1]) + 'l' + P(Math.cos(la) * 2.4, Math.sin(la) * 2.4)); }
+      s += tvStrokes(d, '#7d9a62', 1.4) + tvStrokes(d2, '#94af74', 1.4);
+      for (i = 0; i < Math.round(r * (small ? 0.6 : 0.8)); i++) { q = tvAround(seed + 50, i, x, y, r, 0, 0.85, 1.3, 0.8);
+        for (var fl = 0; fl < 6; fl++) { a = fl / 6 * Math.PI * 2; dots.push([q[0] + Math.cos(a) * 1.7, q[1] + Math.sin(a) * 1.7]); } dots2.push([q[0], q[1]]); }
+      s += tvDots(dots, p.dot, 1.7) + tvDots(dots2, '#f3e9b0', 1.1);
+      s += '<g class="ol">' + path(smooth(pts), 'none', INK, 0.5, ' stroke-dasharray="2.5 1.8"') + '</g>';
+    } else if (id === 'marigold') {
+      // desert marigold: a small woolly grey mound; bright yellow daisies held out on stalks
+      pts = tvRing(x, y, r * 0.72, 9, seed, 0.12);
+      s += shadow(smooth(pts), r, 0.16) + tvMound(pts, x, y, r * 0.72, ['#a6ad93', '#c5cbb2', '#dfe2d0']);
+      var nd = Math.max(5, Math.round(r * 0.55));
+      for (i = 0; i < nd; i++) { a = i / nd * Math.PI * 2 + rnd(seed + i) * 0.5; var rd = r * (0.55 + rnd(seed + i * 3) * 0.45);
+        d += 'M' + P(x, y) + 'L' + P(x + Math.cos(a) * rd, y + Math.sin(a) * rd); dots.push([x + Math.cos(a) * rd, y + Math.sin(a) * rd]); }
+      var ds = Math.max(3.2, Math.min(5.6, r * 0.3));
+      s += tvStrokes(d, '#8f9578', 0.45) + '<g class="ol">' + tvDots(dots, INK, ds + 0.9) + '</g>' + tvDots(dots, '#e6b61e', ds) + tvDots(dots.map(function (v) { return [v[0] - ds * 0.12, v[1] - ds * 0.12]; }), '#f6d75a', ds * 0.55) + tvDots(dots, '#b9821a', ds * 0.32);
+    } else if (id === 'penstemon') {
+      // Parry's penstemon: a small grey-green basal rosette, flower stalks fanning out with pink tubular flowers
+      var nst = small ? 4 : 5, fls = '';
+      for (i = 0; i < nst; i++) { a = i / nst * Math.PI * 2 + rnd(seed) * 1.2; var Lp = r * (0.85 + rnd(seed + i) * 0.2);
+        d += 'M' + P(x, y) + 'L' + P(x + Math.cos(a) * Lp, y + Math.sin(a) * Lp);
+        for (q = 0; q < (small ? 3 : 4); q++) { var tp = 0.45 + q * (small ? 0.2 : 0.15), cx3 = x + Math.cos(a) * Lp * tp, cy3 = y + Math.sin(a) * Lp * tp;
+          for (var sd = -1; sd <= 1; sd += 2) { var fa = a + sd * 1.2, fr = Math.max(1.8, Math.min(3, r * 0.12)); dots.push([cx3 + Math.cos(fa) * fr, cy3 + Math.sin(fa) * fr]); } } }
+      var bl = ''; for (i = 0; i < 7; i++) { a = i / 7 * Math.PI * 2 + rnd(seed + 2); bl += tvLens(x, y, a, r * 0.38, r * 0.1, 0.45).d; }
+      s += shadow(blob(x, y, r * 0.45, 8, seed, 1, 1, 0.1), r, 0.14) + path(bl, '#a3b38e', '#6e7d5c', 0.4) + tvStrokes(d, '#6e7a52', 0.7);
+      var fw = Math.max(2.6, Math.min(4.2, r * 0.2));
+      s += '<g class="ol">' + tvDots(dots, '#8c2a52', fw + 0.7) + '</g>' + tvDots(dots, p.dot, fw) + tvDots(dots.map(function (v) { return [v[0] - fw * 0.15, v[1] - fw * 0.15]; }), '#f29cc0', fw * 0.45) + tvDots(dots, '#6d1d3e', fw * 0.25);
+    } else if (id === 'bougainvillea') {
+      // bougainvillea from above: a sprawling, irregular vine-shrub mass trained along the wall, mounded, and mostly
+      // colour: big clusters of papery magenta bracts over much of the top, leaves showing between and at the edges
+      var by = 0.46, ring = [];
+      for (i = 0; i < 22; i++) { a = i / 22 * Math.PI * 2; var rb = r * (0.72 + rnd(seed + i * 1.9) * 0.34 + (i % 3 === 0 ? 0.08 : 0)); ring.push([x + Math.cos(a) * rb, y + Math.sin(a) * rb * by]); }
+      s += shadow(tvScal(ring), r, 0.05) + tvMound(ring, x, y, r * by * 1.6, ['#4f6c3f', '#6f8e55', '#97b673'], tvScal);
+      for (i = 0; i < Math.round(r * 1.6); i++) { q = tvAround(seed, i, x, y, r, 0.1, 1.0, 1, by); var ba = rnd(seed + i * 9) * Math.PI * 2, Lb = tvLens(q[0], q[1], ba, 3, 1.3, 0.5); (Math.cos(ba) * LX + Math.sin(ba) * LY > 0 ? function (v) { d2 += v; } : function (v) { d += v; })(Lb.d); }
+      s += path(d, '#5a7845') + path(d2, '#a5c27e');
+      var cl = Math.round(r * (small ? 0.5 : 0.36)), bS = '', bM = '', bL = '', bH = [];
+      for (i = 0; i < cl; i++) { q = tvAround(seed + 30, i, x, y, r * 0.95, 0, 0.92, 1, by); var cr = (small ? 2.8 : 5.5) + rnd(seed + i * 3) * (small ? 1.5 : 4), nb = small ? 5 : 9 + Math.floor(rnd(seed + i) * 6);
+        for (var bb = 0; bb < nb; bb++) { var ra = rnd(seed + i * 7 + bb) * Math.PI * 2, rd2 = Math.sqrt(rnd(seed + i * 5 + bb * 3)) * cr, bx = q[0] + Math.cos(ra) * rd2, byy = q[1] + Math.sin(ra) * rd2 * 0.8;
+          for (var tri = 0; tri < 3; tri++) { a = tri / 3 * Math.PI * 2 + ra; var L3 = tvLens(bx, byy, a, small ? 1.6 : 2.4, small ? 0.9 : 1.3, 0.55); bM += L3.d; bL += L3.half(-L3.shadeSide); }
+          bS += 'M' + P(bx + 0.7, byy + 0.6) + 'h0'; bH.push([bx, byy]); } }
+      s += tvDots(bH.map(function (v) { return [v[0] + 0.7, v[1] + 0.7]; }), '#4a1530', small ? 3 : 4.2, ' opacity=".35"') + path(bM, '#b0216a') + path(bL, '#e2549a') + tvDots(bH, '#f6e6a8', small ? 0.6 : 0.8);
+      s += '<g class="ol">' + path(tvScal(ring), 'none', INK, small ? 0.6 : 0.9) + '</g>';
+    } else {
+      // the shrubs: one mound recipe, a different edge, leaf texture, colour and flower for each species
+      var S = {
+        autumnsage: { c: ['#5f8f45', '#84b45c', '#b9db8a'], lobes: 9, jit: 0.1, leaf: ['#6a9a4c', '#c3e096'], lw: 1.4, ll: 1.8 },
+        lavender: { c: ['#959e88', '#b8bfa9', '#dfe3d2'], lobes: 0, jit: 0.05, leaf: ['#8d967e', '#d6dbc8'], lw: 0.6, ll: 2.6, core: 0.72 },
+        rosemary: { c: ['#34512f', '#4f7445', '#86a872'], lobes: -1, jit: 0.13, leaf: ['#2b4527', '#a9c690'], lw: 0.7, ll: 3.2 },
+        clevelandsage: { c: ['#86947f', '#a9b6a2', '#d6ddce'], lobes: 12, jit: 0.08, leaf: ['#93a18c', '#dfe5d8'], lw: 2.4, ll: 2.2 },
+        buckwheat: { c: ['#73816a', '#94a189', '#c3cbb4'], lobes: -1, jit: 0.1, leaf: ['#66745d', '#b5bea6'], lw: 0.6, ll: 2 },
+        toyon: { c: ['#2f5a33', '#4c7d45', '#8fc073'], lobes: 0, jit: 0.08, leaf: ['#3a6a3a', '#a6d088'], lw: 0, ll: 0 },
+        ranger: { c: ['#a3ada6', '#c8cfc7', '#e6eae2'], lobes: 15, jit: 0.07, leaf: ['#aab3ab', '#ffffff'], lw: 1.4, ll: 1.4 }
+      }[id] || { c: ['#5f8f45', '#84b45c', '#b9db8a'], lobes: 9, jit: 0.1, leaf: ['#6a9a4c', '#c3e096'], lw: 1.3, ll: 1.8 };
+      var rr3 = r * (S.core || 1), nl2 = S.lobes > 0 ? S.lobes : S.lobes === -2 ? Math.max(14, Math.round(rr3 / 1.2)) : S.lobes < 0 ? Math.max(10, Math.round(rr3 / 2)) : Math.max(8, Math.round(rr3 / 3.2));
+      pts = tvRing(x, y, rr3, nl2, seed, S.jit);
+      var edge = S.lobes > 0 || id === 'toyon' ? tvScal : smooth;
+      if (id === 'lavender') {
+        // lavender: a tight grey mound, purple flower spikes on bare stems reaching out all round it
+        var nsp = small ? 16 : Math.round(26 + r * 1.1), stems = '', heads = [], headL = [];
+        for (i = 0; i < nsp; i++) { a = i / nsp * Math.PI * 2 + (rnd(seed + i) - 0.5) * 0.3; var Lh = r * (0.8 + rnd(seed + i * 3) * 0.2);
+          stems += 'M' + P(x + Math.cos(a) * rr3 * 0.6, y + Math.sin(a) * rr3 * 0.6) + 'L' + P(x + Math.cos(a) * Lh, y + Math.sin(a) * Lh);
+          var h0 = Lh - (small ? 2.6 : 4); heads.push('M' + P(x + Math.cos(a) * h0, y + Math.sin(a) * h0) + 'L' + P(x + Math.cos(a) * Lh, y + Math.sin(a) * Lh));
+          headL.push('M' + P(x + Math.cos(a) * h0 - 0.4, y + Math.sin(a) * h0 - 0.4) + 'L' + P(x + Math.cos(a) * (Lh - 0.6) - 0.4, y + Math.sin(a) * (Lh - 0.6) - 0.4)); }
+        s += shadow(blob(x, y, r * 0.9, 12, seed, 1, 1, 0.05), r, 0.2) + tvStrokes(stems, '#9aa08a', 0.45);
+        s += tvMound(pts, x, y, rr3, S.c, edge) + tvStrokes(heads.join(''), '#5e4c94', small ? 2.5 : 2.4) + tvStrokes(heads.join(''), p.dot, small ? 1.9 : 1.8) + tvStrokes(headL.join(''), '#a898d6', 0.7);
+      } else {
+        s += shadow(edge(pts), r, 0.26) + tvMound(pts, x, y, rr3, S.c, edge);
+      }
+      // leaf texture: short marks (needles, small leaves) on the mound, darker on the SE, lighter on the NW
+      var nt = Math.round(rr3 * (small ? 1.6 : (id === 'rosemary' || id === 'buckwheat' || id === 'lavender' ? 4.4 : 2.6)));
+      if (S.ll) for (i = 0; i < nt; i++) { q = tvAround(seed + 70, i, x, y, rr3, 0.05, 0.9); var ta = q[2] + (rnd(seed + i * 13) - 0.5) * 1.2, mk = 'M' + P(q[0], q[1]) + 'l' + P(Math.cos(ta) * S.ll, Math.sin(ta) * S.ll);
+        if ((q[0] - x) * LX + (q[1] - y) * LY > 0) d2 += mk; else d += mk; }
+      if (id === 'toyon') { // leathery elliptic leaves
+        for (i = 0; i < Math.round(rr3 * 1.6); i++) { q = tvAround(seed + 70, i, x, y, rr3, 0.05, 0.9); var Lt = tvLens(q[0], q[1], q[2] + (rnd(seed + i) - 0.5), small ? 3.4 : 4.6, small ? 1.3 : 1.7, 0.5);
+          if ((q[0] - x) * LX + (q[1] - y) * LY > 0) d2 += Lt.d; else d += Lt.d; }
+        s += path(d, S.leaf[0]) + path(d2, S.leaf[1]) + path(d2, 'none', '#eef7dc', 0.35, ' opacity=".7"');
+      } else s += tvStrokes(d, S.leaf[0], S.lw) + tvStrokes(d2, S.leaf[1], S.lw);
+      if (id === 'rosemary') { // needles bristling past the edge all round
+        var fr = '', frL = ''; for (i = 0; i < Math.round(rr3 * 3); i++) { a = i / Math.round(rr3 * 3) * Math.PI * 2 + rnd(seed + i) * 0.1; var e0 = rr3 * (0.86 + rnd(seed + i * 3) * 0.12), e1 = e0 + 2 + rnd(seed + i * 5) * 2.4, ta2 = a + (rnd(seed + i * 7) - 0.5) * 0.5;
+          var nd2 = 'M' + P(x + Math.cos(a) * e0, y + Math.sin(a) * e0) + 'L' + P(x + Math.cos(a) * e0 + Math.cos(ta2) * (e1 - e0), y + Math.sin(a) * e0 + Math.sin(ta2) * (e1 - e0)); if (Math.cos(a) * LX + Math.sin(a) * LY > 0) frL += nd2; else fr += nd2; }
+        s += tvStrokes(fr, '#2b4527', 0.8) + tvStrokes(frL, '#6f9560', 0.8);
+      }
+      s += '<g class="ol">' + path(edge(pts), 'none', INK, small ? 0.7 : 1.05, ' stroke-linejoin="round"' + (id === 'rosemary' ? ' stroke-opacity=".5"' : '')) + '</g>';
+      // flowers
+      var nfl = Math.round(rr3 * (small ? 0.5 : 0.7)), fd = [], fd2 = [], fd3 = [];
+      if (id === 'clevelandsage') { // whorled pom-pom heads in tiers
+        for (i = 0; i < Math.round(rr3 * 0.32); i++) { q = tvAround(seed + 90, i, x, y, rr3, 0.15, 0.85); for (var w3 = 0; w3 < 7; w3++) { a = w3 / 7 * Math.PI * 2; fd.push([q[0] + Math.cos(a) * 2.3, q[1] + Math.sin(a) * 2.3]); } fd2.push([q[0], q[1]]); }
+        s += tvDots(fd, '#4b3a8f', 2.3) + tvDots(fd, '#8b6fd6', 1.8) + tvDots(fd2, '#3a2c74', 1.8);
+      } else if (id === 'buckwheat') { // flat-topped cream flower clusters, a few aging to rust
+        for (i = 0; i < Math.round(rr3 * 1.0); i++) { q = tvAround(seed + 90, i, x, y, rr3, 0.1, 0.88); for (var w4 = 0; w4 < 6; w4++) (i % 3 === 2 ? fd3 : fd).push([q[0] + (rnd(seed + i * 5 + w4) - 0.5) * 3.2, q[1] + (rnd(seed + i * 7 + w4) - 0.5) * 3.2]); }
+        s += tvDots(fd.concat(fd3), '#7d4436', 2.5, ' opacity=".55"') + tvDots(fd, '#d79a8a', 2) + tvDots(fd3, '#b15c3e', 2) + tvDots(fd, '#f2d3c6', 0.8);
+      } else if (id === 'toyon') { // red berry clusters
+        for (i = 0; i < Math.round(rr3 * 0.3); i++) { q = tvAround(seed + 90, i, x, y, rr3, 0.15, 0.85); for (var w5 = 0; w5 < 9; w5++) fd.push([q[0] + (rnd(seed + i * 5 + w5) - 0.5) * 5.5, q[1] + (rnd(seed + i * 7 + w5) - 0.5) * 5.5]); }
+        s += tvDots(fd, '#5e1212', 2.8) + tvDots(fd, '#e0302c', 2.2) + tvDots(fd.map(function (v) { return [v[0] - 0.4, v[1] - 0.4]; }), '#ffb3a0', 0.7);
+      } else if (id === 'autumnsage') { // short spikes of paired red flowers
+        for (i = 0; i < nfl; i++) { q = tvAround(seed + 90, i, x, y, rr3, 0.2, 0.95); for (var w6 = 0; w6 < 3; w6++) fd.push([q[0] + Math.cos(q[2]) * w6 * 1.7, q[1] + Math.sin(q[2]) * w6 * 1.7]); }
+        s += tvDots(fd, '#6e1220', 2.4) + tvDots(fd, '#e0283f', 1.9);
+      } else if (id === 'rosemary' || id === 'ranger') { // small flowers along the branches / scattered over the silver mound
+        for (i = 0; i < Math.round(rr3 * (id === 'ranger' ? 1.2 : 0.8)); i++) { q = tvAround(seed + 90, i, x, y, rr3, 0.1, 0.92); fd.push([q[0], q[1]]); }
+        s += tvDots(fd, id === 'ranger' ? '#7a2a76' : '#4f6290', id === 'ranger' ? 2.5 : 1.9) + tvDots(fd, id === 'ranger' ? '#c94bb4' : '#a9bdf0', id === 'ranger' ? 2 : 1.4);
+      }
+      s += circ(x, y, Math.max(1, r * 0.04), INK, ' opacity=".6"');
     }
     return s;
   }
@@ -382,106 +548,192 @@
   var BED = { x0: 20, x1: 586 };
   var ROWS = { wall: 72, back: 140, mid: 214, front: 290 };
   var BOULDERS = [[60, 176, 24, 1], [44, 214, 11, 2], [500, 352, 19, 3], [530, 364, 10, 4], [706, 170, 22, 5], [728, 196, 10, 6], [698, 330, 15, 7]];
-/* Tierra Verde planting-plan boulder, plan view (2026-12-12, site art agent).
-   Drop-in replacement for boulder(x, y, r, seed) in concepts/tierra-verde/script.js (inside the sketch IIFE).
-   Uses the sketch's own helpers: rnd, f, P, smooth, path, INK, and the existing defs #soft and #rock.
-   Same footprint as the old function (same x, y, r, seed), so plant layout and the BOULDERS clearances do not move.
-   Replaces the radial "gem" facets with one rounded rock: a lit NW plane and a shaded SE plane split by one curved
-   ridge that sits SE of centre (light from the upper left, like tv-path.svg), a lit cap, a core line on the ridge,
-   a few speckles on the shade side, and the same soft cast shadow lower right. */
-function boulder(x, y, r, seed) {
-  var n = 7, pts = [], i;
-  for (i = 0; i < n; i++) {
-    var a = i / n * Math.PI * 2 + (rnd(seed) - 0.5) * 0.5, rr = r * (0.8 + rnd(seed + i) * 0.28);
-    pts.push([x + Math.cos(a) * rr * 1.1, y + Math.sin(a) * rr * 0.9]);
+  /* Tierra Verde planting-plan boulder, plan view (2026-12-12, site art agent).
+     Drop-in replacement for boulder(x, y, r, seed) in concepts/tierra-verde/script.js (inside the sketch IIFE).
+     Uses the sketch's own helpers: rnd, f, P, smooth, path, INK, and the existing defs #soft and #rock.
+     Same footprint as the old function (same x, y, r, seed), so plant layout and the BOULDERS clearances do not move.
+     Replaces the radial "gem" facets with one rounded rock: a lit NW plane and a shaded SE plane split by one curved
+     ridge that sits SE of centre (light from the upper left, like tv-path.svg), a lit cap, a core line on the ridge,
+     a few speckles on the shade side, and the same soft cast shadow lower right. */
+  function boulder(x, y, r, seed) {
+    var n = 7, pts = [], i;
+    for (i = 0; i < n; i++) {
+      var a = i / n * Math.PI * 2 + (rnd(seed) - 0.5) * 0.5, rr = r * (0.8 + rnd(seed + i) * 0.28);
+      pts.push([x + Math.cos(a) * rr * 1.1, y + Math.sin(a) * rr * 0.9]);
+    }
+    // rounded polygon (corner cuts at 32% of each edge): flat-ish sides like a split granite boulder, not an egg
+    var d = '', m = function (a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
+    for (i = 0; i < n; i++) {
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], s0 = m(p1, p0, 0.32), s1 = m(p1, p2, 0.32);
+      d += (i ? 'L' : 'M') + P(s0[0], s0[1]) + 'Q' + P(p1[0], p1[1]) + ' ' + P(s1[0], s1[1]);
+    }
+    d += 'Z';
+    var id = 'bk' + seed;
+    // ridge: from the NE edge to the SW edge, bowed to the SE, passing SE of centre
+    var ox = x - r * 0.06, oy = y - r * 0.04, k = r * 1.6, tw = (rnd(seed + 7) - 0.5) * 0.6;
+    var ax = ox + Math.cos(-0.95 + tw) * k, ay = oy + Math.sin(-0.95 + tw) * k, bx = ox + Math.cos(2.2 + tw) * k, by = oy + Math.sin(2.2 + tw) * k;
+    var cx = ox + r * 0.3, cy = oy + r * 0.24;
+    var ridge = 'M' + P(ax, ay) + 'Q' + P(cx, cy) + ' ' + P(bx, by);
+    var far = r * 3;
+    var shadeD = ridge + 'L' + P(bx + far, by + far) + 'L' + P(ax + far, ay + far) + 'Z';
+    // lit cap: a small rounded patch NW of centre
+    var cap = [], cr = r * 0.48, cxp = x - r * 0.3, cyp = y - r * 0.26;
+    for (i = 0; i < 7; i++) { var t = i / 7 * Math.PI * 2; cap.push([cxp + Math.cos(t) * cr * (0.8 + rnd(seed + 20 + i) * 0.3) * 1.15, cyp + Math.sin(t) * cr * (0.8 + rnd(seed + 30 + i) * 0.3) * 0.8]); }
+    var specks = '';
+    for (i = 0; i < Math.round(r * 0.7); i++) {
+      var sa = -0.6 + rnd(seed + 40 + i) * 2.2, sr = r * (0.45 + rnd(seed + 60 + i) * 0.38);
+      specks += 'M' + P(x + r * 0.12 + Math.cos(sa) * sr, y + r * 0.1 + Math.sin(sa) * sr * 0.85) + 'h0';
+    }
+    return '<path d="' + d + '" transform="translate(' + f(r * 0.34) + ' ' + f(r * 0.26) + ')" fill="#1d2a20" opacity=".26" filter="url(#soft)"/>' +
+      '<clipPath id="' + id + '"><path d="' + d + '"/></clipPath>' +
+      path(d, 'url(#rock)') +
+      '<g clip-path="url(#' + id + ')">' +
+        path(d, '#f2eee4', null, 0, ' opacity=".38"') +                         // lit NW plane (whole rock, shade laid over)
+        path(shadeD, '#7d776a', null, 0, ' opacity=".42"') +                     // shaded SE plane
+        path(shadeD, 'url(#hatch)', null, 0, '') +                 // hatched like the house poché, the drawing's own shade mark
+        path(ridge, 'none', '#5d584d', f(Math.max(1, r * 0.1)), ' opacity=".35" stroke-linecap="round"') + // core on the ridge
+        path('M' + cap.map(function (q) { return P(q[0], q[1]); }).join('L') + 'Z', '#fbf9f2', null, 0, ' opacity=".26" stroke-linejoin="round"') +                  // lit cap (soft, not a gloss spot)
+        '<path d="' + specks + '" stroke="#4d493f" stroke-width="' + f(Math.max(0.9, r * 0.05)) + '" stroke-linecap="round" opacity=".45"/>' +
+        path(d, 'none', '#fbf9f2', '1', ' opacity=".35" transform="translate(-.8 -.8)"') + // reflected light on the far SE rim reads as the edge lip
+      '</g>' +
+      path(ridge, 'none', INK, 0.6, ' opacity=".5" stroke-linecap="round" clip-path="url(#' + id + ')"') +
+      path(d, 'none', INK, 1.3, ' stroke-linejoin="round"');
   }
-  // rounded polygon (corner cuts at 32% of each edge): flat-ish sides like a split granite boulder, not an egg
-  var d = '', m = function (a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
-  for (i = 0; i < n; i++) {
-    var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], s0 = m(p1, p0, 0.32), s1 = m(p1, p2, 0.32);
-    d += (i ? 'L' : 'M') + P(s0[0], s0[1]) + 'Q' + P(p1[0], p1[1]) + ' ' + P(s1[0], s1[1]);
+  /* Legend swatch (22x14), same rock: replaces the 'Boulder' item in legend() */
+  var BOULDER_SWATCH = '<clipPath id="tv-bsw"><path d="M3.2 10.6C2 8.4 3.4 5 6.2 3.6 9 2.2 13.6 2 16.6 3.4 19.6 4.8 20.6 8 19.4 10.2 18 12.2 14 12.6 10.6 12.6 7 12.6 4.4 12.6 3.2 10.6Z"/></clipPath>' +
+    '<path d="M3.2 10.6C2 8.4 3.4 5 6.2 3.6 9 2.2 13.6 2 16.6 3.4 19.6 4.8 20.6 8 19.4 10.2 18 12.2 14 12.6 10.6 12.6 7 12.6 4.4 12.6 3.2 10.6Z" fill="#cbc4b4"/>' +
+    '<path d="M15.4 2Q14.6 8.6 8.4 13.6L22 14 22 2Z" fill="#7d776a" opacity=".42" clip-path="url(#tv-bsw)"/>' +
+    '<path d="M15.4 2Q14.6 8.6 8.4 13.6" fill="none" stroke="#26322a" stroke-width=".5" opacity=".5" clip-path="url(#tv-bsw)"/>' +
+    '<path d="M6.4 6.6C6.6 5.2 8.6 4.4 10.2 4.8 11.4 5.2 11 6.8 9.4 7.2 7.8 7.6 6.2 7.6 6.4 6.6Z" fill="#fbf9f2" opacity=".6"/>' +
+    '<path d="M3.2 10.6C2 8.4 3.4 5 6.2 3.6 9 2.2 13.6 2 16.6 3.4 19.6 4.8 20.6 8 19.4 10.2 18 12.2 14 12.6 10.6 12.6 7 12.6 4.4 12.6 3.2 10.6Z" fill="none" stroke="#26322a" stroke-width="1" stroke-linejoin="round"/>';
+  // river cobble: a rounded stone with crescent shading (no clip), for the dry creek; returns parts by layer
+  function tvCobble(x, y, rx, ry, rot, seed, col, L) {
+    var pts = [], n = 7, ca = Math.cos(rot), sa = Math.sin(rot);
+    for (var i = 0; i < n; i++) { var t = i / n * Math.PI * 2 + (rnd(seed + 40 + i) - 0.5) * 0.4, k = 0.8 + rnd(seed + i) * 0.3, u = Math.cos(t) * rx * k, v = Math.sin(t) * ry * k; pts.push([x + u * ca - v * sa, y + u * sa + v * ca]); }
+    var m = Math.min(rx, ry);
+    L.sh += smooth(pts.map(function (q) { return [q[0] + m * 0.45 + 0.4, q[1] + m * 0.36 + 0.3]; }));
+    (L.base[col] = L.base[col] || []).push(smooth(pts));
+    L.body.push(smooth(tvXf(pts, x, y, 0.82, LX * m * 0.18, LY * m * 0.18)));
+    L.lit.push(smooth(tvXf(pts, x, y, 0.42, LX * m * 0.38, LY * m * 0.38)));
+    L.ol += smooth(pts);
   }
-  d += 'Z';
-  var id = 'bk' + seed;
-  // ridge: from the NE edge to the SW edge, bowed to the SE, passing SE of centre
-  var ox = x - r * 0.06, oy = y - r * 0.04, k = r * 1.6, tw = (rnd(seed + 7) - 0.5) * 0.6;
-  var ax = ox + Math.cos(-0.95 + tw) * k, ay = oy + Math.sin(-0.95 + tw) * k, bx = ox + Math.cos(2.2 + tw) * k, by = oy + Math.sin(2.2 + tw) * k;
-  var cx = ox + r * 0.3, cy = oy + r * 0.24;
-  var ridge = 'M' + P(ax, ay) + 'Q' + P(cx, cy) + ' ' + P(bx, by);
-  var far = r * 3;
-  var shadeD = ridge + 'L' + P(bx + far, by + far) + 'L' + P(ax + far, ay + far) + 'Z';
-  // lit cap: a small rounded patch NW of centre
-  var cap = [], cr = r * 0.48, cxp = x - r * 0.3, cyp = y - r * 0.26;
-  for (i = 0; i < 7; i++) { var t = i / 7 * Math.PI * 2; cap.push([cxp + Math.cos(t) * cr * (0.8 + rnd(seed + 20 + i) * 0.3) * 1.15, cyp + Math.sin(t) * cr * (0.8 + rnd(seed + 30 + i) * 0.3) * 0.8]); }
-  var specks = '';
-  for (i = 0; i < Math.round(r * 0.7); i++) {
-    var sa = -0.6 + rnd(seed + 40 + i) * 2.2, sr = r * (0.45 + rnd(seed + 60 + i) * 0.38);
-    specks += 'M' + P(x + r * 0.12 + Math.cos(sa) * sr, y + r * 0.1 + Math.sin(sa) * sr * 0.85) + 'h0';
-  }
-  return '<path d="' + d + '" transform="translate(' + f(r * 0.34) + ' ' + f(r * 0.26) + ')" fill="#1d2a20" opacity=".26" filter="url(#soft)"/>' +
-    '<clipPath id="' + id + '"><path d="' + d + '"/></clipPath>' +
-    path(d, 'url(#rock)') +
-    '<g clip-path="url(#' + id + ')">' +
-      path(d, '#f2eee4', null, 0, ' opacity=".38"') +                         // lit NW plane (whole rock, shade laid over)
-      path(shadeD, '#7d776a', null, 0, ' opacity=".42"') +                     // shaded SE plane
-      path(shadeD, 'url(#hatch)', null, 0, '') +                 // hatched like the house poché, the drawing's own shade mark
-      path(ridge, 'none', '#5d584d', f(Math.max(1, r * 0.1)), ' opacity=".35" stroke-linecap="round"') + // core on the ridge
-      path('M' + cap.map(function (q) { return P(q[0], q[1]); }).join('L') + 'Z', '#fbf9f2', null, 0, ' opacity=".26" stroke-linejoin="round"') +                  // lit cap (soft, not a gloss spot)
-      '<path d="' + specks + '" stroke="#4d493f" stroke-width="' + f(Math.max(0.9, r * 0.05)) + '" stroke-linecap="round" opacity=".45"/>' +
-      path(d, 'none', '#fbf9f2', '1', ' opacity=".35" transform="translate(-.8 -.8)"') + // reflected light on the far SE rim reads as the edge lip
-    '</g>' +
-    path(ridge, 'none', INK, 0.6, ' opacity=".5" stroke-linecap="round" clip-path="url(#' + id + ')"') +
-    path(d, 'none', INK, 1.3, ' stroke-linejoin="round"');
-}
-/* Legend swatch (22x14), same rock: replaces the 'Boulder' item in legend() */
-var BOULDER_SWATCH = '<clipPath id="tv-bsw"><path d="M3.2 10.6C2 8.4 3.4 5 6.2 3.6 9 2.2 13.6 2 16.6 3.4 19.6 4.8 20.6 8 19.4 10.2 18 12.2 14 12.6 10.6 12.6 7 12.6 4.4 12.6 3.2 10.6Z"/></clipPath>' +
-  '<path d="M3.2 10.6C2 8.4 3.4 5 6.2 3.6 9 2.2 13.6 2 16.6 3.4 19.6 4.8 20.6 8 19.4 10.2 18 12.2 14 12.6 10.6 12.6 7 12.6 4.4 12.6 3.2 10.6Z" fill="#cbc4b4"/>' +
-  '<path d="M15.4 2Q14.6 8.6 8.4 13.6L22 14 22 2Z" fill="#7d776a" opacity=".42" clip-path="url(#tv-bsw)"/>' +
-  '<path d="M15.4 2Q14.6 8.6 8.4 13.6" fill="none" stroke="#26322a" stroke-width=".5" opacity=".5" clip-path="url(#tv-bsw)"/>' +
-  '<path d="M6.4 6.6C6.6 5.2 8.6 4.4 10.2 4.8 11.4 5.2 11 6.8 9.4 7.2 7.8 7.6 6.2 7.6 6.4 6.6Z" fill="#fbf9f2" opacity=".6"/>' +
-  '<path d="M3.2 10.6C2 8.4 3.4 5 6.2 3.6 9 2.2 13.6 2 16.6 3.4 19.6 4.8 20.6 8 19.4 10.2 18 12.2 14 12.6 10.6 12.6 7 12.6 4.4 12.6 3.2 10.6Z" fill="none" stroke="#26322a" stroke-width="1" stroke-linejoin="round"/>';
   function baseSketch() {
     var s = '<defs>' +
       '<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter>' +
       '<radialGradient id="vol" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#1d2a20" stop-opacity=".18"/></radialGradient>' +
       '<linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd7c9"/><stop offset="1" stop-color="#a59f90"/></linearGradient>' +
       '<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#26322a" stroke-width=".45" opacity=".45"/></pattern>' +
+      '<linearGradient id="tv-eave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a20" stop-opacity=".2"/><stop offset="1" stop-color="#1d2a20" stop-opacity="0"/></linearGradient>' +
       '<clipPath id="bedclip"><path d="M0 58H760V' + 400 + 'H0Z"/></clipPath>' +
+      '<clipPath id="tv-creekclip"><path d="M0 58H606V404H0Z"/></clipPath>' +
       '</defs>';
-    // ground: decomposed granite, an even stipple in three sizes
+    var i, x, y;
+    // ground: decomposed granite. Pale base, broad tone drifts (lighter and darker), then fine grit, coarse grains,
+    // pale quartz flecks and a scatter of small stones, all seeded and clipped to the bed, kept off the walk
     s += '<rect x="0" y="58" width="760" height="350" fill="#ebe0c8"/>';
-    var st = '';
-    for (var gy = 62; gy < 404; gy += 7) for (var gx = 2; gx < 760; gx += 7) {
-      var h = gx * 7.13 + gy * 3.71, jx = (rnd(h) - 0.5) * 6, jy = (rnd(h + 1) - 0.5) * 6, rr = rnd(h + 2);
-      st += '<circle cx="' + f(gx + jx) + '" cy="' + f(gy + jy) + '" r="' + (rr > 0.93 ? 1.4 : rr > 0.6 ? 0.85 : 0.5) + '"/>';
+    var motD = '', motL = '';
+    for (i = 0; i < 60; i++) { var mb = blob(10 + rnd(i * 3.1) * 740, 66 + rnd(i * 5.3) * 330, 12 + rnd(i * 7.7) * 26, 9, i * 11, 1.4, 0.8, 0.22); if (i % 2) motD += mb; else motL += mb; }
+    s += '<g clip-path="url(#bedclip)"><path d="' + motD + '" fill="#d9c7a0" opacity=".14"/><path d="' + motL + '" fill="#f6efdd" opacity=".22"/>';
+    var gF = [], gM = [], gC = [], gQ = [], gR = [], peb = [];
+    for (y = 60; y < 404; y += 4.6) for (x = 1; x < 760; x += 4.6) {
+      var h = x * 7.13 + y * 3.71, jx = (rnd(h) - 0.5) * 4.6, jy = (rnd(h + 1) - 0.5) * 4.6, rr = rnd(h + 2), px = x + jx, py = y + jy;
+      if (px > 603 && px < 657) continue;  // under the walk
+      if (rr < 0.46) gF.push([px, py]); else if (rr < 0.68) gM.push([px, py]); else if (rr < 0.76) gC.push([px, py]); else if (rr < 0.83) gQ.push([px, py]); else if (rr < 0.86) gR.push([px, py]);
+      else if (rr > 0.9975) peb.push([px, py, 1.4 + rnd(h + 5) * 1.6, rnd(h + 6) * 3]);
     }
-    s += '<g fill="#a48c63" opacity=".55" clip-path="url(#bedclip)">' + st + '</g>';
-    // dry creek of river cobbles across the front of the bed
-    var cpts = [], cobbles = '';
-    for (var i = 0; i <= 12; i++) { var cx = i / 12 * 600, cy = 368 + Math.sin(i * 0.9 + 0.6) * 10; cpts.push([cx, cy]); }
-    var creekTop = cpts.map(function (q) { return [q[0], q[1] - 16 - rnd(q[0]) * 4]; }), creekBot = cpts.map(function (q) { return [q[0], q[1] + 14 + rnd(q[0] + 3) * 4]; }).reverse();
-    s += path(smooth(creekTop.concat(creekBot)).replace(/Z$/, 'Z'), '#dcd8cd', null, 0, ' opacity=".9"');
-    for (var c = 0; c < 150; c++) {
-      var t = rnd(c * 3.3), x0 = t * 600, base = 368 + Math.sin(t * 12 * 0.9 + 0.6) * 10, yy = base + (rnd(c * 5.1) - 0.5) * 30;
-      if (x0 > 470 && x0 < 545) continue; // the boulders sit in the creek here
-      var rx = 3 + rnd(c * 7.7) * 4.6, ry = rx * (0.62 + rnd(c) * 0.25), rot = rnd(c * 2.2) * 180;
-      cobbles += '<ellipse cx="' + f(x0 + 1) + '" cy="' + f(yy + 1) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" transform="rotate(' + f(rot) + ' ' + f(x0 + 1) + ' ' + f(yy + 1) + ')" fill="#1d2a20" opacity=".16"/>' +
-        '<ellipse cx="' + f(x0) + '" cy="' + f(yy) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" transform="rotate(' + f(rot) + ' ' + f(x0) + ' ' + f(yy) + ')" fill="' + ['#cfc8b8', '#bdb6a6', '#d8d2c4', '#a9a394'][c % 4] + '" stroke="' + INK + '" stroke-width=".45" stroke-opacity=".6"/>';
+    s += tvDots(gF, '#a48c63', 0.95, ' opacity=".62"') + tvDots(gM, '#8f764d', 1.35, ' opacity=".55"') + tvDots(gR, '#a6683f', 1.3, ' opacity=".45"') +
+      tvDots(gC.map(function (q) { return [q[0] + 0.5, q[1] + 0.45]; }), '#5d4c33', 2.2, ' opacity=".25"') + tvDots(gC, '#8a7655', 2, ' opacity=".7"') + tvDots(gC.map(function (q) { return [q[0] - 0.35, q[1] - 0.35]; }), '#d8c8a4', 0.8) + tvDots(gQ, '#fffaf0', 1.5);
+    // small stones on the DG: a lit top, a shadow to the lower right, a fine outline
+    var pS = '', pB = '', pL = '';
+    peb.forEach(function (q) { var e = 'M' + P(q[0] - q[2], q[1]) + 'a' + f(q[2]) + ' ' + f(q[2] * 0.72) + ' 0 1 0 ' + f(q[2] * 2) + ' 0a' + f(q[2]) + ' ' + f(q[2] * 0.72) + ' 0 1 0 ' + f(-q[2] * 2) + ' 0Z';
+      pS += 'M' + P(q[0] - q[2] + 0.8, q[1] + 0.7) + 'a' + f(q[2]) + ' ' + f(q[2] * 0.72) + ' 0 1 0 ' + f(q[2] * 2) + ' 0a' + f(q[2]) + ' ' + f(q[2] * 0.72) + ' 0 1 0 ' + f(-q[2] * 2) + ' 0Z'; pB += e;
+      pL += 'M' + P(q[0] - q[2] * 0.75, q[1] - q[2] * 0.2) + 'a' + f(q[2] * 0.55) + ' ' + f(q[2] * 0.38) + ' 0 1 0 ' + f(q[2] * 1.1) + ' 0a' + f(q[2] * 0.55) + ' ' + f(q[2] * 0.38) + ' 0 1 0 ' + f(-q[2] * 1.1) + ' 0Z'; });
+    s += path(pS, '#1d2a20', null, 0, ' opacity=".22"') + path(pB, '#b8ad97', INK, 0.4, ' stroke-opacity=".55"') + path(pL, '#efe9dc', null, 0, ' opacity=".8"') + '</g>';
+    // dry creek: a meandering wash of varying width; sand bottom; edge stones set in irregular groups, medium cobble
+    // drifting along the flow line, pebbles spilling out, and gaps where only the sand shows
+    var cY = function (xx) { return 366 + Math.sin(xx * 0.0105 + 0.6) * 8 + Math.sin(xx * 0.029 + 2) * 3.5; };
+    var cW = function (xx) { return 15 + Math.sin(xx * 0.017 + 1.3) * 5 + Math.sin(xx * 0.047) * 2.5; };
+    var cA = function (xx) { return Math.atan2(cY(xx + 2) - cY(xx - 2), 4); };
+    var top = [], bot = [];
+    for (x = -10; x <= 612; x += 12) { top.push([x, cY(x) - cW(x) - rnd(x * 1.3) * 2.5]); bot.push([x, cY(x) + cW(x) * 0.92 + rnd(x * 2.1) * 2.5]); }
+    var creekD = smooth(top.concat(bot.reverse()));
+    s += '<g clip-path="url(#tv-creekclip)">' + path(creekD, '#dcd4c2') + path(creekD, 'none', '#a8987a', 1.6, ' opacity=".45"');
+    var sand = [], sand2 = [];
+    for (i = 0; i < 1300; i++) { var sx = rnd(i * 1.37) * 600, so = (rnd(i * 2.9) - 0.5) * 2; (i % 3 ? sand : sand2).push([sx, cY(sx) + so * cW(sx) * 0.95]); }
+    // a few faint flow lines in the sand
+    var fl = ''; for (i = 0; i < 9; i++) { var fx0 = rnd(i * 4.4) * 560, fo = (rnd(i * 6.1) - 0.5) * 1.2; fl += 'M' + P(fx0, cY(fx0) + fo * cW(fx0)); for (x = fx0 + 6; x < fx0 + 40; x += 6) fl += 'L' + P(x, cY(x) + fo * cW(x)); }
+    s += tvStrokes(fl, '#c7b48d', 0.6, ' opacity=".6"') + tvDots(sand, '#a8966f', 0.7, ' opacity=".65"') + tvDots(sand2, '#fbf5e6', 0.9, ' opacity=".9"') + '</g>';
+    var L = { sh: '', base: {}, body: [], lit: [], ol: '' }, COLS = ['#c9c2b2', '#b7b0a0', '#d6d0c2', '#a9a292', '#c4b79d', '#b3aa9a'];
+    var placed = [];
+    var free = function (px, py, rad) {
+      if (BOULDERS.some(function (b) { return Math.hypot(px - b[0], (py - b[1]) * 1.2) < b[2] + rad; })) return false;  // hidden under the boulders
+      return !placed.some(function (q) { return Math.hypot(px - q[0], py - q[1]) < (rad + q[2]) * 0.86; });
+    };
+    var put = function (px, py, rx, ry, rot, sd, col) { if (!free(px, py, Math.max(rx, ry))) return; placed.push([px, py, Math.max(rx, ry)]); tvCobble(px, py, rx, ry, rot, sd, col, L); };
+    var gap = function (xx) { return Math.sin(xx * 0.043 + 1.1) + Math.sin(xx * 0.11) * 0.6 > 1.05; };  // stretches where the sand shows
+    // edge stones: irregular groups of 2-5 big stones along each bank, with runs of bare bank between
+    var gi = 0;
+    for (var side = -1; side <= 1; side += 2) for (x = 2 + rnd(side) * 12; x < 604; gi++) {
+      var n = 2 + Math.floor(rnd(gi * 3.7 + side) * 4);
+      for (var k = 0; k < n; k++) { var gx = x + k * (11 + rnd(gi * 5 + k) * 5) + (rnd(gi + k * 2.3) - 0.5) * 4, bank = side < 0 ? -cW(gx) : cW(gx) * 0.92;
+        var rx2 = 6.5 + rnd(gi * 1.9 + k) * 4.8, gy = cY(gx) + bank + (rnd(gi * 7 + k) - 0.5) * 5;
+        put(gx, gy, rx2, rx2 * (0.62 + rnd(gi + k * 7) * 0.24), cA(gx) + (rnd(gi * 2.2 + k) - 0.5) * 1.4, Math.round(gx * 13 + side * 7), COLS[Math.floor(rnd(gi * 5 + k) * 6)]);
+        if (rnd(gi * 9 + k) > 0.55) for (var pp = 0; pp < 3; pp++) { var pa = rnd(gi * 11 + k * 3 + pp) * 6.28, pd = rx2 + 2.5 + rnd(gi + pp) * 5; put(gx + Math.cos(pa) * pd, gy + Math.sin(pa) * pd * 0.8, 1.3 + rnd(pp + gi) * 1, 1 + rnd(pp * 2 + gi) * 0.7, pa, 900 + gi * 7 + pp, COLS[(pp + gi) % 6]); }
+      }
+      x += n * 13 + 6 + rnd(gi * 4.1 + side) * 30;
     }
-    s += '<g>' + cobbles + '</g>';
+    // medium cobble drifting along the flow line, in loose drifts, elongated with the flow
+    for (i = 0; i < 520; i++) {
+      var x0 = rnd(i * 3.3 + 0.5) * 600; if (gap(x0) && rnd(i * 8.8) > 0.12) continue; if (rnd(i * 9.9 + Math.floor(x0 / 30)) < 0.15) continue;
+      var off = (rnd(i * 5.1) + rnd(i * 6.7) - 1) * 0.95, y0 = cY(x0) + off * cW(x0), sz = 2.8 + rnd(i * 7.7 + 1) * 2.6 + rnd(i * 7.7) * 1.2;
+      put(x0, y0, sz, sz * (0.6 + rnd(i) * 0.22), cA(x0) + (rnd(i * 2.2) - 0.5) * 0.7, 500 + i * 17, COLS[i % 6]);
+    }
+    // pebbles: fill some gaps and spill a little past the banks onto the DG
+    for (i = 0; i < 220; i++) { var x1 = rnd(i * 2.7 + 9) * 600, o1 = (rnd(i * 4.3) - 0.5) * 2.6, s1 = 1 + rnd(i * 3.9) * 1.3; put(x1, cY(x1) + o1 * cW(x1), s1, s1 * 0.75, rnd(i) * 3, 2000 + i * 5, COLS[(i * 7) % 6]); }
+    var cob = '<path d="' + L.sh + '" fill="#1d2a20" opacity=".22"/>';
+    Object.keys(L.base).forEach(function (k) { cob += path(L.base[k].join(''), tvMix(k, '#4a4538', 0.3)); });
+    cob += path(L.body.join(''), '#e3ddcf', null, 0, ' opacity=".55"') + path(L.lit.join(''), '#faf7ef', null, 0, ' opacity=".7"');
+    cob += path(L.ol, 'none', INK, 0.5, ' stroke-opacity=".62"');
+    s += '<g clip-path="url(#tv-creekclip)">' + cob + '</g>';
     // steel edging along the front of the bed (a thin double line)
     s += '<path d="M0 404H606M654 404H760" stroke="' + INK + '" stroke-width="1.3"/><path d="M0 407H606M654 407H760" stroke="#9a4b2a" stroke-width="1.1"/>';
-    // sidewalk with control joints
-    s += '<rect x="0" y="410" width="760" height="60" fill="#e4e1d8"/><path d="M0 410H760" stroke="' + INK + '" stroke-width="1.3"/>';
-    for (var sj = 64; sj < 760; sj += 64) s += line(sj, 410, sj, 470, INK, 0.45, ' opacity=".5"');
-    // front walk to the door, joints every 4 ft
-    s += '<rect x="606" y="72" width="48" height="338" fill="#e4e1d8" stroke="' + INK + '" stroke-width="1.3"/>';
-    for (var wj = 120; wj < 410; wj += 48) s += line(606, wj, 654, wj, INK, 0.45, ' opacity=".55"');
-    s += '<rect x="596" y="58" width="68" height="16" fill="#dcd8cc" stroke="' + INK + '" stroke-width="1.3"/>';
-    // the house: hatched interior, solid wall poché, windows and a door swing
+    // sidewalk: broom-finished concrete, score joints every 5 ft (60), an expansion joint at 30 ft, the curb along the street
+    s += '<rect x="0" y="410" width="760" height="50" fill="#e4e1d8"/>';
+    var broom = ''; for (y = 413; y < 459; y += 2.2) broom += 'M0 ' + f(y + (rnd(y) - 0.5) * 0.6) + 'H760';
+    s += path(broom, 'none', '#cfcabd', 0.35, ' opacity=".55"');
+    var cs = []; for (i = 0; i < 260; i++) cs.push([rnd(i * 4.1) * 760, 412 + rnd(i * 6.3) * 46]);
+    s += tvDots(cs, '#b9b3a4', 0.8, ' opacity=".6"');
+    var sj = ''; for (x = 60; x < 760; x += 60) if (x !== 360) sj += 'M' + x + ' 410V460';
+    s += path(sj, 'none', INK, 0.6, ' opacity=".55"') + path(sj, 'none', '#f7f5ec', 0.5, ' opacity=".7" transform="translate(-.8 0)"');
+    s += '<rect x="358.8" y="410" width="2.4" height="50" fill="#8a8274" stroke="' + INK + '" stroke-width=".45"/>';
+    s += '<rect x="0" y="460" width="760" height="6.5" fill="#ece9e0"/><path d="M0 460H760" stroke="' + INK + '" stroke-width=".8"/>';
+    s += '<rect x="0" y="466.5" width="760" height="3.5" fill="#a9a597"/><path d="M0 466.5H760" stroke="' + INK + '" stroke-width="1.1"/><path d="M0 467.6H760" stroke="#1d2a20" stroke-width="1" opacity=".25"/>';
+    var cj = ''; for (x = 60; x < 760; x += 60) cj += 'M' + x + ' 460V466.5'; s += path(cj, 'none', INK, 0.45, ' opacity=".5"');
+    s += '<path d="M0 410H760" stroke="' + INK + '" stroke-width="1.3"/>';
+    // front walk: 4x8 in concrete pavers. Soldier course down both edges and across the foot (the sidewalk is the
+    // restraint there), running-bond field laid across the walk, edge restraint shown as the heavy outer line
+    s += '<rect x="606" y="72" width="48" height="338" fill="#ddd2bb"/>';
+    var tone = []; for (i = 0; i < 70; i++) { var tx = 614 + Math.floor(rnd(i * 3.7) * 4) * 8 + (Math.floor(rnd(i * 2.1) * 84) % 2 ? 4 : 0), ty = 74 + Math.floor(rnd(i * 2.1) * 82) * 4; if (tx + 8 <= 646) tone.push('M' + tx + ' ' + ty + 'h8v4h-8Z'); }
+    s += path(tone.join(''), '#cbbfa6', null, 0, ' opacity=".8"');
+    var pv = '';
+    for (y = 74; y < 402; y += 4) { pv += 'M614 ' + y + 'H646'; var odd = ((y - 74) / 4) % 2, xs = odd ? [618, 626, 634, 642] : [622, 630, 638]; xs.forEach(function (xx) { pv += 'M' + xx + ' ' + y + 'v4'; }); }
+    for (y = 74; y < 402; y += 4) pv += 'M606 ' + y + 'h8M646 ' + y + 'h8';
+    for (x = 606; x < 654; x += 4) pv += 'M' + x + ' 402v8';
+    pv += 'M614 74V402M646 74V402M606 402H654';
+    s += path(pv, 'none', '#7d725e', 0.35, ' opacity=".75"');
+    s += path('M614 74V402M646 74V402M606 402H654', 'none', '#fbf6ea', 0.4, ' opacity=".6" transform="translate(.5 .5)"');
+    s += '<rect x="606" y="72" width="48" height="338" fill="none" stroke="' + INK + '" stroke-width="1.3"/>';
+    // stoop: a raised concrete landing at the door, its shadow to the lower right
+    s += '<path d="M664 60H667V77H599V74H664Z" fill="#1d2a20" opacity=".18"/>';
+    s += '<rect x="596" y="58" width="68" height="16" fill="#dcd8cc" stroke="' + INK + '" stroke-width="1.3"/><path d="M597 59.5H663" stroke="#f7f5ec" stroke-width=".8" opacity=".8"/>';
+    // the house: hatched interior, solid wall poché, the stem-wall/foundation line just proud of the wall, and the
+    // roof eave overhead (dashed, the drafting convention), with the eave's shadow on the bed
     s += '<rect x="0" y="0" width="760" height="58" fill="#ddd8ca"/><rect x="0" y="0" width="760" height="50" fill="url(#hatch)"/>';
+    s += '<rect x="0" y="58" width="596" height="12" fill="url(#tv-eave)"/><rect x="664" y="58" width="96" height="12" fill="url(#tv-eave)"/>';
     s += '<path d="M0 50H120M210 50H360M450 50H612M652 50H760" stroke="' + INK + '" stroke-width="0"/>';
     s += '<rect x="0" y="50" width="760" height="8" fill="#2b332c"/>';
+    s += '<path d="M0 60.2H596M664 60.2H760" stroke="' + INK + '" stroke-width=".7"/><path d="M0 59.1H596M664 59.1H760" stroke="#8a8274" stroke-width="1.6" opacity=".55"/>';
+    s += '<path d="M0 68H596M664 68H760" stroke="' + INK + '" stroke-width=".6" stroke-dasharray="7 3 1.5 3" opacity=".6"/>';
     [[120, 210], [360, 450]].forEach(function (wn) { s += '<rect x="' + wn[0] + '" y="50" width="' + (wn[1] - wn[0]) + '" height="8" fill="#f7f5ec" stroke="' + INK + '" stroke-width=".8"/>' + line(wn[0], 54, wn[1], 54, INK, 0.6); });
     s += '<rect x="612" y="49" width="40" height="10" fill="#f7f5ec"/>' + line(612, 50, 612, 12, INK, 1.1) + '<path d="M652 50A40 40 0 0 0 612 10" fill="none" stroke="' + INK + '" stroke-width=".6" stroke-dasharray="3 2"/>';
     s += '<text x="300" y="31" class="lbl" text-anchor="middle" font-size="12" letter-spacing="3" fill="#3a453b">HOUSE</text>';
