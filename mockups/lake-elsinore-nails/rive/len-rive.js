@@ -54,6 +54,20 @@
     brand.addEventListener('pointerenter', on); brand.addEventListener('pointerleave', off);
     brand.addEventListener('focus', on); brand.addEventListener('blur', off);
   }
-  function go() { boxes.forEach(start); }
-  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  // Deferred: the SVG poster shows first. The 1.4 MB runtime loads on the first interaction
+  // (scroll, touch, pointer, key) or when the browser is idle a few seconds after load,
+  // and never on Save-Data or 2G connections.
+  var c = navigator.connection;
+  if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+  var started = false, evs = ['scroll', 'pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel'];
+  function go() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, go, true); });
+    boxes.forEach(function (box) { whenSeen(box, function () { start(box); }, .01); });
+  }
+  evs.forEach(function (e) { window.addEventListener(e, go, { capture: true, passive: true }); });
+  function idle() {
+    setTimeout(function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(go, { timeout: 2000 }); }, 4000);
+  }
+  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
 })();

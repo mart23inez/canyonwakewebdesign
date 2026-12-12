@@ -585,3 +585,6 @@ html.menu-open .site-head { background: var(--porcelain); border-bottom-color: v
   .rev-track { width: auto; flex-wrap: wrap; gap: 14px; padding: 0 var(--gut); }
   .rev-track .rev { margin-right: 0; flex: 1 1 280px; width: auto; }
 }
+
+/* round 6: header call link always a full 44px target */
+.head-call { height: 44px; min-height: 44px; }
