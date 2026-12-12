@@ -26,6 +26,14 @@
     window.matchMedia('(min-width: 1080px)').addEventListener('change', function (m) { if (m.matches) { setMenu(false); } });
   }
 
+  /* ---- logo: on the home page, glide back to the very top (the sticky header is #top, so the hash alone would not move) ---- */
+  var brand = $('.brand');
+  if (brand && $('.hero')) brand.addEventListener('click', function (e) {
+    e.preventDefault(); if (btn && btn.getAttribute('aria-expanded') === 'true') setMenu(false);
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', location.pathname + '#top');
+  });
+
   /* ---- reveals ---- */
   var revs = $$('.reveal, .map');
   if ('IntersectionObserver' in window && !reduce) {

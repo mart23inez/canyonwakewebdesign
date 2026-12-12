@@ -1041,3 +1041,30 @@ h1 { text-shadow: none; }
 @media (max-width: 560px) { .tape-label { font-size: .7rem; letter-spacing: .07em; padding: 6px 10px; } }
 .rev-why { max-width: 70ch; }
 @media (max-width: 700px) { .map-mtn { font-size: 16px; letter-spacing: .1em; } }
+
+/* ===================== round 9 ===================== */
+/* cabinets: clean left-to-right wipe, one tag that swaps its text */
+.swap .swap-after { opacity: 1; clip-path: inset(0 100% 0 0); transition: clip-path .45s var(--ease); }
+.swap[aria-pressed="true"] .swap-after { clip-path: inset(0 0 0 0); }
+@media (hover: hover) { .swap:hover .swap-after { opacity: 1; clip-path: inset(0 0 0 0); } }
+.swap:focus-visible .swap-after { clip-path: inset(0 0 0 0); }
+.still .f-swap { opacity: 1; background: #141517; transition: background-color .3s; }
+.f-swap .ft-a { display: none; }
+.swap[aria-pressed="true"] .f-swap, .swap:focus-visible .f-swap { background: var(--red); }
+.swap[aria-pressed="true"] .ft-b, .swap:focus-visible .ft-b { display: none; }
+.swap[aria-pressed="true"] .ft-a, .swap:focus-visible .ft-a { display: inline; }
+@media (hover: hover) { .swap:hover .f-swap { background: var(--red); } .swap:hover .ft-b { display: none; } .swap:hover .ft-a { display: inline; } }
+@media (prefers-reduced-motion: reduce) { .swap .swap-after, .still .f-swap { transition: none; } }
+
+/* subtle texture on the dark bands: fine grain + brushed lines + a faint diagonal sheen */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  --brush: repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, transparent 1px 4px);
+  --sheen: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.03) 46%, transparent 62%);
+}
+.services, .trust, .reviews, .est-main { background-image: var(--grain), var(--brush), var(--sheen); }
+.work, .area, .faq, .foot { background-image: var(--grain), var(--brush); }
+.hero { background-image: var(--grain), var(--sheen), radial-gradient(90% 80% at 80% 30%, #24262A 0%, #121315 65%); }
+.page-top { background-image: var(--grain), var(--sheen), radial-gradient(90% 120% at 85% 0%, #24262A, #0E0F10 70%); }
+.site-head { background-image: var(--grain); }
+.cert { background-image: var(--grain), linear-gradient(160deg, #24262A, #17181B 60%, #1E1F22); }
