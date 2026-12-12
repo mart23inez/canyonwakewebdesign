@@ -1,8 +1,10 @@
-// Q Nails & Spa concept: menu, header, reveals, open-now line, location picker, review row, FAQ, phone dock.
+// Q Nails & Spa concept: header, phone menu, reveals, open-now line, location picker + map, review glide, FAQ, form, phone bar.
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var T = function (s) { return window.CW ? CW.t(s) : s; };
+  var IO = 'IntersectionObserver' in window;
 
   /* ---- phone menu: a circular wipe from the button; closing plays the same wipe in reverse ---- */
   var head = $('.site-head'), btn = $('.menu-btn'), drawer = $('#drawer'), closeT = 0;
@@ -20,33 +22,38 @@
   }
   if (btn && drawer) {
     btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
-    drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    drawer.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') setMenu(false, true); });
     window.matchMedia('(min-width: 1000px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
   }
 
-  /* ---- header shadow + phone dock after the hero ---- */
-  var dock = $('#dock'), hero = $('.hero'), band = $('.band');
-  var heroGone = false, bandIn = false;
-  function syncDock() { if (dock) dock.classList.toggle('show', heroGone && !bandIn); }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { es.forEach(function (e) { heroGone = !e.isIntersecting; head.classList.toggle('scrolled', heroGone); syncDock(); }); }, { rootMargin: '-40% 0px 0px 0px' }).observe(hero);
-    new IntersectionObserver(function (es) { es.forEach(function (e) { bandIn = e.isIntersecting; syncDock(); }); }, { threshold: .25 }).observe(band);
+  /* ---- header scroll state + phone bar after the hero (hidden again over the footer) ---- */
+  var dock = $('#dock'), hero = $('.hero'), foot = $('.foot');
+  var heroGone = false, footIn = false;
+  function syncDock() { if (dock) dock.classList.toggle('show', heroGone && !footIn); }
+  function onScroll() { head.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if (IO) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { heroGone = !e.isIntersecting; syncDock(); }); }, { rootMargin: '-55% 0px 0px 0px' }).observe(hero);
+    new IntersectionObserver(function (es) { es.forEach(function (e) { footIn = e.isIntersecting; syncDock(); }); }, { threshold: .05 }).observe(foot);
   }
 
-  /* ---- current section in desktop nav ---- */
+  /* ---- current section in the desktop nav ---- */
   var navLinks = $$('.nav a');
-  if ('IntersectionObserver' in window) {
+  if (IO) {
     var secIO = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) navLinks.forEach(function (a) { a.classList.toggle('cur', a.getAttribute('href') === '#' + e.target.id); }); });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['menu', 'locations', 'perks', 'reviews', 'faq'].forEach(function (id) { var el = document.getElementById(id); if (el) secIO.observe(el); });
+    ['services', 'visit', 'reviews', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) secIO.observe(el); });
+    // back at the hero (or in the perks band, which has no nav link), no link is current
+    ['perks'].forEach(function (id) { secIO.observe(document.getElementById(id)); });
+    secIO.observe(hero);
   }
 
-  /* ---- reveals ---- */
+  /* ---- reveals (headings, frames and blocks only) ---- */
   var revs = $$('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px', threshold: .08 });
+  if (IO && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
     revs.forEach(function (el) { io.observe(el); });
   } else revs.forEach(function (el) { el.classList.add('in'); });
 
@@ -70,22 +77,21 @@
   }
   function markToday(scope) { $$('.week li', scope).forEach(function (li) { li.classList.toggle('today', +li.dataset.d === now.day); }); }
 
-  /* ---- location picker (add-on) ---- */
+  /* ---- location picker (add-on): card, map camera and pin move together ---- */
   var picker = $('#picker');
   if (picker) {
     var tabs = $$('[role="tab"]', picker), glide = $('.pt-glide', picker), panel = $('#loc-panel');
     var cam = $('.map-cam'), pinIn = $('.pin-in'), cap = $('.map-cap');
     var F = function (k) { return $('[data-f="' + k + '"]', panel); };
-    var leHours = F('hours').innerHTML;
+    var leHours = F('hours').innerHTML, leActions = F('actions').innerHTML;
     var cities = { le: [323, 332], co: [84, 125], mv: [420, 63] };
+    var pend = function (s) { return '<span class="pending">' + s + '</span>'; };
     var data = {
-      le: { eyebrow: 'Q Nails &amp; Spa · Lake Elsinore', city: 'Lake Elsinore', addr: '31500 Grape St, Ste 6<br>Lake Elsinore, CA 92532', phone: '<a href="tel:+19516748881">(951) 674-8881</a>', hours: leHours,
-        actions: '<a class="lp-book" href="tel:+19516748881"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book at Lake Elsinore</a><a class="lp-link" href="https://www.google.com/maps/search/?api=1&amp;query=Q+Nails+%26+Spa+31500+Grape+St+Ste+6+Lake+Elsinore+CA+92532" target="_blank" rel="noopener">Open in Google Maps<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>',
-        cap: 'Grape St, Lake Elsinore' },
-      co: { eyebrow: 'Q Nails &amp; Spa · Corona', city: 'Corona', addr: '<span class="pending">Address confirmed at launch</span>', phone: '<span class="pending">Phone number at launch</span>', hours: '<span class="pending">Hours confirmed at launch</span>',
-        actions: '<span class="lp-book is-pending"><svg aria-hidden="true"><use href="#i-cal"/></svg>Corona booking link at launch</span>', cap: 'Corona · details at launch' },
-      mv: { eyebrow: 'Q Nails &amp; Spa · Moreno Valley', city: 'Moreno Valley', addr: '<span class="pending">Address confirmed at launch</span>', phone: '<span class="pending">Phone number at launch</span>', hours: '<span class="pending">Hours confirmed at launch</span>',
-        actions: '<span class="lp-book is-pending"><svg aria-hidden="true"><use href="#i-cal"/></svg>Moreno Valley booking link at launch</span>', cap: 'Moreno Valley · details at launch' }
+      le: { eyebrow: 'Q Nails &amp; Spa · Lake Elsinore', city: 'Lake Elsinore', addr: '31500 Grape St, Ste 6<br>Lake Elsinore, CA 92532', phone: '<a href="tel:+19516748881">(951) 674-8881</a>', hours: leHours, actions: leActions, cap: 'Grape St, Lake Elsinore' },
+      co: { eyebrow: 'Q Nails &amp; Spa · Corona', city: 'Corona', addr: pend('Address confirmed at launch'), phone: pend('Phone number at launch'), hours: pend('Hours confirmed at launch'),
+        actions: '<span class="lp-go is-pending"><svg aria-hidden="true"><use href="#i-route"/></svg>Corona directions at launch</span>', cap: 'Corona · details at launch' },
+      mv: { eyebrow: 'Q Nails &amp; Spa · Moreno Valley', city: 'Moreno Valley', addr: pend('Address confirmed at launch'), phone: pend('Phone number at launch'), hours: pend('Hours confirmed at launch'),
+        actions: '<span class="lp-go is-pending"><svg aria-hidden="true"><use href="#i-route"/></svg>Moreno Valley directions at launch</span>', cap: 'Moreno Valley · details at launch' }
     };
     var current = 'le', swapT = 0;
     function placeGlide(b) { glide.style.setProperty('--gx', b.offsetLeft + 'px'); glide.style.setProperty('--gw', b.offsetWidth + 'px'); }
@@ -136,46 +142,39 @@
     $$('.city').forEach(function (g) { g.classList.toggle('on', g.dataset.city === 'le'); });
     placeGlide(tabs[0]);
     window.addEventListener('resize', function () { placeGlide(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0]); });
-    // the pin drops in the first time the map is seen
-    if ('IntersectionObserver' in window && !reduce) {
-      pinIn.style.opacity = '0';
-      new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { o.disconnect(); pinIn.style.opacity = ''; pinIn.classList.add('drop'); } }); }, { threshold: .5 }).observe($('.map'));
+
+    // the shaded-relief layer loads only when the map is near the screen; the pin drops in the first time it is seen
+    var relief = $('.qm-relief'), mapEl = $('.map');
+    function loadRelief() {
+      if (!relief || relief.getAttribute('href')) return;
+      relief.addEventListener('load', function () { relief.classList.add('ready'); });
+      relief.setAttribute('href', relief.getAttribute('data-href'));
+      setTimeout(function () { relief.classList.add('ready'); }, 1500);
     }
+    if (IO) {
+      new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { o.disconnect(); loadRelief(); } }); }, { rootMargin: '700px 0px' }).observe(mapEl);
+      if (!reduce) {
+        pinIn.style.opacity = '0';
+        new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { o.disconnect(); pinIn.style.opacity = ''; pinIn.classList.add('drop'); } }); }, { threshold: .5 }).observe(mapEl);
+      }
+    } else loadRelief();
   }
 
-  /* ---- review row: drag with the mouse, swipe on touch, slow auto-advance that pauses itself ---- */
-  var row = $('#rev-row');
-  if (row) {
-    var down = false, sx = 0, sl = 0, moved = false, hold = false, holdT = 0;
-    row.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = false; sx = e.clientX; sl = row.scrollLeft; });
-    window.addEventListener('pointermove', function (e) {
-      if (!down) return; var dx = e.clientX - sx;
-      if (!moved && Math.abs(dx) > 5) { moved = true; row.classList.add('dragging'); }
-      if (moved) row.scrollLeft = sl - dx;
+  /* ---- reviews: an endless glide; it stops on hover, focus or touch, and stays still under reduced motion ---- */
+  var row = $('#rev-row'), track = $('.rev-track');
+  if (row && track && !reduce) {
+    $$('.rev', track).forEach(function (card) {
+      var c = card.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', ''); c.classList.add('clone');
+      $$('img', c).forEach(function (im) { im.alt = ''; });
+      track.appendChild(c);
     });
-    window.addEventListener('pointerup', function () {
-      if (!down) return; down = false;
-      if (moved) {
-        var v = row.scrollLeft; row.classList.remove('dragging');
-        row.scrollLeft = v; // let snap settle from where the drag ended
-      }
-    });
-    row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
-    function pause() { hold = true; clearTimeout(holdT); }
-    function resume(ms) { clearTimeout(holdT); holdT = setTimeout(function () { hold = false; }, ms || 2500); }
-    row.addEventListener('mouseenter', pause); row.addEventListener('mouseleave', function () { resume(800); });
-    row.addEventListener('focusin', pause); row.addEventListener('focusout', function () { resume(); });
-    row.addEventListener('touchstart', pause, { passive: true }); row.addEventListener('touchend', function () { resume(6000); });
-    var seen = false;
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { seen = e.isIntersecting; }); }, { threshold: .4 }).observe(row);
-    if (!reduce) setInterval(function () {
-      if (hold || down || !seen || document.hidden) return;
-      var card = row.querySelector('.rev'); if (!card) return;
-      var step = card.getBoundingClientRect().width + 16;
-      var max = row.scrollWidth - row.clientWidth;
-      if (max <= 4) return;
-      row.scrollTo({ left: row.scrollLeft >= max - 4 ? 0 : row.scrollLeft + step, behavior: 'smooth' });
-    }, 5200);
+    var setDur = function () { track.style.setProperty('--dur', Math.round(track.scrollWidth / 2 / 34) + 's'); };
+    setDur(); window.addEventListener('resize', setDur);
+    track.classList.add('glide');
+    var holdT = 0;
+    row.addEventListener('touchstart', function () { clearTimeout(holdT); row.classList.add('hold'); }, { passive: true });
+    row.addEventListener('touchend', function () { clearTimeout(holdT); holdT = setTimeout(function () { row.classList.remove('hold'); }, 4000); });
+    if (IO) new IntersectionObserver(function (es) { es.forEach(function (e) { track.style.animationPlayState = e.isIntersecting ? '' : 'paused'; }); }).observe(row);
   }
 
   /* ---- service cards: swipe progress on phones ---- */
@@ -185,15 +184,47 @@
     cardsEl.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
   }
 
-  /* ---- FAQ: 3 on phone, 5 on desktop, then More ---- */
+  /* ---- FAQ: 3 on phone, 5 on desktop, then More; Fewer folds them back ---- */
   var list = $('#faq-list'), more = $('.faq-more');
   if (list && more) {
+    var label = $('span', more);
     more.addEventListener('click', function () {
-      var hidden = $$('.qa', list).filter(function (q) { return getComputedStyle(q).display === 'none'; });
-      hidden.forEach(function (q) { q.classList.add('fresh'); });
-      list.classList.add('all');
-      more.setAttribute('aria-expanded', 'true');
-      if (hidden[0]) hidden[0].querySelector('summary').focus({ preventScroll: true });
+      var open = list.classList.contains('all');
+      if (!open) {
+        var hidden = $$('.qa', list).filter(function (q) { return getComputedStyle(q).display === 'none'; });
+        hidden.forEach(function (q) { q.classList.add('fresh'); q.dataset.extra = '1'; });
+        list.classList.add('all');
+        more.setAttribute('aria-expanded', 'true');
+        label.textContent = T('Fewer questions');
+        if (hidden[0]) hidden[0].querySelector('summary').focus({ preventScroll: true });
+      } else {
+        $$('.qa[data-extra]', list).forEach(function (q) { q.open = false; q.classList.remove('fresh'); delete q.dataset.extra; });
+        list.classList.remove('all');
+        more.setAttribute('aria-expanded', 'false');
+        label.textContent = T('More questions');
+        more.focus({ preventScroll: true });
+      }
+    });
+    document.addEventListener('cwlang', function () { label.textContent = T(list.classList.contains('all') ? 'Fewer questions' : 'More questions'); });
+  }
+
+  /* ---- message form: errors next to each field; the endpoint is wired at launch ---- */
+  var form = $('#msg-form');
+  if (form) {
+    var status = $('#form-status');
+    var rules = [['f-name', 'e-name', function (v) { return v.trim().length > 0; }], ['f-email', 'e-email', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }], ['f-msg', 'e-msg', function (v) { return v.trim().length > 1; }]];
+    function check(id, eid, ok, show) {
+      var f = document.getElementById(id), e = document.getElementById(eid), good = ok(f.value);
+      if (show || f.getAttribute('aria-invalid') === 'true') { f.setAttribute('aria-invalid', good ? 'false' : 'true'); e.hidden = good; }
+      return good;
+    }
+    rules.forEach(function (r) { document.getElementById(r[0]).addEventListener('input', function () { check(r[0], r[1], r[2], false); }); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = null;
+      rules.forEach(function (r) { if (!check(r[0], r[1], r[2], true) && !bad) bad = document.getElementById(r[0]); });
+      if (bad) { status.textContent = ''; bad.focus(); return; }
+      status.textContent = T('Looks good. In this mockup nothing is sent; the form is connected at launch.');
     });
   }
 })();

@@ -78,6 +78,17 @@
       if (art && window.matchMedia('(hover: hover)').matches) art.addEventListener('pointerenter', paint);
     }
   }
-  function go() { boxes.forEach(start); }
-  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  // the runtime (~1.5 MB) waits for the first sign of a person (scroll, pointer, touch, key) or ~3.5 s of quiet after load,
+  // so it never competes with the first paint; the drawn posters cover the gap
+  var started = false, evs = ['scroll', 'pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel'];
+  function go() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, go, { passive: true }); });
+    boxes.forEach(start);
+  }
+  function arm() {
+    evs.forEach(function (e) { window.addEventListener(e, go, { passive: true }); });
+    setTimeout(go, 3500);
+  }
+  if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm);
 })();
