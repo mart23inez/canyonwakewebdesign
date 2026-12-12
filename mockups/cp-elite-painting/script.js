@@ -116,7 +116,7 @@
     v.addEventListener('play', syncV); v.addEventListener('pause', syncV);
     vPlay.addEventListener('click', function () { if (v.paused) { userPaused = false; tryPlay(); } else { userPaused = true; v.pause(); } });
     big.addEventListener('click', function () { userPaused = false; tryPlay(); });
-    vSnd.addEventListener('click', function () {
+    if (vSnd) vSnd.addEventListener('click', function () {
       v.muted = !v.muted;
       vSnd.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
       vSnd.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
