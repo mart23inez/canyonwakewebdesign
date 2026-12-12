@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* owner notes: hidden unless ?notes=1 (kept for the tab) */(function(d){try{var m=/[?&]notes=([01])/.exec(location.search);if(m)sessionStorage.setItem('cw-notes',m[1]);if((m?m[1]:sessionStorage.getItem('cw-notes'))==='1')d.classList.add('show-notes')}catch(e){}})(document.documentElement)</script><style>html:not(.show-notes) .owner-note{display:none!important}</style>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Order Ahead for Pickup | Shoreline Coffee House, Lake Elsinore (concept)</title>
@@ -11,7 +12,7 @@
 <link rel="preload" href="fonts/caprasimo-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/commissioner-oblique-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2719%27 fill=%27%232A1B14%27/%3E%3Cpath d=%27M8 26c3-3 5.5-3 8 0s5 3 8 0 5.5-3 8 0%27 fill=%27none%27 stroke=%27%23E9C99A%27 stroke-width=%272.2%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M14 13h12v3a6 6 0 0 1-12 0z%27 fill=%27%23E9C99A%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=up1212c">
+<link rel="stylesheet" href="styles.css?v=ll3">
 <script>document.documentElement.classList.add('js')</script>
 <script>try{if(/[?&]lang=es\b/.test(location.search)||(!/[?&]lang=en\b/.test(location.search)&&localStorage.getItem('shoreline-lang')==='es'))document.documentElement.classList.add('es-pending')}catch(e){}</script>
 <!-- Fictional concept site: no LocalBusiness schema on purpose (site-builder rule). -->
@@ -19,7 +20,7 @@
 <body data-page="order">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="notice" role="note">
+<div class="notice owner-note" role="note">
   <p><span class="notice-long">A concept website by Canyon Wake Web Design. Shoreline Coffee House is a fictional café: the photos are illustrative and the prices are samples.</span><span class="notice-short">Concept by Canyon Wake. Fictional café, sample prices.</span></p>
 </div>
 
@@ -80,7 +81,7 @@
       <div class="order-head">
         <div>
           <h2 id="order-title" class="h-xl">Write up an order ticket</h2>
-          <p class="tag-sample">Order-ahead mockup: nothing is paid or charged here. The café confirms your order and pickup time.</p>
+          <p class="tag-sample owner-note">Order-ahead mockup: nothing is paid or charged here. The café confirms your order and pickup time.</p>
         </div>
         <p class="lede">Choose a pickup order to pick items and a time, or a group request for meetings, teams and catering. Leave your email for the reply; a phone number is optional.</p>
       </div>
@@ -229,7 +230,7 @@
                     <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 35h38l-3 5H8z"/><path d="M7 35c1.5-12 18.5-12 20 0-5.5-5-14.5-5-20 0z"/><path d="M12.6 27.2l1.6 3.6M21.4 27.2l-1.6 3.6" opacity=".55"/><path d="M29 35v-4.5c0-3 3-5 6.5-5s6.5 2 6.5 5V35"/><path d="M35.5 30.3a1.1 1.1 0 1 1 1.1-1.1 2.4 2.4 0 0 1-2.4 2.4 3.6 3.6 0 0 1-3.6-3.6" opacity=".55"/></svg><p><b>Pastry trays</b><span>from the morning case</span></p></li>
                     <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 14h20l-3 28H17z"/><path d="M15 22h18"/><path d="M26 14l4-8h5"/><circle cx="22" cy="31" r="3"/></svg><p><b>Tea, lemonade</b><span>and drinks for non-coffee people</span></p></li>
                   </ul>
-                  <p class="gi-foot ph">Group menu, minimums and notice needed: the café confirms.</p>
+                  <p class="gi-foot ph owner-note">Group menu, minimums and notice needed: the café confirms.</p>
                 </div>
               </div>
             </div>
@@ -254,7 +255,7 @@
               <p class="rc-sub"><span>Tax</span><span>at the counter</span></p>
               <p class="rc-total"><span>Estimate</span><span data-rc-total>$0.00</span></p>
               
-              <p class="rc-fine">Sample prices for this concept; the café sets its own. You pay at pickup.</p>
+              <p class="rc-fine"><span class="owner-note">Sample prices for this concept; the café sets its own. </span>You pay at pickup.</p>
             </div>
             <div class="rc-perf" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 17M8.5 15.5 20 7"/></svg><span>Your details</span></div>
             <div class="rc-fields">
@@ -289,7 +290,7 @@
               <p class="f-status" role="status" data-status></p>
             </div>
             <div class="rc-barcode" aria-hidden="true"></div>
-            <p class="rc-mock">Mockup: no payment details are ever asked for here.</p>
+            <p class="rc-mock owner-note">Mockup: no payment details are ever asked for here.</p>
             <p class="rc-thanks" aria-hidden="true">&#8212; Thank you &#8212;</p>
            </div>
           </div>
@@ -306,8 +307,8 @@
     <div>
       <p class="foot-name">Shoreline Coffee House</p>
       <p>Main Street, historic downtown<br>Lake Elsinore, CA 92530</p>
-      <p class="ph">Street number, phone and hours: the café adds these.</p>
-      <div class="foot-social">
+      <p class="ph owner-note">Street number, phone and hours: the café adds these.</p>
+      <div class="foot-social owner-note">
         <ul aria-label="Social pages (sample, not linked yet)">
           <li><span class="fs-ic" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".9" class="fs-dot"/></svg></span></li>
           <li><span class="fs-ic" role="img" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M13.2 20.5v-7.3h2.3M10.6 13.2h4.9M13.2 13.2v-2.4c0-1.5.9-2.4 2.6-2.3"/></svg></span></li>
@@ -336,10 +337,10 @@
       </ul>
     </div>
     <div class="credits">
-      <div class="cred-col"><p class="cred-h">Photography</p><p>Illustrative sample photos from Unsplash, to be replaced with the café&rsquo;s own.</p>
+      <div class="cred-col"><p class="cred-h">Photography</p><p class="owner-note">Illustrative sample photos from Unsplash, to be replaced with the café&rsquo;s own.</p>
         <details class="cred-more"><summary>Photographers <span>(41)</span></summary><ul class="cred-list"><li><a href="https://unsplash.com/photos/yr9l_xQPDL0">99.films</a></li><li><a href="https://unsplash.com/photos/qXLReVbjxvg">Andreas Behr</a></li><li><a href="https://unsplash.com/photos/P3uyZxdjhX8">arh Lee</a></li><li><a href="https://unsplash.com/photos/GYwEIAoXUl0">Aurora</a></li><li><a href="https://unsplash.com/photos/Di2oDZKW2es">Barney Goodman</a></li><li><a href="https://unsplash.com/photos/a4IKXD6TV-E">biyunfei yang</a></li><li><a href="https://unsplash.com/photos/_6h13vrKKO4">Benoit Debaix</a></li><li><a href="https://unsplash.com/photos/LlFnVVQIZAE">Chris Kofoed</a></li><li><a href="https://unsplash.com/photos/9rTEwV_G0Do">Crew</a></li><li><a href="https://unsplash.com/photos/V-s4u3Q5HKI">Enras Rams</a></li><li><a href="https://unsplash.com/photos/X-V9r34NYnI">Finn</a></li><li><a href="https://unsplash.com/photos/uOfcSAwYWT0">Francesco Liotti</a></li><li><a href="https://unsplash.com/photos/1r_k74aEK58">Gonzalo Mendiola</a></li><li><a href="https://unsplash.com/photos/HDvVQJNSq9Y">Janesca</a></li><li><a href="https://unsplash.com/photos/pDC7vQrW-EM">João Marcelo Martins</a></li><li><a href="https://unsplash.com/photos/U4kneR_s7bU">Liana S</a></li><li><a href="https://unsplash.com/photos/Mktsq968hdg">Liz Brenden</a></li><li><a href="https://unsplash.com/photos/VANvc2u1eic">Luke Tokaryk</a></li><li><a href="https://unsplash.com/photos/AYdJM-HiSUM">Matt Hoffman</a></li><li><a href="https://unsplash.com/photos/RZJRWMnd0DM">Mohamed Shaffaf</a></li><li>Nadia Valko (<a href="https://unsplash.com/photos/7QlJ79Cj43w">1</a>, <a href="https://unsplash.com/photos/F0XGFD9Z1Uk">2</a>)</li><li><a href="https://unsplash.com/photos/Gem-Yi6p1BU">Natallia Strok</a></li><li>Nathan Dumlao (<a href="https://unsplash.com/photos/So7cyDtlmls">1</a>, <a href="https://unsplash.com/photos/z3em1GBRhvY">2</a>, <a href="https://unsplash.com/photos/2z3MOB3kfJU">3</a>)</li><li><a href="https://unsplash.com/photos/qm7hrKF6lq0">Rexi Pratama</a></li><li><a href="https://unsplash.com/photos/7zow7-ZranQ">Sepehr Moazed</a></li><li><a href="https://unsplash.com/photos/b4lcWyZ0acg">Yuliia Martsynkevych</a></li><li><a href="https://unsplash.com/photos/BQ58QRplx9U">Zhen Yao</a></li><li><a href="https://unsplash.com/photos/aY4cDTBrpmk">Đào Việt Hoàng</a></li><li><a href="https://unsplash.com/photos/eSzClaMXNkk">Ben Moreland</a></li><li><a href="https://unsplash.com/photos/X6aY_j6JD_Y">Blake Wisz</a></li><li>Mae Mu (<a href="https://unsplash.com/photos/eNfR6MUyjBI">1</a>, <a href="https://unsplash.com/photos/t-0rX27Xiy0">2</a>)</li><li><a href="https://unsplash.com/photos/TecD-1MTMiE">Laura Chouette</a></li><li><a href="https://unsplash.com/photos/jzaA_v8ucGs">Mikey Frost</a></li><li><a href="https://unsplash.com/photos/5sD2TgDZOxA">Alexandra Mendívil</a></li><li><a href="https://unsplash.com/photos/vfl6y292kSI">Sebastian Schuster</a></li><li><a href="https://unsplash.com/photos/qj_zfYm-sdI">Natalie Behn</a></li><li><a href="https://unsplash.com/photos/FK-UKNip0pE">Chris Tweten</a></li><li><a href="https://unsplash.com/photos/Pqt1yIF-Fw0">Caroline Green</a></li><li><a href="https://unsplash.com/photos/LMVyTSnPheo">Tayla Brand</a></li><li><a href="https://unsplash.com/photos/_BW-YmENFcM">Benjamin Guardia</a></li><li><a href="https://unsplash.com/photos/UFw41NOCOmw">Alicia Christin Gerald</a></li></ul></details></div>
       <div class="cred-col"><p class="cred-h">Object cut-outs</p><p>From Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Coffee_bean_transparent.png">coffee bean</a> by Chiccodoro (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Fish_knive_IKEA.png">fish knife</a> by Saibo and <a href="https://commons.wikimedia.org/wiki/File:Moka_Express_sideview.png">moka pot</a> by Hans Chr. R. and Saibo (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Napkins_-_isolated.png">napkins</a> and <a href="https://commons.wikimedia.org/wiki/File:Plasticware_-_isolated.png">cutlery</a> by Alanthebox (CC0).</p></div>
-      <div class="cred-col"><p class="cred-h">Map</p><p>Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p><p class="cred-note">Concept by Canyon Wake Web Design; nothing on this site takes payment or sends orders.</p></div>
+      <div class="cred-col"><p class="cred-h">Map</p><p>Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p><p class="cred-note">Concept by Canyon Wake Web Design &middot; fictional caf&eacute; &middot; photos are stand-ins &middot; prices and reviews are samples &middot; nothing here takes payment or sends an order</p></div>
     </div>
   </div>
   <p class="foot-word" aria-hidden="true">Shoreline</p>
@@ -351,7 +352,7 @@
   <a href="order.html#order" aria-current="page">Order<span class="util-n" data-util-count hidden></span></a>
 </nav>
 
-<script src="lang.js?v=up1212c"></script>
+<script src="lang.js?v=ll1"></script>
 <script src="script.js?v=up1212e"></script>
 <script src="rive/shoreline-rive.js?v=up1212c" defer></script>
 </body>

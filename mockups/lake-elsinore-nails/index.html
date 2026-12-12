@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* owner notes: hidden unless ?notes=1 (kept for the tab) */(function(d){try{var m=/[?&]notes=([01])/.exec(location.search);if(m)sessionStorage.setItem('cw-notes',m[1]);if((m?m[1]:sessionStorage.getItem('cw-notes'))==='1')d.classList.add('show-notes')}catch(e){}})(document.documentElement)</script><style>html:not(.show-notes) .owner-note{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){var d=document.documentElement,l='en',k='cw-len-lang';try{var m=/[?&]lang=(es|en)\b/.exec(location.search);if(m){l=m[1];try{localStorage.setItem(k,l)}catch(e){}}else if(localStorage.getItem(k)==='es')l='es'}catch(e){}d.lang=l;if(l==='es'){d.className+=' i18n-wait';setTimeout(function(){d.className=d.className.replace(' i18n-wait','')},3000)}})()</script>
 <meta name="robots" content="noindex, nofollow">
@@ -11,7 +12,7 @@
 <link rel="preload" href="fonts/source-serif-4-italic-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=flowlang">
+<link rel="stylesheet" href="styles.css?v=ll1">
 <script>document.documentElement.classList.add('js')</script>
 <meta name="theme-color" content="#F4F6F5">
 <!-- LAUNCH: swap to real domain -->
@@ -104,24 +105,24 @@
       <a class="btn btn-main" href="tel:+19513993774"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-cal"/></svg><span data-es="Agenda tu cita">Book an appointment</span></a>
       <p data-es="<span class=&quot;cl-rule&quot; aria-hidden=&quot;true&quot;></span>o llama al <a href=&quot;tel:+19513993774&quot;>(951) 399-3774</a>" class="call-line"><span class="cl-rule" aria-hidden="true"></span>or call <a href="tel:+19513993774">(951) 399-3774</a></p>
     </div>
-    <p class="hero-note"><span data-es="Por ahora las citas son por teléfono. El enlace para agendar en línea se agrega al lanzar." class="quiet">Booking is by phone for now. Online booking link added at launch.</span></p>
-    <p class="status" data-status><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-clock"/></svg><span class="st-main" data-status-main>Mon–Sat 9:30 am–7:30 pm · Sun 10 am–6 pm</span> <span data-es="El horario se confirma al lanzar" class="quiet">Hours confirmed at launch</span></p>
+    <p class="hero-note"><span data-es="Las citas son por teléfono. <span class=&quot;owner-note&quot;>El enlace para agendar en línea se agrega al lanzar.</span>" class="quiet">Booking is by phone. <span class="owner-note">Online booking link added at launch.</span></span></p>
+    <p class="status" data-status><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-clock"/></svg><span class="st-main" data-status-main>Mon–Sat 9:30 am–7:30 pm · Sun 10 am–6 pm</span> <span data-es="El horario se confirma al lanzar" class="quiet owner-note">Hours confirmed at launch</span></p>
   </div>
 
   <div data-es-aria="Fotos de muestra: el bar de uñas y dos sets terminados" class="hero-art" aria-label="Stand-in photos: the nail bar and two finished sets">
     <figure class="pillar p1">
       <img data-es-alt="Un bar de uñas luminoso con una larga fila de estaciones blancas de manicure y una pared de esmaltes" src="https://images.unsplash.com/photo-1652869122685-c7792ef56ee2?auto=format&fit=crop&w=700&q=70" srcset="https://images.unsplash.com/photo-1652869122685-c7792ef56ee2?auto=format&fit=crop&w=420&q=70 420w, https://images.unsplash.com/photo-1652869122685-c7792ef56ee2?auto=format&fit=crop&w=700&q=70 700w, https://images.unsplash.com/photo-1652869122685-c7792ef56ee2?auto=format&fit=crop&w=1000&q=70 1000w" sizes="(min-width:1000px) 18vw, 34vw" width="700" height="1100" alt="A bright nail bar with a long row of white manicure stations and a wall of polish">
-      <figcaption data-es="Foto de muestra" class="stand-in">Stand-in photo</figcaption>
+      <figcaption data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</figcaption>
     </figure>
     <figure class="pillar p2">
       <img data-es-alt="Una mano con uñas cuadradas en un degradado suave de azul y blanco" src="https://images.unsplash.com/photo-1772322586702-73125782bd99?auto=format&fit=crop&w=700&q=72" srcset="https://images.unsplash.com/photo-1772322586702-73125782bd99?auto=format&fit=crop&w=420&q=72 420w, https://images.unsplash.com/photo-1772322586702-73125782bd99?auto=format&fit=crop&w=700&q=72 700w, https://images.unsplash.com/photo-1772322586702-73125782bd99?auto=format&fit=crop&w=1000&q=72 1000w" sizes="(min-width:1000px) 18vw, 34vw" width="700" height="1100" alt="A hand with square nails in a soft blue and white ombre">
-      <figcaption data-es="Foto de muestra" class="stand-in">Stand-in photo</figcaption>
+      <figcaption data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</figcaption>
     </figure>
     <figure class="pillar p3">
       <img data-es-alt="Uñas largas cromadas con joyitas sobre una tela satinada" src="https://images.unsplash.com/photo-1777287216954-2b4b22bb6bf2?auto=format&fit=crop&w=700&q=70" srcset="https://images.unsplash.com/photo-1777287216954-2b4b22bb6bf2?auto=format&fit=crop&w=420&q=70 420w, https://images.unsplash.com/photo-1777287216954-2b4b22bb6bf2?auto=format&fit=crop&w=700&q=70 700w, https://images.unsplash.com/photo-1777287216954-2b4b22bb6bf2?auto=format&fit=crop&w=1000&q=70 1000w" sizes="(min-width:1000px) 18vw, 34vw" width="700" height="1100" alt="Long chrome and jewelled nail art on a satin cloth">
-      <figcaption data-es="Foto de muestra" class="stand-in">Stand-in photo</figcaption>
+      <figcaption data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</figcaption>
     </figure>
-    <p class="own-photos"><svg width="34" height="8" aria-hidden="true"><use href="#i-wave"/></svg><span data-es="Aquí van tus propias fotos">Your own photos go here</span></p>
+    <p class="own-photos owner-note"><svg width="34" height="8" aria-hidden="true"><use href="#i-wave"/></svg><span data-es="Aquí van tus propias fotos">Your own photos go here</span></p>
   </div>
 
   <svg class="waterline" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -138,14 +139,14 @@
   </div>
   <div data-es-aria="Fotos de uñas deslizándose despacio. Pasa el cursor, enfoca o toca para pausar." class="strip" data-marquee="left" tabindex="0" aria-label="Nail photos, gliding slowly. Hover, focus or touch to pause.">
     <ul class="strip-track" role="list">
-      <li><figure><img data-es-alt="Manicure nude suave en uñas cortas y redondas" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1630843599725-32ead7671867?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="Soft nude manicure on short round nails"><figcaption><span data-es="Nude, cortas y redondas">Nude, short &amp; round</span><span data-es="Foto de muestra" class="stand-in">Stand-in photo</span></figcaption></figure></li>
-      <li><figure><img data-es-alt="Manicure francés con detalles de brillantina fina" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1772322586754-34c9e6f5be6f?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="French manicure with fine glitter accents"><figcaption><span data-es="Francés con brillantina">French with glitter</span><span data-es="Foto de muestra" class="stand-in">Stand-in photo</span></figcaption></figure></li>
-      <li><figure><img data-es-alt="Uñas almendradas rojas con letras pintadas a mano" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="Red almond nails with hand-lettered nail art"><figcaption><span data-es="Rojo almendrado, con letras">Red almond, lettering</span><span data-es="Foto de muestra" class="stand-in">Stand-in photo</span></figcaption></figure></li>
-      <li><figure><img data-es-alt="Uñas cromadas color taupe, brillosas, bajo el sol cálido" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1736434518489-0eb84070017f?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="Glossy taupe chrome nails in warm sunlight"><figcaption><span data-es="Cromo taupe">Taupe chrome</span><span data-es="Foto de muestra" class="stand-in">Stand-in photo</span></figcaption></figure></li>
-      <li><figure><img data-es-alt="Uñas negras y doradas con un anillo de plata" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1604654894611-6973b376cbde?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="Black and gold nails with a silver ring"><figcaption><span data-es="Negro y dorado">Black &amp; gold</span><span data-es="Foto de muestra" class="stand-in">Stand-in photo</span></figcaption></figure></li>
-      <li><figure><img data-es-alt="Una manicurista pintando una uña turquesa de acento" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1659391542239-9648f307c0b1?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="A nail tech painting a turquoise accent nail"><figcaption><span data-es="Uña de acento, en proceso">Accent nail, in progress</span><span data-es="Foto de muestra" class="stand-in">Stand-in photo</span></figcaption></figure></li>
-      <li><figure><img data-es-alt="Esmalte rosa con brillantina aplicándose" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="Pink glitter polish being applied"><figcaption><span data-es="Brillantina rosa">Pink glitter</span><span data-es="Foto de muestra" class="stand-in">Stand-in photo</span></figcaption></figure></li>
-      <li><figure><img data-es-alt="Frascos de esmalte en malva, gris y mora sobre un mostrador blanco" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1602585578130-c9076e09330d?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="Nail polish bottles in mauve, grey and berry on a white counter"><figcaption><span data-es="Tonos en el mostrador">Shades on the counter</span><span data-es="Foto de muestra" class="stand-in">Stand-in photo</span></figcaption></figure></li>
+      <li><figure><img data-es-alt="Manicure nude suave en uñas cortas y redondas" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1630843599725-32ead7671867?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="Soft nude manicure on short round nails"><figcaption><span data-es="Nude, cortas y redondas">Nude, short &amp; round</span><span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span></figcaption></figure></li>
+      <li><figure><img data-es-alt="Manicure francés con detalles de brillantina fina" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1772322586754-34c9e6f5be6f?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="French manicure with fine glitter accents"><figcaption><span data-es="Francés con brillantina">French with glitter</span><span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span></figcaption></figure></li>
+      <li><figure><img data-es-alt="Uñas almendradas rojas con letras pintadas a mano" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="Red almond nails with hand-lettered nail art"><figcaption><span data-es="Rojo almendrado, con letras">Red almond, lettering</span><span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span></figcaption></figure></li>
+      <li><figure><img data-es-alt="Uñas cromadas color taupe, brillosas, bajo el sol cálido" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1736434518489-0eb84070017f?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="Glossy taupe chrome nails in warm sunlight"><figcaption><span data-es="Cromo taupe">Taupe chrome</span><span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span></figcaption></figure></li>
+      <li><figure><img data-es-alt="Uñas negras y doradas con un anillo de plata" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1604654894611-6973b376cbde?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="Black and gold nails with a silver ring"><figcaption><span data-es="Negro y dorado">Black &amp; gold</span><span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span></figcaption></figure></li>
+      <li><figure><img data-es-alt="Una manicurista pintando una uña turquesa de acento" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1659391542239-9648f307c0b1?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="A nail tech painting a turquoise accent nail"><figcaption><span data-es="Uña de acento, en proceso">Accent nail, in progress</span><span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span></figcaption></figure></li>
+      <li><figure><img data-es-alt="Esmalte rosa con brillantina aplicándose" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="Pink glitter polish being applied"><figcaption><span data-es="Brillantina rosa">Pink glitter</span><span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span></figcaption></figure></li>
+      <li><figure><img data-es-alt="Frascos de esmalte en malva, gris y mora sobre un mostrador blanco" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1602585578130-c9076e09330d?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="Nail polish bottles in mauve, grey and berry on a white counter"><figcaption><span data-es="Tonos en el mostrador">Shades on the counter</span><span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span></figcaption></figure></li>
     </ul>
   </div>
 </section>
@@ -155,42 +156,42 @@
   <div class="sec-head">
     <p data-es="El menú" class="eyebrow">The menu</p>
     <h2 data-es="Manos y pies, <em>hechos en la barra.</em>" id="svc-h">Hands &amp; feet, <em>done at the bar.</em></h2>
-    <p data-es="Desde un arreglo rápido hasta un set esculpido completo. Dinos qué buscas y tu manicurista te guía con la forma, el largo y el tono. <span class=&quot;quiet-tag&quot;>Precios confirmados al lanzar</span>" class="sec-lede">From a quick clean-up to a full sculpted set. Tell us what you’re after and your tech will walk you through shape, length and shade. <span class="quiet-tag">Prices confirmed at launch</span></p>
+    <p data-es="Desde un arreglo rápido hasta un set esculpido completo. Dinos qué buscas y tu manicurista te guía con la forma, el largo y el tono. <span class=&quot;quiet-tag owner-note&quot;>Precios confirmados al lanzar</span>" class="sec-lede">From a quick clean-up to a full sculpted set. Tell us what you’re after and your tech will walk you through shape, length and shade. <span class="quiet-tag owner-note">Prices confirmed at launch</span></p>
   </div>
   <div class="svc-grid">
     <article class="svc s-mani reveal">
       <img data-es-alt="Un manicure en proceso en una estación blanca" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1693776529070-2cdea397595b?auto=format&fit=crop&w=1000&q=70" srcset="https://images.unsplash.com/photo-1693776529070-2cdea397595b?auto=format&fit=crop&w=600&q=70 600w, https://images.unsplash.com/photo-1693776529070-2cdea397595b?auto=format&fit=crop&w=1000&q=70 1000w, https://images.unsplash.com/photo-1693776529070-2cdea397595b?auto=format&fit=crop&w=1400&q=70 1400w" sizes="(min-width:1000px) 50vw, 100vw" width="1000" height="800" alt="A manicure in progress at a white nail station">
-      <span data-es="Foto de muestra" class="stand-in">Stand-in photo</span>
+      <span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span>
       <div class="svc-card"><span class="svc-n">01</span><h3 data-es="Manicure">Manicures</h3><p data-es="Forma, cuidado de cutícula, masaje de manos y esmalte. Elige esmalte regular o sube a gel para un acabado brillante que no se despostilla en un día.">Shaping, cuticle care, a hand massage and polish. Choose regular polish, or upgrade to gel for a glossy finish that won’t chip in a day.</p><ul class="svc-tags" role="list"><li data-es="Regular o gel">Regular or gel</li><li data-es="Masaje de manos">Hand massage</li></ul></div>
     </article>
     <article class="svc s-pedi reveal">
       <img data-es-alt="Dedos de los pies con esmalte azul oscuro" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1778098221994-015e8abb4336?auto=format&fit=crop&w=700&q=70" width="700" height="700" alt="Toes with dark blue polish">
-      <span data-es="Foto de muestra" class="stand-in">Stand-in photo</span>
+      <span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span>
       <div class="svc-card"><span class="svc-n">02</span><h3 data-es="Pedicure">Pedicures</h3><p data-es="Remojo tibio, cuidado de uñas y cutículas, suavizado de talones, masaje y esmalte.">A warm soak, nail and cuticle care, smoothing for heels, a massage and polish.</p></div>
     </article>
     <article class="svc s-gel reveal">
       <img data-es-alt="Uñas de gel blanco lechoso" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1633955726992-2b7c0d2d2a69?auto=format&fit=crop&w=700&q=70" width="700" height="700" alt="Milky white gel nails">
-      <span data-es="Foto de muestra" class="stand-in">Stand-in photo</span>
+      <span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span>
       <div class="svc-card"><span class="svc-n">03</span><h3 data-es="Gel">Gel</h3><p data-es="Se cura bajo una lámpara, así que sales con las uñas secas y con un brillo intenso que dura.">Cured under a lamp so it’s dry when you leave, with a high shine that lasts.</p></div>
     </article>
     <article class="svc s-acr reveal">
       <img data-es-alt="Uñas largas en negro y carey con un anillo dorado" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=70" width="700" height="700" alt="Long nails in black and tortoiseshell with a gold ring">
-      <span data-es="Foto de muestra" class="stand-in">Stand-in photo</span>
+      <span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span>
       <div class="svc-card"><span class="svc-n">04</span><h3 data-es="Acrílico">Acrylic</h3><p data-es="Sets completos y rellenos para más largo y resistencia, con la forma que tú quieras.">Full sets and fills for extra length and strength, shaped the way you like.</p></div>
     </article>
     <article class="svc s-dip reveal">
       <img data-es-alt="Uñas dip en azul marino, dorado y blanco" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1754799670312-8e7da8e40ad7?auto=format&fit=crop&w=700&q=70" width="700" height="700" alt="Navy, gold and white dip powder nails">
-      <span data-es="Foto de muestra" class="stand-in">Stand-in photo</span>
+      <span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span>
       <div class="svc-card"><span class="svc-n">05</span><h3 data-es="Polvo dip">Dip powder</h3><p data-es="El color se arma en capas finas de polvo: resistente, ligero y sin lámpara.">Colour built up in thin powder layers: strong, light and no lamp needed.</p></div>
     </article>
     <article class="svc s-art reveal">
       <img data-es-alt="Arte de uñas pintado a mano, un árbol de invierno en azul marino y blanco" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1735236007245-9dc6e28bbe56?auto=format&fit=crop&w=1000&q=70" srcset="https://images.unsplash.com/photo-1735236007245-9dc6e28bbe56?auto=format&fit=crop&w=600&q=70 600w, https://images.unsplash.com/photo-1735236007245-9dc6e28bbe56?auto=format&fit=crop&w=1000&q=70 1000w" sizes="(min-width:1000px) 50vw, 100vw" width="1000" height="600" alt="Hand-painted winter tree nail art in navy and white">
-      <span data-es="Foto de muestra" class="stand-in">Stand-in photo</span>
+      <span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span>
       <div class="svc-card"><span class="svc-n">06</span><h3 data-es="Arte en uñas">Nail art</h3><p data-es="Puntas francesas, cromo, brillantina, uñas de acento o un diseño pintado a mano. Trae una captura del look que te encanta.">French tips, chrome, glitter, accent nails or a hand-painted design. Bring a screenshot of the look you love.</p><ul class="svc-tags" role="list"><li data-es="Francés">French</li><li data-es="Cromo">Chrome</li><li data-es="Pintado a mano">Hand-painted</li></ul></div>
     </article>
     <article class="svc s-spa reveal">
       <img data-es-alt="Herramientas de manicure limpias sobre una toalla blanca" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1775500835259-d3b3f6d6e2f2?auto=format&fit=crop&w=1000&q=70" srcset="https://images.unsplash.com/photo-1775500835259-d3b3f6d6e2f2?auto=format&fit=crop&w=600&q=70 600w, https://images.unsplash.com/photo-1775500835259-d3b3f6d6e2f2?auto=format&fit=crop&w=1000&q=70 1000w" sizes="(min-width:1000px) 50vw, 100vw" width="1000" height="600" alt="Clean manicure tools laid out on a white towel">
-      <span data-es="Foto de muestra" class="stand-in">Stand-in photo</span>
+      <span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span>
       <div class="svc-card"><span class="svc-n">07</span><h3 data-es="Servicios de spa">Spa services</h3><p data-es="Date un respiro con cuidados extra para manos y pies: masajes más largos, exfoliantes y tratamientos suavizantes. Pregunta cuáles hay hoy.">Slow down with extra care for hands and feet: longer massages, scrubs and softening treatments. Ask which ones are on today’s menu.</p></div>
     </article>
   </div>
@@ -199,7 +200,7 @@
 <!-- ================= ESTIMATOR (ADD-ON) ================= -->
 <section class="build" id="build" aria-labelledby="build-h">
   <div class="build-head">
-    <p data-es="Extra de ejemplo · desde $150" class="addon-chip">Add-on · from $150</p>
+    <p data-es="Extra de ejemplo · desde $150" class="addon-chip owner-note">Add-on · from $150</p>
     <h2 data-es="Arma tu set <em>antes de sentarte.</em>" id="build-h">Build your set <em>before you sit down.</em></h2>
     <p data-es="Elige servicio, forma, largo y acabado. Verás una vista previa y un tiempo aproximado, así la llamada toma diez segundos. Tu manicurista confirma el precio en el salón." class="sec-lede on-dark">Pick a service, shape, length and finish. You’ll see a preview and a typical time, so the call takes ten seconds. Your tech confirms the price at the salon.</p>
   </div>
@@ -285,7 +286,7 @@
         <div class="tk-time"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-clock"/></svg><span><span data-es="Tiempo típico">Typical time</span> <strong data-time>about 30 min</strong></span></div>
         <p data-es="Precio confirmado en el salón" class="tk-price">Price confirmed at the salon</p>
         <a class="btn btn-book" href="tel:+19513993774" data-book><span data-es="Reservar este set">Book this set</span><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <p data-es="Llama al (951) 399-3774 y léeles el set de arriba. <span class=&quot;quiet&quot;>Los tiempos son una guía. Precios y tiempos se confirman al lanzar.</span>" class="tk-hint" id="build-note">Calls (951) 399-3774. Read them the set above. <span class="quiet">Times are a guide. Prices and times confirmed at launch.</span></p>
+        <p data-es="Llama al (951) 399-3774 y léeles el set de arriba. <span class=&quot;quiet&quot;>Los tiempos son una guía. <span class=&quot;owner-note&quot;>Precios y tiempos se confirman al lanzar.</span></span>" class="tk-hint" id="build-note">Call (951) 399-3774 and read them the set above. <span class="quiet">Times are a guide. <span class="owner-note">Prices and times confirmed at launch.</span></span></p>
       </div>
   </form>
 </section>
@@ -294,14 +295,14 @@
 <section class="salon" id="salon" aria-labelledby="salon-h">
   <div class="salon-photo reveal">
     <img data-es-alt="Un bar de uñas largo y luminoso con estaciones blancas, sillas y una pared de esmaltes" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1652869119567-c1acee6e6d33?auto=format&fit=crop&w=1400&q=70" srcset="https://images.unsplash.com/photo-1652869119567-c1acee6e6d33?auto=format&fit=crop&w=700&q=70 700w, https://images.unsplash.com/photo-1652869119567-c1acee6e6d33?auto=format&fit=crop&w=1400&q=70 1400w, https://images.unsplash.com/photo-1652869119567-c1acee6e6d33?auto=format&fit=crop&w=2000&q=70 2000w" sizes="(min-width:1000px) 60vw, 100vw" width="1400" height="1000" alt="A long, bright nail bar with white stations, chairs and a polish wall">
-    <span data-es="Foto de muestra" class="stand-in">Stand-in photo</span>
+    <span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span>
     <button type="button" class="hot h1" aria-expanded="false" aria-controls="hot-1"><span data-es="Estilo barra" class="sr">Bar-style setup</span></button>
     <div data-es="<strong>Estilo barra</strong>Quienes lo visitan describen un ambiente estilo barra: te sientas en el mostrador." class="hot-card" id="hot-1" hidden><strong>Bar-style setup</strong>Visitors describe a bar-style setup: you pull up a seat at the counter.</div>
     <button type="button" class="hot h2" aria-expanded="false" aria-controls="hot-2"><span data-es="Muy limpio" class="sr">Very clean</span></button>
     <div data-es="<strong>Muy limpio</strong>“Muy limpio” es como los clientes describen el salón en línea, de principio a fin." class="hot-card" id="hot-2" hidden><strong>Very clean</strong>“Very clean” is how visitors describe the salon online, start to finish.</div>
     <button type="button" class="hot h3" aria-expanded="false" aria-controls="hot-3"><span data-es="Moderno y elegante" class="sr">Chic and modern</span></button>
     <div data-es="<strong>Moderno y elegante</strong>Un salón moderno y elegante, en Suite B &amp;amp; C de Riverside Drive." class="hot-card" id="hot-3" hidden><strong>Chic &amp; modern</strong>A modern, chic room, in Suite B &amp; C on Riverside Drive.</div>
-    <p class="own-photos on-photo"><svg width="34" height="8" aria-hidden="true"><use href="#i-wave"/></svg><span data-es="Aquí van tus propias fotos">Your own photos go here</span></p>
+    <p class="own-photos on-photo owner-note"><svg width="34" height="8" aria-hidden="true"><use href="#i-wave"/></svg><span data-es="Aquí van tus propias fotos">Your own photos go here</span></p>
   </div>
   <div class="salon-copy">
     <p data-es="El salón" class="eyebrow">The salon</p>
@@ -314,7 +315,7 @@
     </ul>
     <figure class="salon-small reveal">
       <img data-es-alt="Una manicurista con guantes rosas limando la uña de una clienta" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1792679430432-145c5c79a498?auto=format&fit=crop&w=800&h=520&q=70" width="800" height="520" alt="A nail tech in pink gloves filing a client’s nail">
-      <figcaption data-es="Foto de muestra" class="stand-in">Stand-in photo</figcaption>
+      <figcaption data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</figcaption>
     </figure>
   </div>
 </section>
@@ -324,15 +325,16 @@
   <div class="sec-head">
     <p data-es="Reseñas" class="eyebrow">Reviews</p>
     <h2 data-es="Cómo suena <em>una buena visita.</em>" id="rev-h">What a good visit <em>sounds like.</em></h2>
-    <p data-es="Reseñas de muestra para esta maqueta. Al lanzar se convierten en reseñas reales que tú eliges, con un enlace a tu perfil de Google." class="sec-lede">Sample reviews for this mockup. At launch, these become real reviews you choose, with a link to your Google profile.</p>
+    <p data-es="Reseñas de muestra" class="rev-sample">Sample reviews</p>
+    <p data-es="Reseñas de muestra para esta maqueta. Al lanzar se convierten en reseñas reales que tú eliges, con un enlace a tu perfil de Google." class="sec-lede owner-note">Sample reviews for this mockup. At launch, these become real reviews you choose, with a link to your Google profile.</p>
   </div>
   <div data-es-aria="Reseñas de muestra, deslizándose despacio. Pasa el cursor, enfoca o toca para pausar." class="rev-row" data-marquee="right" tabindex="0" aria-label="Sample reviews, gliding slowly. Hover, focus or touch to pause.">
     <div class="rev-track">
-    <figure class="rev"><blockquote><p data-es="“Todo súper limpio y el estilo barra está padrísimo. Mi set de gel almendrado todavía se ve nuevo.”">“So clean, and the bar setup is such a vibe. My gel almond set still looks brand new.”</p></blockquote><figcaption><span class="rv-name">Marisol R.</span><span data-es="Reseña de muestra · ficticia, para esta maqueta" class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
-    <figure class="rev"><blockquote><p data-es="“Fui por mani y pedi con mi hermana. Se tomaron su tiempo con la forma y el masaje fue lo mejor.”">“Booked a mani and pedi with my sister. They took their time on shaping and the massage was the best part.”</p></blockquote><figcaption><span class="rv-name">Jenna T.</span><span data-es="Reseña de muestra · ficticia, para esta maqueta" class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
-    <figure class="rev"><blockquote><p data-es="“Les enseñé una captura de puntas francesas cromadas y salí con exactamente eso. Un lugar muy elegante.”">“Showed a screenshot of chrome French tips and walked out with exactly that. Super chic place.”</p></blockquote><figcaption><span class="rv-name">Alyssa M.</span><span data-es="Reseña de muestra · ficticia, para esta maqueta" class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
-    <figure class="rev"><blockquote><p data-es="“Mi lugar de siempre para dip. Rápidos, amables y todo impecable.”">“My go-to for dip. Quick, friendly, and everything is spotless.”</p></blockquote><figcaption><span class="rv-name">Dana P.</span><span data-es="Reseña de muestra · ficticia, para esta maqueta" class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
-    <figure class="rev"><blockquote><p data-es="“Fui por un relleno y salí con florecitas pintadas a mano en dos uñas. Ya estoy planeando mi próximo set.”">“Came in for a fill, left with tiny hand-painted flowers on two nails. Already planning my next set.”</p></blockquote><figcaption><span class="rv-name">Krystal V.</span><span data-es="Reseña de muestra · ficticia, para esta maqueta" class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
+    <figure class="rev"><blockquote><p data-es="“Todo súper limpio y el estilo barra está padrísimo. Mi set de gel almendrado todavía se ve nuevo.”">“So clean, and the bar setup is such a vibe. My gel almond set still looks brand new.”</p></blockquote><figcaption><span class="rv-name">Marisol R.</span><span data-es="Reseña de muestra · ficticia, para esta maqueta" class="rv-tag owner-note">Sample review · fictional, for this mockup</span></figcaption></figure>
+    <figure class="rev"><blockquote><p data-es="“Fui por mani y pedi con mi hermana. Se tomaron su tiempo con la forma y el masaje fue lo mejor.”">“Booked a mani and pedi with my sister. They took their time on shaping and the massage was the best part.”</p></blockquote><figcaption><span class="rv-name">Jenna T.</span><span data-es="Reseña de muestra · ficticia, para esta maqueta" class="rv-tag owner-note">Sample review · fictional, for this mockup</span></figcaption></figure>
+    <figure class="rev"><blockquote><p data-es="“Les enseñé una captura de puntas francesas cromadas y salí con exactamente eso. Un lugar muy elegante.”">“Showed a screenshot of chrome French tips and walked out with exactly that. Super chic place.”</p></blockquote><figcaption><span class="rv-name">Alyssa M.</span><span data-es="Reseña de muestra · ficticia, para esta maqueta" class="rv-tag owner-note">Sample review · fictional, for this mockup</span></figcaption></figure>
+    <figure class="rev"><blockquote><p data-es="“Mi lugar de siempre para dip. Rápidos, amables y todo impecable.”">“My go-to for dip. Quick, friendly, and everything is spotless.”</p></blockquote><figcaption><span class="rv-name">Dana P.</span><span data-es="Reseña de muestra · ficticia, para esta maqueta" class="rv-tag owner-note">Sample review · fictional, for this mockup</span></figcaption></figure>
+    <figure class="rev"><blockquote><p data-es="“Fui por un relleno y salí con florecitas pintadas a mano en dos uñas. Ya estoy planeando mi próximo set.”">“Came in for a fill, left with tiny hand-painted flowers on two nails. Already planning my next set.”</p></blockquote><figcaption><span class="rv-name">Krystal V.</span><span data-es="Reseña de muestra · ficticia, para esta maqueta" class="rv-tag owner-note">Sample review · fictional, for this mockup</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -359,7 +361,7 @@
           <tr data-day="0"><th data-es="Domingo" scope="row">Sunday</th><td>10 am – 6 pm</td></tr>
         </tbody>
       </table>
-      <p data-es="El horario se confirma al lanzar." class="quiet">Hours confirmed at launch.</p>
+      <p data-es="El horario se confirma al lanzar." class="quiet owner-note">Hours confirmed at launch.</p>
     </div>
 
     <div class="v-card v-contact reveal">
@@ -381,7 +383,7 @@
 
     <figure class="v-lake reveal">
       <img data-es-alt="Vista de un lago y un pueblo desde los cerros" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1635193193657-5a68e6f4acc5?auto=format&fit=crop&w=1000&q=70" srcset="https://images.unsplash.com/photo-1635193193657-5a68e6f4acc5?auto=format&fit=crop&w=600&q=70 600w, https://images.unsplash.com/photo-1635193193657-5a68e6f4acc5?auto=format&fit=crop&w=1000&q=70 1000w" sizes="(min-width:1000px) 30vw, 100vw" width="1000" height="700" alt="A view over a lake and town from the hills">
-      <figcaption><span class="lake-word">Lake Elsinore, CA</span><span data-es="Foto de muestra" class="stand-in">Stand-in photo</span></figcaption>
+      <figcaption><span class="lake-word">Lake Elsinore, CA</span><span data-es="Foto de muestra" class="stand-in owner-note">Stand-in photo</span></figcaption>
     </figure>
   </div>
 </section>
@@ -419,8 +421,8 @@
     <div class="f-col"><h3 data-es="Horario">Hours</h3><p data-es="Lun–Sáb 9:30 am–7:30 pm<br>Dom 10 am–6 pm">Mon–Sat 9:30 am–7:30 pm<br>Sun 10 am–6 pm</p></div>
   </div>
   <div class="foot-base">
-    <p data-es="Maqueta de concepto de Canyon Wake Web Design. No es el sitio oficial de Lake Elsinore Nails.">Concept mockup by Canyon Wake Web Design. Not the live Lake Elsinore Nails site.</p>
-    <p data-es="Fotos de muestra de Unsplash. Tus propias fotos van aquí al lanzar.">Stand-in photos from Unsplash. Your own photos go here at launch.</p>
+    <p data-es="Maqueta de concepto de Canyon Wake Web Design · no es el sitio oficial de Lake Elsinore Nails · fotos de muestra · reseñas de ejemplo">Concept mockup by Canyon Wake Web Design · not the live Lake Elsinore Nails site · photos are stand-ins · reviews are samples</p>
+    <p data-es="Fotos de muestra de Unsplash. Tus propias fotos van aquí al lanzar." class="owner-note">Stand-in photos from Unsplash. Your own photos go here at launch.</p>
   </div>
 </footer>
 

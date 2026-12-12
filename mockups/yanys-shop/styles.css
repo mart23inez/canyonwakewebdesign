@@ -912,3 +912,6 @@ html.i18n-wait body { visibility: hidden; }
 .lang.lang-drawer { width: fit-content; }
 .lang-drawer .lang-btn { min-height: 48px; min-width: 104px; padding: 0 18px; font-size: .92rem; letter-spacing: .02em; }
 @media (max-width: 959px) { header .lang:not(.lang-drawer) { display: none !important; } }
+
+/* launch look (2026-12-12): with owner notes off, the sample-reviews label is one quiet small-caps line on the plum band (no marigold tag); ?notes=1 brings back the full note in its tag */
+html:not(.show-notes) .sample-label { background: none; padding: 0; border-radius: 0; color: #E8C9DA; font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }

@@ -536,7 +536,7 @@
     preview.classList.remove('bump'); void preview.offsetWidth; preview.classList.add('bump');
     setTimeout(() => preview.classList.remove('bump'), 200);
     const sep = /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? '&' : '?';
-    smsBtn.href = `sms:+19515550142${sep}body=${encodeURIComponent(s)}`;
+    smsBtn.href = `sms:+19515550186${sep}body=${encodeURIComponent(s)}`;
   }
   pills.forEach(p => p.addEventListener('click', () => { p.setAttribute('aria-pressed', String(p.getAttribute('aria-pressed') !== 'true')); syncSms(); }));
   car.addEventListener('input', () => { if (car.value.trim()) { carErr.hidden = true; car.removeAttribute('aria-invalid'); } syncSms(); });

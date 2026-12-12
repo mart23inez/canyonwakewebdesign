@@ -241,6 +241,18 @@ window.CW_ES = {
   'Shop': 'Barbería',
   'Near Central Ave & Allan St': 'Cerca de Central Ave y Allan St',
   '© 2026 Cali Fades Barbershop · Lake Elsinore, CA': '© 2026 Cali Fades Barbershop · Lake Elsinore, CA',
+  'Sample reviews': 'Reseñas de muestra',
+  'Prices are filled in at launch ·': 'Los precios se agregan al lanzar el sitio ·',
+  '10% off any service on your first visit': '10% de descuento en cualquier servicio en tu primera visita',
+  '<b>Prefer to book?</b> Cali Fades is listed on Fresha. <em class="owner-note">The booking link goes here at launch.</em>': '<b>¿Prefieres agendar?</b> Cali Fades está en Fresha. <em class="owner-note">El enlace para agendar va aquí al lanzar el sitio.</em>',
+  'Tuesday to Saturday, 9 am to 5 pm. Closed Sunday and Monday.': 'De martes a sábado, de 9 am a 5 pm. Cerrado domingo y lunes.',
+  'Cali Fades is listed on Fresha.': 'Cali Fades está en Fresha.',
+  'The direct booking link goes on this page at launch.': 'El enlace directo para agendar se pone en esta página al lanzar el sitio.',
+  'Or call (951) 409-3076, or just walk in.': 'O llama al (951) 409-3076, o llega sin cita.',
+  'Kids’ cuts are on the menu.': 'Los cortes para niños están en el menú.',
+  'Ages and prices are confirmed at launch.': 'Las edades y los precios se confirman al lanzar el sitio.',
+  'Concept mockup by Canyon Wake Web Design · not the live Cali Fades site · photos are stand-ins · reviews are samples': 'Maqueta de concepto de Canyon Wake Web Design · no es el sitio oficial de Cali Fades · fotos de muestra · reseñas de ejemplo',
+  '· photos from Unsplash; the chair is an illustration': '· fotos de Unsplash; la silla es una ilustración',
   'Concept mockup by Canyon Wake Web Design. Not the live Cali Fades site. Photos are stand-ins from Unsplash; reviews are fictional samples; the chair is an illustration.': 'Maqueta de concepto de Canyon Wake Web Design. No es el sitio oficial de Cali Fades. Las fotos son de muestra, tomadas de Unsplash; las reseñas son ejemplos ficticios; la silla es una ilustración.',
   'Language / Idioma': 'Idioma / Language'
 };

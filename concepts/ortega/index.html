@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* owner notes: hidden unless ?notes=1 (kept for the tab) */(function(d){try{var m=/[?&]notes=([01])/.exec(location.search);if(m)sessionStorage.setItem('cw-notes',m[1]);if((m?m[1]:sessionStorage.getItem('cw-notes'))==='1')d.classList.add('show-notes')}catch(e){}})(document.documentElement)</script><style>html:not(.show-notes) .owner-note{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Ortega Street Barbers | Neighborhood barbers in Lake Elsinore (concept)</title>
@@ -13,23 +14,23 @@
 <link rel="preload" href="fonts/librefranklin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="images/hero-art-1600.webp" imagesrcset="images/hero-art-800.webp 800w, images/hero-art-1600.webp 1600w, images/hero-art.webp 2400w" imagesizes="calc(100vw - 88px)" media="(min-width: 761px)" fetchpriority="high">
 <link rel="preload" as="image" href="images/hero-art-phone-800.webp" imagesrcset="images/hero-art-phone-800.webp 800w, images/hero-art-phone.webp 1560w" imagesizes="calc(100vw - 48px)" media="(max-width: 760px)" fetchpriority="high">
-<script>document.documentElement.classList.add('js');(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)/.exec(location.search),l=m?m[1]:localStorage.getItem('os-lang');if(l==='es'){d.lang='es';d.classList.add('es-pending');setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
+<script>document.documentElement.classList.add('js');(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)\b/.exec(location.search),l=m?m[1]:localStorage.getItem('os-lang');if(l==='es'){d.lang='es';d.classList.add('es-pending');setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=flow1">
+<link rel="stylesheet" href="styles.css?v=flow2ll">
 <!-- GSAP 3.15.1 + ScrollTrigger (GreenSock standard license) and Lenis 1.3 (MIT): local copies in vendor/, no CDN -->
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="vendor/lenis.min.js"></script>
-<script defer src="script.js?v=33"></script>
+<script defer src="script.js?v=34ll"></script>
 <script defer src="motion.js?v=7"></script>
-<script defer src="rive/rive-pieces.js?v=flow1"></script>
-<script defer src="es.js?v=3"></script>
+<script defer src="rive/rive-pieces.js?v=flow2"></script>
+<script defer src="es.js?v=4ll"></script>
 <script defer src="lang.js?v=1"></script>
 <script defer src="menu.js?v=1"></script>
 </head>
 <body class="os os-home">
 <a class="skip" href="#main">Skip to content</a>
-<p class="concept-bar"><span class="concept-tag">Concept</span> Mockup by Canyon Wake Web Design. Ortega Street Barbers is a fictional shop and every photo is illustrative stock.</p>
+<p class="concept-bar owner-note"><span class="concept-tag">Concept</span> Mockup by Canyon Wake Web Design. Ortega Street Barbers is a fictional shop and every photo is illustrative stock.</p>
 
 <header class="os-bar" id="top">
   <div class="os-bar-in">
@@ -47,10 +48,9 @@
     </nav>
     <div class="os-acts">
       <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
-      <!-- Placeholder: no number exists yet, so this is not a tel: link. It points to the visit note that says so. -->
-      <a class="os-call" href="#shop-contact" aria-label="Call the shop: the phone number is added at launch">
+      <a class="os-call" href="tel:+19515550163">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
-        <span><b>Call<span class="os-call-x"> the shop</span></b><span class="launch">Number added at launch</span></span>
+        <span><b>Call<span class="os-call-x"> the shop</span></b><span class="os-num">(951) 555-0163</span></span>
       </a>
       <button type="button" class="os-menu-btn" aria-expanded="false" aria-controls="os-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mb-1" d="M4 7h16"/><path class="mb-2" d="M4 12h16"/><path class="mb-3" d="M4 17h16"/></svg><span class="os-menu-t">Menu</span></button>
     </div>
@@ -63,7 +63,7 @@
 <nav class="os-mini" id="os-mini" aria-label="Sections" inert>
   <a class="os-mini-brand" href="#top" data-top><img src="rive/ortega-mark.svg" width="34" height="34" alt=""><span>Ortega Street</span></a>
   <span class="os-mini-links"><a href="#barbers"><span class="os-nav-n" aria-hidden="true">01</span><span class="os-nav-w">Barbers</span></a><a href="#work"><span class="os-nav-n" aria-hidden="true">02</span><span class="os-nav-w">Their work</span></a><a href="#visit"><span class="os-nav-n" aria-hidden="true">03</span><span class="os-nav-w">Visit</span></a><a href="#questions"><span class="os-nav-n" aria-hidden="true">04</span><span class="os-nav-w">Questions</span></a><a href="#book" class="os-mini-book" data-book><span class="os-nav-n" aria-hidden="true">05</span><span class="os-nav-w">Book</span></a></span>
-  <a class="os-mini-call" href="#shop-contact" aria-label="Call the shop: the phone number is added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span><b>Call<span class="os-call-x"> the shop</span></b><small>Number added at launch</small></span></a>
+  <a class="os-mini-call" href="tel:+19515550163"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span><b>Call<span class="os-call-x"> the shop</span></b><small>(951) 555-0163</small></span></a>
   <div class="lang lang-mini" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
   <span class="os-mini-stripe" aria-hidden="true"></span>
 </nav>
@@ -98,11 +98,11 @@
     <div class="pst-foot">
       <figure class="pst-proof">
         <blockquote class="pst-q">"Told Mateo what I wanted and he got it first try. The line-up held for two weeks."</blockquote>
-        <figcaption class="pst-c"><b>Marcus</b><span class="sample-tag">Sample review · fictional, for this concept</span><a href="#reviews">Read more</a></figcaption>
+        <figcaption class="pst-c"><b>Marcus</b><span class="sample-tag owner-note">Sample review · fictional, for this concept</span><a href="#reviews">Read more</a></figcaption>
       </figure>
       <div class="pst-imprint">
         <p class="pst-mark"><span>Ortega Street Barbers</span> <span>Four barbers</span> <span>Lake Elsinore</span></p>
-        <p class="pst-note">Illustrative photo: a neck brush-off after a cut, in a lamp-lit shop. Not an Ortega Street barber or shop.</p>
+        <p class="pst-note owner-note">Illustrative photo: a neck brush-off after a cut, in a lamp-lit shop. Not an Ortega Street barber or shop.</p>
       </div>
     </div>
   </div>
@@ -118,7 +118,7 @@
     </header>
     <div class="crew">
       <article class="barber" data-barber="mateo">
-        <figure class="b-photo"><img src="images/portrait-mateo.webp" srcset="images/portrait-mateo-640.webp 640w, images/portrait-mateo.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 84vw" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin">Stand-in photo, not an Ortega Street barber</figcaption></figure>
+        <figure class="b-photo"><img src="images/portrait-mateo.webp" srcset="images/portrait-mateo-640.webp 640w, images/portrait-mateo.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 84vw" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin owner-note">Stand-in photo, not an Ortega Street barber</figcaption></figure>
         <p class="chair-no"><span>Chair</span>01</p>
           <div class="b-over">
           <p class="known">Fades · Line-ups · Beards</p>
@@ -129,7 +129,7 @@
         </div>
       </article>
       <article class="barber" data-barber="jordan">
-        <figure class="b-photo"><img src="images/portrait-jordan.webp" srcset="images/portrait-jordan-640.webp 640w, images/portrait-jordan.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 84vw" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin">Stand-in photo, not an Ortega Street barber</figcaption></figure>
+        <figure class="b-photo"><img src="images/portrait-jordan.webp" srcset="images/portrait-jordan-640.webp 640w, images/portrait-jordan.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 84vw" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin owner-note">Stand-in photo, not an Ortega Street barber</figcaption></figure>
         <p class="chair-no"><span>Chair</span>02</p>
           <div class="b-over">
           <p class="known">Curls · Longer hair · Scissors</p>
@@ -140,7 +140,7 @@
         </div>
       </article>
       <article class="barber" data-barber="alex">
-        <figure class="b-photo"><img src="images/portrait-alex.webp" srcset="images/portrait-alex-640.webp 640w, images/portrait-alex.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 84vw" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin">Stand-in photo, not an Ortega Street barber</figcaption></figure>
+        <figure class="b-photo"><img src="images/portrait-alex.webp" srcset="images/portrait-alex-640.webp 640w, images/portrait-alex.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 84vw" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin owner-note">Stand-in photo, not an Ortega Street barber</figcaption></figure>
         <p class="chair-no"><span>Chair</span>03</p>
           <div class="b-over">
           <p class="known">Classics · Tapers · Shaves</p>
@@ -151,7 +151,7 @@
         </div>
       </article>
       <article class="barber" data-barber="nico">
-        <figure class="b-photo"><img src="images/portrait-nico.webp" srcset="images/portrait-nico-640.webp 640w, images/portrait-nico.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 84vw" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin">Stand-in photo, not an Ortega Street barber</figcaption></figure>
+        <figure class="b-photo"><img src="images/portrait-nico.webp" srcset="images/portrait-nico-640.webp 640w, images/portrait-nico.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 84vw" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin owner-note">Stand-in photo, not an Ortega Street barber</figcaption></figure>
         <p class="chair-no"><span>Chair</span>04</p>
           <div class="b-over">
           <p class="known">Coily hair · Waves · Kids</p>
@@ -162,7 +162,7 @@
         </div>
       </article>
     </div>
-    <p class="photo-note photo-note-dark">The shop is fictional, so every portrait is a labelled stand-in. Each barber's own photo replaces it at launch.</p>
+    <p class="photo-note photo-note-dark owner-note">The shop is fictional, so every portrait is a labelled stand-in. Each barber's own photo replaces it at launch.</p>
 
     <!-- WHO'S IN: a sample weekly rota (layout only). Round 8: bigger; the days and the In / Off grid are the main thing. -->
     <div class="rota" data-rv-host>
@@ -170,7 +170,7 @@
         <span class="rota-sign rv" data-rv="Sign" aria-hidden="true"><img class="rv-poster" src="rive/poster-sign.svg" width="160" height="150" alt=""><canvas></canvas></span>
         <div>
           <h3 class="rota-h">Who's in this week</h3>
-          <p class="rota-sub"><span class="launch">Sample rota</span> Layout only. The shop's real days and hours go in at launch.</p>
+          <p class="rota-sub owner-note"><span class="launch">Sample rota</span> Layout only. The shop's real days and hours go in at launch.</p>
         </div>
         <p class="rota-key" aria-hidden="true"><span class="k-in"></span>In <span class="k-off"></span>Off <span class="k-today"></span>Today</p>
       </div>
@@ -219,7 +219,7 @@
         <p class="eyebrow">From the chairs</p>
         <h2 id="work-title" class="sec-h">Their work</h2>
       </div>
-      <p class="lede">Style references for the cuts each barber specializes in. They're stock photos, not the barbers' own work. The reel moves on by itself. Drag or swipe it, pick a barber, or tap a photo to see it larger.</p>
+      <p class="lede">Style references for the cuts each barber specializes in.<span class="owner-note"> They're stock photos, not the barbers' own work.</span> The reel moves on by itself. Drag or swipe it, pick a barber, or tap a photo to see it larger.</p>
     </header>
     <div class="work-bar">
       <div class="work-filter" role="group" aria-label="Show work by">
@@ -251,7 +251,7 @@
       </ul>
     </div>
   </div>
-  <div class="wrap work-foot">
+  <div class="wrap work-foot owner-note">
     <p class="photo-note">Style references only: illustrative stock photos, not the work of Ortega Street barbers. Each barber's own photos replace them at launch.</p>
   </div>
 </section>
@@ -262,36 +262,37 @@
     <header class="rev-head">
       <p class="eyebrow">Overheard in the chair</p>
       <h2 id="reviews-title" class="sec-h">What people say</h2>
-      <p class="lede">These are sample reviews written for this concept, not real customers. The shop's own reviews replace them at launch.</p>
+      <p class="rev-sample">Sample reviews</p>
+      <p class="lede owner-note">These are sample reviews written for this concept, not real customers. The shop's own reviews replace them at launch.</p>
     </header>
     <div class="rev-row">
       <figure class="rev rev-mateo">
         <span class="rev-pic"><img src="images/cut-fade.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"><span class="rev-ref">Style reference</span></span>
-        <span class="sample-tag">Sample review · fictional, for this concept</span>
+        <span class="sample-tag owner-note">Sample review · fictional, for this concept</span>
         <blockquote>"Told Mateo I wanted a low fade that still works for the office. He got it first try, and the line-up held for two weeks."</blockquote>
         <figcaption><b>Marcus</b><span>Skin fade with Mateo</span></figcaption>
       </figure>
       <figure class="rev rev-jordan">
         <span class="rev-pic"><img src="images/kids-cut-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async"><span class="rev-ref">Style reference</span></span>
-        <span class="sample-tag">Sample review · fictional, for this concept</span>
+        <span class="sample-tag owner-note">Sample review · fictional, for this concept</span>
         <blockquote>"My son's first real haircut. Jordan let him hold the comb and didn't rush any of it. We left with a photo and no tears."</blockquote>
         <figcaption><b>Ana</b><span>Kids' cut with Jordan</span></figcaption>
       </figure>
       <figure class="rev rev-alex">
         <span class="rev-pic"><img src="images/razor-shave-800.webp" width="800" height="534" alt="" loading="lazy" decoding="async"><span class="rev-ref">Style reference</span></span>
-        <span class="sample-tag">Sample review · fictional, for this concept</span>
+        <span class="sample-tag owner-note">Sample review · fictional, for this concept</span>
         <blockquote>"Best hot-towel shave I've had since I moved here. Alex talked me out of the beard I thought I wanted, and he was right."</blockquote>
         <figcaption><b>Dave</b><span>Hot-towel shave with Alex</span></figcaption>
       </figure>
       <figure class="rev rev-nico">
         <span class="rev-pic"><img src="images/work-nico-waves-800.webp" width="800" height="601" alt="" loading="lazy" decoding="async"><span class="rev-ref">Style reference</span></span>
-        <span class="sample-tag">Sample review · fictional, for this concept</span>
+        <span class="sample-tag owner-note">Sample review · fictional, for this concept</span>
         <blockquote>"Nico is the first barber in town who knew what to do with my waves. I've been back every three weeks since."</blockquote>
         <figcaption><b>Jaylen</b><span>Waves with Nico</span></figcaption>
       </figure>
       <figure class="rev rev-any">
         <span class="rev-pic"><img src="images/cut-classic.webp" width="933" height="1400" alt="" loading="lazy" decoding="async"><span class="rev-ref">Style reference</span></span>
-        <span class="sample-tag">Sample review · fictional, for this concept</span>
+        <span class="sample-tag owner-note">Sample review · fictional, for this concept</span>
         <blockquote>"Walked in on a Saturday, the desk told me the wait straight away, and I was in the chair twenty minutes later."</blockquote>
         <figcaption><b>Chris</b><span>Walk-in, haircut</span></figcaption>
       </figure>
@@ -326,12 +327,12 @@
       </div>
       <!-- r13: who's in today, read from the same sample rota as the table above; each key opens booking with that barber -->
       <div class="today" id="today" hidden>
-        <p class="today-k"><b>In today</b><span class="sample-tag">Sample rota</span></p>
+        <p class="today-k"><b>In today</b><span class="sample-tag owner-note">Sample rota</span></p>
         <div class="today-list" id="today-list"></div>
       </div>
-      <p class="plate-note" id="shop-contact" tabindex="-1"><span class="launch">Added at launch</span> The shop's phone and text number, street address, parking and opening hours go here.</p>
+      <p class="plate-note owner-note" id="shop-contact" tabindex="-1"><span class="launch">Added at launch</span> The shop's phone and text number, street address, parking and opening hours go here.</p>
     </div>
-    <p class="photo-note">Illustrative photo: a barbershop floor with a row of barber chairs. Not the Ortega Street shop.</p>
+    <p class="photo-note owner-note">Illustrative photo: a barbershop floor with a row of barber chairs. Not the Ortega Street shop.</p>
   </div>
 </section>
 
@@ -344,7 +345,7 @@
         <h2 id="faq-title" class="sec-h">Straight answers.</h2>
       </div>
       <p class="lede">What people ask before they sit down, answered the way the barbers would.</p>
-      <p class="faq-ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span><b>Still unsure?</b> Call the shop and ask whoever picks up. <a href="#shop-contact">Number added at launch</a></span></p>
+      <p class="faq-ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span><b>Still unsure?</b> Call the shop and ask whoever picks up. <a href="tel:+19515550163">(951) 555-0163</a></span></p>
     </header>
     <div class="qa-cols">
       <div class="qa-list">
@@ -363,9 +364,9 @@
         <details class="qa qa-more"><summary><span class="qa-n">07</span><h3>What if I'm running late?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
           <div class="qa-a"><p>Call the shop as soon as you can. If there isn't time before the next client, the desk moves you to the next free slot.</p></div></details>
         <details class="qa qa-more"><summary><span class="qa-n">08</span><h3>How do I cancel or move a booking?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
-          <div class="qa-a"><p>Call or reply to your confirmation. The shop's cancellation policy goes here at launch.</p></div></details>
+          <div class="qa-a"><p>Call or reply to your confirmation.<span class="owner-note"> The shop's cancellation policy goes here at launch.</span></p></div></details>
         <details class="qa qa-more"><summary><span class="qa-n">09</span><h3>How do I pay?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
-          <div class="qa-a"><p>At the register after your cut. The payment methods the shop accepts go here at launch.</p></div></details>
+          <div class="qa-a"><p>At the register after your cut.<span class="owner-note"> The payment methods the shop accepts go here at launch.</span></p></div></details>
       </div>
       <button type="button" class="faq-more" id="faq-more" aria-expanded="false" hidden><span class="faq-more-t">More questions</span> <span class="n-desk" aria-hidden="true">+4</span><span class="n-phone" aria-hidden="true">+6</span></button>
     </div>
@@ -384,7 +385,7 @@
     </div>
     <!-- r15: who's in today, from the same sample rota; wide screens only (phones already have it on the visit plate) -->
     <div class="close-today" id="close-today" hidden>
-      <p class="today-k"><b>In today</b><span class="sample-tag">Sample rota</span></p>
+      <p class="today-k"><b>In today</b><span class="sample-tag owner-note">Sample rota</span></p>
       <div class="today-list" data-today-list></div>
       <p class="close-today-n">Pick a name to book that chair.</p>
     </div>
@@ -403,7 +404,7 @@
           <li><span role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/></svg></span></li>
           <li><span role="img" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 20v-7h2.6l.4-3h-3V8.2c0-.9.4-1.4 1.5-1.4h1.6V4.2c-.6-.1-1.4-.2-2.3-.2-2.3 0-3.8 1.4-3.8 3.9V10H9v3h2.5v7"/></svg></span></li>
           <li><span role="img" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4v10.6a3.2 3.2 0 1 1-3.2-3.2M13.5 4c.3 2.3 1.900 3.900 4.500 4.200"/></svg></span></li>
-          <li class="foot-social-tag"><span class="launch">Sample links</span></li>
+          <li class="foot-social-tag owner-note"><span class="launch">Sample links</span></li>
         </ul>
       </div>
     </div>
@@ -411,14 +412,14 @@
       <p class="foot-h">Find the shop</p>
       <p>Main Street<br>Lake Elsinore, CA 92530</p>
       <p class="foot-area">Close to the lake, a short drive from Wildomar, Canyon Lake and Menifee.</p>
-      <p><span class="launch">Sample address</span></p>
+      <p class="owner-note"><span class="launch">Sample address</span></p>
       <a class="foot-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Main+St%2C+Lake+Elsinore%2C+CA+92530" target="_blank" rel="noopener">Get directions<span class="visually-hidden"> to the sample address (opens Google Maps)</span></a>
     </div>
     <div class="foot-col">
       <p class="foot-h">Hours</p>
       <dl class="foot-hours"><div><dt>Monday to Sunday</dt><dd>9 am to 6 pm</dd></div><div><dt>Walk-ins</dt><dd>Any time a chair is free</dd></div></dl>
-      <p><span class="launch">Sample hours</span></p>
-      <p class="foot-small">Phone number added at launch.</p>
+      <p class="owner-note"><span class="launch">Sample hours</span></p>
+      <p class="foot-small"><a href="tel:+19515550163">(951) 555-0163</a> · call or text</p>
     </div>
     <nav class="foot-nav" aria-label="Footer">
       <p class="foot-h" aria-hidden="true">On this page</p>
@@ -426,7 +427,7 @@
     </nav>
 
     <div class="foot-base">
-      <p class="foot-fine">© 2026 Canyon Wake Web Design. A concept: fictional shop, illustrative stock photography, no real bookings. <a href="/#work">Back to Canyon Wake examples</a></p>
+      <p class="foot-fine">Concept by Canyon Wake Web Design &middot; fictional barbershop &middot; photos are stand-ins &middot; reviews are samples &middot; nothing here takes payment or sends a booking. <a href="/#work">Back to Canyon Wake examples</a></p>
       <div class="lang lang-foot" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
       <details class="credits">
       <summary>Photo and font credits</summary>
@@ -452,10 +453,10 @@
 <!-- Back to the top: appears after about two screens; sits above the phone bar on phones -->
 <a class="to-top" id="to-top" href="#top" data-top aria-label="Back to the top" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></a>
 
-<!-- Phone bar: Call and Text are honest placeholders (no number exists yet); Book opens the pop-up. No solid button here. -->
+<!-- Phone bar: Call and Text use the concept's sample number (555-01xx, a fictional range); Book opens the pop-up. No solid button here. -->
 <nav class="dock" id="dock" aria-label="Quick contact">
-  <a href="#shop-contact" class="dock-ph" aria-label="Call the shop: number added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span>Call<small>at launch</small></span></a>
-  <a href="#shop-contact" class="dock-ph" aria-label="Text the shop: number added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Text<small>at launch</small></span></a>
+  <a href="tel:+19515550163" class="dock-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span>Call<small>(951) 555-0163</small></span></a>
+  <a href="sms:+19515550163?&amp;body=Hi%20Ortega%20Street%20Barbers%2C%20" class="dock-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Text<small>(951) 555-0163</small></span></a>
   <a href="#book" class="dock-book" data-book><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9 3v4m6-4v4"/></svg><span>Book</span></a>
 </nav>
 
@@ -515,7 +516,7 @@
             </div>
           </div>
           <p class="bk-assign" id="bk-assign" role="status" hidden></p>
-          <p class="hint">Illustrative times. The shop's real hours and open slots replace these at launch. Swipe or drag the calendar to change month.</p>
+          <p class="hint"><span class="owner-note">Illustrative times. The shop's real hours and open slots replace these at launch. </span>Swipe or drag the calendar to change month.</p>
           <p class="err" id="when-err" hidden>Pick a day and a time.</p>
         </fieldset>
         <fieldset class="step" id="st-reach">
@@ -523,7 +524,7 @@
           <div class="bk-who" id="bk-who" aria-live="polite" hidden>
             <span class="bk-who-tile" id="bk-who-tile" aria-hidden="true"></span>
             <div class="bk-who-txt">
-              <p class="bk-who-k">Your barber <span class="sample-tag" id="bk-who-sample" hidden>Sample</span></p>
+              <p class="bk-who-k">Your barber <span class="sample-tag owner-note" id="bk-who-sample" hidden>Sample</span></p>
               <p class="bk-who-name" id="bk-who-name"></p>
               <p class="bk-who-when" id="bk-who-when"></p>
             </div>

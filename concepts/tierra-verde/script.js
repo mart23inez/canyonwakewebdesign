@@ -1140,7 +1140,7 @@
     loadVista(id);
     $$('.tc-vista i').forEach(function (i) { i.classList.toggle('is-on', i.dataset.town === id); });
     var cap = $('#tc-photo'), v = VISTA[id];
-    if (cap) cap.innerHTML = 'Photo: ' + esc(v.cap) + '. <a href="' + v.page + '" target="_blank" rel="noopener">' + esc(v.by) + ', ' + esc(v.lic) + '</a>, via Wikimedia Commons. Shown for the area, not a Tierra Verde job.';
+    if (cap) cap.innerHTML = 'Photo: ' + esc(v.cap) + '. <a href="' + v.page + '" target="_blank" rel="noopener">' + esc(v.by) + ', ' + esc(v.lic) + '</a>, via Wikimedia Commons.<span class="owner-note"> Shown for the area, not a Tierra Verde job.</span>';
   }
   /* upgrade 2026-12-12: town photos load when the towns section comes near, not on page load */
   (function () { var tw = document.getElementById('towns'); if (!tw || !('IntersectionObserver' in window)) { window.addEventListener('load', function () { Object.keys(vistas()).forEach(loadVista); }); return; } var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); Object.keys(vistas()).forEach(loadVista); } }, { rootMargin: '600px 0px' }); io.observe(tw); })();
@@ -1258,7 +1258,7 @@
     // stacks, so on a desktop each column closes up on its own; on narrower screens the stacks dissolve
     // (display: contents) and each question's CSS order puts them back in reading order.
     var qPhone = window.matchMedia('(max-width: 700px)');
-    var qAll = $$('.qtag', qList), qOpen = false;
+    var qAll = $$('.qtag', qList).filter(function (d) { return !d.classList.contains('owner-note') || document.documentElement.classList.contains('show-notes'); }), qOpen = false; /* launch look: owner-note questions count only with ?notes=1 */
     var colA = el('div', 'q-col'), colB = el('div', 'q-col');
     qAll.forEach(function (d, i) { d.style.order = i; (i % 2 ? colB : colA).appendChild(d); });
     qBtn.style.order = 999;

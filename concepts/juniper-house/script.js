@@ -65,10 +65,10 @@
       return '<article class="show" role="listitem" data-rv-in data-show="' + s.key + '">' +
         '<div class="poster-art ' + s.look + (s.photo ? ' has-photo' : '') + (s.art ? ' has-art' : '') + '">' + (s.photo ? '<img class="pa-photo" src="' + s.photo + '" alt="" width="1024" height="678" loading="lazy" decoding="async">' : '') + (s.art ? '<img class="pa-art" src="' + s.art + '" alt="" width="640" height="400" loading="lazy" decoding="async">' : '') + '<p class="pa-day"><span>' + esc(s.date.day) + '</span><span>' + esc(s.time) + '</span></p>' +
         '<div><h3 class="pa-name">' + esc(s.name) + '</h3><p class="pa-sub">' + esc(s.genre.toLowerCase()) + '</p></div></div>' +
-        '<div class="show-body"><p class="show-meta"><span>' + ICO.cal + esc(s.date.month + ' ' + s.date.num) + '</span><span class="sample-tag">Sample</span><span>' + ICO.clock + 'Set starts ' + esc(s.time) + '</span></p>' +
+        '<div class="show-body"><p class="show-meta"><span>' + ICO.cal + esc(s.date.month + ' ' + s.date.num) + '</span><span class="sample-tag owner-note">Sample</span><span>' + ICO.clock + 'Set starts ' + esc(s.time) + '</span></p>' +
         '<p class="show-d">' + esc(s.desc) + '</p>' +
-        '<p class="price-slot"><b>Tickets</b><span>price added at launch</span></p>' +
-        '<div class="seat-gauge"><div class="bar" aria-hidden="true"><i style="--open:' + Math.round(open / 96 * 100) + '%"></i></div><small>' + open + ' of 96 seats open in this sample</small></div>' +
+        '<p class="price-slot owner-note"><b>Tickets</b><span>price added at launch</span></p>' +
+        '<div class="seat-gauge"><div class="bar" aria-hidden="true"><i style="--open:' + Math.round(open / 96 * 100) + '%"></i></div><small>' + open + ' of 96 seats open<span class="owner-note"> in this sample</span></small></div>' +
         '<a class="tlink show-link" href="box-office.html?show=' + s.key + '"><span class="sl-t">Choose seats for ' + esc(s.name) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>';
     }).join('');
   }
@@ -77,9 +77,9 @@
   /* ---------------- the hero leads with the next night ---------------- */
   var n0 = SHOWS[0], hd = $('#hero-date'), hn = $('#hero-next'), hc = $('#hero-cta');
   if (hd && hn) {
-    hd.textContent = n0.rel + ' · ' + n0.date.full + ' · sample';
+    hd.innerHTML = esc(n0.rel + ' · ' + n0.date.full) + '<span class="owner-note"> · sample</span>';
     hn.innerHTML = '<span class="hx-k"' + (n0.days === 0 ? ' data-live' : '') + '><i class="live-dot" aria-hidden="true"></i><span data-live-text>' + (n0.days === 0 ? 'On stage tonight' : 'The next night') + '</span></span><b>' + esc(n0.name) + '</b>' +
-      '<span class="hx-meta"><span>' + esc(n0.genre) + '</span><span>Set ' + esc(n0.time) + '</span><span>' + (96 - n0.taken.length) + ' of 96 seats open</span><span>Tickets: price added at launch</span></span>';
+      '<span class="hx-meta"><span>' + esc(n0.genre) + '</span><span>Set ' + esc(n0.time) + '</span><span>' + (96 - n0.taken.length) + ' of 96 seats open</span><span class="owner-note">Tickets: price added at launch</span></span>';
     if (hc) { hc.href = 'box-office.html?show=' + n0.key; hc.firstChild.textContent = (n0.days === 0 ? 'Choose seats for tonight ' : 'Choose seats '); }
   }
   /* the poster's date stub (decorative: the same night is in #hero-date for screen readers) */
@@ -98,7 +98,7 @@
       return '<li class="cal-row" data-show="' + s.key + '"><span class="cal-date ' + s.look + '"><small>' + esc(s.date.short) + '</small><b>' + s.date.num + '</b><small>' + esc(s.date.month) + '</small></span>' +
         '<span class="cal-what">' + (s.days < 2 ? '<em class="sp-stamp">' + esc(s.rel) + '</em>' : '') + '<b>' + esc(s.name) + '</b><span class="cal-genre">' + esc(s.genre) + '</span></span>' +
         '<span class="cal-when">Set ' + esc(s.time) + '<small>' + (96 - s.taken.length) + ' of 96 open</small></span>' +
-        '<span class="cal-price"><b>Tickets</b><small>price added at launch</small></span>' +
+        '<span class="cal-price owner-note"><b>Tickets</b><small>price added at launch</small></span>' +
         '<a class="cal-go" href="box-office.html?show=' + s.key + '" aria-label="Choose seats for ' + esc(s.name) + ', ' + esc(s.date.full) + '">Seats <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>';
     }).join('');
     $('#cal-wrap').hidden = false;
@@ -110,7 +110,7 @@
     var t0 = SHOWS[0];
     tn.href = 'box-office.html?show=' + t0.key;
     tn.innerHTML = '<span class="tn-stamp">' + esc(t0.rel) + '</span>' +
-      '<span class="tn-copy"><small>' + esc(t0.date.full) + ' · set ' + esc(t0.time) + ' · sample</small><b>' + esc(t0.name) + '</b>' + (t0.days === 0 ? '<em class="tn-live" data-live><i class="live-dot" aria-hidden="true"></i><span data-live-text>On stage tonight</span></em>' : '') + '<span>' + esc(t0.desc) + '</span></span>' +
+      '<span class="tn-copy"><small>' + esc(t0.date.full) + ' · set ' + esc(t0.time) + '<span class="owner-note"> · sample</span></small><b>' + esc(t0.name) + '</b>' + (t0.days === 0 ? '<em class="tn-live" data-live><i class="live-dot" aria-hidden="true"></i><span data-live-text>On stage tonight</span></em>' : '') + '<span>' + esc(t0.desc) + '</span></span>' +
       '<span class="tn-open"><b>' + (96 - t0.taken.length) + '</b> of 96 seats open</span>' +
       '<span class="tn-go">Choose seats for ' + (t0.days === 0 ? 'tonight' : 'this night') + ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
     tn.setAttribute('aria-label', t0.rel + ': ' + t0.name + ', ' + t0.date.full + ', set ' + t0.time + '. ' + (96 - t0.taken.length) + ' of 96 seats open. Choose seats');
@@ -125,7 +125,7 @@
   if (nx) {
     var s0 = SHOWS[0];
     nx.href = 'box-office.html?show=' + s0.key;
-    nx.innerHTML = '<i class="hn-lamp" aria-hidden="true"></i><span><small>' + esc(s0.rel) + ' · sample</small><b>' + esc(s0.date.short + ' ' + s0.date.month + ' ' + s0.date.num) + ' · ' + esc(s0.name) + '</b></span>';
+    nx.innerHTML = '<i class="hn-lamp" aria-hidden="true"></i><span><small>' + esc(s0.rel) + '<span class="owner-note"> · sample</span></small><b>' + esc(s0.date.short + ' ' + s0.date.month + ' ' + s0.date.num) + ' · ' + esc(s0.name) + '</b></span>';
     nx.setAttribute('aria-label', 'Next sample night: ' + s0.name + ', ' + s0.date.full + ', set ' + s0.time + '. Choose seats');
   }
 
@@ -256,7 +256,7 @@
     access: { rec: 'Row H ends · step-free, companion beside you', short: [['Sound', 'Full and roomy, like the back rows'], ['View', 'Clear over every row'], ['Access', 'Wheelchair space + companion seat']], h: 'Access', rows: 'Row H, seats 1, 2, 11 and 12', intro: 'Step-free, with a companion seat beside you.', link: 'Find the wheelchair spaces on the map',
       d: [['Spaces', 'Two wheelchair spaces, one at each end of row H.'], ['Beside', 'Each has a companion seat right next to it, so you sit together.'], ['Level', 'Row H is on the same level as the bar: no steps to reach it.'], ['On the map', 'Marked W and C on the seat map.'], ['Ask', 'Mention anything else you need in the hold request.']] },
     bar: { rec: 'Bar rail · standing, at the back', short: [['Sound', 'The room as well as the band'], ['View', 'The whole room'], ['Access', 'Level with row H']], h: 'Bar rail', rows: 'Standing rail at the back', intro: 'Behind the last row, on the top level.', link: 'Ask the box office about the bar',
-      d: [['Sound', 'Further from the stage, so it carries the room as well as the band.'], ['You see', 'The whole room and the stage beyond it.'], ['Feels like', 'Social between songs; during the set, the rail listens too.'], ['Note', 'Bar details and whether the rail is ticketed are added at launch.']] }
+      d: [['Sound', 'Further from the stage, so it carries the room as well as the band.'], ['You see', 'The whole room and the stage beyond it.'], ['Feels like', 'Social between songs; during the set, the rail listens too.'], ['Note', 'Bar details and whether the rail is ticketed are added at launch.', 1]] }
   };
   var zBody = $('#zone-body'), zLink = $('#zone-link');
   if (zBody) {
@@ -267,7 +267,7 @@
       zShapes.forEach(function (g) { g.classList.toggle('is-on', g.dataset.zone === key); g.setAttribute('aria-pressed', String(g.dataset.zone === key)); });
       var render = function () {
         zBody.innerHTML = '<p class="zb-rec">' + z.rec + '</p><dl class="zb-short">' + z.short.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl>' +
-          '<div class="zb-full"><h3>' + z.h + '</h3><p class="zb-rows">' + z.rows + '</p><p class="zb-intro">' + z.intro + '</p><dl>' + z.d.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl></div>';
+          '<div class="zb-full"><h3>' + z.h + '</h3><p class="zb-rows">' + z.rows + '</p><p class="zb-intro">' + z.intro + '</p><dl>' + z.d.map(function (p) { return '<div' + (p[2] ? ' class="owner-note"' : '') + '><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl></div>';
         zLink.innerHTML = '<span class="zl-short">' + (key === 'bar' ? 'Ask about the bar' : 'See these seats') + '</span><span class="zl-full">' + z.link + '</span>';
         zLink.href = key === 'bar' ? '#ask' : 'box-office.html?zone=' + key;
         zBody.classList.remove('is-out');
@@ -276,7 +276,7 @@
     };
     /* every zone, stacked unseen under the live one, so the card is always as tall as the longest zone */
     var zHtml = function (z) { return '<p class="zb-rec">' + z.rec + '</p><dl class="zb-short">' + z.short.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl>' +
-      '<div class="zb-full"><h3>' + z.h + '</h3><p class="zb-rows">' + z.rows + '</p><p class="zb-intro">' + z.intro + '</p><dl>' + z.d.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl></div>'; };
+      '<div class="zb-full"><h3>' + z.h + '</h3><p class="zb-rows">' + z.rows + '</p><p class="zb-intro">' + z.intro + '</p><dl>' + z.d.map(function (p) { return '<div' + (p[2] ? ' class="owner-note"' : '') + '><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl></div>'; };
     var zStack = document.createElement('div'); zStack.className = 'zone-stack';
     zBody.parentNode.insertBefore(zStack, zBody); zStack.appendChild(zBody);
     Object.keys(ZONES).forEach(function (k) { var d = document.createElement('div'); d.className = 'zone-body zone-sizer'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = zHtml(ZONES[k]); zStack.appendChild(d); });
@@ -290,11 +290,11 @@
 
   /* ---------------- plan your night: a set list ---------------- */
   var PLANS = {
-    music: { t: 'just the music', foot: 'Door times and ticket prices: added at launch.', s: [
-      ['Pick the night', 'Find the sample show that fits under Shows.'],
+    music: { t: 'just the music', foot: 'Door times and ticket prices: added at launch.', note: 1, s: [
+      ['Pick the night', 'Find the show that fits under Shows.'],
       ['Sit rows A to C', 'The front three rows hear the instruments before the speakers.'],
       ['Ask for a hold', 'Send the seats to the box office. Nothing is charged online.']] },
-    date: { t: 'a night out for two', foot: 'Bar and menu details: added at launch.', s: [
+    date: { t: 'a night out for two', foot: 'Bar and menu details: added at launch.', note: 1, s: [
       ['Pick a quieter set', 'The acoustic nights suit talking between songs.'],
       ['Two side by side', 'In List view, Filter shows rows with 2 open together.'],
       ['Middle rows', 'D to F give the most even sound in the room.'],
@@ -314,7 +314,7 @@
       b.addEventListener('click', function () {
         $$('.plan-pick button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
         var p = PLANS[b.dataset.plan];
-        setlist.innerHTML = '<h3>Set list: ' + p.t + '</h3><ol>' + p.s.map(function (x, i) { return '<li style="--i:' + i + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join('') + '</ol><p class="sl-foot">' + p.foot + '</p>';
+        setlist.innerHTML = '<h3>Set list: ' + p.t + '</h3><ol>' + p.s.map(function (x, i) { return '<li style="--i:' + i + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join('') + '</ol><p class="sl-foot' + (p.note ? ' owner-note' : '') + '">' + p.foot + '</p>';
       });
     });
   }
@@ -332,7 +332,7 @@
         qExtra.slice(0, 2).forEach(function (q) { qList.insertBefore(q, rest); });
         for (var j = qExtra.length - 1; j >= 2; j--) rest.insertBefore(qExtra[j], rest.firstChild);
       }
-      n = rest.querySelectorAll('.qa').length;
+      n = rest.querySelectorAll(document.documentElement.classList.contains('show-notes') ? '.qa' : '.qa:not(.owner-note)').length; /* launch look: owner-note questions hide unless ?notes=1 */
       if (more.getAttribute('aria-expanded') !== 'true') more.innerHTML = 'More questions <span>(' + n + ')</span>';
     };
     qPlace();
