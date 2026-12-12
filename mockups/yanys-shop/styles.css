@@ -305,7 +305,6 @@ p { margin: 0; }
 .face-front .num { position: absolute; top: 18px; left: 18px; background: var(--card); border: 1.5px solid var(--text); border-radius: 6px; font: 800 .9rem/1 var(--body); padding: 6px 7px; }
 .face-front .ttl { font-family: var(--display); font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem); text-align: center; padding-top: 10px; line-height: 1.05; }
 .face-front .meta { text-align: center; font-size: .92rem; color: var(--muted); padding: 4px 8px 0; line-height: 1.35; }
-.bean-box { position: absolute; width: 96px; height: 96px; right: -30px; top: -34px; z-index: 5; pointer-events: none; }
 .called-info { text-align: center; min-height: 92px; }
 .called-info .price { font-family: var(--display); font-size: 1.6rem; color: var(--primary); }
 .called-info .price s { font-family: var(--body); font-size: 1rem; color: var(--muted); margin-right: 6px; }
@@ -335,6 +334,8 @@ p { margin: 0; }
 .tile .p { display: block; text-align: center; font-size: clamp(.74rem, .66rem + .3vw, .92rem); font-weight: 700; color: var(--primary); padding-bottom: 7px; }
 .tile .bean { position: absolute; top: 34%; left: 50%; width: 34%; translate: -50% 0; opacity: 0; scale: .4; pointer-events: none; filter: drop-shadow(0 3px 2px rgba(46, 11, 37, .35)); }
 .tile.called .bean { opacity: 1; scale: 1; }
+.tile .bean .b-sm { display: none; }
+@media (max-width: 600px) { .tile .bean .b-lg { display: none; } .tile .bean .b-sm { display: inline; } }
 .tile.just-called { border-color: var(--primary); box-shadow: 0 0 0 3px var(--rosa-deep); }
 @media (prefers-reduced-motion: no-preference) { .tile .bean { transition: opacity .25s, scale .45s cubic-bezier(.3, 1.6, .5, 1); } }
 .loteria-win { display: none; text-align: center; font-family: var(--display); font-size: 1.5rem; color: var(--leaf); }
@@ -403,6 +404,7 @@ p { margin: 0; }
 .reviews .lede { color: #E8C9DA; }
 .rev-head { display: flex; align-items: center; gap: 10px; }
 .heart-box { width: 96px; height: 96px; flex: none; }
+.heart-box > svg { display: block; width: 100%; height: 100%; }
 .real-quote { margin: 0 0 clamp(28px, 4vw, 44px); background: var(--card); color: var(--text); border-radius: 14px; padding: clamp(20px, 3vw, 34px); border: 2px solid var(--accent); position: relative; max-width: 900px; }
 .real-quote p { font-family: var(--display); font-size: clamp(1.3rem, 1rem + 1.2vw, 2rem); line-height: 1.25; color: var(--primary-deep); }
 .real-quote footer { margin-top: 12px; font-weight: 700; }

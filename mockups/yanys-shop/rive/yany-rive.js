@@ -53,21 +53,10 @@
     if (!vm) return;
     var kind = box.dataset.sm;
     if (kind === 'Mark') hoverWire(vm.boolean('hover'), box.closest('a') || box);
-    else if (kind === 'Corazon') {
-      var h = vm.boolean('hover'); hoverWire(h, box.closest('section') || box);
-      // one love-beat when the section first comes into view, so touch screens see it too
-      if ('IntersectionObserver' in window) new IntersectionObserver(function (es, io) { es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); h.value = true; setTimeout(function () { h.value = false; }, 1600); } }); }, { threshold: .6 }).observe(box);
-    } else if (kind === 'Rose') {
+    else if (kind === 'Rose') {
       var a = vm.boolean('active');
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es, io) { es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); a.value = true; } }); }, { threshold: .5 }).observe(box);
       else a.value = true;
-    } else if (kind === 'Bean') {
-      var drop = vm.boolean('drop'), t = 0;
-      // a bean drops onto the caller card each time a card is drawn
-      document.addEventListener('yany:draw', function () {
-        drop.value = false; clearTimeout(t);
-        t = setTimeout(function () { drop.value = true; }, 380);
-      });
     }
   }
   var lazy = 'IntersectionObserver' in window ? new IntersectionObserver(function (es, io) {
