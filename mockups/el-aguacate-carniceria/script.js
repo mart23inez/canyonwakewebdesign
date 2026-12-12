@@ -273,7 +273,7 @@
   }
 
   /* ---------- FAQ: 3 on phone, 5 on desktop, then More / Fewer ---------- */
-  var list = $('[data-faq]'), more = list && $('.faq-more', list), qs = list ? $$('.q', list) : [], mq = window.matchMedia('(min-width: 761px)');
+  var list = $('[data-faq]'), more = list && $('.faq-more', list), qs = list ? $$('.q', list).filter(function (q) { return !q.classList.contains('owner-note') || doc.classList.contains('show-notes'); }) : [], mq = window.matchMedia('(min-width: 761px)');
   function layoutFaq() {
     if (!list || list.classList.contains('show-all')) return;
     var n = mq.matches ? 5 : 3;
