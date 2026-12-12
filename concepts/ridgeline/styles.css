@@ -2277,3 +2277,9 @@ html[lang="es"] .stamps:not(.has-any)::before { content: "Cada problema que esco
 html[lang="es"] .wo::before { content: "Copia del taller"; }
 html[lang="es"] .step .step-body::before { content: "Paso " counter(stp); }
 .utility a { text-align: center; line-height: 1.15; padding: 0 6px; }
+
+/* launch look (2026-12-12): credits fold into one line; with the licence note hidden, the language switch keeps the middle column */
+.credits summary { cursor: pointer; color: var(--fog); width: max-content; max-width: 100%; }
+.credits summary:hover { color: #E4E0D8; }
+.credits[open] summary { margin-bottom: 8px; }
+@media (min-width: 900px) { .foot-base > .lang-foot { grid-column: 2; } }

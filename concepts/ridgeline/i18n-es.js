@@ -501,6 +501,18 @@ window.RIDGELINE_ES = {
 "Next: before the rig arrives": "Siguiente: antes de que llegue la unidad",
 "Play reviews": "Reproducir reseñas",
 "Close": "Cerrar",
+// launch look (2026-12-12): split hedges and the new footer line
+"Each car is quoted on its size and condition.": "Cada auto se cotiza según su tamaño y su estado.",
+"Ridgeline's price list goes here at launch.": "La lista de precios de Ridgeline va aquí al lanzar el sitio.",
+"Drag the handle on the photo, glide across it, or use this scale (arrow keys work too).": "Arrastre la manija sobre la foto, pase el cursor por encima o use esta escala (también sirven las flechas del teclado).",
+"Two real stock photos, not Ridgeline's work: the left is an uncoated hood where water dried into spots (shown in grayscale so the two match), the right is coated paint, as taken.": "Son dos fotos reales de archivo, no trabajo de Ridgeline: la izquierda es un cofre sin recubrimiento donde el agua se secó en manchas (en escala de grises para que combinen), la derecha es pintura con recubrimiento, tal como se tomó.",
+"Ridgeline confirms how and when to pay as it books you.": "Ridgeline le confirma cómo y cuándo pagar al reservar.",
+"Accepted methods are listed here at launch.": "Las formas de pago aceptadas se ponen aquí al lanzar el sitio.",
+"Illustrative stock photography, to be replaced with Ridgeline's own.": "Fotografía de archivo ilustrativa, que se reemplaza con las fotos de Ridgeline.",
+"Unsplash:": "Unsplash:",
+"Photo, map and animation credits": "Créditos de fotos, mapa y animaciones",
+"© 2026 · Concept by": "© 2026 · Concepto de",
+"· fictional mobile detailer · photos are stand-ins · reviews are samples · nothing here sends a request": "· negocio ficticio de detallado móvil · fotos de muestra · reseñas de ejemplo · aquí no se envía ninguna solicitud",
 "__title": "Detallado móvil de autos en Menifee y Temecula | Ridgeline Mobile Detail (concepto)",
 "__desc": "Detallado móvil de autos en la entrada de su casa o en el estacionamiento de su oficina en Menifee, Temecula, Murrieta, Wildomar, Lake Elsinore y Canyon Lake. Agua y electricidad a bordo."
 };
