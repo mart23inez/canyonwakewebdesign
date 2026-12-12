@@ -661,3 +661,6 @@ html[lang="es"] .week li.today span:first-child::after { content: " · hoy"; }
 .rev-head { justify-items: center; text-align: center; }
 .rev-note { margin-inline: auto; }
 @media (min-width: 640px) { .rev-head { grid-template-columns: minmax(0, 1fr); } }
+
+/* launch look (2026-12-12): one quiet, always-visible label by the reviews heading; the per-card tags hide unless ?notes=1 */
+.rev-sample { margin: 0; font-size: var(--fs-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-d); }
