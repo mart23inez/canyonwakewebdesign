@@ -27,10 +27,11 @@
     });
   }
   function runtime() {
-    if (!runtimeP) runtimeP = loadScript('rive/vendor/rive.js').then(function () {
+    // B3 2026-12-13: shared with rive-icons.js through window.__rvRuntimeP, so the runtime is never loaded twice
+    if (!runtimeP) runtimeP = window.__rvRuntimeP || (window.__rvRuntimeP = loadScript('rive/vendor/rive.js').then(function () {
       rive.RuntimeLoader.setWasmUrl('rive/vendor/rive.wasm');
       rive.RuntimeLoader.setWasmFallbackUrl(null);
-    });
+    }));
     return runtimeP;
   }
   function riv() {

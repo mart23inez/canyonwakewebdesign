@@ -79,11 +79,14 @@
   --ext: 6px;
   --bevel: inset 1px 1px 0 rgb(255 255 255 / .12), inset -1px -1px 0 rgb(0 0 0 / .42);
   --bevel-light: inset 1px 1px 0 rgb(255 255 255 / .9), inset -1px -1px 0 rgb(0 0 0 / .12);
-  --lift: 0 var(--ext) 0 var(--side), 0 calc(var(--ext) + 1px) 0 rgb(255 255 255 / .05), 0 calc(var(--ext) + 22px) 34px -12px rgb(0 0 0 / .72);
-  --lift-light: 0 var(--ext) 0 var(--tile-side), 0 calc(var(--ext) + 1px) 0 rgb(0 0 0 / .12), 0 calc(var(--ext) + 22px) 34px -14px rgb(26 24 19 / .4);
+  --lift: 0 var(--ext) 0 var(--side), 0 calc(var(--ext) + 1px) 0 rgb(255 255 255 / .05), 10px calc(var(--ext) + 20px) 34px -14px rgb(0 0 0 / .72); /* B1 2026-12-13: one light, upper left */
+  --lift-light: 0 var(--ext) 0 var(--tile-side), 0 calc(var(--ext) + 1px) 0 rgb(0 0 0 / .12), 10px calc(var(--ext) + 20px) 34px -16px rgb(26 24 19 / .4);
+  /* B2 2026-12-13: one poster stock, a faint warm print tooth (alpha .07) on the barbers sheet and the bill */
+  --tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .07 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23t)'/%3E%3C/svg%3E");
 }
 
 *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+::selection { background: var(--cta); color: var(--cta-text); } /* B7 2026-12-13 */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 16px; background: var(--canvas); color-scheme: dark; }
 /* reduced motion: no movement, but colour and opacity changes stay (short), so state changes still read */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-property: color, background-color, border-color, opacity, box-shadow, text-decoration-color !important; transition-duration: .15s !important; } }
@@ -115,6 +118,11 @@ button { cursor: pointer; }
 .rv > canvas { opacity: 0; transition: opacity .35s; }
 .rv.is-live > canvas { opacity: 1; }
 .rv.is-live > .rv-poster { opacity: 0; transition: opacity .3s .12s; }
+/* B3 2026-12-13: Rive icons on the visit plate (rive-icons.js). The svg keeps its steel tile; the canvas sits over its content box */
+.os-rvi { position: relative; display: inline-flex; flex: none; line-height: 0; }
+.os-rvi > canvas { position: absolute; pointer-events: none; opacity: 0; }
+.os-rvi.is-live > canvas { opacity: 1; }
+.os-rvi.is-live > svg > * { visibility: hidden; }
 
 /* ---------- type ---------- */
 .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font: 700 .78rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
@@ -260,7 +268,8 @@ em { font-style: normal; }
 
 /* ================================================================ MEET THE BARBERS: porcelain tile, square face cards ================================================================ */
 .barbers { position: relative; padding: clamp(64px, 7vw, 130px) 0 clamp(56px, 6vw, 110px); background: var(--subway), linear-gradient(180deg, #E2E0DB, var(--tile) 18%, var(--tile) 82%, #DEDCD6); color: var(--on-tile); }
-.barbers::before { content: ""; position: absolute; inset: 0 0 auto; height: 60px; background: linear-gradient(180deg, rgb(24 22 17 / .35), transparent); pointer-events: none; }
+/* B4 2026-12-13: the dark slab above ends on its own 6 px extruded side, with a short soft shadow on the tile (was a 60 px grey smear) */
+.barbers::before, .faq::before { content: ""; position: absolute; inset: 0 0 auto; height: 22px; background: linear-gradient(var(--side), var(--side)) 0 0 / 100% 6px no-repeat, linear-gradient(180deg, rgb(24 22 17 / .2), rgb(24 22 17 / 0)) 0 6px / 100% 16px no-repeat; pointer-events: none; }
 .barbers > .wrap { position: relative; }
 .barbers .sec-h { color: var(--on-tile); text-shadow: var(--shade-tile); }
 .barbers .sec-h em { color: var(--red-on-tile); }
@@ -268,13 +277,13 @@ em { font-style: normal; }
 .barbers .eyebrow { color: var(--on-tile-muted); }
 .barbers .eyebrow::before { box-shadow: 0 2px 0 var(--tile-side); }
 .crew { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 2.6vw, 44px); padding-bottom: 10px; }
-.barber { position: relative; aspect-ratio: 1; color: var(--text); background: var(--ink); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 10px 0 #2A2620, 0 11px 0 rgb(0 0 0 / .25), 0 44px 60px -26px rgb(26 24 19 / .75); }
+.barber { position: relative; aspect-ratio: 1; color: var(--text); background: var(--ink); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 10px 0 #2A2620, 0 11px 0 rgb(0 0 0 / .25), 14px 36px 46px -28px rgb(26 24 19 / .62); }
 .b-photo { position: absolute; inset: 0; overflow: hidden; }
 .b-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 30%); /* the shared grade is baked into the WebP files */}
 .b-photo img.is-temp { filter: grayscale(1) contrast(1.08) brightness(.92); }
 .b-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(15 14 11 / .55) 0%, transparent 22%, transparent 34%, rgb(15 14 11 / .7) 58%, rgb(15 14 11 / .95) 100%); pointer-events: none; }
 .standin { position: absolute; z-index: 2; left: 18px; top: 18px; max-width: calc(100% - 130px); padding: 6px 9px; background: rgb(15 14 11 / .78); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18); font: 600 .7rem/1.3 var(--body); letter-spacing: .06em; color: #E4E0D9; }
-.chair-no { position: absolute; z-index: 2; right: 18px; top: 18px; display: grid; justify-items: center; min-width: 64px; padding: 7px 10px 6px; background: linear-gradient(180deg, #F6F5F2, #D2CFC8); color: var(--on-tile); font: 400 1.7rem/1 var(--display); box-shadow: inset 1px 1px 0 #fff, 0 4px 0 #6F6B63, 0 12px 18px -8px rgb(0 0 0 / .7); }
+.chair-no { position: absolute; z-index: 2; right: 18px; top: 18px; display: grid; justify-items: center; min-width: 64px; padding: 7px 10px 6px; background: linear-gradient(180deg, #F6F5F2, #D2CFC8); color: var(--on-tile); font: 400 1.7rem/1 var(--display); box-shadow: inset 1px 1px 0 #fff, 0 4px 0 #6F6B63, 4px 11px 14px -8px rgb(0 0 0 / .6); }
 .chair-no span { font: 700 .56rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--on-tile-muted); margin-bottom: 4px; }
 .b-over { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: clamp(20px, 2.4vw, 38px); }
 .known { font: 700 .74rem/1.3 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--silver); }
@@ -351,13 +360,13 @@ em { font-style: normal; }
 .reel::after { right: 0; background: linear-gradient(-90deg, #100F0C, transparent); }
 .reel-track { display: flex; gap: clamp(12px, 1.1vw, 20px); width: max-content; padding-inline: var(--gut); will-change: transform; transition: opacity .2s; }
 .reel-track.is-swapping { opacity: 0; }
-.shot { position: relative; flex: none; height: var(--H); aspect-ratio: 4 / 5; overflow: hidden; background: #1F1D18; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 6px 0 var(--side), 0 30px 44px -26px rgb(0 0 0 / .95); user-select: none; -webkit-user-select: none; }
+.shot { position: relative; flex: none; height: var(--H); aspect-ratio: 4 / 5; overflow: hidden; background: #1F1D18; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 6px 0 var(--side), 10px 26px 40px -26px rgb(0 0 0 / .95); user-select: none; -webkit-user-select: none; }
 .shot[hidden] { display: none; }
 .shot.w-wide { aspect-ratio: 4 / 3; }
 .shot.w-tall { aspect-ratio: 3 / 4; }
 .shot img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.82) contrast(1.04); transition: filter .3s; -webkit-user-drag: none; }
 .shot:hover img { filter: saturate(1) contrast(1.04); }
-.shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(15 14 11 / .88) 100%); pointer-events: none; }
+.shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 44%, rgb(15 14 11 / .5) 68%, rgb(15 14 11 / .92) 100%); /* B5 */ pointer-events: none; }
 .cat { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 6px; font: 400 1.5rem/1 var(--display); letter-spacing: -.01em; color: #fff; }
 .cat small { display: inline-flex; align-self: flex-start; padding: 4px 7px 3px; background: rgb(15 14 11 / .75); box-shadow: inset 0 0 0 1px rgb(201 198 192 / .35); font: 600 .6rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--silver); }
 .cat em { font: 500 .8rem/1.3 var(--body); font-style: normal; color: #D2CEC7; }
@@ -410,7 +419,6 @@ em { font-style: normal; }
 
 /* ================================================================ QUESTIONS: straight answers (porcelain, header row, two columns) ================================================================ */
 .faq { position: relative; padding: clamp(64px, 7vw, 120px) 0 clamp(64px, 7vw, 120px); background: var(--subway), linear-gradient(180deg, #DEDCD6, var(--tile) 16%, var(--tile) 86%, #DCD9D3); color: var(--on-tile); }
-.faq::before { content: ""; position: absolute; inset: 0 0 auto; height: 60px; background: linear-gradient(180deg, rgb(24 22 17 / .35), transparent); pointer-events: none; }
 .faq-head { position: relative; display: grid; gap: 18px; align-items: end; margin-bottom: clamp(30px, 3.6vw, 54px); }
 .faq .eyebrow { color: var(--on-tile-muted); }
 .faq .eyebrow::before { box-shadow: 0 2px 0 var(--tile-side); }
@@ -422,8 +430,8 @@ em { font-style: normal; }
 .razor { width: 196px; aspect-ratio: 330 / 190; }
 .qa-cols { display: grid; gap: 12px; align-items: start; }
 .qa-list { display: grid; gap: 12px; }
-.qa { position: relative; background: linear-gradient(180deg, #FBFAF8, var(--tile-2)); box-shadow: var(--bevel-light), inset 0 0 0 1px rgb(26 24 19 / .07), 0 4px 0 var(--tile-side), 0 14px 22px -16px rgb(26 24 19 / .45); transition: box-shadow .3s; }
-.qa[open] { box-shadow: var(--bevel-light), inset 0 0 0 1px rgb(26 24 19 / .12), 0 4px 0 #8E8A82, 0 22px 30px -18px rgb(26 24 19 / .55); }
+.qa { position: relative; background: linear-gradient(180deg, #FBFAF8, var(--tile-2)); box-shadow: var(--bevel-light), inset 0 0 0 1px rgb(26 24 19 / .07), 0 4px 0 var(--tile-side), 6px 13px 20px -16px rgb(26 24 19 / .45); transition: box-shadow .3s; }
+.qa[open] { box-shadow: var(--bevel-light), inset 0 0 0 1px rgb(26 24 19 / .12), 0 4px 0 #8E8A82, 8px 20px 28px -18px rgb(26 24 19 / .55); }
 .qa summary { position: relative; display: grid; grid-template-columns: 54px 1fr 40px; align-items: center; min-height: 60px; padding: 16px 18px 16px 20px; cursor: pointer; list-style: none; }
 .qa summary::-webkit-details-marker { display: none; }
 .qa-n { font: 400 1.6rem/1 var(--display); color: transparent; -webkit-text-stroke: 1.2px #8A857C; transition: color .3s, -webkit-text-stroke-color .3s; }
@@ -823,7 +831,7 @@ img.is-broken { visibility: hidden; }
 @media (min-width: 1000px) { .rev-head { grid-template-columns: 1.15fr 1fr; column-gap: 48px; align-items: end; } .rev-head .eyebrow, .rev-head .sec-h { grid-column: 1; } .rev-head .lede { grid-column: 2; grid-row: 2; margin-top: 0; justify-self: end; } }
 .rev-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
 .rev { position: relative; display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 24px 22px 20px; background: linear-gradient(180deg, #FBFAF8, var(--tile-2)); color: var(--on-tile);
-  box-shadow: var(--bevel-light), inset 0 0 0 1px rgb(26 24 19 / .08), 0 5px 0 var(--tile-side), 0 26px 34px -20px rgb(0 0 0 / .8); }
+  box-shadow: var(--bevel-light), inset 0 0 0 1px rgb(26 24 19 / .08), 0 5px 0 var(--tile-side), 10px 24px 32px -20px rgb(0 0 0 / .8); }
 .rev::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--tag, var(--pole)); }
 .rev .sample-tag { align-self: flex-start; color: var(--on-tile-muted); }
 .rev .sample-tag::before { background: var(--red-on-tile); }
@@ -893,7 +901,7 @@ img.is-broken { visibility: hidden; }
 .reel::after { background: linear-gradient(-90deg, #1B1511, transparent); }
 
 /* 8. reduced motion: the reel is a plain scroll row; no play button */
-.reel.is-static .reel-view { overflow-x: auto; scroll-snap-type: x mandatory; cursor: auto; scrollbar-width: thin; }
+.reel.is-static .reel-view { overflow-x: auto; scroll-snap-type: x mandatory; cursor: auto; scrollbar-width: thin; scroll-padding-inline: var(--gut); /* B6 2026-12-13: the first photo snaps to the gutter, not flush and clipped */ }
 .reel.is-static .shot { scroll-snap-align: start; }
 .work:has(.reel.is-static) .rc-play { display: none; }
 
@@ -1055,7 +1063,7 @@ img.is-broken { visibility: hidden; }
 .js .qa-more:not(.is-shown) { display: none; }
 .faq-more { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px auto 0; min-height: 50px; padding: 10px 28px; border: 0; cursor: pointer;
   background: linear-gradient(180deg, #FBFAF8, var(--tile-2)); color: var(--on-tile); font: 700 .86rem/1 var(--label); letter-spacing: .16em; text-transform: uppercase;
-  box-shadow: var(--bevel-light), inset 0 0 0 1px rgb(26 24 19 / .12), 0 4px 0 var(--tile-side), 0 14px 22px -16px rgb(26 24 19 / .6); transition: background-color .2s, box-shadow .2s; }
+  box-shadow: var(--bevel-light), inset 0 0 0 1px rgb(26 24 19 / .12), 0 4px 0 var(--tile-side), 6px 13px 20px -16px rgb(26 24 19 / .6); transition: background-color .2s, box-shadow .2s; }
 .faq-more[hidden] { display: none; }
 .faq-more span { color: var(--red-on-tile); }
 .faq-more:hover { background: linear-gradient(180deg, #fff, #EDEBE6); }
@@ -1156,11 +1164,10 @@ img.is-broken { visibility: hidden; }
 .rota { position: relative; }
 .rota-t { position: relative; z-index: 1; }
 .rota-t td.is-today { outline: 0; }
-.rota-today { position: absolute; z-index: 0; display: none; border-radius: 10px; pointer-events: none;
-  background: linear-gradient(180deg, rgb(168 50 58 / .16), rgb(168 50 58 / .08)); box-shadow: inset 0 0 0 1.5px rgb(168 50 58 / .45), 0 10px 26px -14px rgb(168 50 58 / .5); }
+.rota-today { position: absolute; z-index: 0; display: none; border-radius: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgb(168 50 58 / .16), rgb(168 50 58 / .08)); box-shadow: inset 0 0 0 2px rgb(168 50 58 / .5), inset 2px 2px 0 2px rgb(255 255 255 / .35), 6px 10px 20px -14px rgb(168 50 58 / .45); } /* B3 2026-12-13: square, a pressed red rim lit top-left */
 .rota-today.is-on { display: block; }
-.rota-key .k-today { box-shadow: none; background: rgb(168 50 58 / .2); border-radius: 3px; outline: 1.5px solid rgb(168 50 58 / .45); outline-offset: -1.5px; }
-@media (max-width: 760px) { .rota-today { border-radius: 7px; } }
+.rota-key .k-today { box-shadow: none; background: rgb(168 50 58 / .2); border-radius: 0; outline: 1.5px solid rgb(168 50 58 / .45); outline-offset: -1.5px; }
 
 /* 2. the plate sits lower in the chairs photo (desktop) */
 @media (min-width: 1000px) { .plate { margin-top: clamp(170px, 15vw, 250px); } }
@@ -1764,13 +1771,13 @@ html[lang="es"] .rota-t thead th.is-today::after { content: "Hoy"; }
 /* the cream frame + red keyline the poster uses, carried onto the barbers */
 .barbers > .wrap { padding-block: clamp(26px, 3vw, 52px); }
 @media (min-width: 700px) {
-  main > section.barbers > .wrap, main > section.barbers:has(> .wrap) > .wrap { padding-inline: clamp(24px, 3vw, 56px); background: rgb(250 247 241 / .55); border: 1px solid rgb(154 44 51 / .7); box-shadow: 0 0 0 10px var(--frame-cream), 0 0 0 11px rgb(26 24 19 / .2), 0 30px 60px -40px rgb(26 24 19 / .5); }
+  main > section.barbers > .wrap, main > section.barbers:has(> .wrap) > .wrap { padding-inline: clamp(24px, 3vw, 56px); background: var(--tooth), #F7F2E8; border: 1px solid rgb(154 44 51 / .7); box-shadow: 0 0 0 10px var(--frame-cream), 0 0 0 11px rgb(26 24 19 / .2), 14px 30px 60px -40px rgb(26 24 19 / .5); }
 }
 
 /* services E: the bill, plain rows with air, in the same frame */
 .bill { position: relative; padding: 0 0 clamp(64px, 7vw, 120px); background: var(--subway), linear-gradient(180deg, var(--tile), #DEDCD6); color: var(--on-tile); }
 .bill::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--pole); }
-.bill-frame { max-width: 1040px; margin-inline: auto; padding: clamp(30px, 4vw, 64px) clamp(22px, 4vw, 72px); background: var(--frame-cream); border: 1px solid rgb(154 44 51 / .7); outline: 1px solid rgb(154 44 51 / .35); outline-offset: -8px; box-shadow: 0 30px 60px -40px rgb(26 24 19 / .55); }
+.bill-frame { max-width: 1040px; margin-inline: auto; padding: clamp(30px, 4vw, 64px) clamp(22px, 4vw, 72px); background: var(--tooth), var(--frame-cream); border: 1px solid rgb(154 44 51 / .7); outline: 1px solid rgb(154 44 51 / .35); outline-offset: -8px; box-shadow: 14px 30px 60px -40px rgb(26 24 19 / .55); }
 .bill-head { text-align: center; margin-bottom: clamp(22px, 2.6vw, 40px); }
 .bill-head .eyebrow { justify-content: center; color: var(--on-tile-muted); }
 .bill-head .sec-h { color: var(--on-tile); text-shadow: var(--shade-tile); }
