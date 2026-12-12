@@ -1723,7 +1723,7 @@ html:not(.js) .letterboard .om .pick { grid-template-columns: 2.1rem minmax(0, 1
 .d-good { --dti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.7 2.7L16 9.8'/%3E%3C/svg%3E"); }
 .d-power { --dti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4'/%3E%3C/svg%3E"); }
 .d-noise { --dti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11'/%3E%3C/svg%3E"); }
-.d-shade { --dti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11a9 7 0 0 1 18 0z'/%3E%3Cpath d='M12 11v8a2 2 0 0 0 4 0'/%3E%3C/svg%3E"); }
+.d-shade { --dti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.6V4'/%3E%3Cpath d='M3 11a9 7 0 0 1 18 0z'/%3E%3Cpath d='M12 11v9M9 20h6'/%3E%3C/svg%3E"); }
 @media (max-width: 480px) {
   .zone-panel { padding-left: var(--zp); }
   .zone-panel dl { grid-template-columns: 1fr; gap: 0; }
@@ -1951,7 +1951,7 @@ body[data-page="order"] .order::after { content: ""; position: absolute; z-index
 .menu-end > div::before { content: ""; position: absolute; top: 0; left: 0; width: 2.6rem; height: 2.6rem; background: #EDE6D6; opacity: .9; -webkit-mask: var(--chalk-i) center / contain no-repeat; mask: var(--chalk-i) center / contain no-repeat; }
 .menu-end > div:nth-child(1) { --chalk-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4l13 5v10c0 9-6 14-13 17C13 33 7 28 7 19V9z'/%3E%3Cpath d='M20 13v9M20 27v.5'/%3E%3C/svg%3E"); }
 .menu-end > div:nth-child(2) { --chalk-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21L19 7h14v14L19 35z'/%3E%3Ccircle cx='27' cy='13' r='2.5'/%3E%3C/svg%3E"); }
-.menu-end > div:nth-child(3) { --chalk-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 15h28v19H6zM4 9h32v6H4zM20 9v25'/%3E%3Cpath d='M20 9c-3-6-10-6-9-1s9 1 9 1c0 0 8 4 9-1s-6-5-9 1'/%3E%3C/svg%3E"); }
+.menu-end > div:nth-child(3) { --chalk-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 10V7a1.7 1.7 0 0 1 1.7-1.7h4.6A1.7 1.7 0 0 1 24 7v3'/%3E%3Cpath d='M9 14.5l2.5-4.5h17l2.5 4.5'/%3E%3Cpath d='M9 14.5h22v18a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 9 32.5z'/%3E%3Cpath d='M9 27.5H6.5v4H9'/%3E%3Cpath d='M15.8 20.5h8.4v2a4.2 4.2 0 0 1-8.4 0z'/%3E%3C/svg%3E"); }
 .menu-end > div + div::after { content: ""; position: absolute; left: calc(-1 * clamp(.6rem, 1.5vw, 1.5rem)); top: .5rem; bottom: .5rem; width: 2px; background: repeating-linear-gradient(180deg, #EDE6D640 0 6px, #0000 6px 12px); }
 .menu-end h2 { color: #F6F1E6; text-shadow: 0 0 1px #F6F1E6, 0 0 6px #ffffff2e; letter-spacing: .01em; }
 .menu-end p { color: #DCD6C8; }
@@ -2354,7 +2354,7 @@ main { overflow-x: clip; }
   html.tk-lock, html.tk-lock body { overflow: hidden; }
   html.tk-lock section.order { z-index: 95; }
   html.tk-lock .tk-bar { visibility: hidden; }
-  .receipt.rc-sheet .rc-stamp { display: none; }
+  .receipt.rc-sheet .rc-stamp, .receipt.rc-sheet .rive--drip { display: none; }
 }
 
 /* ---- Home ---- */
