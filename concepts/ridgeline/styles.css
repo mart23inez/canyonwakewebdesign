@@ -2283,3 +2283,74 @@ html[lang="es"] .step .step-body::before { content: "Paso " counter(stp); }
 .credits summary:hover { color: #E4E0D8; }
 .credits[open] summary { margin-bottom: 8px; }
 @media (min-width: 900px) { .foot-base > .lang-foot { grid-column: 2; } }
+/* ===== Upgrade pass, section A (structure), 2026-12-13 =====
+   Spec: cw-site-maps/upgrade/ridgeline.A.md. One type scale, H1 stays the biggest heading, one section rhythm,
+   kickers and service numerals cut, rows fixed. Designed objects keep their own lettering and are not touched here:
+   the hero, the service tag (.tag) and its picker form, the work order (form.wo), the process step objects
+   (.stop-art: slips, phone bubbles, ping card and clock), ink stamps, the water comparison tags and drawings,
+   the "Where the rig goes" sign plate and map, and the footer chrome wordmark. */
+:root {
+  --t-lead: clamp(1.0625rem, .9556rem + .438vw, 1.35rem);   /* 17 → 21.6 italic */
+  --t-body: clamp(1rem, .9768rem + .0952vw, 1.0625rem);     /* 16 → 17 */
+  --t-small: clamp(.875rem, .8518rem + .0952vw, .9375rem);  /* 14 → 15 */
+  --t-label: .75rem;                                         /* 12, w700, UC, .12em */
+  --h2-1: clamp(1.9rem, 1.09rem + 3.324vw, 4.08rem);         /* 30.4 → 65.3 */
+  --h2-2: clamp(1.6rem, 1rem + 2.3vw, 3.3rem);               /* 25.6 → 49.1 (the towns sign size) */
+  --sec-pad: clamp(44px, 5.2vw, 75px);
+  --r-panel: 10px;
+  --r-card: 14px;
+}
+
+/* A1 heading tiers. The hero H1 is pinned as it was (74.9 / 32). */
+#main .services .sec-h, #main .kit-h, #main .proc-h, #main #tag-title, #main .close-title { font-size: var(--h2-1); }
+#main .bleed-card .sec-h, #main .towns .sec-h, #main .faq .sec-h { font-size: var(--h2-2); }
+
+/* A1 ledes: one italic voice. Process, towns and water join it; their own bar/no-bar treatment stays. */
+#main section:not(.hero) .lede, #main .close-lead, #main .sr-benefit { font-size: var(--t-lead); font-style: italic; font-weight: 400; line-height: 1.5; }
+
+/* A1 body */
+#main .faq .ans p, #main .step-body > p:not(.stop-you), #main .spec dd, #main .tn-facts dd, #main .town-ask p:not(.ta-h),
+#main .close-head .facts dd, #main .slot-empty p, #main section:not(.hero) .text-link, #main .sr-panel .text-link { font-size: var(--t-body); }
+#main .spec li { font-size: var(--t-body); font-weight: 500; }
+
+/* A1 small */
+#main .stop-you, #main .sr-line, #main .spec-q, #main .price-note, #main .arrive-sub, #main .arrive-list li,
+#main .tn-meter-l, #main .kit-cap, #main .drop-key, #main .scale > p, #main .faq-more, #main .bead-cap, #main .tn-stats,
+#main .arrive-toggle, #main .cmp-taps button, .footer .lang-btn { font-size: var(--t-small); }
+#main .step .stop-you { font-size: var(--t-small) !important; } /* beats the phone rule's !important (13.5 → 14) */
+#main .rv-card blockquote, .skip { font-size: var(--t-body); }
+.footer .foot-card p, .footer .foot-facts dd, .footer li a, .footer .credits, .footer .foot-credit { font-size: var(--t-small); }
+.footer .foot-name { font-size: var(--t-body); }
+
+/* A1 labels: running UI labels only (stamps, the tag, the work order and the sign plate keep their own lettering) */
+#main .spec dt, #main .spec-incl dt, #main .sr-time, #main .tm, #main .rv-card figcaption span, #main .facts dt, #main .close-head .facts dt,
+#main .tn-facts dt, #main .tn-kick, #main .kit-svc, #main .pn-l, #main .gauge-labels li, #main .scale-ticks span, .footer .foot-facts dt {
+  font-family: var(--text); font-weight: 700; font-size: var(--t-label); line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; }
+
+/* A2 one section rhythm (named exceptions: hero, kit rail, water top, reviews strip, ridge edges, footer) */
+#main .services, #main .process, #main .tagbuilder, #main .towns, #main .faq, #main .close { padding-top: var(--sec-pad); padding-bottom: var(--sec-pad); }
+#main .bleed { padding-bottom: var(--sec-pad); }
+
+/* A3 the service numerals are gone: the tab is name, line, time, top-aligned so the four names sit on one line */
+#main .sr-tab { grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start; }
+#main .sr-tab .sr-time { grid-column: 1; justify-self: start; }
+@media (min-width: 1600px) { #main .sr-tab { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } #main .sr-tab .sr-time { grid-column: auto; justify-self: end; } }
+
+/* A4 process steps: frame, title, text and the "You:" line each share one row across the cards (subgrid) */
+@media (min-width: 640px) {
+  #main .steps { row-gap: 0; }
+  #main .step { display: grid; grid-row: span 4; grid-template-rows: subgrid; margin-bottom: clamp(18px, 1.8vw, 30px); }
+  #main .step-body { grid-row: span 3; display: grid; grid-template-rows: subgrid; align-content: start; }
+  #main .step-body > .stop-you { margin-top: 0; align-self: start; }
+}
+
+/* A5 rows: town picks 3 + 3 on wide screens, the water key 2 x 2 on phones */
+@media (min-width: 760px) { .wo .town-picks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 559px) { #main .drop-key { display: grid; grid-template-columns: repeat(2, max-content); } }
+
+/* A9 radii: panels 10, big cards 14, pills 999 (objects keep their own corners) */
+#main .sr-panel, #main .rv-card, #main .arrive, #main .drops, #main .town-tab { border-radius: var(--r-panel); }
+#main .sr-stick .sr-frame { border-radius: var(--r-panel) var(--r-panel) 0 0; }
+#main .price-note { border-radius: 0 0 var(--r-panel) var(--r-panel); }
+#main .desk { border-radius: var(--r-card); }
+.skip { border-radius: var(--r-panel); }
