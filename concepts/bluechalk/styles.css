@@ -57,7 +57,7 @@
   --pad: clamp(72px, 8vw, 136px);
   --sec-pad: var(--pad);   /* upgrade A2 (2026-12-13): the one section rhythm, 115.2 at 1440 and 72 at 390 */
   /* upgrade A1 (2026-12-13): running text and UI labels use these four; designed objects keep their own lettering */
-  --t-lead: clamp(1.0625rem, 1rem + .3vw, 1.25rem);   /* 20 / 17.2 */
+  --t-lead: clamp(1.0625rem, .9929rem + .2857vw, 1.25rem);   /* 20 at 1440, 17 at 390 (type-snap follow-up) */
   --t-body: 1.0625rem;                                 /* 17 */
   --t-small: .9375rem;                                 /* 15 */
   --t-label: .8125rem;                                 /* 13, w700 UC .16em */
@@ -1402,13 +1402,13 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; z-index:
 /* r12 fix: steps never overflow their row. Wider column (2 lines of body), and when the space for the frame is short
    the body text hides by container height (the real space), not by window height. */
 .cine.cine-live .cine-body { --stepsW: clamp(340px, 33vw, 500px); }
-.cine.cine-live .cine-steps li { overflow: hidden; line-height: 1.4; font-size: clamp(.875rem, .78rem + .2vw, 1rem); }
-.cine.cine-live .cine-steps strong { font-size: clamp(1.3rem, .95rem + .65vw, 1.65rem); }
-.cine.cine-live .cine-steps b { font-size: clamp(1.9rem, 1.1rem + 1.5vw, 2.8rem); }
-@media (max-height: 820px) and (min-width: 1000px) { .cine.cine-live .cine-steps li span { font-size: clamp(.875rem, .78rem + .2vw, 1rem); } }
+.cine.cine-live .cine-steps li { overflow: hidden; line-height: 1.4; font-size: var(--t-small); }
+.cine.cine-live .cine-steps strong { font-size: clamp(1.25rem, .95rem + .65vw, 1.45rem); }
+.cine.cine-live .cine-steps b { font-size: clamp(1.7rem, 1.3rem + 1vw, 2.2rem); }
+@media (max-height: 820px) and (min-width: 1000px) { .cine.cine-live .cine-steps li span { font-size: var(--t-small); } }
 @container (max-height: 620px) {
   .cine.cine-live .cine-steps li span { font-size: 0; }
-  .cine.cine-live .cine-steps li span strong { font-size: clamp(1.3rem, .95rem + .65vw, 1.65rem); margin: 0; }
+  .cine.cine-live .cine-steps li span strong { font-size: clamp(1.25rem, .95rem + .65vw, 1.45rem); margin: 0; }
 }
 @media (max-width: 999px) { .story .story-emboss { opacity: .5; } }
 /* r12: when space is short, only the active step shows its sentence and its row looks 2.3 times taller.
@@ -1421,7 +1421,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; z-index:
   .cine.cine-live .cine-steps { position: relative; display: block; border-top: 1px solid rgb(255 255 255 / .1); }
   .cine.cine-live .cine-steps li, .cine.cine-live .cine-steps li:first-child { position: absolute; left: 0; right: 0; top: 0; height: var(--ha, 0px); border: 0; transform: translateY(var(--ty, 0px));
     transition: background-color .3s ease, color .3s ease, transform .4s cubic-bezier(.22, 1, .36, 1); }
-  .cine.cine-live .cine-steps li span { font-size: clamp(.875rem, .78rem + .2vw, 1rem); color: transparent; }
+  .cine.cine-live .cine-steps li span { font-size: var(--t-small); color: transparent; }
   .cine.cine-live .cine-steps li.is-on span { color: #E1E7EC; }
   .cine.cine-live .cine-steps li b { transform: translateY(var(--nb, 0px)); transition: color .3s ease, transform .4s cubic-bezier(.22, 1, .36, 1); }
   .cine.cine-live .cine-steps li::before { bottom: auto; height: calc(var(--ha, 0px) - 16px); }
@@ -1906,3 +1906,31 @@ p, li, blockquote p { text-wrap: pretty; }
 @media (max-width: 699px) { .page-home .reviews-s .rv-glide .rv-cards { margin-inline: 0; } }
 /* A5 the services map key goes 2 + 2 on phones, never 3 + 1 */
 @media (max-width: 599px) { .map-key { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; } }
+
+/* =====================================================================================================
+   TYPE-SNAP FOLLOW-UP (strict skip list, 2026-12-13). Every counted size lands on an existing tier:
+   13 label / 15 small / 17 body / 20 lead / 23.2 / 27.2 / 35.2 card / H2 72.6 (40). Faces, weights and
+   tracking are untouched; only font-size moves. The frozen hero (.hero) keeps its own sizes.
+   ===================================================================================================== */
+.lede, .svc-lead { font-size: var(--t-lead); }
+.page-hero .hero-lead { font-size: var(--t-lead); }        /* inner-page hero lede: 20.8 / 17.24 -> 20 / 17 */
+.rv-pause, .chip { font-size: var(--t-small); }            /* 14 -> 15 */
+.lang-foot .lang-btn { font-size: var(--t-label); }        /* 14 -> 13, same as the header switch */
+.tc-b, .ans summary, .story-facts dt { font-size: var(--t-body); }   /* 18 -> 17 */
+.tf-town .town-list b { font-size: var(--t-lead); }        /* town tile names 21.8 / 18.4 -> 20 / 17 */
+.trust b { font-size: clamp(1.25rem, 1rem + .5vw, 1.45rem); }   /* 23.2 at 1440, 20 at 390 (was 19.2) */
+.cine-frame .cine-chap { font-size: clamp(1.0625rem, .6rem + 1.07vw, 1.45rem); }   /* scene frame caption 23.2 / 17 */
+.cine-frame .cine-chap span { font-size: var(--t-label); }   /* its step number, 9.7 / 7.4 -> 13 */
+.tex-guide b { font-size: var(--t-lead); }                 /* swatch names 21.6 / 17.6 -> 20 / 17 */
+.tex-guide span, .map-key, .area-map figcaption { font-size: var(--t-label); }   /* caption lines, 14 -> 13 */
+.ways b { font-size: 1.45rem; }                            /* 25.6 -> 23.2, the same as the other list titles */
+/* ghost numerals that carry meaning stay under the H1: outline 01-04 take the H2 clamp, check 01-03 the card clamp */
+.svc-n { font-size: clamp(2.5rem, 1.3rem + 3.6vw, 4.9rem); }
+.ck-n { font-size: clamp(1.7rem, 1.3rem + 1vw, 2.2rem); }
+/* script-built and pinned states: the town check answer, and the phone menu (links 34 -> 27.2, the card tier; step numbers and "You're here" 13) */
+.tcheck .tc-in p.tc-h { font-size: 1.25rem; }               /* 20.8 -> 20 */
+@media (max-width: 899px) {
+  .js .nav li:not(.nav-c) a { font-size: 1.7rem; }
+  .js .nav li:not(.nav-c) a::before { font-size: var(--t-label); }
+  .js .nav .nav-here { font-size: var(--t-label); }
+}
