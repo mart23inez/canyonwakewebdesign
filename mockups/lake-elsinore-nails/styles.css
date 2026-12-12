@@ -98,7 +98,7 @@ h3 { font-weight: 500; letter-spacing: -.015em; }
 .head-call:hover { background: var(--ink); color: #fff; }
 .hc-long { display: none; }
 .menu-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; min-width: 44px; padding: 0 14px 0 12px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 550 .92rem/1 "Commissioner", sans-serif; cursor: pointer; }
-.burger { position: relative; width: 18px; height: 12px; }
+.burger { position: relative; flex: none; width: 18px; height: 12px; }
 .burger i { position: absolute; left: 0; right: 0; height: 1.8px; border-radius: 2px; background: currentColor; transition: transform .45s var(--ease), top .45s var(--ease); }
 .burger i:first-child { top: 2px; }
 .burger i:last-child { top: 8.5px; }
@@ -278,7 +278,7 @@ body.menu-open { overflow: hidden; }
 .addon-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lake); }
 .builder { display: grid; gap: 18px; margin-top: 34px; padding: 0 var(--gut); }
 .b-main { display: grid; gap: 14px; }
-.preview { order: 1; position: sticky; top: calc(var(--head-h) + 6px); z-index: 3; padding: 10px 12px 12px; border-radius: 24px; background: linear-gradient(180deg, #183240, #10232E); border: 1px solid rgba(185, 210, 216, .16); box-shadow: 0 24px 40px -26px rgba(0, 0, 0, .8); }
+.preview { position: sticky; top: calc(var(--head-h) + 6px); z-index: 3; padding: 10px 12px 12px; border-radius: 24px; background: linear-gradient(180deg, #183240, #10232E); border: 1px solid rgba(185, 210, 216, .16); box-shadow: 0 24px 40px -26px rgba(0, 0, 0, .8); }
 .fan { display: block; width: 100%; height: auto; max-height: 22svh; margin: 0 auto; }
 .pv-cap { margin-top: 2px; text-align: center; font-size: .8rem; font-weight: 500; letter-spacing: .04em; color: #A9C1C8; }
 .b-controls { display: grid; gap: 14px; }
@@ -514,4 +514,14 @@ body.menu-open { overflow: hidden; }
   .menu-btn { padding: 0 12px; }
   .hero .eyebrow { letter-spacing: .14em; font-size: .7rem; }
   .wm-bot { font-size: 1.25rem; letter-spacing: .14em; }
+}
+
+.menu-btn { flex: none; }
+.map-lake { position: absolute; right: 18px; bottom: 132px; font-family: "Source Serif", Georgia, serif; font-style: italic; font-weight: 330; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1; color: #fff; text-shadow: 0 2px 12px rgba(16, 35, 46, .35); pointer-events: none; }
+@media (min-width: 1000px) { .map-lake { bottom: auto; top: 58%; } }
+@media (max-width: 699px) {
+  .v-map { display: flex; flex-direction: column; min-height: 0; background: #fff; }
+  .map-art { position: relative; display: block; height: 300px; flex: none; }
+  .map-card { position: static; max-width: none; border-radius: 0; box-shadow: none; padding: 16px 20px 20px; background: #fff; }
+  .map-lake { bottom: auto; top: 238px; }
 }
