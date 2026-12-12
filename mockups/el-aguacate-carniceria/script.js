@@ -38,10 +38,10 @@
       more: 'More questions', fewer: 'Fewer questions',
       scale: function (w) { return 'Scale: ' + w; },
       copied: 'Order copied', copy: 'Copy order',
-      hello: "Hi, I'd like to order for pickup: ",
-      pickup: function (w) { return " I'll come by " + w + '.'; },
-      name: function (n) { return " The name's " + n + '.'; },
-      empty: "Hi, I'd like to order for pickup… (pick something above and tap “Add to ticket”)",
+      hello: "Hi, I’d like to order for pickup: ",
+      pickup: function (w) { return " I’ll come by " + w + '.'; },
+      name: function (n) { return " The name’s " + n + '.'; },
+      empty: "Hi, I’d like to order for pickup… (pick something above and tap “Add to ticket”)",
       remove: function (x) { return 'Remove ' + x; },
       as: 'as is'
     }
