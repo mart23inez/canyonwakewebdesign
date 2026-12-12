@@ -28,10 +28,22 @@
   --sec: clamp(72px, 8.5vw, 150px);
   /* upgrade A (2026-12-13): one section padding, four text tokens (every value is a size the site already used) */
   --sec-pad: clamp(72px, 8.5vw, 122px);
-  --t-lead: clamp(1.02rem, .98rem + .3vw, 1.18rem);  /* 18.9 / 16.9 */
-  --t-body: clamp(1rem, .96rem + .2vw, 1.12rem);     /* 17.9 / 16.1 */
-  --t-small: .9rem;                                  /* 14.4 */
-  --t-label: .76rem;                                 /* Cinzel 700 UC .16em, 12.2 */
+  /* fix1 (2026-12-13, Site Architect DECIDED): nine sizes. Six fixed steps + the H2, H1 (hero's own) and display/address clamps */
+  --t-12: .75rem;      /* labels and caps */
+  --t-14: .9rem;       /* small (14.4) */
+  --t-16: 1rem;        /* UI and form */
+  --t-18: 1.125rem;    /* body */
+  --t-21: 1.3rem;      /* lead (20.8) */
+  --t-29: 1.8rem;      /* H3 / card title (28.8) */
+  --t-h2: clamp(2.3rem, 1.4rem + 3.6vw, 5.2rem);   /* 74.2 / 36.8 */
+  --t-display: clamp(30px, 3.9vw, 56px);          /* the address type moment, capped below the H2s */
+  /* role tokens (phones step body and lead down one step at <=760) */
+  --t-label: var(--t-12);
+  --t-small: var(--t-14);
+  --t-ui: var(--t-16);
+  --t-body: var(--t-18);
+  --t-lead: var(--t-21);
+  --t-h3: var(--t-29);
   --r: 14px;
   --ease: cubic-bezier(.22, .8, .24, 1);
   --sh: 10px 26px 60px -26px rgba(0, 0, 0, .75), 3px 6px 16px -8px rgba(0, 0, 0, .55); /* B1 (2026-12-13): one light from the upper left */
@@ -42,7 +54,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--black); color: var(--white); font: 400 clamp(1rem, .96rem + .2vw, 1.12rem)/1.62 "Figtree", system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--black); color: var(--white); font: 400 var(--t-body)/1.62 "Figtree", system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 h1, h2, h3 { margin: 0; font-family: "Rye", Georgia, serif; font-weight: 400; line-height: 1.04; letter-spacing: .01em; }
@@ -132,7 +144,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Shared section bits ---------- */
 section { position: relative; padding: var(--sec) var(--gut); }
 .sec-head { display: grid; gap: 14px; margin-bottom: clamp(32px, 4.5vw, 72px); max-width: 1100px; }
-.sec-head h2, .faq h2 { font-size: clamp(2.3rem, 1.4rem + 3.6vw, 5.2rem); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+.sec-head h2, .faq h2 { font-size: var(--t-h2); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
 .sec-sub { max-width: 62ch; font-size: clamp(1.02rem, .98rem + .3vw, 1.18rem); color: #d4d2ce; }
 .plate { justify-self: start; display: inline-flex; align-items: center; gap: 10px; font: 700 .76rem "Cinzel", serif; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
 .plate::before, .plate::after { content: ""; width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
@@ -374,8 +386,6 @@ address strong { display: block; font: 400 1.25rem "Rye", serif; }
 
 /* ---------- Wide ---------- */
 @media (min-width: 1700px) {
-  :root { --t-body: 1.16rem; }
-  body { font-size: 1.16rem; }
   .svc-list { grid-template-columns: 1fr 1fr; column-gap: 28px; }
   .svc { grid-template-columns: auto 1fr; }
   .svc-price { grid-column: 2; justify-self: start; }
@@ -845,3 +855,44 @@ body { font-size: var(--t-body); }
 
 /* A9 one card radius for the FAQ rows */
 .q { border-radius: 10px; }
+
+/* ============================================================
+   Fix round 1 (Fresh Eyes site-04 must-fixes), 2026-12-13.
+   DECIDED (Site Architect): every running-text and UI size routes through the nine tokens above.
+   Exempt: the hero (.hero, untouched), the footer wordmark/tagline (.foot-word) and the photo tag (.svc-tag, designed object).
+   Designed objects keep their family, weight, case and tracking; only the size snaps.
+   ============================================================ */
+@media (max-width: 760px) { :root { --t-body: var(--t-16); --t-lead: var(--t-18); } }
+/* the hero is hands-off: pin its inherited size to the pre-fix body clamp so it renders exactly as approved */
+.hero { font-size: clamp(1rem, .96rem + .2vw, 1.12rem); }
+
+/* 12: labels and caps */
+.bw-sub, .concept-bar, .foot-note, .lang-btn, .drawer nav a span, .plate, .standin:not(.hero-standin), .oval .standin, .eyebrow, .addon-tag,
+.pg-rules li span:first-child, .bb-tags li, .pg-no, .pick small, .ch-hex::after, .ch-kicker, .ch-stats dt, .m-label, .m-ends,
+.ch-ask span, .hours tr.today th::after, .stub-label, .reviews .stub-label, .rv-hint, .foot-cols h2, .field label,
+.ct-facts li span:first-child, .dl-label, .at-name, .reviews .rv-sample, .svc-name sup { font-size: var(--t-label); }
+/* 14.4: small */
+.quiet, .menu-btn, .pg-rules li, .page .ig-strip, .bb-quiet, .perks em, .stub-who span, .reviews .stub-who span, .svc-foot,
+.err, .ct-req, .opt, .foot-near, .foot-copy, .at-near, .main-nav a, .head-call, .ch-body .quiet, .svc p, .svc-list .svc p, .lang-drawer .lang-btn { font-size: var(--t-small); }
+.hex-band p { font-size: var(--t-small); }
+/* 16: UI and form (buttons, form fields, the FAQ 'More' button) */
+.contact .btn, .faq-more, .q-n, .field input, .field textarea, .pill, .rv-q blockquote, .stub blockquote { font-size: var(--t-ui); }
+/* 18 (16 on phones): body */
+.sec-sub, .q summary, .faq-list .q summary, .open-now, .perks li, .ch-ask q, .addr-links .pill, .stub-who, .reviews .stub-who, .drawer-call { font-size: var(--t-body); }
+/* 20.8: lead */
+.ch-stats dd, .at-city, .bw-name, address strong, .foot-phone, .rv-feature .stub-who, .svc-price { font-size: var(--t-lead); }
+/* 28.8: H3 / card title */
+.svc h3, .svc-list .svc h3, .svc-name, .pick b, .bb-page h3, .visit-quote, .rv-feature blockquote, .drawer nav a { font-size: var(--t-h3); }
+/* display: the address (DECIDED fix 1), plus the two titles that sat between H3 and H2 (chooser card title, the ledger's "Meet the barbers") */
+.at-street, .ch-body h3, .pg-intro h2 { font-size: var(--t-display); }
+
+@media (max-width: 760px) {
+  .hex-band p { font-size: var(--t-label); }
+  .bw-name { font-size: var(--t-18); }
+  .svc h3, .svc-list .svc h3, .svc-name, .pick b, .rv-feature blockquote, .foot-phone, .rv-feature .stub-who { font-size: var(--t-21); }
+  .svc-price, .at-city { font-size: var(--t-18); }
+  .ch-stats dd { font-size: var(--t-16); } /* keeps "Cada 2 semanas" on one line in the half-width stat */
+}
+/* ES check after the snap: "COSTADOS" overran the 48 px meter label track into the slider. One shared label track sized to the longest label. */
+.meters { grid-template-columns: minmax(48px, max-content) 1fr; column-gap: 12px; }
+.meter { grid-column: 1 / -1; grid-template-columns: subgrid; }
