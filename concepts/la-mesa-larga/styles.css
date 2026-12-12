@@ -3470,3 +3470,15 @@ p, li, figcaption { text-wrap: pretty; }
 @media (min-width: 1081px) { #main #resenas .sec-head--stack { max-width: min(480px, 34vw); } }
 /* dish wall on phones: the caption name is what people scan, so it stays on one line in the 141 px caption (Art Manager, 2026-12-13) */
 @media (max-width: 599px) { #main .dishes .dish:not(.dish--big) figcaption h3 { font-size: 16px; } }
+
+/* upgrade pass 2026-12-13 · Site Architect review: designed objects keep their own lettering; order panel titles one size */
+#main :is(.plaque, .glass-card) .fact dt { font-family: var(--display); font-size: var(--t-h3-card); font-weight: 400; line-height: 1.2; letter-spacing: 0; text-transform: none; color: #8B3527; }
+@media (min-width: 761px) { #main :is(.plaque, .glass-card) .fact { grid-template-columns: 168px minmax(0, 1fr); } }
+#main .comanda blockquote p { font-style: italic; }
+#main :is(.step-h h2, h2.step-t, .lanes legend, .form-panel h2, .table-side .side-head h2) { font-size: var(--t-h3-panel); }
+#main .order-sec.wall { padding-top: var(--sec); }
+#main :is(.people-note, .menu-empty, .side-head p) { font-size: var(--t-small); }
+@media (max-width: 760px) {
+  #main .table-side.is-compact .side-head h2 { font-size: var(--t-h3-panel); }
+  #main .table-side.is-compact .side-head p { font-size: var(--t-small); }
+}
