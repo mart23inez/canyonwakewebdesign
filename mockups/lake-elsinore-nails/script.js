@@ -38,7 +38,7 @@
     drawer.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
     $('.mb-label', btn).textContent = 'Close';
-    document.body.classList.add('menu-open');
+    document.documentElement.classList.add('menu-open');
   }
   function closeMenu(focusBtn) {
     if (btn.getAttribute('aria-expanded') !== 'true') return;
@@ -46,7 +46,7 @@
     drawer.classList.remove('open');
     btn.setAttribute('aria-expanded', 'false');
     $('.mb-label', btn).textContent = 'Menu';
-    document.body.classList.remove('menu-open');
+    document.documentElement.classList.remove('menu-open');
     closeTimer = setTimeout(function () { drawer.hidden = true; }, reduce ? 0 : items.length * 40 + 700);
     if (focusBtn) btn.focus();
   }
@@ -54,6 +54,14 @@
   $$('a', drawer).forEach(function (a) { a.addEventListener('click', function () { closeMenu(); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(true); });
   window.addEventListener('resize', function () { if (window.innerWidth >= 1100) closeMenu(); });
+
+  /* ---------- logo: all the way to the top ---------- */
+  $('.brand').addEventListener('click', function (e) {
+    e.preventDefault();
+    closeMenu();
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  });
 
   /* ---------- reveals ---------- */
   var revs = $$('.reveal');
@@ -82,63 +90,27 @@
   if (ol) { ol.innerHTML = isOpen ? 'Open now, until ' + h[3] : 'Closed now. Open 7 days a week'; ol.classList.add(isOpen ? 'open' : 'closed'); }
   var tr = $('.hours tr[data-day="' + now.day + '"]'); if (tr) tr.classList.add('today');
 
-  /* ---------- drag-to-scroll rows (mouse), with momentum ---------- */
-  function dragRow(el) {
-    var down = false, moved = false, x0 = 0, s0 = 0, lastX = 0, lastT = 0, v = 0, raf = 0;
-    el.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      down = true; moved = false; x0 = lastX = e.clientX; s0 = el.scrollLeft; lastT = performance.now(); v = 0;
-      cancelAnimationFrame(raf);
+  /* ---------- marquees: photo strip glides left, reviews glide right ---------- */
+  $$('[data-marquee]').forEach(function (box) {
+    if (reduce) return;
+    var track = box.firstElementChild;
+    [].slice.call(track.children).forEach(function (c) {
+      var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true');
+      $$('a,button,[tabindex]', k).forEach(function (x) { x.setAttribute('tabindex', '-1'); });
+      track.appendChild(k);
     });
-    window.addEventListener('pointermove', function (e) {
-      if (!down) return;
-      var dx = e.clientX - x0;
-      if (!moved && Math.abs(dx) > 4) { moved = true; el.classList.add('dragging'); }
-      if (moved) {
-        el.scrollLeft = s0 - dx;
-        var t = performance.now(); v = (e.clientX - lastX) / Math.max(1, t - lastT); lastX = e.clientX; lastT = t;
-      }
-    });
-    window.addEventListener('pointerup', function () {
-      if (!down) return; down = false;
-      el.classList.remove('dragging');
-      if (!moved || reduce) return;
-      var vel = v * 16;
-      (function glide() { if (Math.abs(vel) < .4) return; el.scrollLeft -= vel; vel *= .93; raf = requestAnimationFrame(glide); })();
-    });
-    el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    return { isDown: function () { return down; } };
-  }
-  $$('[data-dragrow]').forEach(dragRow);
-
-  /* gallery strip: drag + a slow drift that pauses on hover, touch, drag and focus */
-  var strip = $('[data-drift]');
-  if (strip) {
-    var d = dragRow(strip), paused = false, visible = false, resumeT = 0, acc = 0;
-    function hold() { paused = true; clearTimeout(resumeT); }
-    function release(ms) { clearTimeout(resumeT); resumeT = setTimeout(function () { paused = false; }, ms || 1800); }
-    strip.addEventListener('pointerenter', hold);
-    strip.addEventListener('pointerleave', function () { release(600); });
-    strip.addEventListener('touchstart', hold, { passive: true });
-    strip.addEventListener('touchend', function () { release(2600); }, { passive: true });
-    strip.addEventListener('focusin', hold);
-    strip.addEventListener('focusout', function () { release(800); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(strip);
-    // one slow pass to the end, then it stays put (drag still works)
-    var done = false;
-    if (!reduce) (function tick() {
-      if (done) return;
-      if (visible && !paused && !d.isDown()) {
-        acc += .4;
-        var step = acc | 0;
-        if (step) { strip.scrollLeft += step; acc -= step; }
-        if (strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 1) { done = true; return; }
-      }
-      requestAnimationFrame(tick);
-    })();
-    strip.addEventListener('pointerdown', function () { if (strip.scrollLeft > 0) done = true; });
-  }
+    function setDur() { box.style.setProperty('--mq-dur', Math.max(20, (track.scrollWidth / 2) / (box.dataset.marquee === 'right' ? 34 : 42)) + 's'); }
+    setDur(); window.addEventListener('resize', setDur);
+    box.classList.add('mq-on'); if (box.dataset.marquee === 'right') box.classList.add('mq-right');
+    var t = 0;
+    function pause() { clearTimeout(t); box.classList.add('is-paused'); }
+    function resume(ms) { clearTimeout(t); t = setTimeout(function () { box.classList.remove('is-paused'); }, ms || 0); }
+    box.addEventListener('mouseenter', pause); box.addEventListener('mouseleave', function () { resume(150); });
+    box.addEventListener('focusin', pause); box.addEventListener('focusout', function () { resume(300); });
+    box.addEventListener('touchstart', pause, { passive: true });
+    box.addEventListener('touchend', function () { resume(2200); }, { passive: true });
+    box.addEventListener('touchcancel', function () { resume(2200); }, { passive: true });
+  });
 
   /* ---------- salon hotspots ---------- */
   var hots = $$('.hot');
@@ -163,13 +135,17 @@
     function applyFaq() {
       var limit = mq.matches ? 5 : 3;
       qas.forEach(function (q, i) { q.classList.toggle('is-hidden', !expanded && i >= limit); });
-      more.hidden = expanded || qas.length <= limit;
+      more.hidden = qas.length <= limit;
     }
+    var label = $('[data-faq-label]', more);
     more.addEventListener('click', function () {
       var limit = mq.matches ? 5 : 3;
-      expanded = true; applyFaq();
-      more.setAttribute('aria-expanded', 'true');
-      var next = qas[limit]; if (next) $('summary', next).focus();
+      expanded = !expanded; applyFaq();
+      more.setAttribute('aria-expanded', String(expanded));
+      label.textContent = expanded ? 'Fewer questions' : 'More questions';
+      more.classList.toggle('is-less', expanded);
+      if (expanded) { var next = qas[limit]; if (next) $('summary', next).focus({ preventScroll: true }); }
+      else { $('#faq-h').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
     });
     if (mq.addEventListener) mq.addEventListener('change', applyFaq);
     applyFaq();

@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 <meta name="theme-color" content="#F4F6F5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NailSalon","name":"Lake Elsinore Nails","telephone":"+1-951-399-3774","address":{"@type":"PostalAddress","streetAddress":"31739 Riverside Dr, Suite B & C","addressLocality":"Lake Elsinore","addressRegion":"CA","postalCode":"92530","addressCountry":"US"},"openingHours":["Mo-Sa 09:30-19:30","Su 10:00-18:00"],"sameAs":["https://www.instagram.com/lakeelsinorenails/"],"slogan":"Your Dream Nails"}</script>
@@ -98,7 +98,6 @@
       <img src="https://images.unsplash.com/photo-1777287216954-2b4b22bb6bf2?auto=format&fit=crop&w=700&q=70" srcset="https://images.unsplash.com/photo-1777287216954-2b4b22bb6bf2?auto=format&fit=crop&w=420&q=70 420w, https://images.unsplash.com/photo-1777287216954-2b4b22bb6bf2?auto=format&fit=crop&w=700&q=70 700w, https://images.unsplash.com/photo-1777287216954-2b4b22bb6bf2?auto=format&fit=crop&w=1000&q=70 1000w" sizes="(min-width:1000px) 18vw, 34vw" width="700" height="1100" alt="Long chrome and jewelled nail art on a satin cloth">
       <figcaption class="stand-in">Stand-in photo</figcaption>
     </figure>
-    <div class="counter" aria-hidden="true"><span class="counter-shine"></span></div>
     <p class="own-photos"><svg width="34" height="8" aria-hidden="true"><use href="#i-wave"/></svg>Your own photos go here</p>
   </div>
 
@@ -111,10 +110,10 @@
 <!-- ================= FRESH SETS STRIP ================= -->
 <section class="fresh" aria-labelledby="fresh-h">
   <div class="fresh-head">
-    <h2 id="fresh-h" class="h-small">Fresh off the bar</h2>
+    <h2 id="fresh-h" class="h-small reveal">Fresh off the bar</h2>
     <a class="ig-link" href="https://www.instagram.com/lakeelsinorenails/" target="_blank" rel="noopener"><svg class="ig" width="44" height="44" aria-hidden="true"><use href="#i-ig"/></svg><span><small>“Your Dream Nails…”</small>@lakeelsinorenails</span></a>
   </div>
-  <div class="strip" data-drift tabindex="0" aria-label="Nail photos. Drag or swipe to look through them.">
+  <div class="strip" data-marquee="left" tabindex="0" aria-label="Nail photos, gliding slowly. Hover, focus or touch to pause.">
     <ul class="strip-track" role="list">
       <li><figure><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1630843599725-32ead7671867?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="Soft nude manicure on short round nails"><figcaption><span>Nude, short &amp; round</span><span class="stand-in">Stand-in photo</span></figcaption></figure></li>
       <li><figure><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1772322586754-34c9e6f5be6f?auto=format&fit=crop&w=520&h=660&q=70" width="520" height="660" alt="French manicure with fine glitter accents"><figcaption><span>French with glitter</span><span class="stand-in">Stand-in photo</span></figcaption></figure></li>
@@ -270,11 +269,11 @@
     <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1652869119567-c1acee6e6d33?auto=format&fit=crop&w=1400&q=70" srcset="https://images.unsplash.com/photo-1652869119567-c1acee6e6d33?auto=format&fit=crop&w=700&q=70 700w, https://images.unsplash.com/photo-1652869119567-c1acee6e6d33?auto=format&fit=crop&w=1400&q=70 1400w, https://images.unsplash.com/photo-1652869119567-c1acee6e6d33?auto=format&fit=crop&w=2000&q=70 2000w" sizes="(min-width:1000px) 60vw, 100vw" width="1400" height="1000" alt="A long, bright nail bar with white stations, chairs and a polish wall">
     <span class="stand-in">Stand-in photo</span>
     <button type="button" class="hot h1" aria-expanded="false" aria-controls="hot-1"><span class="sr">Bar-style setup</span></button>
-    <div class="hot-card" id="hot-1" hidden><strong>Bar-style setup</strong>Pull up a seat at the counter.</div>
+    <div class="hot-card" id="hot-1" hidden><strong>Bar-style setup</strong>Visitors describe a bar-style setup: you pull up a seat at the counter.</div>
     <button type="button" class="hot h2" aria-expanded="false" aria-controls="hot-2"><span class="sr">Very clean</span></button>
-    <div class="hot-card" id="hot-2" hidden><strong>Very clean</strong>Bright, tidy stations.</div>
+    <div class="hot-card" id="hot-2" hidden><strong>Very clean</strong>“Very clean” is how visitors describe the salon online, start to finish.</div>
     <button type="button" class="hot h3" aria-expanded="false" aria-controls="hot-3"><span class="sr">Chic and modern</span></button>
-    <div class="hot-card" id="hot-3" hidden><strong>Chic &amp; modern</strong>A polished, modern room.</div>
+    <div class="hot-card" id="hot-3" hidden><strong>Chic &amp; modern</strong>A modern, chic room, in Suite B &amp; C on Riverside Drive.</div>
     <p class="own-photos on-photo"><svg width="34" height="8" aria-hidden="true"><use href="#i-wave"/></svg>Your own photos go here</p>
   </div>
   <div class="salon-copy">
@@ -300,12 +299,14 @@
     <h2 id="rev-h">What a good visit <em>sounds like.</em></h2>
     <p class="sec-lede">Sample reviews for this mockup. At launch, these become real reviews you choose, with a link to your Google profile.</p>
   </div>
-  <div class="rev-row" data-dragrow tabindex="0" aria-label="Sample reviews. Swipe or drag to read more.">
-    <figure class="rev reveal"><blockquote><p>“So clean, and the bar setup is such a vibe. My gel almond set still looks brand new.”</p></blockquote><figcaption><span class="rv-name">Marisol R.</span><span class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
-    <figure class="rev reveal"><blockquote><p>“Booked a mani and pedi with my sister. They took their time on shaping and the massage was the best part.”</p></blockquote><figcaption><span class="rv-name">Jenna T.</span><span class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
-    <figure class="rev reveal"><blockquote><p>“Showed a screenshot of chrome French tips and walked out with exactly that. Super chic place.”</p></blockquote><figcaption><span class="rv-name">Alyssa M.</span><span class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
-    <figure class="rev reveal"><blockquote><p>“My go-to for dip. Quick, friendly, and everything is spotless.”</p></blockquote><figcaption><span class="rv-name">Dana P.</span><span class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
-    <figure class="rev reveal"><blockquote><p>“Came in for a fill, left with tiny hand-painted flowers on two nails. Already planning my next set.”</p></blockquote><figcaption><span class="rv-name">Krystal V.</span><span class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
+  <div class="rev-row" data-marquee="right" tabindex="0" aria-label="Sample reviews, gliding slowly. Hover, focus or touch to pause.">
+    <div class="rev-track">
+    <figure class="rev"><blockquote><p>“So clean, and the bar setup is such a vibe. My gel almond set still looks brand new.”</p></blockquote><figcaption><span class="rv-name">Marisol R.</span><span class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
+    <figure class="rev"><blockquote><p>“Booked a mani and pedi with my sister. They took their time on shaping and the massage was the best part.”</p></blockquote><figcaption><span class="rv-name">Jenna T.</span><span class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
+    <figure class="rev"><blockquote><p>“Showed a screenshot of chrome French tips and walked out with exactly that. Super chic place.”</p></blockquote><figcaption><span class="rv-name">Alyssa M.</span><span class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
+    <figure class="rev"><blockquote><p>“My go-to for dip. Quick, friendly, and everything is spotless.”</p></blockquote><figcaption><span class="rv-name">Dana P.</span><span class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
+    <figure class="rev"><blockquote><p>“Came in for a fill, left with tiny hand-painted flowers on two nails. Already planning my next set.”</p></blockquote><figcaption><span class="rv-name">Krystal V.</span><span class="rv-tag">Sample review · fictional, for this mockup</span></figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -346,33 +347,10 @@
       <a class="ig-link small" href="https://www.instagram.com/lakeelsinorenails/" target="_blank" rel="noopener"><svg class="ig" width="40" height="40" aria-hidden="true"><use href="#i-ig"/></svg><span><small>Instagram</small>@lakeelsinorenails</span></a>
     </div>
 
-    <a class="v-map reveal" href="https://www.google.com/maps/search/?api=1&amp;query=31739%20Riverside%20Dr%2C%20Lake%20Elsinore%2C%20CA%2092530" target="_blank" rel="noopener" aria-label="Illustrated map: 31739 Riverside Dr, Suite B and C, Lake Elsinore. Opens directions in Google Maps">
-      <svg class="map-art" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <defs>
-          <pattern id="mGrid" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 0H46M0 0V46" fill="none" stroke="#C9D9DD" stroke-width="1.2"/></pattern>
-          <linearGradient id="mLake" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8DB8C6"/><stop offset="1" stop-color="#4F8597"/></linearGradient>
-          <pattern id="mWave" width="60" height="18" patternUnits="userSpaceOnUse"><path d="M0 9c7.5-6 15-6 22.5 0s15 6 22.5 0 15-6 15 0" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></pattern>
-        </defs>
-        <rect width="800" height="560" fill="#EEF3F3"/>
-        <rect width="800" height="560" fill="url(#mGrid)"/>
-        <path d="M800 170C700 190 610 250 560 320 510 390 430 430 330 470 250 500 200 540 190 560H800z" fill="#DCE9EC"/>
-        <path d="M800 205C712 222 640 276 596 340 548 410 468 452 368 492 300 518 262 548 254 560H800z" fill="url(#mLake)"/>
-        <path d="M800 205C712 222 640 276 596 340 548 410 468 452 368 492 300 518 262 548 254 560H800z" fill="url(#mWave)"/>
-        <path d="M-20 300C120 268 250 250 360 232 470 214 560 170 640 110 700 64 760 34 820 18" fill="none" stroke="#B3C6CC" stroke-width="30" stroke-linecap="round"/>
-        <path d="M-20 300C120 268 250 250 360 232 470 214 560 170 640 110 700 64 760 34 820 18" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
-        <path d="M-20 300C120 268 250 250 360 232 470 214 560 170 640 110 700 64 760 34 820 18" fill="none" stroke="#C9D9DD" stroke-width="1.5" stroke-dasharray="10 12"/>
-        <text x="188" y="238" transform="rotate(-6 188 238)" font-family="Commissioner, sans-serif" font-size="17" font-weight="600" letter-spacing="3" fill="#566A73">RIVERSIDE DR</text>
-        <g transform="translate(440 222)">
-          <ellipse cx="0" cy="4" rx="22" ry="7" fill="#10232E" opacity=".18"/>
-          <path d="M-17 -10V-48c0-22 8-38 17-38s17 16 17 38v38c0 6-5 10-10 10h-14c-5 0-10-4-10-10z" fill="#10232E"/>
-          <path d="M-9 -40c3-4 7-4 9 0s6 4 9 0" fill="none" stroke="#B9D2D8" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M-9 -28c3-4 7-4 9 0s6 4 9 0" fill="none" stroke="#5E9AA6" stroke-width="2.2" stroke-linecap="round"/>
-        </g>
-      </svg>
-      <span class="map-card"><strong>31739 Riverside Dr</strong><span>Suite B &amp; C · Lake Elsinore, CA 92530</span><span class="map-go">Get directions<svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
-      <span class="map-lake" aria-hidden="true">Lake Elsinore</span>
-      <span class="map-note">Illustrated map, not to scale</span>
-    </a>
+    <div class="v-map reveal">
+      <div class="map-frame"><iframe title="Google Map: Lake Elsinore Nails, 31739 Riverside Dr, Lake Elsinore, CA 92530" src="https://www.google.com/maps?q=31739+Riverside+Dr,+Lake+Elsinore,+CA+92530&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="map-card"><span class="mc-pin" aria-hidden="true"><svg class="ic" width="20" height="20"><use href="#i-pin"/></svg></span><span class="mc-txt"><strong>31739 Riverside Dr, Suite B &amp; C</strong><span>Lake Elsinore, CA 92530</span></span><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=31739%20Riverside%20Dr%2C%20Lake%20Elsinore%2C%20CA%2092530" target="_blank" rel="noopener">Get directions<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
 
     <figure class="v-lake reveal">
       <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1635193193657-5a68e6f4acc5?auto=format&fit=crop&w=1000&q=70" srcset="https://images.unsplash.com/photo-1635193193657-5a68e6f4acc5?auto=format&fit=crop&w=600&q=70 600w, https://images.unsplash.com/photo-1635193193657-5a68e6f4acc5?auto=format&fit=crop&w=1000&q=70 1000w" sizes="(min-width:1000px) 30vw, 100vw" width="1000" height="700" alt="A view over a lake and town from the hills">
@@ -396,7 +374,7 @@
     <details class="qa"><summary><span class="qa-n">05</span><span class="qa-q">How long does a gel manicure usually last?</span><span class="qa-x" aria-hidden="true"></span></summary><div class="qa-a"><p>Usually about two to three weeks, depending on how fast your nails grow and how hard you are on your hands. Gloves for dishes help.</p></div></details>
     <details class="qa"><summary><span class="qa-n">06</span><span class="qa-q">Can I bring a photo of a design?</span><span class="qa-x" aria-hidden="true"></span></summary><div class="qa-a"><p>Yes, a screenshot is the easiest way to show the shape, length and art you want. Your tech will tell you what’s possible on your nails.</p></div></details>
     <details class="qa"><summary><span class="qa-n">07</span><span class="qa-q">Any tips before a pedicure?</span><span class="qa-x" aria-hidden="true"></span></summary><div class="qa-a"><p>Wear open-toe shoes or sandals so fresh polish doesn’t smudge on the way home.</p></div></details>
-    <button class="faq-more" type="button" data-faq-more aria-expanded="false"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg><span>More questions</span></button>
+    <button class="faq-more" type="button" data-faq-more aria-expanded="false"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg><span data-faq-label>More questions</span></button>
   </div>
 </section>
 </main>
@@ -419,7 +397,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=2" defer></script>
+<script src="script.js?v=3" defer></script>
 <script src="rive/len-rive.js?v=1" defer></script>
 </body>
 </html>
