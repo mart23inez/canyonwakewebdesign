@@ -198,6 +198,7 @@
     var o = order.filter(function (x) { return x.key === key; })[0];
     if (o) o.qty++; else order.push({ key: key, cat: cat, raw: raw, qty: 1 });
     document.dispatchEvent(new CustomEvent('order:bump'));
+    $$('.tk-art').forEach(function (t) { t.classList.remove('hop'); void t.offsetWidth; t.classList.add('hop'); }); // the drawn ticket hops (CSS; off under reduced motion)
     renderSlip(); renderBoard(); catLabels();
     var btn = $('.it-add[data-key="' + key + '"]'); if (btn) { btn.focus(); btn.classList.add('pulse'); }
   }
