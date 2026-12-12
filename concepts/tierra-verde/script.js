@@ -1327,7 +1327,7 @@
       card.innerHTML = '<p class="sent-k"><i>' + TICKP + '</i>Yard walk request ready</p>' +
         '<h3 class="sent-h">Thanks, ' + esc(first) + '. Here\u2019s what happens next.</h3>' +
         '<ol class="sent-steps" role="list">' +
-        '<li class="is-done"><span>' + TICKP + '</span><div><b>You sent a few lines about the yard.</b><small>The crew reads them before replying.</small></div></li>' +
+        '<li><span>1</span><div><b>You send a few lines about the yard.</b><small>The crew reads them before replying.</small></div></li>' +
         '<li><span>2</span><div><b>We reply to set a time for the walk.</b><small>' + (phone.value.trim() ? 'By text or a call, to ' + esc(phone.value.trim()) + '.' : 'By email, to ' + esc(email.value.trim()) + '.') + '</small></div></li>' +
         '<li><span>3</span><div><b>You get a sketch and a written quote.</b><small>After the walk, with each part of the job on its own line.</small></div></li></ol>' +
         '<dl class="sent-sum">' +
