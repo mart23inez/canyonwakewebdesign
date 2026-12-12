@@ -1,6 +1,7 @@
 /* Bluechalk Drywall & Texture: concept site script (home, services, about).
    No libraries. Everything is progressive: with JS off the pages read top to bottom, all FAQ answers show,
    the menu is a plain list and the form posts to FORM_ENDPOINT. */
+var T = function (en, es) { return window.CWI18N ? window.CWI18N.t(en, es) : en; };
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -50,27 +51,37 @@
     e.textContent = text;
     if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
   }
+  // Trade form (upgrade 2026-12-12): name + town + phone OR email (at least one) + the open box.
+  var val = function (id) { var f = document.getElementById(id); return f ? f.value.trim() : ''; };
   var checks = {
-    'f-name': function (v) { return v.trim() ? '' : 'Add your name so Bluechalk knows who to reply to.'; },
-    'f-email': function (v) { return !v.trim() ? 'Add an email for the reply.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'That email looks incomplete, for example name@example.com.'; },
-    'f-town': function (v) { return v.trim() ? '' : 'Add your town, so the visit can be planned.'; },
-    'f-msg': function (v) { return v.trim() ? '' : 'Say what needs fixing, for example "a door-handle hole in the hallway".'; }
+    'f-name': function (v) { return v.trim() ? '' : T('Add your name so Bluechalk knows who to reply to.', 'Escriba su nombre para saber a quién responderle.'); },
+    'f-town': function (v) { return v.trim() ? '' : T('Add your town, so the visit can be planned.', 'Escriba su ciudad para poder planear la visita.'); },
+    'f-phone': function (v) { v = v.trim(); return !v || v.replace(/\D/g, '').length >= 10 ? '' : T('That number looks short. Include the area code, for example 951.', 'Ese número parece incompleto. Incluya el código de área, por ejemplo 951.'); },
+    'f-email': function (v) { v = v.trim(); return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : T('That email looks incomplete, for example name@example.com.', 'Ese correo parece incompleto, por ejemplo nombre@example.com.'); },
+    'f-msg': function (v) { return v.trim() ? '' : T('Say what needs fixing, for example "a door-handle hole in the hallway".', 'Cuéntenos qué hay que arreglar, por ejemplo "un hoyo de la manija en el pasillo".'); }
   };
-  function run(id) { var t = checks[id](document.getElementById(id).value); setErr(id, t); return !t; }
+  function reach() {
+    var e = document.getElementById('e-reach'); if (!e) return true;
+    var ok = !!(val('f-phone') || val('f-email'));
+    e.textContent = ok ? '' : T('Add a phone number or an email, so Bluechalk can reply.', 'Deje un teléfono o un correo para poder responderle.');
+    ['f-phone', 'f-email'].forEach(function (id) { var f = document.getElementById(id); if (!ok) f.setAttribute('aria-invalid', 'true'); else if (!document.getElementById('e-' + id.slice(2)).textContent) f.removeAttribute('aria-invalid'); });
+    return ok;
+  }
+  function run(id) { var t = checks[id](document.getElementById(id).value); setErr(id, t); if ((id === 'f-phone' || id === 'f-email') && document.getElementById('e-reach') && document.getElementById('e-reach').textContent) reach(); return !t; }
   if (form) {
     Object.keys(checks).forEach(function (id) {
       var f = document.getElementById(id);
       f.addEventListener('input', function () { if (f.getAttribute('aria-invalid')) run(id); });
       f.addEventListener('blur', function () { if (f.value) run(id); });
     });
-    var phIn = $('#f-photos'), phS = $('#ph-s'), phDef = phS.textContent;
+    var phIn = $('#f-photos'), phS = $('#ph-s'), phDef = function () { return T(phS0, phS.getAttribute('data-es') || phS0); }, phS0 = phS.getAttribute('data-en') || phS.textContent;
     /* r14: chosen photos show as small square thumbnails under the picker (first six, then "+n"); "Remove photos"
        fades them out and empties the input. Nothing is uploaded: the previews are local object URLs. */
     var phBox = $('#ph-thumbs'), phList = phBox && $('ul', phBox), phClear = $('#ph-clear'), phUrls = [], phT = 0;
     var phDraw = function () {
       var n = phIn.files.length;
       phIn.closest('.field-photos').classList.toggle('has-files', n > 0);
-      phS.textContent = n ? (n === 1 ? phIn.files[0].name : n + ' photos added') + '. Tap to change.' : phDef;
+      phS.textContent = n ? (n === 1 ? phIn.files[0].name : T(n + ' photos added', n + ' fotos agregadas')) + T('. Tap to change.', '. Toque para cambiar.') : phDef();
       if (!phBox || !window.URL || !URL.createObjectURL) return;
       clearTimeout(phT);
       var wipe = function () { phUrls.forEach(function (u) { URL.revokeObjectURL(u); }); phUrls = []; phList.textContent = ''; };
@@ -82,7 +93,7 @@
       wipe();
       [].slice.call(phIn.files, 0, 6).forEach(function (f, i) {
         var li = document.createElement('li'), im = document.createElement('img'), u = URL.createObjectURL(f);
-        phUrls.push(u); im.src = u; im.alt = 'Photo ' + (i + 1) + ': ' + f.name; im.width = 56; im.height = 56;
+        phUrls.push(u); im.src = u; im.alt = T('Photo ', 'Foto ') + (i + 1) + ': ' + f.name; im.width = 56; im.height = 56;
         li.style.setProperty('--i', i); li.appendChild(im); phList.appendChild(li);
       });
       if (n > 6) { var m = document.createElement('li'); m.className = 'ph-more'; m.style.setProperty('--i', 6); m.textContent = '+' + (n - 6); phList.appendChild(m); }
@@ -94,12 +105,13 @@
       e.preventDefault();
       var first = null;
       Object.keys(checks).forEach(function (id) { if (!run(id) && !first) first = document.getElementById(id); });
+      if (!reach() && (!first || first.id === 'f-msg')) first = document.getElementById('f-phone');
       var done = $('#est-done'), status = $('#est-status');
-      if (first) { done.hidden = true; status.textContent = 'A few things are missing. They are marked above.'; first.focus(); return; }
+      if (first) { done.hidden = true; status.textContent = T('A few things are missing. They are marked above.', 'Faltan algunos datos. Están marcados arriba.'); first.focus(); return; }
       status.textContent = '';
       var sb = form.querySelector('.btn-submit');
       if (sb.getAttribute('aria-busy') === 'true') return;
-      sb.setAttribute('aria-busy', 'true'); status.classList.add('is-busy'); status.textContent = 'Sending…';
+      sb.setAttribute('aria-busy', 'true'); status.classList.add('is-busy'); status.textContent = T('Sending…', 'Enviando…');
       setTimeout(function () {
         sb.removeAttribute('aria-busy'); status.classList.remove('is-busy'); status.textContent = '';
         done.hidden = false; done.focus({ preventScroll: true });
@@ -120,7 +132,7 @@
       var open = !faq.classList.contains('is-all');
       var setUi = function () {
         more.setAttribute('aria-expanded', String(open));
-        more.firstChild.nodeValue = open ? 'Fewer questions ' : 'More questions ';
+        more.firstChild.nodeValue = open ? T('Fewer questions ', 'Menos preguntas ') : T('More questions ', 'Más preguntas ');
         more.querySelector('span').hidden = open;
       };
       if (open) {
@@ -281,7 +293,7 @@
   var msg = document.getElementById('f-msg');
   var chips = document.querySelectorAll('.dmg .chip');
   if (msg && chips.length) {
-    var PRE = 'Where: ';
+    var PRE = T('Where: ', 'Dónde: ');
     var sync = function () {
       var on = [];
       chips.forEach(function (c) { if (c.getAttribute('aria-pressed') === 'true') on.push(c.textContent); });
@@ -308,7 +320,7 @@
         document.body.appendChild(note);
       }
       var k = a.getAttribute('data-ph');
-      note.textContent = k === 'social' ? 'Sample link. Bluechalk\u2019s real Instagram, Facebook and Google pages are linked here at launch.' : (k === 'text' ? 'Texting' : 'Calling') + ' goes live at launch, once the real number is added. The estimate form works now.';
+      note.textContent = k === 'social' ? T('Sample link. Bluechalk\u2019s real Instagram, Facebook and Google pages are linked here at launch.', 'Enlace de muestra. Las p\u00e1ginas reales de Bluechalk en Instagram, Facebook y Google se enlazan aqu\u00ed al lanzar el sitio.') : (k === 'text' ? T('Texting goes live at launch, once the real number is added. The estimate form works now.', 'Los mensajes de texto se activan al lanzar el sitio, con el n\u00famero real. El formulario de presupuesto ya funciona.') : T('Calling goes live at launch, once the real number is added. The estimate form works now.', 'Las llamadas se activan al lanzar el sitio, con el n\u00famero real. El formulario de presupuesto ya funciona.'));
       note.classList.add('is-on');
       clearTimeout(timer);
       timer = setTimeout(function () { note.classList.remove('is-on'); }, 4200);
@@ -362,7 +374,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-job], a[data-town-fill]');
     if (!a) return;
-    if (a.hasAttribute('data-job')) store.set('bc-job', a.getAttribute('data-job'));
+    if (a.hasAttribute('data-job')) { var JES = { 'Holes, dents & cracks': 'Hoyos, golpes y grietas', 'Texture matching': 'Igualar la textura', 'Ceilings & water damage': 'Techos y daños por agua', 'Rooms & remodels': 'Cuartos y remodelaciones' }; var jb = a.getAttribute('data-job'); store.set('bc-job', T(jb, JES[jb] || jb)); }
     if (a.hasAttribute('data-town-fill')) store.set('bc-town', a.getAttribute('data-town-fill'));
     if (isHome) prefill();
   }, true);
@@ -413,12 +425,183 @@
       var r = find(inp.value);
       body.textContent = ''; out.className = 'tc-out tc-k-' + r.k + (out.classList.contains('is-on') ? ' is-on' : '');
       light(r.k === 'in' ? r.id : null);
-      if (r.k === 'empty') line('tc-h', 'Type a town or a 5-digit ZIP code.');
-      else if (r.k === 'in') { line('tc-h', 'Yes, ' + r.n + ' is covered.'); line('', 'It is one of the six towns Bluechalk works in.'); link('Start an estimate for ' + r.n, r.n); }
-      else if (r.k === 'near') { line('tc-h', r.n + ' is just outside.'); line('', 'It sits next to the shaded area, so ask anyway: you get a straight yes or no with the reply.'); link('Ask about a job in ' + r.n, r.n); }
-      else { line('tc-h', 'Not one of the six towns.'); line('', '“' + r.n + '” isn’t on the list. If you are close to one of the towns above, ask anyway.'); link('Ask in an estimate request', /^\d+$/.test(r.n) ? '' : r.n); }
+      if (r.k === 'empty') line('tc-h', T('Type a town or a 5-digit ZIP code.', 'Escriba una ciudad o un código postal de 5 dígitos.'));
+      else if (r.k === 'in') { line('tc-h', T('Yes, ' + r.n + ' is covered.', 'Sí, ' + r.n + ' está dentro del área.')); line('', T('It is one of the six towns Bluechalk works in.', 'Es una de las seis ciudades donde trabaja Bluechalk.')); link(T('Start an estimate for ', 'Pedir un presupuesto en ') + r.n, r.n); }
+      else if (r.k === 'near') { line('tc-h', T(r.n + ' is just outside.', r.n + ' queda justo afuera.')); line('', T('It sits next to the shaded area, so ask anyway: you get a straight yes or no with the reply.', 'Está junto a la zona sombreada, así que pregunte de todos modos: la respuesta le dice claramente sí o no.')); link(T('Ask about a job in ', 'Preguntar por un trabajo en ') + r.n, r.n); }
+      else { line('tc-h', T('Not one of the six towns.', 'No es una de las seis ciudades.')); line('', T('“' + r.n + '” isn’t on the list. If you are close to one of the towns above, ask anyway.', '“' + r.n + '” no está en la lista. Si está cerca de alguna de las ciudades de arriba, pregunte de todos modos.')); link(T('Ask in an estimate request', 'Pregunte en su solicitud de presupuesto'),/^\d+$/.test(r.n) ? '' : r.n); }
       show(out);
     });
     inp.addEventListener('input', function () { if (!inp.value.trim() && out.classList.contains('is-on')) { light(null); hide(out, function () { body.textContent = ''; }); } });
+  });
+})();
+
+/* Upgrade 2026-12-12: review rows glide as one seamless loop (Derick's rule for review rows), with one quiet
+   pause control (trade rule, WCAG 2.2.2). Drag with the mouse or swipe with a thumb, with a little momentum.
+   The row stops while hovered, focused, touched or off screen, and in a background tab. Under reduced motion
+   nothing moves: the row is a plain sideways-scrolling list with no clones and no pause button. */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  [].forEach.call(document.querySelectorAll('[data-glide]'), function (root) {
+    var list = root.querySelector('ul'), btn = root.parentNode.querySelector('.rv-pause');
+    if (!list) return;
+    if (reduce.matches) { root.classList.add('is-still'); if (btn) btn.hidden = true; return; }
+    var originals = [].slice.call(list.children);
+    originals.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', ''); c.classList.add('is-clone'); list.appendChild(c); });
+    root.classList.add('is-gliding');
+    var x = 0, half = 1, last = 0, speed = 26, v = 0, hover = false, focus = false, touch = false, user = false, seen = true, drag = null, resume = 0;
+    function measure() { half = list.scrollWidth / 2 || 1; }
+    measure(); window.addEventListener('resize', measure);
+    if (window.CWI18N) window.CWI18N.on(function () { setTimeout(measure, 50); });
+    function paused() { return hover || focus || touch || user || !seen || document.hidden; }
+    function frame(t) {
+      var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+      if (!drag) {
+        if (Math.abs(v) > 4) { x += v * dt; v *= Math.pow(0.04, dt); }
+        else { v = 0; if (!paused()) x -= speed * dt; }
+      }
+      x = ((x % half) - half) % half;
+      list.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
+    root.addEventListener('focusin', function () { focus = true; });
+    root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) focus = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(root);
+    root.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      clearTimeout(resume); if (e.pointerType !== 'mouse') touch = true;
+      drag = { x0: e.clientX, y0: e.clientY, start: x, id: e.pointerId, moved: false, lx: e.clientX, lt: performance.now() }; v = 0;
+    });
+    root.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (!drag.moved) {
+        if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) { drag = null; return; } // vertical page scroll wins
+        if (Math.abs(dx) < 5) return;
+        drag.moved = true; root.classList.add('is-dragging'); try { root.setPointerCapture(drag.id); } catch (err) {}
+      }
+      var now = performance.now(), ddt = Math.max(1, now - drag.lt);
+      v = (e.clientX - drag.lx) / ddt * 1000; drag.lx = e.clientX; drag.lt = now;
+      x = drag.start + dx;
+    });
+    function end(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      var moved = drag.moved; drag = null; root.classList.remove('is-dragging');
+      if (!moved) v = 0;
+      if (moved) { root.__justDragged = true; setTimeout(function () { root.__justDragged = false; }, 0); }
+      resume = setTimeout(function () { touch = false; }, 2600);
+    }
+    root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+    root.addEventListener('click', function (e) { if (root.__justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+    root.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    root.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); var c = list.children[0]; var st = c ? c.getBoundingClientRect().width + 20 : 300;
+      v = (e.key === 'ArrowRight' ? -1 : 1) * st * 3.2;
+    });
+    if (btn) {
+      var lbl = btn.querySelector('.rv-pause-t');
+      var paint = function () {
+        btn.setAttribute('aria-pressed', String(user));
+        lbl.textContent = user ? T('Play reviews', 'Reanudar reseñas') : T('Pause reviews', 'Pausar reseñas');
+      };
+      btn.addEventListener('click', function () { user = !user; paint(); });
+      if (window.CWI18N) window.CWI18N.on(paint);
+      paint();
+    }
+    reduce.addEventListener('change', function (e) { if (e.matches) user = true; });
+  });
+})();
+
+/* Hero rebuild 2026-12-12 (layout C): the before/after slider. Pointer (mouse/pen: press anywhere on the wall;
+   touch: drag sideways, vertical swipes still scroll), keyboard on the handle (arrows, PageUp/Down, Home/End).
+   Position moves by transform + clip-path only. One hint on load (the handle eases out and back once, after the
+   art has decoded), skipped under reduced motion and cancelled by any touch of the slider. */
+(function () {
+  var ba = document.querySelector('[data-ba]');
+  if (!ba) return;
+  var stage = ba.querySelector('.ba-stage'), before = ba.querySelector('.ba-before'),
+      knob = ba.querySelector('.ba-knob'), line = ba.querySelector('.ba-line'),
+      tagB = ba.querySelector('.ba-tag-b'), tagA = ba.querySelector('.ba-tag-a');
+  var p = 50, w = stage.clientWidth, raf = 0, drag = null, used = false, hint = 0;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function T(en, es) { return window.CWI18N ? CWI18N.t(en, es) : en; }
+  function say() {
+    var n = Math.round(p);
+    knob.setAttribute('aria-valuenow', n);
+    knob.setAttribute('aria-valuetext', T('Divider at ' + n + '%. Before on the left, after on the right.', 'Divisor al ' + n + '%. Antes a la izquierda, después a la derecha.'));
+  }
+  function paint() {
+    raf = 0;
+    var x = w * p / 100;
+    before.style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
+    line.style.transform = knob.style.transform = 'translateX(' + x + 'px)';
+    tagB.classList.toggle('is-off', p < 14);
+    tagA.classList.toggle('is-off', p > 86);
+  }
+  function set(v, quiet) {
+    p = Math.max(0, Math.min(100, v));
+    if (!raf) raf = requestAnimationFrame(paint);
+    if (!quiet) say();
+  }
+  function stopHint() { used = true; if (hint) { cancelAnimationFrame(hint); hint = 0; } }
+  function fromX(cx) { var r = stage.getBoundingClientRect(); return (cx - r.left) / r.width * 100; }
+
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || (e.target.closest && e.target.closest('.ba-chip'))) return;
+    stopHint();
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, live: e.pointerType !== 'touch' || e.target === knob || knob.contains(e.target) };
+    if (drag.live) { try { stage.setPointerCapture(e.pointerId); } catch (er) {} ba.classList.add('is-drag'); set(fromX(e.clientX)); }
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.live) { // touch on the wall: only a sideways drag takes over; a vertical one is left to the page scroll
+      if (Math.abs(e.clientX - drag.x) < 6 || Math.abs(e.clientX - drag.x) < Math.abs(e.clientY - drag.y)) return;
+      drag.live = true; try { stage.setPointerCapture(e.pointerId); } catch (er) {} ba.classList.add('is-drag');
+    }
+    set(fromX(e.clientX));
+  });
+  function end(e) { if (drag && e.pointerId === drag.id) { drag = null; ba.classList.remove('is-drag'); } }
+  stage.addEventListener('pointerup', end);
+  stage.addEventListener('pointercancel', end);
+
+  knob.addEventListener('keydown', function (e) {
+    var k = e.key, v = null;
+    if (k === 'ArrowLeft' || k === 'ArrowDown') v = p - 5;
+    else if (k === 'ArrowRight' || k === 'ArrowUp') v = p + 5;
+    else if (k === 'PageDown') v = p - 20;
+    else if (k === 'PageUp') v = p + 20;
+    else if (k === 'Home') v = 0;
+    else if (k === 'End') v = 100;
+    if (v === null) return;
+    e.preventDefault(); stopHint(); set(v);
+  });
+
+  if ('ResizeObserver' in window) new ResizeObserver(function () { w = stage.clientWidth; paint(); }).observe(stage);
+  else window.addEventListener('resize', function () { w = stage.clientWidth; paint(); });
+  if (window.CWI18N && CWI18N.on) CWI18N.on(say);
+  paint(); say();
+
+  // the one entrance cue: once both pictures have decoded and the headline has settled, the line eases right
+  // (more of the patched wall) and back to the middle. Explanation only; it never runs twice.
+  if (reduce) return;
+  var imgs = [].map.call(ba.querySelectorAll('img'), function (i) { return i.decode ? i.decode().catch(function () {}) : null; });
+  Promise.all(imgs).then(function () {
+    setTimeout(function () {
+      if (used) return;
+      var t0 = 0, D = 1500;
+      function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      function step(ts) {
+        if (used) return;
+        if (!t0) t0 = ts;
+        var t = Math.min(1, (ts - t0) / D), s = t < .5 ? ease(t * 2) : ease((1 - t) * 2);
+        p = 50 + 16 * s; paint();
+        hint = t < 1 ? requestAnimationFrame(step) : 0;
+        if (t === 1) { p = 50; paint(); }
+      }
+      hint = requestAnimationFrame(step);
+    }, 500);
   });
 })();

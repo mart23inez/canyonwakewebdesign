@@ -3000,3 +3000,80 @@ main h1[tabindex="-1"]:focus:not(:focus-visible), [tabindex="-1"]:focus:not(:foc
   .zone-jump a, .jump a, .mini-facts a, .hero-zones a { min-height: 44px; }
 }
 @media (min-width: 761px) and (max-width: 1100px) { a[data-zone-link] { min-height: 44px; } }
+
+/* =====================================================================
+   UPGRADE 2026-12-12 ("upgrade everything" pass)
+   ===================================================================== */
+
+/* ---------- Sample reviews: eight tickets glide along the rail, pause on hover, focus or touch ---------- */
+.said-rail.is-moving { overflow: hidden; scroll-snap-type: none; cursor: grab; touch-action: pan-y; }
+.said-rail.is-moving.is-dragging { cursor: grabbing; }
+.said-rail.is-moving .said-list { display: flex; gap: 0; width: max-content; min-width: 0; margin: 0; padding-inline: 0; will-change: transform; }
+.said-rail.is-moving .said-list::before, .said-rail.is-moving .said-list::after { left: 0; right: 0; }
+.said-rail.is-moving .said-tk { width: clamp(248px, 21vw, 318px); margin-right: clamp(.9rem, 1.6vw, 1.5rem); scroll-snap-align: none; -webkit-user-select: none; user-select: none; }
+.said-tk:nth-child(8n+2) { --tilt: .8deg; margin-top: 6px; }
+.said-tk:nth-child(8n+3) { --tilt: -.4deg; }
+.said-tk:nth-child(8n+4) { --tilt: 1.2deg; margin-top: 4px; }
+.said-tk:nth-child(8n+5) { --tilt: -.9deg; margin-top: 8px; }
+.said-tk:nth-child(8n+6) { --tilt: .5deg; margin-top: 2px; }
+.said-tk:nth-child(8n+7) { --tilt: -1.3deg; margin-top: 7px; }
+.said-tk:nth-child(8n) { --tilt: .9deg; margin-top: 3px; }
+@media (hover: hover) {
+  .said-tk:hover, .js .said-tk.is-in:hover { transform: rotate(0deg) translateY(-4px); filter: drop-shadow(0 1px 1px #2A1B1426) drop-shadow(0 22px 22px #4a2c1a4d); }
+}
+/* quotes in the text face (five-plus blocks of the display face read heavy); one big display quote mark keeps the character */
+.said-tk blockquote { position: relative; padding-top: 1.35rem; }
+.said-tk blockquote::before { content: "\201C"; position: absolute; left: -.08em; top: -.18em; font: 400 3.1rem/1 var(--display); color: #C9A57A; }
+.said-tk blockquote p { font: 600 clamp(1rem, .96rem + .2vw, 1.08rem)/1.5 var(--text); letter-spacing: 0; }
+.said-tk blockquote p::before, .said-tk blockquote p::after { content: none; }
+@media (min-width: 1100px) {
+  .said-list { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 2.25rem; }
+}
+
+/* ---------- FAQ: "Fewer questions" at the end of the opened group ---------- */
+.faq-fewer { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 30px; align-items: center; gap: .75rem; width: 100%; min-height: 56px; padding: .65rem 0; border-top: 3px double #E9C99A40; cursor: pointer; font-weight: 700; font-size: .9375rem; color: var(--crema); letter-spacing: .02em; border-radius: 8px; }
+.faq-fewer > span:first-child { display: inline-flex; align-items: center; gap: .6rem; }
+.faq-fewer > span:first-child::before { content: ""; width: 1.1rem; height: 2px; background: repeating-linear-gradient(90deg, #E9C99A 0 4px, #0000 4px 7px); }
+.faq-fewer:focus-visible { outline: 3px solid var(--crema); outline-offset: 2px; }
+.faq-fewer .fq-x { background: #E9C99A1f; }
+.faq-fewer .fq-x::after { transform: rotate(0deg); }
+.faq-more.is-open > summary { display: none; }
+
+/* ---------- About crew: rendered props (Blender, built from Commons reference photos) replace the line icons ---------- */
+.portrait::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 55% at 42% 46%, #FFF4E42e 0%, #0000 70%); }
+.portrait-prop { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform .9s var(--ease); }
+.member:hover .portrait-prop { transform: scale(1.07); }
+.portrait-mono, .portrait-tag { z-index: 2; }
+.member.owner .portrait-prop { object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { .portrait-prop, .member:hover .portrait-prop { transition: none; transform: scale(1.04); } }
+
+/* ---------- EN / ES switch (hand-written Spanish in es.js; ?lang=es link) ---------- */
+html.es-pending body { visibility: hidden; }
+.lang { display: inline-flex; flex: none; padding: 3px; border-radius: 999px; border: 1.5px solid #2A1B1440; background: #FBF6EC; }
+.lang-btn { min-width: 40px; min-height: 38px; padding: 0 .55rem; border: 0; border-radius: 999px; background: transparent; color: var(--espresso); font: 700 .8125rem/1 var(--text); letter-spacing: .06em; cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease); }
+.lang-btn:hover { background: #2A1B1412; }
+.lang-btn[aria-pressed="true"] { background: var(--espresso); color: var(--on-dark); }
+.is-dark .lang { background: #F3EADD14; border-color: #F3EADD40; }
+.is-dark .lang-btn { color: var(--on-dark); }
+.is-dark .lang-btn[aria-pressed="true"] { background: var(--crema); color: var(--espresso); }
+@media (max-width: 520px) { .lang { padding: 2px; } .lang-btn { min-width: 34px; min-height: 40px; padding: 0 .4rem; } }
+@media (max-width: 360px) { .header-in { gap: .5rem; } .lang-btn { min-width: 30px; padding: 0 .3rem; font-size: .75rem; } }
+.foot-lang { margin-top: var(--s5); }
+.foot-lang .foot-h { margin-bottom: .5rem; }
+.lang--foot { background: #F3EADD10; border-color: #F3EADD40; }
+.lang--foot .lang-btn { min-height: 44px; padding: 0 1rem; color: var(--on-dark); font-size: .875rem; letter-spacing: .02em; }
+.lang--foot .lang-btn:hover { background: #F3EADD1a; }
+.lang--foot .lang-btn[aria-pressed="true"] { background: var(--crema); color: var(--espresso); }
+/* Addendum 2 (Derick, 2026-12-12): on phones the switch lives inside the opened Pages menu; desktop keeps it in the header */
+.mnav-lang { display: flex; flex-direction: column; gap: .45rem; margin-top: .35rem; padding: .75rem .9rem .55rem; border-top: 1px dashed #2A1B1430; }
+.mnav-lang-h { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--roast); }
+.lang--menu { align-self: flex-start; }
+.lang--menu .lang-btn { min-height: 44px; padding: 0 .9rem; font-size: .875rem; letter-spacing: .02em; }
+@media (max-width: 860px) { .lang--head { display: none; } }
+.nav a { white-space: nowrap; }
+.lang--head .lang-btn { min-width: 38px; padding: 0 .45rem; }
+@media (max-width: 1480px) { .mast-note { display: none; } }
+/* contrast: white on the light pre-infusion segment was 3.9:1 */
+.shot .a { background: #8C6447; }
+/* photographer credit links: 44px tap height on every width */
+.cred-list a { display: inline-flex; align-items: center; min-height: 44px; }

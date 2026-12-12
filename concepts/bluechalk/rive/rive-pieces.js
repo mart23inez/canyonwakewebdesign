@@ -104,5 +104,18 @@
     if (!e.matches) return;
     live.forEach(function (p) { try { p.r.cleanup(); } catch (err) {} p.el.classList.remove('is-live'); });
   });
-  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  // Upgrade 2026-12-12 (weight): the runtime is ~1.4 MB raw (~0.5 MB gzipped), so it no longer rides the
+  // first load. The posters show the same artwork; the runtime is fetched on the visitor's first scroll,
+  // touch, pointer move or key press, or after 7 s of idle, whichever comes first.
+  var armed = false;
+  function arm() {
+    if (armed) return; armed = true;
+    ['scroll', 'pointermove', 'touchstart', 'keydown', 'wheel'].forEach(function (t) { window.removeEventListener(t, arm, true); });
+    go();
+  }
+  function wait() {
+    ['scroll', 'pointermove', 'touchstart', 'keydown', 'wheel'].forEach(function (t) { window.addEventListener(t, arm, { capture: true, passive: true }); });
+    setTimeout(arm, 7000);
+  }
+  if (document.readyState === 'complete') wait(); else window.addEventListener('load', wait);
 })();

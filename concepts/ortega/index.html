@@ -11,18 +11,21 @@
 <link rel="icon" href="rive/ortega-mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/ultra-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/librefranklin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="images/hero-shop.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
-<link rel="preload" href="images/hero-shop-mobile.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="image" href="images/hero-art-1600.webp" imagesrcset="images/hero-art-800.webp 800w, images/hero-art-1600.webp 1600w, images/hero-art.webp 2400w" imagesizes="calc(100vw - 88px)" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-art-phone-800.webp" imagesrcset="images/hero-art-phone-800.webp 800w, images/hero-art-phone.webp 1560w" imagesizes="calc(100vw - 48px)" media="(max-width: 760px)" fetchpriority="high">
+<script>document.documentElement.classList.add('js');(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)/.exec(location.search),l=m?m[1]:localStorage.getItem('os-lang');if(l==='es'){d.lang='es';d.classList.add('es-pending');setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=61">
+<link rel="stylesheet" href="styles.css?v=64">
 <!-- GSAP 3.15.1 + ScrollTrigger (GreenSock standard license) and Lenis 1.3 (MIT): local copies in vendor/, no CDN -->
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="vendor/lenis.min.js"></script>
-<script defer src="script.js?v=31"></script>
+<script defer src="script.js?v=33"></script>
 <script defer src="motion.js?v=7"></script>
-<script defer src="rive/rive-pieces.js?v=25"></script>
+<script defer src="rive/rive-pieces.js?v=35"></script>
+<script defer src="es.js?v=3"></script>
+<script defer src="lang.js?v=1"></script>
+<script defer src="menu.js?v=1"></script>
 </head>
 <body class="os os-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,19 +37,22 @@
       <span class="os-logo rv" data-rv="Logo" aria-hidden="true"><img class="rv-poster" src="rive/ortega-mark.svg" width="64" height="64" alt=""><canvas></canvas></span>
       <span class="os-word"><b>Ortega Street</b><small><i aria-hidden="true"></i>Barbers<i aria-hidden="true"></i>Lake Elsinore</small></span>
     </a>
-    <nav class="os-nav" aria-label="Main">
+    <nav class="os-nav" id="os-menu" aria-label="Main">
       <a href="#barbers"><span class="os-nav-n" aria-hidden="true">01</span><span class="os-nav-w">Barbers</span></a>
       <a href="#work"><span class="os-nav-n" aria-hidden="true">02</span><span class="os-nav-w">Their work</span></a>
       <a href="#visit"><span class="os-nav-n" aria-hidden="true">03</span><span class="os-nav-w">Visit</span></a>
       <a href="#questions"><span class="os-nav-n" aria-hidden="true">04</span><span class="os-nav-w">Questions</span></a>
       <a href="#book" class="os-nav-book" data-book><span class="os-nav-n" aria-hidden="true">05</span><span class="os-nav-w">Book</span></a>
+      <div class="lang lang-menu" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">Español</button></div>
     </nav>
     <div class="os-acts">
+      <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
       <!-- Placeholder: no number exists yet, so this is not a tel: link. It points to the visit note that says so. -->
       <a class="os-call" href="#shop-contact" aria-label="Call the shop: the phone number is added at launch">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
         <span><b>Call<span class="os-call-x"> the shop</span></b><span class="launch">Number added at launch</span></span>
       </a>
+      <button type="button" class="os-menu-btn" aria-expanded="false" aria-controls="os-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mb-1" d="M4 7h16"/><path class="mb-2" d="M4 12h16"/><path class="mb-3" d="M4 17h16"/></svg><span class="os-menu-t">Menu</span></button>
     </div>
   </div>
   <div class="os-stripe" aria-hidden="true"></div>
@@ -58,40 +64,48 @@
   <a class="os-mini-brand" href="#top" data-top><img src="rive/ortega-mark.svg" width="34" height="34" alt=""><span>Ortega Street</span></a>
   <span class="os-mini-links"><a href="#barbers"><span class="os-nav-n" aria-hidden="true">01</span><span class="os-nav-w">Barbers</span></a><a href="#work"><span class="os-nav-n" aria-hidden="true">02</span><span class="os-nav-w">Their work</span></a><a href="#visit"><span class="os-nav-n" aria-hidden="true">03</span><span class="os-nav-w">Visit</span></a><a href="#questions"><span class="os-nav-n" aria-hidden="true">04</span><span class="os-nav-w">Questions</span></a><a href="#book" class="os-mini-book" data-book><span class="os-nav-n" aria-hidden="true">05</span><span class="os-nav-w">Book</span></a></span>
   <a class="os-mini-call" href="#shop-contact" aria-label="Call the shop: the phone number is added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span><b>Call<span class="os-call-x"> the shop</span></b><small>Number added at launch</small></span></a>
+  <div class="lang lang-mini" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
   <span class="os-mini-stripe" aria-hidden="true"></span>
 </nav>
 
 <main id="main">
 
-<!-- HERO: one barber's mirror on the wall: an even steel frame with screws and a small nameplate, seated on its own shadow -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-wall" aria-hidden="true"><span class="hero-grain"></span></div>
-  <div class="hero-copy">
-    <p class="hero-kicker"><span class="pole-dot" aria-hidden="true"></span>Four chairs · Walk-ins welcome</p>
-    <h1 id="hero-title" class="chrome"><span class="chrome-line">Neighborhood barbers in</span> <span class="chrome-line"><span class="pole-u">Lake Elsinore</span></span></h1>
-    <p class="hero-lede">Four barbers, every kind of hair. Each one has a specialty, so find yours below, then book a time in a minute, or walk in when a chair is free.</p>
-    <div class="hero-act">
-      <button class="btn" type="button" data-book>Book a cut <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button>
-      <button class="tlink" type="button" data-book data-service="Hot-towel shave">Book a shave</button>
-    </div>
-    <figure class="proof">
-      <blockquote class="proof-q">"Told Mateo what I wanted and he got it first try. The line-up held for two weeks."</blockquote>
-      <figcaption class="proof-c"><b>Marcus</b><span class="sample-tag">Sample review · fictional, for this concept</span><a href="#reviews">Read more</a></figcaption>
-    </figure>
-  </div>
-  <figure class="station">
-    <div class="station-plate">
-      <span class="screw s1" aria-hidden="true"></span><span class="screw s2" aria-hidden="true"></span><span class="screw s3" aria-hidden="true"></span><span class="screw s4" aria-hidden="true"></span>
-      <div class="station-glass">
+<!-- HERO (layout F, 2026-12-12): a vintage shop poster pasted on the subway-tile wall. Cream paper, a printed double rule
+     with red corner diamonds, brass tacks, one inset picture, letterpress type, and a printed footer band (review + imprint).
+     ART SLOT: images/hero-art.webp (2400x1500, + -1600 / -800) and images/hero-art-phone.webp (1560x1950 at 4:5, + -800).
+     Until the ChatGPT poster art arrives these files hold a placeholder made from the stand-in photo (chatgpt-handoffs/barbershop-ortega/hero-poster).
+     When the art lands: swap the files, then change the label in .pst-note to say it is an illustration. -->
+<section class="hero poster" aria-labelledby="hero-title">
+  <div class="pst-sheet">
+    <span class="pst-tack t1" aria-hidden="true"></span><span class="pst-tack t2" aria-hidden="true"></span><span class="pst-tack t3" aria-hidden="true"></span><span class="pst-tack t4" aria-hidden="true"></span>
+    <div class="pst-frame">
+      <i class="pst-dia d1" aria-hidden="true"></i><i class="pst-dia d2" aria-hidden="true"></i><i class="pst-dia d3" aria-hidden="true"></i><i class="pst-dia d4" aria-hidden="true"></i>
+      <div class="pst-art">
         <picture>
-          <img class="station-photo" src="images/hero-shop.webp" width="933" height="1400" alt="A barber brushing off a client's neck after a cut, in a lamp-lit barbershop" fetchpriority="high">
+          <source media="(max-width: 760px)" srcset="images/hero-art-phone-800.webp 800w, images/hero-art-phone.webp 1560w" sizes="calc(100vw - 48px)" width="1560" height="1950">
+          <img class="pst-img" src="images/hero-art-1600.webp" srcset="images/hero-art-800.webp 800w, images/hero-art-1600.webp 1600w, images/hero-art.webp 2400w" sizes="calc(100vw - 88px)" width="2400" height="1500" alt="A barber brushing off a client's neck after a cut, in a lamp-lit barbershop" fetchpriority="high" loading="eager" decoding="async">
         </picture>
-        <span class="station-sheen" aria-hidden="true"></span>
       </div>
-      <span class="station-name" aria-hidden="true">Ortega Street</span>
+      <h1 id="hero-title" class="pst-h"><span class="pst-l1">Neighborhood</span> <span class="pst-l2"><span class="pst-l2-w">barbers in</span></span> <span class="pst-l3"><span class="pole-u">Lake Elsinore</span></span></h1>
+      <div class="pst-body">
+        <p class="pst-lede">Four barbers, every kind of hair. Each one has a specialty, so find yours below, then book a time in a minute, or walk in when a chair is free.</p>
+        <div class="pst-act">
+          <button class="btn" type="button" data-book>Book a cut <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button>
+          <button class="tlink" type="button" data-book data-service="Hot-towel shave">Book a shave</button>
+        </div>
+      </div>
     </div>
-    <figcaption class="photo-note">Illustrative photo: a neck brush-off after a cut, in a lamp-lit shop. Not an Ortega Street barber or shop.</figcaption>
-  </figure>
+    <div class="pst-foot">
+      <figure class="pst-proof">
+        <blockquote class="pst-q">"Told Mateo what I wanted and he got it first try. The line-up held for two weeks."</blockquote>
+        <figcaption class="pst-c"><b>Marcus</b><span class="sample-tag">Sample review · fictional, for this concept</span><a href="#reviews">Read more</a></figcaption>
+      </figure>
+      <div class="pst-imprint">
+        <p class="pst-mark"><span>Ortega Street Barbers</span> <span>Four barbers</span> <span>Lake Elsinore</span></p>
+        <p class="pst-note">Illustrative photo: a neck brush-off after a cut, in a lamp-lit shop. Not an Ortega Street barber or shop.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- MEET THE BARBERS: four square face cards on a white-tile wall -->
@@ -104,7 +118,7 @@
     </header>
     <div class="crew">
       <article class="barber" data-barber="mateo">
-        <figure class="b-photo"><img src="images/portrait-mateo.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin">Stand-in photo, not an Ortega Street barber</figcaption></figure>
+        <figure class="b-photo"><img src="images/portrait-mateo.webp" srcset="images/portrait-mateo-640.webp 640w, images/portrait-mateo.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 84vw" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin">Stand-in photo, not an Ortega Street barber</figcaption></figure>
         <p class="chair-no"><span>Chair</span>01</p>
           <div class="b-over">
           <p class="known">Fades · Line-ups · Beards</p>
@@ -115,7 +129,7 @@
         </div>
       </article>
       <article class="barber" data-barber="jordan">
-        <figure class="b-photo"><img src="images/portrait-jordan.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin">Stand-in photo, not an Ortega Street barber</figcaption></figure>
+        <figure class="b-photo"><img src="images/portrait-jordan.webp" srcset="images/portrait-jordan-640.webp 640w, images/portrait-jordan.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 84vw" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin">Stand-in photo, not an Ortega Street barber</figcaption></figure>
         <p class="chair-no"><span>Chair</span>02</p>
           <div class="b-over">
           <p class="known">Curls · Longer hair · Scissors</p>
@@ -126,7 +140,7 @@
         </div>
       </article>
       <article class="barber" data-barber="alex">
-        <figure class="b-photo"><img src="images/portrait-alex.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin">Stand-in photo, not an Ortega Street barber</figcaption></figure>
+        <figure class="b-photo"><img src="images/portrait-alex.webp" srcset="images/portrait-alex-640.webp 640w, images/portrait-alex.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 84vw" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin">Stand-in photo, not an Ortega Street barber</figcaption></figure>
         <p class="chair-no"><span>Chair</span>03</p>
           <div class="b-over">
           <p class="known">Classics · Tapers · Shaves</p>
@@ -137,7 +151,7 @@
         </div>
       </article>
       <article class="barber" data-barber="nico">
-        <figure class="b-photo"><img src="images/portrait-nico.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin">Stand-in photo, not an Ortega Street barber</figcaption></figure>
+        <figure class="b-photo"><img src="images/portrait-nico.webp" srcset="images/portrait-nico-640.webp 640w, images/portrait-nico.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 84vw" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 30%"><figcaption class="standin">Stand-in photo, not an Ortega Street barber</figcaption></figure>
         <p class="chair-no"><span>Chair</span>04</p>
           <div class="b-over">
           <p class="known">Coily hair · Waves · Kids</p>
@@ -198,19 +212,19 @@
     <div class="reel-view" id="reel-view" tabindex="-1">
       <ul class="reel-track" id="reel-track">
         <li class="shot w-wide" data-by="mateo"><span class="by by-mateo" aria-hidden="true"><i></i>01 · Mateo</span><img src="images/cut-fade.webp" width="1000" height="667" alt="Skin fade with a textured top, seen from the side" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Skin fades<em>One of Mateo's specialties</em></span></li>
-        <li class="shot" data-by="mateo"><span class="by by-mateo" aria-hidden="true"><i></i>01 · Mateo</span><img src="images/beard-trim.webp" width="1600" height="1068" alt="A barber trimming a client's beard with clippers" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Beard shaping<em>One of Mateo's specialties</em></span></li>
+        <li class="shot" data-by="mateo"><span class="by by-mateo" aria-hidden="true"><i></i>01 · Mateo</span><img src="images/beard-trim.webp" srcset="images/beard-trim-800.webp 800w, images/beard-trim.webp 1600w" sizes="(min-width: 761px) 520px, 86vw" width="1600" height="1068" alt="A barber trimming a client's beard with clippers" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Beard shaping<em>One of Mateo's specialties</em></span></li>
         <li class="shot w-tall" data-by="mateo"><span class="by by-mateo" aria-hidden="true"><i></i>01 · Mateo</span><img src="images/work-mateo-lineup.webp" width="960" height="1200" alt="A barber edging a client's hairline with clippers" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Line-ups<em>One of Mateo's specialties</em></span></li>
         <li class="shot w-wide" data-by="mateo"><span class="by by-mateo" aria-hidden="true"><i></i>01 · Mateo</span><img src="images/work-mateo-textured-top.webp" width="960" height="638" alt="A long textured top over short sides, in profile" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Textured tops<em>One of Mateo's specialties</em></span></li>
         <li class="shot w-tall" data-by="jordan"><span class="by by-jordan" aria-hidden="true"><i></i>02 · Jordan</span><img src="images/cut-curls.webp" width="920" height="1150" alt="Natural curls kept full on top" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Curls<em>One of Jordan's specialties</em></span></li>
-        <li class="shot w-wide" data-by="jordan"><span class="by by-jordan" aria-hidden="true"><i></i>02 · Jordan</span><img src="images/kids-cut.webp" width="1600" height="1066" alt="A barber cutting a young boy's hair with clippers" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>First haircuts<em>One of Jordan's specialties</em></span></li>
+        <li class="shot w-wide" data-by="jordan"><span class="by by-jordan" aria-hidden="true"><i></i>02 · Jordan</span><img src="images/kids-cut.webp" srcset="images/kids-cut-800.webp 800w, images/kids-cut.webp 1600w" sizes="(min-width: 761px) 520px, 86vw" width="1600" height="1066" alt="A barber cutting a young boy's hair with clippers" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>First haircuts<em>One of Jordan's specialties</em></span></li>
         <li class="shot" data-by="jordan"><span class="by by-jordan" aria-hidden="true"><i></i>02 · Jordan</span><img src="images/work-jordan-longer-hair.webp" width="960" height="640" alt="Longer, loosely layered hair pushed back by hand" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Longer hair<em>One of Jordan's specialties</em></span></li>
         <li class="shot w-tall" data-by="jordan"><span class="by by-jordan" aria-hidden="true"><i></i>02 · Jordan</span><img src="images/work-jordan-scissor-cut.webp" width="960" height="1440" alt="Scissors and a comb cutting fair hair close up" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Scissor cuts<em>One of Jordan's specialties</em></span></li>
         <li class="shot w-tall" data-by="alex"><span class="by by-alex" aria-hidden="true"><i></i>03 · Alex</span><img src="images/cut-classic.webp" width="933" height="1400" alt="A short classic cut, neat at the sides" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Classic cuts<em>One of Alex's specialties</em></span></li>
-        <li class="shot w-wide" data-by="alex"><span class="by by-alex" aria-hidden="true"><i></i>03 · Alex</span><img src="images/razor-shave.webp" width="1600" height="1068" alt="A straight-razor shave after a hot towel" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Hot-towel shaves<em>One of Alex's specialties</em></span></li>
+        <li class="shot w-wide" data-by="alex"><span class="by by-alex" aria-hidden="true"><i></i>03 · Alex</span><img src="images/razor-shave.webp" srcset="images/razor-shave-800.webp 800w, images/razor-shave.webp 1600w" sizes="(min-width: 761px) 520px, 86vw" width="1600" height="1068" alt="A straight-razor shave after a hot towel" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Hot-towel shaves<em>One of Alex's specialties</em></span></li>
         <li class="shot" data-by="alex"><span class="by by-alex" aria-hidden="true"><i></i>03 · Alex</span><img src="images/cut-buzz.webp" width="980" height="551" alt="A close buzz cut" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Buzz cuts<em>One of Alex's specialties</em></span></li>
         <li class="shot w-wide" data-by="alex"><span class="by by-alex" aria-hidden="true"><i></i>03 · Alex</span><img src="images/work-alex-side-part.webp" width="1024" height="684" alt="A barber combing a short side part, in black and white" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Side parts<em>One of Alex's specialties</em></span></li>
-        <li class="shot w-wide" data-by="nico"><span class="by by-nico" aria-hidden="true"><i></i>04 · Nico</span><img src="images/clipper-fade.webp" width="1600" height="1066" alt="Clippers tapering the side of a short cut" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Low tapers<em>One of Nico's specialties</em></span></li>
-        <li class="shot w-wide" data-by="nico"><span class="by by-nico" aria-hidden="true"><i></i>04 · Nico</span><img src="images/work-nico-waves.webp" width="1200" height="902" alt="360 waves brushed in short hair, seen from the side" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Waves<em>One of Nico's specialties</em></span></li>
+        <li class="shot w-wide" data-by="nico"><span class="by by-nico" aria-hidden="true"><i></i>04 · Nico</span><img src="images/clipper-fade.webp" srcset="images/clipper-fade-800.webp 800w, images/clipper-fade.webp 1600w" sizes="(min-width: 761px) 520px, 86vw" width="1600" height="1066" alt="Clippers tapering the side of a short cut" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Low tapers<em>One of Nico's specialties</em></span></li>
+        <li class="shot w-wide" data-by="nico"><span class="by by-nico" aria-hidden="true"><i></i>04 · Nico</span><img src="images/work-nico-waves.webp" srcset="images/work-nico-waves-800.webp 800w, images/work-nico-waves.webp 1200w" sizes="(min-width: 761px) 520px, 86vw" width="1200" height="902" alt="360 waves brushed in short hair, seen from the side" loading="lazy" decoding="async"><span class="cat"><small>Style reference</small>Waves<em>One of Nico's specialties</em></span></li>
       </ul>
     </div>
   </div>
@@ -259,7 +273,7 @@
 
 <!-- VISIT: the shop floor, with the one steel plate (walk in / book ahead) set into it -->
 <section class="bleed visit" id="visit" aria-labelledby="visit-title">
-  <div class="bleed-media" aria-hidden="true"><img class="bleed-img" src="images/shop-floor.webp" width="1600" height="1066" alt="" loading="lazy" decoding="async"></div>
+  <div class="bleed-media" aria-hidden="true"><img class="bleed-img" src="images/shop-floor.webp" srcset="images/shop-floor-800.webp 800w, images/shop-floor.webp 1600w" sizes="100vw" width="1600" height="1066" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap bleed-in">
     <div class="bleed-copy">
       <p class="eyebrow">Visit the shop</p>
@@ -325,7 +339,7 @@
         <details class="qa qa-more"><summary><span class="qa-n">09</span><h3>How do I pay?</h3><span class="qa-mark" aria-hidden="true"></span></summary>
           <div class="qa-a"><p>At the register after your cut. The payment methods the shop accepts go here at launch.</p></div></details>
       </div>
-      <button type="button" class="faq-more" id="faq-more" aria-expanded="false" hidden>More questions <span class="n-desk" aria-hidden="true">+4</span><span class="n-phone" aria-hidden="true">+6</span></button>
+      <button type="button" class="faq-more" id="faq-more" aria-expanded="false" hidden><span class="faq-more-t">More questions</span> <span class="n-desk" aria-hidden="true">+4</span><span class="n-phone" aria-hidden="true">+6</span></button>
     </div>
   </div>
 </section>
@@ -333,7 +347,8 @@
 <!-- CLOSE: a quiet line, a text link to booking, a lit barber pole -->
 <section class="close" aria-labelledby="close-title" data-rv-host>
   <div class="wrap close-in">
-    <span class="close-pole rv" data-rv="Pole" aria-hidden="true"><img class="rv-poster" src="rive/poster-pole.svg" width="120" height="300" alt=""><canvas></canvas></span>
+    <!-- 2026-12-12: a rendered pole drawn from geometry (true helix stripes, chrome caps, lit globe); the stripes climb on a loop, still under reduced motion. Source: cw-sample-upgrades/ortega/upgrade-2026-12-12/work/pole.mjs -->
+    <span class="close-pole"><svg class="pole-svg" viewBox="0 0 120 320" aria-hidden="true" focusable="false"><defs><linearGradient id="pl-c" x1="30" x2="90" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5E646B"/><stop offset=".12" stop-color="#C9CED3"/><stop offset=".26" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#BFC5CB"/><stop offset=".62" stop-color="#7B828A"/><stop offset=".8" stop-color="#D6DADE"/><stop offset=".92" stop-color="#9BA2A9"/><stop offset="1" stop-color="#555B62"/></linearGradient><linearGradient id="pl-n" x1="50" x2="70" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5E646B"/><stop offset=".12" stop-color="#C9CED3"/><stop offset=".26" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#BFC5CB"/><stop offset=".62" stop-color="#7B828A"/><stop offset=".8" stop-color="#D6DADE"/><stop offset=".92" stop-color="#9BA2A9"/><stop offset="1" stop-color="#555B62"/></linearGradient><linearGradient id="pl-f" x1="44" x2="76" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5E646B"/><stop offset=".12" stop-color="#C9CED3"/><stop offset=".26" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#BFC5CB"/><stop offset=".62" stop-color="#7B828A"/><stop offset=".8" stop-color="#D6DADE"/><stop offset=".92" stop-color="#9BA2A9"/><stop offset="1" stop-color="#555B62"/></linearGradient><linearGradient id="pl-g" x1="37" x2="83" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity=".46"/><stop offset=".1" stop-color="#000" stop-opacity=".12"/><stop offset=".26" stop-color="#fff" stop-opacity=".16"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".12"/><stop offset=".88" stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity=".58"/></linearGradient><linearGradient id="pl-v" x1="0" x2="0" y1="70" y2="246" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient><radialGradient id="pl-b" cx="53" cy="27" r="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#FBF6EC"/><stop offset=".75" stop-color="#E3DACB"/><stop offset="1" stop-color="#A99E8E"/></radialGradient><radialGradient id="pl-h" cx="60" cy="30" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFE9C7" stop-opacity=".5"/><stop offset=".4" stop-color="#FFD9A6" stop-opacity=".14"/><stop offset="1" stop-color="#FFD9A6" stop-opacity="0"/></radialGradient><clipPath id="pl-k"><rect x="37" y="70" width="46" height="176"/></clipPath><filter id="pl-s" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs><g opacity=".45" filter="url(#pl-s)" fill="#120607"><rect x="46" y="52" width="46" height="216" rx="10"/><circle cx="68" cy="32" r="16"/></g><circle cx="60" cy="30" r="30" fill="url(#pl-h)"/><rect x="53" y="40" width="14" height="12" fill="url(#pl-n)"/><path d="M53 44h14M53 48h14" stroke="#4A4F55" stroke-width=".7" opacity=".7"/><circle cx="60" cy="27" r="17" fill="url(#pl-b)" stroke="#6F675C" stroke-width="1.1"/><ellipse cx="53.5" cy="19.5" rx="5.5" ry="3.4" fill="#fff" opacity=".85" transform="rotate(-32 53.5 19.5)"/><path d="M47 36a17 17 0 0 0 26 0" fill="none" stroke="#fff" stroke-width=".8" opacity=".55"/><path d="M44 52h32l6 8H38Z" fill="url(#pl-c)" stroke="#2E3237" stroke-width="1"/><rect x="34" y="60" width="52" height="7" rx="1.5" fill="url(#pl-c)" stroke="#2E3237" stroke-width="1"/><path d="M36 61.6h48" stroke="#fff" stroke-width=".7" opacity=".8"/><circle cx="40" cy="63.6" r="1.3" fill="#3A3F45"/><circle cx="80" cy="63.6" r="1.3" fill="#3A3F45"/><circle cx="39.7" cy="63.2" r=".5" fill="#fff"/><circle cx="79.7" cy="63.2" r=".5" fill="#fff"/><rect x="35" y="66" width="50" height="5" fill="url(#pl-c)" stroke="#2E3237" stroke-width=".8"/><g clip-path="url(#pl-k)"><rect x="37" y="70" width="46" height="176" fill="#F6F3EE"/><g class="pole-spin"><path d="M37 -112L39.1 -119.1L41.2 -122.1L43.3 -124.5L45.4 -126.6L47.5 -128.5L49.5 -130.2L51.6 -131.8L53.7 -133.4L55.8 -135L57.9 -136.5L60 -138L62.1 -139.5L64.2 -141L66.3 -142.6L68.4 -144.2L70.5 -145.8L72.5 -147.5L74.6 -149.4L76.7 -151.5L78.8 -153.9L80.9 -156.9L83 -164L83 -138L80.9 -130.9L78.8 -127.9L76.7 -125.5L74.6 -123.4L72.5 -121.5L70.5 -119.8L68.4 -118.2L66.3 -116.6L64.2 -115L62.1 -113.5L60 -112L57.9 -110.5L55.8 -109L53.7 -107.4L51.6 -105.8L49.5 -104.2L47.5 -102.5L45.4 -100.6L43.3 -98.5L41.2 -96.1L39.1 -93.1L37 -86ZM37 -8L39.1 -15.1L41.2 -18.1L43.3 -20.5L45.4 -22.6L47.5 -24.5L49.5 -26.2L51.6 -27.8L53.7 -29.4L55.8 -31L57.9 -32.5L60 -34L62.1 -35.5L64.2 -37L66.3 -38.6L68.4 -40.2L70.5 -41.8L72.5 -43.5L74.6 -45.4L76.7 -47.5L78.8 -49.9L80.9 -52.9L83 -60L83 -34L80.9 -26.9L78.8 -23.9L76.7 -21.5L74.6 -19.4L72.5 -17.5L70.5 -15.8L68.4 -14.2L66.3 -12.6L64.2 -11L62.1 -9.5L60 -8L57.9 -6.5L55.8 -5L53.7 -3.4L51.6 -1.8L49.5 -0.2L47.5 1.5L45.4 3.4L43.3 5.5L41.2 7.9L39.1 10.9L37 18ZM37 96L39.1 88.9L41.2 85.9L43.3 83.5L45.4 81.4L47.5 79.5L49.5 77.8L51.6 76.2L53.7 74.6L55.8 73L57.9 71.5L60 70L62.1 68.5L64.2 67L66.3 65.4L68.4 63.8L70.5 62.2L72.5 60.5L74.6 58.6L76.7 56.5L78.8 54.1L80.9 51.1L83 44L83 70L80.9 77.1L78.8 80.1L76.7 82.5L74.6 84.6L72.5 86.5L70.5 88.2L68.4 89.8L66.3 91.4L64.2 93L62.1 94.5L60 96L57.9 97.5L55.8 99L53.7 100.6L51.6 102.2L49.5 103.8L47.5 105.5L45.4 107.4L43.3 109.5L41.2 111.9L39.1 114.9L37 122ZM37 200L39.1 192.9L41.2 189.9L43.3 187.5L45.4 185.4L47.5 183.5L49.5 181.8L51.6 180.2L53.7 178.6L55.8 177L57.9 175.5L60 174L62.1 172.5L64.2 171L66.3 169.4L68.4 167.8L70.5 166.2L72.5 164.5L74.6 162.6L76.7 160.5L78.8 158.1L80.9 155.1L83 148L83 174L80.9 181.1L78.8 184.1L76.7 186.5L74.6 188.6L72.5 190.5L70.5 192.2L68.4 193.8L66.3 195.4L64.2 197L62.1 198.5L60 200L57.9 201.5L55.8 203L53.7 204.6L51.6 206.2L49.5 207.8L47.5 209.5L45.4 211.4L43.3 213.5L41.2 215.9L39.1 218.9L37 226ZM37 304L39.1 296.9L41.2 293.9L43.3 291.5L45.4 289.4L47.5 287.5L49.5 285.8L51.6 284.2L53.7 282.6L55.8 281L57.9 279.5L60 278L62.1 276.5L64.2 275L66.3 273.4L68.4 271.8L70.5 270.2L72.5 268.5L74.6 266.6L76.7 264.5L78.8 262.1L80.9 259.1L83 252L83 278L80.9 285.1L78.8 288.1L76.7 290.5L74.6 292.6L72.5 294.5L70.5 296.2L68.4 297.8L66.3 299.4L64.2 301L62.1 302.5L60 304L57.9 305.5L55.8 307L53.7 308.6L51.6 310.2L49.5 311.8L47.5 313.5L45.4 315.4L43.3 317.5L41.2 319.9L39.1 322.9L37 330Z" fill="#B3333C"/><path d="M37 -60L39.1 -67.1L41.2 -70.1L43.3 -72.5L45.4 -74.6L47.5 -76.5L49.5 -78.2L51.6 -79.8L53.7 -81.4L55.8 -83L57.9 -84.5L60 -86L62.1 -87.5L64.2 -89L66.3 -90.6L68.4 -92.2L70.5 -93.8L72.5 -95.5L74.6 -97.4L76.7 -99.5L78.8 -101.9L80.9 -104.9L83 -112L83 -86L80.9 -78.9L78.8 -75.9L76.7 -73.5L74.6 -71.4L72.5 -69.5L70.5 -67.8L68.4 -66.2L66.3 -64.6L64.2 -63L62.1 -61.5L60 -60L57.9 -58.5L55.8 -57L53.7 -55.4L51.6 -53.8L49.5 -52.2L47.5 -50.5L45.4 -48.6L43.3 -46.5L41.2 -44.1L39.1 -41.1L37 -34ZM37 44L39.1 36.9L41.2 33.9L43.3 31.5L45.4 29.4L47.5 27.5L49.5 25.8L51.6 24.2L53.7 22.6L55.8 21L57.9 19.5L60 18L62.1 16.5L64.2 15L66.3 13.4L68.4 11.8L70.5 10.2L72.5 8.5L74.6 6.6L76.7 4.5L78.8 2.1L80.9 -0.9L83 -8L83 18L80.9 25.1L78.8 28.1L76.7 30.5L74.6 32.6L72.5 34.5L70.5 36.2L68.4 37.8L66.3 39.4L64.2 41L62.1 42.5L60 44L57.9 45.5L55.8 47L53.7 48.6L51.6 50.2L49.5 51.8L47.5 53.5L45.4 55.4L43.3 57.5L41.2 59.9L39.1 62.9L37 70ZM37 148L39.1 140.9L41.2 137.9L43.3 135.5L45.4 133.4L47.5 131.5L49.5 129.8L51.6 128.2L53.7 126.6L55.8 125L57.9 123.5L60 122L62.1 120.5L64.2 119L66.3 117.4L68.4 115.8L70.5 114.2L72.5 112.5L74.6 110.6L76.7 108.5L78.8 106.1L80.9 103.1L83 96L83 122L80.9 129.1L78.8 132.1L76.7 134.5L74.6 136.6L72.5 138.5L70.5 140.2L68.4 141.8L66.3 143.4L64.2 145L62.1 146.5L60 148L57.9 149.5L55.8 151L53.7 152.6L51.6 154.2L49.5 155.8L47.5 157.5L45.4 159.4L43.3 161.5L41.2 163.9L39.1 166.9L37 174ZM37 252L39.1 244.9L41.2 241.9L43.3 239.5L45.4 237.4L47.5 235.5L49.5 233.8L51.6 232.2L53.7 230.6L55.8 229L57.9 227.5L60 226L62.1 224.5L64.2 223L66.3 221.4L68.4 219.8L70.5 218.2L72.5 216.5L74.6 214.6L76.7 212.5L78.8 210.1L80.9 207.1L83 200L83 226L80.9 233.1L78.8 236.1L76.7 238.5L74.6 240.6L72.5 242.5L70.5 244.2L68.4 245.8L66.3 247.4L64.2 249L62.1 250.5L60 252L57.9 253.5L55.8 255L53.7 256.6L51.6 258.2L49.5 259.8L47.5 261.5L45.4 263.4L43.3 265.5L41.2 267.9L39.1 270.9L37 278ZM37 356L39.1 348.9L41.2 345.9L43.3 343.5L45.4 341.4L47.5 339.5L49.5 337.8L51.6 336.2L53.7 334.6L55.8 333L57.9 331.5L60 330L62.1 328.5L64.2 327L66.3 325.4L68.4 323.8L70.5 322.2L72.5 320.5L74.6 318.6L76.7 316.5L78.8 314.1L80.9 311.1L83 304L83 330L80.9 337.1L78.8 340.1L76.7 342.5L74.6 344.6L72.5 346.5L70.5 348.2L68.4 349.8L66.3 351.4L64.2 353L62.1 354.5L60 356L57.9 357.5L55.8 359L53.7 360.6L51.6 362.2L49.5 363.8L47.5 365.5L45.4 367.4L43.3 369.5L41.2 371.9L39.1 374.9L37 382Z" fill="#2F4C6E"/></g><rect x="37" y="70" width="46" height="176" fill="url(#pl-g)"/><rect x="37" y="70" width="46" height="176" fill="url(#pl-v)"/><rect x="43.5" y="70" width="4.2" height="176" fill="#fff" opacity=".62"/><rect x="49" y="70" width="1.2" height="176" fill="#fff" opacity=".4"/><rect x="74" y="70" width="2.4" height="176" fill="#fff" opacity=".16"/></g><rect x="37" y="70" width="46" height="176" fill="none" stroke="#1C1414" stroke-width="1.4"/><path d="M38.6 70 V246" stroke="#fff" stroke-width=".8" opacity=".45"/><rect x="35" y="245" width="50" height="5" fill="url(#pl-c)" stroke="#2E3237" stroke-width=".8"/><rect x="34" y="250" width="52" height="7" rx="1.5" fill="url(#pl-c)" stroke="#2E3237" stroke-width="1"/><path d="M36 251.6h48" stroke="#fff" stroke-width=".7" opacity=".8"/><circle cx="40" cy="253.6" r="1.3" fill="#3A3F45"/><circle cx="80" cy="253.6" r="1.3" fill="#3A3F45"/><path d="M38 257h44l-6 8H44Z" fill="url(#pl-c)" stroke="#2E3237" stroke-width="1"/><rect x="52" y="265" width="16" height="9" fill="url(#pl-n)" stroke="#2E3237" stroke-width=".8"/><path d="M50 274h20l-4 12a6 6 0 0 1-12 0Z" fill="url(#pl-f)" stroke="#2E3237" stroke-width="1"/><ellipse cx="56" cy="279" rx="1.6" ry="4" fill="#fff" opacity=".7"/></svg></span>
     <div class="close-copy">
       <h2 id="close-title" class="close-h">Your chair's waiting.</h2>
       <p class="close-lede">Pick a barber, a service and a time. The shop confirms by email.</p>
@@ -367,6 +382,7 @@
     <div class="foot-col">
       <p class="foot-h">Find the shop</p>
       <p>Main Street<br>Lake Elsinore, CA 92530</p>
+      <p class="foot-area">Close to the lake, a short drive from Wildomar, Canyon Lake and Menifee.</p>
       <p><span class="launch">Sample address</span></p>
       <a class="foot-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Main+St%2C+Lake+Elsinore%2C+CA+92530" target="_blank" rel="noopener">Get directions<span class="visually-hidden"> to the sample address (opens Google Maps)</span></a>
     </div>
@@ -380,7 +396,11 @@
       <p class="foot-h" aria-hidden="true">On this page</p>
       <a href="#barbers">Barbers</a><a href="#work">Their work</a><a href="#visit">Visit</a><a href="#questions">Questions</a><a href="#book" data-book>Book</a>
     </nav>
-    <details class="credits">
+
+    <div class="foot-base">
+      <p class="foot-fine">© 2026 Canyon Wake Web Design. A concept: fictional shop, illustrative stock photography, no real bookings. <a href="/#work">Back to Canyon Wake examples</a></p>
+      <div class="lang lang-foot" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
+      <details class="credits">
       <summary>Photo and font credits</summary>
       <ul>
         <li>Hero, the shop at work: André Reis on Unsplash (Unsplash License)</li>
@@ -394,10 +414,10 @@
         <li>360 waves: <a href="https://commons.wikimedia.org/wiki/File:360_wave_process_hair_waves.jpg">"360 wave process hair waves"</a> by 360WaveProcess, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, cropped and resized</li>
                 <li>Fonts: Ultra by Astigmatic (Apache License 2.0) and Libre Franklin by Impallari Type (SIL Open Font License)</li>
                 <li>Motion: GSAP 3.15.1 with ScrollTrigger (GreenSock standard no-charge license, vendor/GSAP-LICENSE.md) and Lenis 1.3 by darkroom.engineering (MIT, vendor/LENIS-LICENSE)</li>
-        <li>Animations: drawn for this concept and built with Rive (runtime: @rive-app/canvas-lite, MIT)</li>
+        <li>Drawings: made for this concept. The barber pole is an SVG built from geometry; the logo, sign, shears and clippers are animated with Rive (runtime: @rive-app/canvas-lite, MIT)</li>
       </ul>
     </details>
-    <p class="foot-fine">© 2026 Canyon Wake Web Design. A concept: fictional shop, illustrative stock photography, no real bookings. <a href="/#work">Back to Canyon Wake examples</a></p>
+    </div>
   </div>
 </footer>
 
@@ -437,13 +457,13 @@
         </fieldset>
         <fieldset class="step" id="st-service">
           <legend><span class="n">2</span>Choose a service</legend>
-          <div class="pick pick-chips">
-            <label><input type="radio" name="service" value="Haircut"><span>Haircut</span></label>
-            <label><input type="radio" name="service" value="Haircut and beard"><span>Haircut and beard</span></label>
-            <label><input type="radio" name="service" value="Beard only"><span>Beard only</span></label>
-            <label><input type="radio" name="service" value="Kids' cut"><span>Kids' cut</span></label>
-            <label><input type="radio" name="service" value="Hot-towel shave"><span>Hot-towel shave</span></label>
-            <label><input type="radio" name="service" value="Line-up / tidy"><span>Line-up or tidy</span></label>
+          <div class="pick pick-chips pick-svc">
+            <label><input type="radio" name="service" value="Haircut"><span><b>Haircut</b><small>A quick talk first, then the cut, a hot-lather neck shave and a style to walk out with.</small></span></label>
+            <label><input type="radio" name="service" value="Haircut and beard"><span><b>Haircut and beard</b><small>The full haircut, plus the beard shaped, lined and blended into the sides.</small></span></label>
+            <label><input type="radio" name="service" value="Beard only"><span><b>Beard only</b><small>Trim, shape and a clean line on the cheeks and neck, finished with a hot towel.</small></span></label>
+            <label><input type="radio" name="service" value="Kids' cut"><span><b>Kids' cut</b><small>At their pace, with breaks if they need them. First haircuts welcome.</small></span></label>
+            <label><input type="radio" name="service" value="Hot-towel shave"><span><b>Hot-towel shave</b><small>Warm towels, rich lather and a straight razor, then a cold towel to close.</small></span></label>
+            <label><input type="radio" name="service" value="Line-up / tidy"><span><b>Line-up or tidy</b><small>Edges, neck and sideburns cleaned up between full cuts.</small></span></label>
           </div>
           <p class="err" id="service-err" hidden>Choose a service.</p>
         </fieldset>

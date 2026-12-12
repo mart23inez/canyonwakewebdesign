@@ -51,5 +51,10 @@
       watchDpr();
     }).catch(function () {});
   }
-  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+  // upgrade 2026-12-12: the runtime (about 1.4 MB) loads on the visitor's first scroll, tap, key or pointer move,
+  // so it is not part of the first page load. The poster is the same drawing, so nothing jumps.
+  var evs = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'scroll', 'wheel'], started = false;
+  function go() { if (started) return; started = true; evs.forEach(function (e) { window.removeEventListener(e, go, true); }); start(); }
+  function arm() { evs.forEach(function (e) { window.addEventListener(e, go, { capture: true, passive: true }); }); }
+  if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm);
 })();

@@ -294,10 +294,20 @@
   if (more) {
     var extra = $$('.qa-more, .qa-more-phone');
     more.hidden = false;
+    // 2026-12-12: once open, the same key reads "Fewer questions" and folds the extra ones back (Derick's FAQ rule)
+    var moreT = $('.faq-more-t', more);
     more.addEventListener('click', function () {
+      if (more.getAttribute('aria-expanded') === 'true') {
+        extra.forEach(function (d) { d.classList.remove('is-shown', 'is-new'); d.open = false; d.style.animationDelay = ''; });
+        more.setAttribute('aria-expanded', 'false'); more.classList.remove('is-open');
+        if (moreT) moreT.textContent = 'More questions';
+        var r = more.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight) more.scrollIntoView({ block: 'center', behavior: smooth() });
+        return;
+      }
       var firstHidden = extra.filter(function (d) { return !d.getClientRects().length; })[0];
       extra.forEach(function (d, i) { d.classList.add('is-shown', 'is-new'); d.style.animationDelay = (i * 50) + 'ms'; });
-      more.setAttribute('aria-expanded', 'true'); more.hidden = true;
+      more.setAttribute('aria-expanded', 'true'); more.classList.add('is-open');
+      if (moreT) moreT.textContent = 'Fewer questions';
       var s = firstHidden && $('summary', firstHidden); if (s) s.focus({ preventScroll: true });
     });
   }
@@ -632,7 +642,7 @@
     function fill(li) {
       var src = $('img', li), cat = $('.cat', li), key = li.dataset.by;
       var title = [].slice.call(cat.childNodes).filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join('').trim();
-      var w = +src.getAttribute('width') || 4, h = +src.getAttribute('height') || 5, s = SVC[title] || ['Haircut', 'a haircut'];
+      var w = +src.getAttribute('width') || 4, h = +src.getAttribute('height') || 5, s = SVC[title] || SVC[window.CW && CW.en ? CW.en(title) : ''] || ['Haircut', 'a haircut']; // 2026-12-12: the title may be in Spanish
       frame.style.setProperty('--ar', (w / h).toFixed(4));
       img.setAttribute('width', w); img.setAttribute('height', h);
       img.src = src.currentSrc || src.src; img.alt = src.alt;

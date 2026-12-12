@@ -10,7 +10,11 @@
 //   set the artboard's "hover" view-model boolean, so nothing depends on a mouse.
 // - The canvas backing store is CSS size x devicePixelRatio, re-set on resize and on DPR change.
 (function () {
-  var pieces = [].slice.call(document.querySelectorAll('.rv[data-rv]'));
+  // Upgrade 2026-12-12 (trades rule: Rive is the logo plus ONE signature piece, page under 1.5 MB):
+  // only the Logo and the water Bead run live; the five gallery badges keep their drawn posters.
+  // The 1.5 MB runtime is fetched after the visitor's first scroll, tap or key, not on first load.
+  var LIVE = { Logo: 1, Bead: 1 };
+  var pieces = [].slice.call(document.querySelectorAll('.rv[data-rv]')).filter(function (el) { return LIVE[el.dataset.rv]; });
   if (!pieces.length) return;
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches) return; // posters only
@@ -94,5 +98,11 @@
     if (!e.matches) return;
     live.forEach(function (p) { try { p.r.cleanup(); } catch (err) {} p.el.classList.remove('is-live'); });
   });
-  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  var armed = false;
+  function arm() {
+    if (armed) return; armed = true;
+    ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (t) { window.removeEventListener(t, arm, true); });
+    go();
+  }
+  ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (t) { window.addEventListener(t, arm, { capture: true, passive: true }); });
 })();

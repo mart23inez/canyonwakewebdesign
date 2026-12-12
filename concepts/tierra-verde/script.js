@@ -92,14 +92,14 @@
     run();
     return { go: function (k) { set(k, true); } };
   }
-  function loadImg(img) { if (img && img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } }
+  function loadImg(img) { if (img && img.dataset.src) { if (img.dataset.srcset) { img.sizes = img.dataset.sizes || '100vw'; img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); } img.loading = 'lazy'; img.src = img.dataset.src; img.removeAttribute('data-src'); } }
 
   /* ---------- hero: example yards on the drip line ---------- */
   var hs = $('#hero-show');
   if (hs) {
     var slides = $$('.slide', hs), emits = $$('.emit', hs), tag = $('.show-tag', hs);
     emits.forEach(function (e, j) {
-      var im = $('img', slides[j]), src = im.getAttribute('src') || im.dataset.src || '';
+      var im = $('img', slides[j]), src = slides[j].dataset.thumb || im.getAttribute('src') || im.dataset.src || '';
       $('.th-img img', e).src = src.replace(/([?&])w=\d+/, '$1w=240').replace(/&h=\d+/, '');
     });
     var heroShow = slideshow({
@@ -211,24 +211,24 @@
   var plants = [
     { id: 'agave', name: 'Foxtail agave', bot: 'Agave attenuata', type: 'Succulent', img: L + 'agave.webp', water: 'Low', size: '3–4 ft across', w: 3.5, wl: 2, sz: 'm', fl: 0, row: 'mid', sym: 'agave', wash: '#a9c2a3', frost: true, spines: false },
     { id: 'deergrass', name: 'Deer grass', bot: 'Muhlenbergia rigens', type: 'Grass', img: L + 'deer-grass.webp', size: '3–4 ft', w: 4, wl: 2, sz: 'm', fl: 0, row: 'back', sym: 'grass', wash: '#d3cc96' },
-    { id: 'autumnsage', name: 'Autumn sage', bot: 'Salvia greggii', type: 'Shrub', img: L + 'autumn-sage.jpg', size: '2–3 ft', w: 2.5, wl: 2, sz: 'm', fl: 1, row: 'front', sym: 'shrub', wash: '#a9bf98', dot: '#c8283c' },
+    { id: 'autumnsage', name: 'Autumn sage', bot: 'Salvia greggii', type: 'Shrub', img: L + 'autumn-sage.webp', size: '2–3 ft', w: 2.5, wl: 2, sz: 'm', fl: 1, row: 'front', sym: 'shrub', wash: '#a9bf98', dot: '#c8283c' },
     { id: 'barrel', name: 'Golden barrel', bot: 'Echinocactus grusonii', type: 'Cactus', img: L + 'barrel.webp', size: '2–3 ft, slowly', w: 2.5, wl: 1, sz: 'm', fl: 0, row: 'front', sym: 'barrel', wash: '#dcc77e', spines: true },
-    { id: 'spoon', name: 'Desert spoon', bot: 'Dasylirion wheeleri', type: 'Succulent', img: L + 'desert-spoon.jpg', size: '4–5 ft across', w: 4.5, wl: 1, sz: 'm', fl: 0, row: 'back', sym: 'spoon', wash: '#b9cbc6', spines: true },
+    { id: 'spoon', name: 'Desert spoon', bot: 'Dasylirion wheeleri', type: 'Succulent', img: L + 'desert-spoon.webp', size: '4–5 ft across', w: 4.5, wl: 1, sz: 'm', fl: 0, row: 'back', sym: 'spoon', wash: '#b9cbc6', spines: true },
     { id: 'lavender', name: 'Lavender', bot: 'Lavandula', type: 'Shrub', img: L + 'lavender.webp', size: '2–3 ft', w: 2.5, wl: 2, sz: 'm', fl: 1, row: 'mid', sym: 'shrub', wash: '#bdb8d4', dot: '#7b64b0' },
     { id: 'bougainvillea', name: 'Bougainvillea', bot: 'Bougainvillea spp.', type: 'Vine', img: L + 'bougainvillea.webp', size: '10 ft or more', w: 10, wl: 2, sz: 'l', fl: 1, row: 'wall', sym: 'vine', wash: '#a3bb90', dot: '#c2336f', frost: true, spines: true },
-    { id: 'penstemon', name: 'Parry’s penstemon', bot: 'Penstemon parryi', type: 'Perennial', img: L + 'parrys-penstemon.jpg', size: 'Spikes 2–4 ft', w: 2, wl: 2, sz: 'm', fl: 1, row: 'front', sym: 'flower', wash: '#b7c79f', dot: '#d64f86' },
-    { id: 'chalksticks', name: 'Blue chalksticks', bot: 'Curio repens', type: 'Groundcover', img: L + 'blue-chalksticks.jpg', size: '1 ft, spreads 2–3 ft', w: 2.5, wl: 2, sz: 's', fl: 0, row: 'front', sym: 'ground', wash: '#9fc4ca', frost: true },
-    { id: 'ocotillo', name: 'Ocotillo', bot: 'Fouquieria splendens', type: 'Cactus', img: L + 'ocotillo.jpg', size: '8–15 ft tall', w: 6, wl: 1, sz: 'l', fl: 1, row: 'back', sym: 'ocotillo', wash: '#c9d0a8', dot: '#d9502a', spines: true, flag: 'Ocotillo can look bare for months after planting. That is normal.' },
+    { id: 'penstemon', name: 'Parry’s penstemon', bot: 'Penstemon parryi', type: 'Perennial', img: L + 'parrys-penstemon.webp', size: 'Spikes 2–4 ft', w: 2, wl: 2, sz: 'm', fl: 1, row: 'front', sym: 'flower', wash: '#b7c79f', dot: '#d64f86' },
+    { id: 'chalksticks', name: 'Blue chalksticks', bot: 'Curio repens', type: 'Groundcover', img: L + 'blue-chalksticks.webp', size: '1 ft, spreads 2–3 ft', w: 2.5, wl: 2, sz: 's', fl: 0, row: 'front', sym: 'ground', wash: '#9fc4ca', frost: true },
+    { id: 'ocotillo', name: 'Ocotillo', bot: 'Fouquieria splendens', type: 'Cactus', img: L + 'ocotillo.webp', size: '8–15 ft tall', w: 6, wl: 1, sz: 'l', fl: 1, row: 'back', sym: 'ocotillo', wash: '#c9d0a8', dot: '#d9502a', spines: true, flag: 'Ocotillo can look bare for months after planting. That is normal.' },
     { id: 'aloe', name: 'Aloe', bot: 'Aloe, many kinds', type: 'Succulent', img: L + 'aloe.webp', size: '1–3 ft, by kind', w: 2, wl: 2, sz: 'm', fl: 1, row: 'front', sym: 'aloe', wash: '#b4c69c', dot: '#e07a3a' },
-    { id: 'marigold', name: 'Desert marigold', bot: 'Baileya multiradiata', type: 'Perennial', img: L + 'desert-marigold.jpg', size: 'About 1 ft', w: 1.5, wl: 1, sz: 's', fl: 1, row: 'front', sym: 'flower', wash: '#c8d0a2', dot: '#e6b61e' },
-    { id: 'rosemary', name: 'Rosemary', bot: 'Salvia rosmarinus', type: 'Shrub', img: L + 'rosemary.jpg', size: '2–4 ft, by kind', w: 3, wl: 2, sz: 'm', fl: 1, row: 'mid', sym: 'shrub', wash: '#a8b9a0', dot: '#8fa3d9' },
+    { id: 'marigold', name: 'Desert marigold', bot: 'Baileya multiradiata', type: 'Perennial', img: L + 'desert-marigold.webp', size: 'About 1 ft', w: 1.5, wl: 1, sz: 's', fl: 1, row: 'front', sym: 'flower', wash: '#c8d0a2', dot: '#e6b61e' },
+    { id: 'rosemary', name: 'Rosemary', bot: 'Salvia rosmarinus', type: 'Shrub', img: L + 'rosemary.webp', size: '2–4 ft, by kind', w: 3, wl: 2, sz: 'm', fl: 1, row: 'mid', sym: 'shrub', wash: '#a8b9a0', dot: '#8fa3d9' },
     { id: 'opuntia', name: 'Prickly pear', bot: 'Opuntia', type: 'Cactus', img: L + 'opuntia.webp', size: '3–6 ft, by kind', w: 4.5, wl: 1, sz: 'm', fl: 0, row: 'back', sym: 'pads', wash: '#aabd8c', spines: true },
-    { id: 'lantana', name: 'Trailing lantana', bot: 'Lantana montevidensis', type: 'Groundcover', img: L + 'trailing-lantana.jpg', size: '1–2 ft, spreads 3–6 ft', w: 3, wl: 2, sz: 's', fl: 1, row: 'front', sym: 'ground', wash: '#a9c093', dot: '#9a73c9', frost: true, flag: 'Lantana leaves and unripe berries are toxic if eaten: think about dogs that chew plants.' },
+    { id: 'lantana', name: 'Trailing lantana', bot: 'Lantana montevidensis', type: 'Groundcover', img: L + 'trailing-lantana.webp', size: '1–2 ft, spreads 3–6 ft', w: 3, wl: 2, sz: 's', fl: 1, row: 'front', sym: 'ground', wash: '#a9c093', dot: '#9a73c9', frost: true, flag: 'Lantana leaves and unripe berries are toxic if eaten: think about dogs that chew plants.' },
     { id: 'toyon', name: 'Toyon', bot: 'Heteromeles arbutifolia', type: 'Shrub', img: 'images/plants/toyon.webp', size: '6–10 ft, by pruning', w: 8, wl: 1, sz: 'l', fl: 1, row: 'back', sym: 'shrub', wash: '#a3b78f', dot: '#c42b2b' },
     { id: 'clevelandsage', name: 'Cleveland sage', bot: 'Salvia clevelandii', type: 'Shrub', img: 'images/plants/clevelandsage.webp', size: '3–5 ft', w: 4.5, wl: 1, sz: 'm', fl: 1, row: 'mid', sym: 'shrub', wash: '#b9c3b0', dot: '#6f63c4' },
     { id: 'buckwheat', name: 'California buckwheat', bot: 'Eriogonum fasciculatum', type: 'Shrub', img: 'images/plants/buckwheat.webp', size: '2–3 ft, spreads 3–4 ft', w: 3, wl: 1, sz: 'm', fl: 1, row: 'mid', sym: 'shrub', wash: '#b3bd98', dot: '#efe2d8' },
     { id: 'redyucca', name: 'Red yucca', bot: 'Hesperaloe parviflora', type: 'Succulent', img: 'images/plants/redyucca.webp', size: '2–3 ft, spikes to 5 ft', w: 3, wl: 1, sz: 'm', fl: 1, row: 'front', sym: 'yucca', wash: '#b4bf9c', dot: '#d2453a' },
-    { id: 'ranger', name: 'Texas ranger', bot: 'Leucophyllum frutescens', type: 'Shrub', img: L + 'texas-ranger.jpg', size: '5–8 ft', w: 6, wl: 1, sz: 'l', fl: 1, row: 'back', sym: 'shrub', wash: '#c9cfc4', dot: '#b06bb5' }
+    { id: 'ranger', name: 'Texas ranger', bot: 'Leucophyllum frutescens', type: 'Shrub', img: L + 'texas-ranger.webp', size: '5–8 ft', w: 6, wl: 1, sz: 'l', fl: 1, row: 'back', sym: 'shrub', wash: '#c9cfc4', dot: '#b06bb5' }
   ];
   var byId = {}; plants.forEach(function (p, i) { p.no = i + 1; byId[p.id] = p; });
   var tagged = [];
@@ -834,7 +834,7 @@
   }
   // round 18: each town card carries a credited, freely licensed photo of that area (Wikimedia Commons, self-hosted in images/towns),
   // tinted to the town's colour. Only the shown town's photo is requested; the rest load after the page settles.
-  function vistas() { return {"wildomar": {"src": "images/towns/wildomar.webp", "pos": "50% 40%", "cap": "Bundy Canyon, Wildomar", "by": "Z3lvs", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Bundy_Canyon,_Wildomar,_California_2.jpg"}, "murrieta": {"src": "images/towns/murrieta.webp", "pos": "50% 45%", "cap": "Oaks and deergrass, Santa Rosa Plateau", "by": "Laura Camp", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Oaks_and_deergrass_(16183374197).jpg"}, "temecula": {"src": "images/towns/temecula.webp", "pos": "50% 55%", "cap": "A Temecula vineyard", "by": "michael c", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Temecula_California_vineyard.jpg"}, "elsinore": {"src": "images/towns/elsinore.webp", "pos": "50% 42%", "cap": "Lake Elsinore from Highway 74 (Ortega Highway)", "by": "miheco", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Lake_elsinore_view.jpg"}, "canyonlake": {"src": "images/towns/canyonlake.webp", "pos": "50% 50%", "cap": "Canyon Lake from the air", "by": "Canyonlakepoa", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Canyon_Lake_Aerial.jpg"}}; }
+  function vistas() { return {"wildomar": {"src": "images/towns2/wildomar.webp", "pos": "50% 40%", "cap": "Bundy Canyon, Wildomar", "by": "Z3lvs", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Bundy_Canyon,_Wildomar,_California_2.jpg"}, "murrieta": {"src": "images/towns2/murrieta.webp", "pos": "50% 45%", "cap": "Oaks and deergrass, Santa Rosa Plateau", "by": "Laura Camp", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Oaks_and_deergrass_(16183374197).jpg"}, "temecula": {"src": "images/towns2/temecula.webp", "pos": "50% 55%", "cap": "A Temecula vineyard", "by": "michael c", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Temecula_California_vineyard.jpg"}, "elsinore": {"src": "images/towns2/elsinore.webp", "pos": "50% 42%", "cap": "Lake Elsinore from Highway 74 (Ortega Highway)", "by": "miheco", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Lake_elsinore_view.jpg"}, "canyonlake": {"src": "images/towns2/canyonlake.webp", "pos": "50% 50%", "cap": "Canyon Lake from the air", "by": "Canyonlakepoa", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Canyon_Lake_Aerial.jpg"}}; }
   function loadVista(t) { var VISTA = vistas(); var i = $('.tc-vista i[data-town="' + t + '"]'); if (i && !i.style.backgroundImage) { i.style.backgroundImage = 'url("' + VISTA[t].src + '")'; i.style.backgroundPosition = VISTA[t].pos; } }
   function paintVista(id) {
     var VISTA = vistas();
@@ -844,7 +844,8 @@
     var cap = $('#tc-photo'), v = VISTA[id];
     if (cap) cap.innerHTML = 'Photo: ' + esc(v.cap) + '. <a href="' + v.page + '" target="_blank" rel="noopener">' + esc(v.by) + ', ' + esc(v.lic) + '</a>, via Wikimedia Commons. Shown for the area, not a Tierra Verde job.';
   }
-  window.addEventListener('load', function () { setTimeout(function () { Object.keys(vistas()).forEach(loadVista); }, 1200); });
+  /* upgrade 2026-12-12: town photos load when the towns section comes near, not on page load */
+  (function () { var tw = document.getElementById('towns'); if (!tw || !('IntersectionObserver' in window)) { window.addEventListener('load', function () { Object.keys(vistas()).forEach(loadVista); }); return; } var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); Object.keys(vistas()).forEach(loadVista); } }, { rootMargin: '600px 0px' }); io.observe(tw); })();
   function drawMini(id) {
     var mini = $('#tc-mini'), shape = $('.map-svg .town-shape[data-town="' + id + '"]'); if (!mini || !shape) return;
     var b = shape.getBBox(), pad = Math.max(b.width, b.height) * 0.1, side = Math.max(b.width, b.height) + pad * 2;
@@ -994,7 +995,7 @@
   }
 
   /* =================================================================
-     FORM: name, town, email and message required; phone optional. Never sent: FORM_ENDPOINT placeholder.
+     FORM: name, town and message required, plus a phone OR an email (trades rule, 2026-12-12). Never sent: FORM_ENDPOINT placeholder.
      ================================================================= */
   var form = $('#quote-form');
   if (form) {
@@ -1007,8 +1008,9 @@
     var checks = {
       'f-name': function () { return setErr('e-name', nameI, nameI.value.trim() ? '' : 'Add your name so the crew knows who to ask for.'); },
       'f-town': function () { return setErr('e-town', town, town.value.trim() ? '' : 'Add your town or area, so the crew can plan the drive.'); },
-      'f-email': function () { var v = email.value.trim(); return setErr('e-email', email, !v ? 'Add an email so the crew can reply.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Check the email: it needs an @ and a domain, like name@gmail.com.'); },
-      'f-phone': function () { var v = phone.value.trim(); return setErr('e-phone', phone, !v || v.replace(/\D/g, '').length >= 10 ? '' : 'Check the phone number: 10 digits, area code first. Or leave it empty.'); },
+      // upgrade 2026-12-12 (trades rule): a phone OR an email, at least one
+      'f-email': function () { var v = email.value.trim(); if (!v && !phone.value.trim()) return setErr('e-email', email, 'Add a phone number or an email, so the crew can reply.'); return setErr('e-email', email, !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Check the email: it needs an @ and a domain, like name@gmail.com.'); },
+      'f-phone': function () { var v = phone.value.trim(); if (v && !email.value.trim() && email.getAttribute('aria-invalid') === 'true') setErr('e-email', email, ''); return setErr('e-phone', phone, !v || v.replace(/\D/g, '').length >= 10 ? '' : 'Check the phone number: 10 digits, area code first.'); },
       'f-msg': function () { return setErr('e-msg', msg, msg.value.trim().length ? '' : 'Tell us a little about the yard, even one line.'); }
     };
     Object.keys(checks).forEach(function (id) { $('#' + id).addEventListener('input', function () { if ($('#' + id).getAttribute('aria-invalid') === 'true') checks[id](); }); });
@@ -1016,7 +1018,7 @@
     var showSent = function () {
       var first = nameI.value.trim().split(/\s+/)[0];
       var jobs = $$('input[name="job"]:checked', form).map(function (i) { var t = $('.job-t', i.parentNode); return t ? t.textContent : i.value; });
-      var hint = ($('#h-town').textContent || '').trim(); if (hint.indexOf('Yes') !== 0) hint = '';
+      var hint = ($('#h-town').textContent || '').trim(); if (!/^(Yes|Sí)/.test(hint)) hint = '';
       var nPh = $$('#ph-list li').length;
       var thumbs = $$('#ph-list img').map(function (i) { return i.src; });
       var note = msg.value.trim(); if (note.length > 280) note = note.slice(0, 277).replace(/\s+\S*$/, '') + '\u2026';
@@ -1028,14 +1030,14 @@
         '<h3 class="sent-h">Thanks, ' + esc(first) + '. Here\u2019s what happens next.</h3>' +
         '<ol class="sent-steps" role="list">' +
         '<li class="is-done"><span>' + TICKP + '</span><div><b>You sent a few lines about the yard.</b><small>The crew reads them before replying.</small></div></li>' +
-        '<li><span>2</span><div><b>We reply to set a time for the walk.</b><small>By email, to ' + esc(email.value.trim()) + '.</small></div></li>' +
+        '<li><span>2</span><div><b>We reply to set a time for the walk.</b><small>' + (phone.value.trim() ? 'By text or a call, to ' + esc(phone.value.trim()) + '.' : 'By email, to ' + esc(email.value.trim()) + '.') + '</small></div></li>' +
         '<li><span>3</span><div><b>You get a sketch and a written quote.</b><small>After the walk, with each part of the job on its own line.</small></div></li></ol>' +
         '<dl class="sent-sum">' +
         '<div><dt>The job</dt><dd>' + (jobs.length ? chips(jobs) : 'Not picked. It gets worked out on the walk.') + '</dd></div>' +
         '<div><dt>Town</dt><dd>' + esc(town.value.trim()) + (hint ? '<small>' + esc(hint) + '</small>' : '') + '</dd></div>' +
         (pal.length ? '<div><dt>Plants tagged</dt><dd>' + chips(pal) + '</dd></div>' : '') +
         (thumbs.length ? '<div><dt>Photos</dt><dd><ul class="sent-ph" role="list" aria-label="' + thumbs.length + (thumbs.length === 1 ? ' photo' : ' photos') + ' added">' + thumbs.map(function (u) { return '<li><img src="' + esc(u) + '" alt=""></li>'; }).join('') + '</ul></dd></div>' : nPh ? '<div><dt>Photos</dt><dd>' + nPh + (nPh === 1 ? ' photo' : ' photos') + ' added</dd></div>' : '') +
-        '<div class="sent-wide"><dt>Your note</dt><dd><blockquote>' + esc(note) + '</blockquote></dd></div>' +
+        '<div class="sent-wide"><dt>Your note</dt><dd><blockquote data-no-tr>' + esc(note) + '</blockquote></dd></div>' +
         '</dl>' +
         '<div class="sent-foot"><p class="sent-note"><span class="smp">Mockup</span> Tierra Verde is a fictional business, so nothing was sent and nothing is stored.</p>' +
         '<button type="button" class="sent-edit">Change my request</button></div>';
@@ -1078,7 +1080,7 @@
   function offset() {
     if (!header) return 16;
     var nav = header.querySelector('.nav'), h = header.offsetHeight;
-    if (nav && nav.offsetHeight && getComputedStyle(nav).position === 'absolute') h += nav.offsetHeight;
+    if (nav && nav.offsetHeight && getComputedStyle(nav).position === 'absolute' && !header.classList.contains('has-menu')) h += nav.offsetHeight; // upgrade 2026-12-12: the phone nav is now a menu panel
     return h + 16;
   }
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

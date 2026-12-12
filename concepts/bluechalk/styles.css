@@ -1620,3 +1620,199 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; z-index:
     linear-gradient(180deg, transparent 0, rgb(244 246 247 / .55) 22%, rgb(246 247 248 / .96) 36%, #F3F5F6 50%, rgb(246 247 248 / .96) 64%, rgb(244 246 247 / .55) 78%, transparent 100%);
   filter: drop-shadow(0 1px 0 rgb(23 35 45 / .06)); }
 .page-home .reviews-s + section { box-shadow: none; }
+
+/* =====================================================================================================
+   UPGRADE 2026-12-12 ("upgrade everything" pass). Appended last, so it wins. Sections:
+   palette roles, chalk-line motif, EN/ES switch, trade form, review glide, footer, depth, type.
+   ===================================================================================================== */
+:root {
+  /* the system, named once: base / surface / ink / muted / one accent / one deep accent */
+  --base: #E8ECEF;        /* gypsum board paper, cool */
+  --surface-2: #F6F8F9;   /* sheets and cards */
+  --ink-0: #121A20;       /* 15.6:1 on base */
+  --muted-0: #46515A;     /* 7.3:1 on base, 8.0:1 on surface */
+  --accent-0: #1D5BD6;    /* chalk-line blue: CTAs, active states, the snapped line (5.3:1 with white text) */
+  --deep-0: #15212B;      /* navy: dark bands, header, footer */
+  --chalk-dust: #6E93E0;  /* the powder around a snapped line (decorative only) */
+}
+html.i18n-wait body { opacity: 0; }
+
+/* ---------- the signature motif: a snapped chalk line. Drywallers snap a blue chalk line to mark cuts; the brand
+   name comes from it. A crisp 3px core with a dusty halo, slightly uneven, under every light-band heading. ---------- */
+.sec-head .sec-h:not(.on-dark)::after, .faq-head .sec-h::after, .tf-town > .sec-h::after {
+  content: ""; display: block; width: min(260px, 60%); height: 14px; margin-top: 14px;
+  background:
+    linear-gradient(90deg, var(--accent-0) 0 92%, transparent 0) 0 50% / 100% 3px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='14'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .43 0 0 0 0 .58 0 0 0 0 .88 0 0 0 -2.2 1.35'/%3E%3C/filter%3E%3Crect width='260' height='14' filter='url(%23d)'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: linear-gradient(90deg, #000 70%, transparent);
+          mask: linear-gradient(90deg, #000 70%, transparent);
+  text-shadow: none;
+}
+.sec-head.split .sec-h::after { width: min(220px, 50%); }
+.cine-head .sec-h::after, .estimate .sec-h::after { content: ""; display: block; width: min(220px, 50%); height: 3px; margin-top: 16px; background: linear-gradient(90deg, var(--chalk-dust), transparent); }
+.cine-head .sec-h::after { margin-inline: auto; background: linear-gradient(90deg, transparent, var(--chalk-dust), transparent); }
+
+/* ---------- EN / ES switch: header (both widths) and footer ---------- */
+.lang { display: inline-flex; flex: none; border: 1px solid rgb(255 255 255 / .28); background: rgb(255 255 255 / .04); }
+.lang-btn { min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: var(--on-ink-2); font: 700 .8125rem/1 var(--font-text); letter-spacing: .08em; cursor: pointer; transition: background-color .18s var(--ease-out), color .18s var(--ease-out); }
+.lang-btn + .lang-btn { border-left: 1px solid rgb(255 255 255 / .2); }
+.lang-btn:hover { color: #fff; background: rgb(255 255 255 / .08); }
+.lang-btn[aria-pressed="true"] { color: #fff; background: var(--accent-0); }
+.lang-btn:active { transform: translateY(1px); }
+@media (min-width: 900px) {
+  .header-row > .nav { order: 2; }
+  .header-row > .lang { order: 3; margin-left: 8px; }
+}
+@media (max-width: 899px) { .header-row { gap: 10px; } }
+@media (max-width: 379px) { .lang-btn { min-width: 40px; padding: 0 6px; } }
+.lang-foot { border-color: rgb(255 255 255 / .2); }
+.lang-foot .lang-btn { letter-spacing: .02em; font-size: .875rem; padding: 0 14px; }
+
+/* ---------- trade form: phone OR email, as one labelled pair ---------- */
+.f-reach { margin: 0; padding: 14px 16px 4px; border: 1px solid #C9D0D5; background: linear-gradient(180deg, #F4F6F8, #EEF2F4); row-gap: 8px; }
+.f-reach > legend { float: left; width: 100%; padding: 0; margin: 0 0 2px; }
+.f-reach .reach-k { font-weight: 700; font-size: .9375rem; color: var(--ink-0); }
+.f-reach .reach-note { grid-column: 1 / -1; margin: 0 0 4px; font-size: .875rem; color: var(--muted-0); }
+.f-reach .reach-err { grid-column: 1 / -1; margin: -4px 0 10px; }
+.f-reach .reach-err:empty { display: none; }
+
+/* ---------- review rows: one seamless glide, drag or swipe, one quiet pause control ---------- */
+.rv-glide { position: relative; overflow: hidden; margin-inline: calc(var(--gut) * -1); padding: 10px var(--gut) 34px; touch-action: pan-y; cursor: grab; user-select: none;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 var(--gut), #000 calc(100% - var(--gut)), transparent);
+          mask: linear-gradient(90deg, transparent, #000 var(--gut), #000 calc(100% - var(--gut)), transparent); }
+.rv-glide.is-dragging { cursor: grabbing; }
+.reviews-s .rv-glide .rv-cards, .page-home .reviews-s .rv-glide .rv-cards { display: flex; flex-wrap: nowrap; gap: clamp(14px, 1.6vw, 24px); width: max-content; overflow: visible; scroll-snap-type: none; padding: 0; will-change: transform; grid-template-columns: none; }
+.reviews-s .rv-glide .rv-cards > li { flex: 0 0 clamp(272px, 24vw, 380px); scroll-snap-align: none; }
+.rv-glide .rv-card { transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+@media (hover: hover) { .rv-glide .rv-card:hover { transform: translateY(-3px); } }
+.rv-glide.is-still { overflow-x: auto; scrollbar-width: thin; cursor: auto; -webkit-mask: none; mask: none; }
+.rv-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 4px; }
+.rv-hint { font-size: .875rem; color: var(--muted-0); }
+.reviews-dark .rv-hint { color: var(--on-ink-2); }
+.rv-pause { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 12px; border: 1px solid rgb(23 35 45 / .22); background: transparent; color: var(--ink-0); font: 600 .875rem/1 var(--font-text); cursor: pointer; transition: background-color .18s var(--ease-out), border-color .18s var(--ease-out); }
+.rv-pause:hover { background: rgb(23 35 45 / .06); border-color: rgb(23 35 45 / .4); }
+.reviews-dark .rv-pause { color: var(--on-ink); border-color: rgb(255 255 255 / .25); }
+.reviews-dark .rv-pause:hover { background: rgb(255 255 255 / .06); }
+.rv-pause svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+.rv-pause .i-play { display: none; fill: currentColor; stroke: none; }
+.rv-pause[aria-pressed="true"] .i-play { display: block; }
+.rv-pause[aria-pressed="true"] .i-pause { display: none; }
+.rv-pause[hidden] { display: none; }
+.page-home .reviews-s .rv-more { margin-top: 18px; }
+
+/* ---------- footer: hours & area column, licence line, EN/ES, credit ---------- */
+@media (min-width: 1000px) {
+  .foot-grid { grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); }
+}
+.foot-towns { color: var(--on-ink-2); max-width: 26ch; }
+.foot-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--rule-d); font-size: .875rem; color: var(--on-ink-2); }
+.foot-base p { margin: 0; }
+.foot-base a { color: var(--on-ink); text-decoration-color: rgb(143 177 245 / .6); text-underline-offset: 3px; }
+.foot-base a:hover { color: #fff; text-decoration-color: var(--accent); }
+.fb-cw { flex-basis: 100%; font-size: .8125rem; }
+@media (min-width: 1000px) { .fb-cw { flex-basis: auto; } .foot-base { flex-wrap: nowrap; } }
+@media (max-width: 999px) { .foot-base a { display: inline-block; padding-block: 12px; } }
+
+/* ---------- Home: how the price works (trades: price stance one tap from the services) ---------- */
+.price-plate { display: grid; gap: 18px; margin-top: clamp(28px, 3vw, 44px); padding: clamp(22px, 2.4vw, 34px) clamp(20px, 2.6vw, 40px); background: linear-gradient(180deg, var(--deep-0), #1B2A36); color: var(--on-ink); box-shadow: var(--lift-ink); position: relative; }
+.price-plate::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent-0), var(--chalk-dust) 60%, transparent); }
+.pp-k { font: 900 clamp(1.6rem, 1.1rem + 1.2vw, 2.25rem)/1 var(--display); text-transform: uppercase; color: #fff; letter-spacing: .01em; }
+.price-plate ul { display: grid; gap: 14px 40px; }
+.price-plate li { position: relative; padding-left: 22px; color: var(--on-ink-2); font-size: 1rem; line-height: 1.55; max-width: 62ch; }
+.price-plate li::before { content: ""; position: absolute; left: 0; top: .55em; width: 9px; height: 9px; background: var(--accent-0); box-shadow: 2px 2px 0 #06080A; }
+.price-plate li b { color: #fff; }
+.price-plate em { color: var(--accent); }
+@media (min-width: 1000px) { .price-plate { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: start; } .price-plate ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* phone header: brand, one language button (the other language), Menu */
+/* ADDENDUM 2 (Derick): on phones the EN/ES switch lives inside the opened menu; desktop keeps it in the header */
+.nav-lang { display: none; }
+@media (max-width: 899px) {
+  .js .header-row > .lang { display: none; }
+  .js .nav li.nav-lang { display: block; padding: 14px 0 10px; }
+  .js .nav .lang-menu { display: flex; width: 100%; border-color: rgb(255 255 255 / .22); }
+  .js .nav .lang-menu .lang-btn { flex: 1; min-height: 48px; font-size: .9375rem; letter-spacing: .02em; }
+  .js .nav .lang-menu .lang-btn + .lang-btn { border-left: 1px solid rgb(255 255 255 / .2); }
+  .js .nav li.nav-lang + li, .js .nav li + li.nav-lang { border-top: 1px solid var(--rule-d); }
+}
+@media (max-width: 599px) { .header-row { gap: 8px; } .menu-b { padding: 0 12px; } }
+/* chalk line follows the heading's alignment */
+.worry .sec-head .sec-h::after { margin-inline: auto; }
+/* type: no orphans in small headings, kinder rag in paragraphs */
+h3, .pp-k, .fa-k, .tf-k, .es-k { text-wrap: balance; }
+p, li, blockquote p { text-wrap: pretty; }
+.rv-pause { white-space: nowrap; flex: none; }
+/* Blender drawing: the kit sits on the fix-foot sheet like tools left on the bench */
+.fix-foot.has-kit { margin-top: clamp(56px, 6vw, 96px); }
+.fix-kit { display: block; width: min(100%, 420px); height: auto; margin: -64px auto 0; filter: drop-shadow(0 10px 14px rgb(21 33 43 / .14)); }
+@media (min-width: 900px) {
+  .fix-foot.has-kit { grid-template-columns: clamp(240px, 22vw, 330px) minmax(0, 1fr) minmax(0, 1.25fr) auto; }
+  .fix-kit { width: 100%; margin: -86px 0 -10px -8px; align-self: start; }
+}
+
+/* ===== HERO REBUILD 2026-12-12 (layout C): the before/after slider IS the hero =====
+   Dark band with the headline on top, feathering into the wall; one wall, the hole left of a snapped blue chalk
+   line and the same wall patched right of it. Phone: headline + button first, then the 4:5 slider, then the lead. */
+.hero.hero--ba { display: grid; min-height: 0; align-items: start; grid-template-columns: var(--gut) minmax(0, 1fr) var(--gut); grid-template-areas: ". h ." ". act ." "ba ba ba" ". lead ." ". foot ."; background: var(--ink-3); }
+.hero.hero--ba::after { content: none; }
+.hero--ba > .hero-h { grid-area: h; margin: 0; padding-top: 22px; text-wrap: balance; }
+.hero--ba > .hero-lead { grid-area: lead; margin-top: 24px; }
+.hero--ba > .hero-act { grid-area: act; margin-top: 18px; }
+.hero--ba > .ba { grid-area: ba; margin-top: 22px; }
+.ba-foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding: 22px 0 76px; }
+.hero--ba .hero-towns, .hero--ba .hero-more { margin-top: 0; }
+@media (min-width: 700px) {
+  .hero--ba > .hero-h { padding-top: clamp(24px, 2.4vw, 44px); font-size: clamp(3.4rem, 6.9vw, 7.4rem); line-height: .9; }
+  .hero--ba > .hero-h > span:not(.hero-where) { display: inline-block; }
+  .hero--ba .hero-h .hero-where { margin-top: .3em; }
+  .hero--ba > .hero-lead { margin-top: 26px; max-width: 52rem; }
+  :lang(es) .hero--ba > .hero-h { font-size: clamp(3.4rem, 5.7vw, 6.4rem); }
+  .hero--ba > .hero-act { margin-top: 22px; }
+  .hero--ba > .ba { margin-top: clamp(16px, 1.6vw, 28px); }
+  .ba-foot { padding: 22px 0 calc(clamp(56px, 6vw, 96px) + 26px); }
+}
+@media (min-width: 1100px) {
+  .hero.hero--ba { grid-template-columns: var(--gut) minmax(0, 1fr) auto var(--gut); grid-template-areas: ". h h ." ". lead act ." "ba ba ba ba" ". foot foot ."; }
+  .hero--ba > .hero-lead { margin-top: clamp(12px, 1.2vw, 20px); }
+  .hero--ba > .hero-act { align-self: end; flex-wrap: nowrap; margin-top: 0; padding-left: clamp(24px, 3vw, 64px); }
+}
+
+/* the stage: both pictures fill the same box with the same crop, so the two layers register exactly */
+.ba { position: relative; }
+.ba-stage { position: relative; height: clamp(340px, 43.75vw, 68svh); overflow: hidden; background: #DADFE1; touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: ew-resize; }
+@media (min-width: 700px) and (max-width: 1099px) { .ba-stage { height: clamp(340px, 56vw, 60svh); } }
+@media (max-width: 699px) { .ba-stage { height: auto; aspect-ratio: 4 / 5; } }
+.ba-pic, .ba-pic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.ba-pic img { object-fit: cover; object-position: 50% 46%; pointer-events: none; -webkit-user-drag: none; }
+.ba-before { clip-path: inset(0 50% 0 0); }
+/* the band feathers into the top of the wall (the art keeps its top 18% calm); a soft floor shadow at the bottom */
+.ba-stage::before, .ba-stage::after { content: ""; position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
+.ba-stage::before { top: 0; height: 16%; background: linear-gradient(180deg, var(--ink-3) 0%, rgb(13 17 20 / .72) 32%, rgb(13 17 20 / .22) 70%, rgb(13 17 20 / 0) 100%); }
+.ba-stage::after { bottom: 0; height: 9%; background: linear-gradient(0deg, rgb(13 17 20 / .5), rgb(13 17 20 / 0)); }
+/* labels */
+.ba-tag { position: absolute; bottom: clamp(14px, 2vw, 26px); z-index: 3; margin: 0; padding: 7px 12px 6px; background: rgb(13 17 20 / .82); color: #EEF1F4; font: 800 .9375rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; transition: opacity .2s var(--ease-out); }
+.ba-tag-b { left: var(--gut); }
+.ba-tag-a { right: var(--gut); }
+.ba-tag.is-off { opacity: 0; }
+.ba-chip { position: absolute; top: 10px; right: 10px; z-index: 3; margin: 0; padding: 5px 11px; background: rgb(12 18 24 / .78); border: 1px solid rgb(255 255 255 / .16); color: #D4D9DE; font-size: .75rem; line-height: 1.3; }
+/* the divider: a snapped blue chalk line, dusty at the edges */
+.ba-line { position: absolute; top: 0; bottom: 0; left: 50%; z-index: 3; width: 10px; margin-left: -5px; pointer-events: none; background: linear-gradient(90deg, rgb(143 177 245 / 0) 0%, rgb(143 177 245 / .5) 28%, #3A72E6 42%, #2A62D8 58%, rgb(143 177 245 / .5) 72%, rgb(143 177 245 / 0) 100%); -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 5px, rgb(0 0 0 / .8) 5px 7px, #000 7px 13px, rgb(0 0 0 / .9) 13px 14px, #000 14px 21px, rgb(0 0 0 / .74) 21px 22px); mask-image: repeating-linear-gradient(180deg, #000 0 5px, rgb(0 0 0 / .8) 5px 7px, #000 7px 13px, rgb(0 0 0 / .9) 13px 14px, #000 14px 21px, rgb(0 0 0 / .74) 21px 22px); }
+/* the handle sits low, on clean wall below the damage, so it never covers the hole */
+.ba-knob { position: absolute; top: 64%; left: 50%; z-index: 4; display: grid; place-items: center; width: 56px; height: 56px; margin: -28px 0 0 -28px; background: linear-gradient(180deg, #3A72E6 0%, var(--cta) 55%, var(--chalk-ink) 100%); color: #fff; border: 2px solid #F8F9FA; box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 4px 4px 0 var(--chalk-deep), 0 16px 26px -12px rgb(0 0 0 / .65); cursor: grab; touch-action: none; transition: box-shadow .15s var(--ease-out), background-color .15s var(--ease-out); }
+.ba-knob svg { width: 30px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: square; }
+.ba-knob:focus-visible { outline: 3px solid #0B1117; outline-offset: 5px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 0 0 5px var(--focus), 0 16px 26px -12px rgb(0 0 0 / .65); }  /* yellow band framed in ink: readable on the pale wall */
+.ba.is-drag .ba-knob { cursor: grabbing; box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 2px 2px 0 var(--chalk-deep), 0 8px 16px -10px rgb(0 0 0 / .6); }
+.ba.is-drag .ba-stage { cursor: grabbing; }
+@media (hover: hover) and (pointer: fine) { .ba-knob:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), 5px 5px 0 var(--chalk-deep), 0 18px 28px -12px rgb(0 0 0 / .65); } }
+/* JS takes over the position (transform only); no-JS keeps the static 50% split above */
+.js .ba-line, .js .ba-knob { left: 0; }
+@media (max-width: 699px) {
+  .ba-knob { top: 72%; width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+  .ba-stage::before { height: 11%; }
+  .ba-tag { font-size: .8125rem; padding: 6px 10px 5px; }
+  .ba-chip { font-size: .75rem; padding: 4px 9px; top: 8px; right: auto; left: 8px; }
+  .hero--ba .hero-more { margin-top: 4px; }
+}
+/* hero tap targets: 44px (the city chips and the licence lookup link were 34 and 21 tall) */
+.hero--ba .city-chips a { min-height: 44px; }
+.hero--ba .hp-a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px -12px; justify-self: start; }
+@media (max-width: 379px) { .hero--ba .hero-act .btn { padding-inline: 16px; gap: 10px; white-space: nowrap; } }

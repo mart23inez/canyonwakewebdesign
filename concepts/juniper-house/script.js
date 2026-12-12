@@ -21,10 +21,10 @@
     { key: 'blue', name: 'The Blue Hour Quartet', genre: 'Late-night jazz', look: 'pa-jazz', photo: 'images/player-sax.webp', offset: 0, time: '7:30 PM',
       desc: 'Brush drums, warm bass and a horn line that hangs in the room.',
       taken: ['A1', 'A2', 'A5', 'A9', 'B4', 'B5', 'C2', 'C7', 'C8', 'D6', 'D7', 'E3', 'F6', 'G5'] },
-    { key: 'ridge', name: 'Songs from the Ridge', genre: 'Acoustic double bill', look: 'pa-acoustic', offset: 1, time: '7:00 PM',
+    { key: 'ridge', name: 'Songs from the Ridge', genre: 'Acoustic double bill', look: 'pa-acoustic', art: 'images/ridge-poster.svg', offset: 1, time: '7:00 PM',
       desc: 'Two songwriters, quiet guitars and the stories between songs.',
       taken: ['A4', 'A5', 'A6', 'A7', 'B2', 'B6', 'B7', 'B8', 'B9', 'C5', 'C6', 'D1', 'D8', 'E1', 'E6', 'E7', 'F3', 'F4', 'G6', 'H1', 'H2'] },
-    { key: 'orchard', name: 'Night Orchard', genre: 'Indie soul', look: 'pa-soul', offset: 7, time: '8:00 PM',
+    { key: 'orchard', name: 'Night Orchard', genre: 'Indie soul', look: 'pa-soul', photo: 'images/piano-keys.webp', offset: 7, time: '8:00 PM',
       desc: 'Late-night grooves from a keys-led five-piece.',
       taken: ['A3', 'A4', 'A10', 'B1', 'B2', 'C10', 'D3', 'D9', 'E4', 'E5', 'F8', 'G11', 'H10'] }
   ];
@@ -63,7 +63,7 @@
     row.innerHTML = SHOWS.filter(function (s) { return s.featured; }).map(function (s) {
       var open = 96 - s.taken.length;
       return '<article class="show" role="listitem" data-rv-in data-show="' + s.key + '">' +
-        '<div class="poster-art ' + s.look + (s.photo ? ' has-photo' : '') + '">' + (s.photo ? '<img class="pa-photo" src="' + s.photo + '" alt="" loading="lazy" decoding="async">' : '') + '<p class="pa-day"><span>' + esc(s.date.day) + '</span><span>' + esc(s.time) + '</span></p>' +
+        '<div class="poster-art ' + s.look + (s.photo ? ' has-photo' : '') + (s.art ? ' has-art' : '') + '">' + (s.photo ? '<img class="pa-photo" src="' + s.photo + '" alt="" width="1024" height="678" loading="lazy" decoding="async">' : '') + (s.art ? '<img class="pa-art" src="' + s.art + '" alt="" width="640" height="400" loading="lazy" decoding="async">' : '') + '<p class="pa-day"><span>' + esc(s.date.day) + '</span><span>' + esc(s.time) + '</span></p>' +
         '<div><h3 class="pa-name">' + esc(s.name) + '</h3><p class="pa-sub">' + esc(s.genre.toLowerCase()) + '</p></div></div>' +
         '<div class="show-body"><p class="show-meta"><span>' + ICO.cal + esc(s.date.month + ' ' + s.date.num) + '</span><span class="sample-tag">Sample</span><span>' + ICO.clock + 'Set starts ' + esc(s.time) + '</span></p>' +
         '<p class="show-d">' + esc(s.desc) + '</p>' +
@@ -82,6 +82,9 @@
       '<span class="hx-meta"><span>' + esc(n0.genre) + '</span><span>Set ' + esc(n0.time) + '</span><span>' + (96 - n0.taken.length) + ' of 96 seats open</span><span>Tickets: price added at launch</span></span>';
     if (hc) { hc.href = 'box-office.html?show=' + n0.key; hc.firstChild.textContent = (n0.days === 0 ? 'Choose seats for tonight ' : 'Choose seats '); }
   }
+  /* the poster's date stub (decorative: the same night is in #hero-date for screen readers) */
+  var stub = $('#gig-stub');
+  if (stub) stub.innerHTML = '<small>' + esc(n0.date.short) + '</small><b>' + n0.date.num + '</b><small>' + esc(n0.date.month) + '</small><span>Set ' + esc(n0.time) + '</span>';
   if (window.JHRive) JHRive.set('Lamp', n0.days === 0);
   var mbn = $('#mb-next');
   if (mbn) {
