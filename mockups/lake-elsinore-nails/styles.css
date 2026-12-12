@@ -621,3 +621,7 @@ html.i18n-wait body { visibility: hidden; }
 .lang.lang-drawer { width: fit-content; }
 .lang-drawer .lang-btn { min-height: 48px; min-width: 104px; padding: 0 18px; font-size: .92rem; letter-spacing: .02em; }
 @media (max-width: 1099px) { header .lang:not(.lang-drawer) { display: none !important; } }
+
+/* launch look (2026-12-12): one quiet, always-visible label under the reviews heading; the per-card tags hide unless ?notes=1 */
+.rev-sample { margin-top: 14px; font-size: .76rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--lake); }
+@media (min-width: 1000px) { .reviews .sec-head .rev-sample { grid-column: 1; } }
