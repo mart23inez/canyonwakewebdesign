@@ -26,11 +26,12 @@
       document.head.appendChild(s);
     });
   }
+  // one runtime per page (2026-12-13): shared with rive/jh-icons.js through window.__rvRuntimeP, never loaded twice
   function runtime() {
-    if (!runtimeP) runtimeP = loadScript('rive/vendor/rive.js').then(function () {
+    if (!runtimeP) runtimeP = window.__rvRuntimeP || (window.__rvRuntimeP = (window.rive && window.rive.Rive ? Promise.resolve() : loadScript('rive/vendor/rive.js')).then(function () {
       rive.RuntimeLoader.setWasmUrl('rive/vendor/rive.wasm');
       rive.RuntimeLoader.setWasmFallbackUrl(null);
-    });
+    }));
     return runtimeP;
   }
   function riv() {

@@ -50,6 +50,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--night); color: var(--on-dark); font: 400 var(--t-body)/1.6 var(--f-body); font-optical-sizing: auto; }
+::selection { background: rgba(240, 180, 92, .9); color: #1d1620; } /* B6 (2026-12-13): the lamp's amber */
 /* designed objects (poster hero, next-night ticket, show posters, seat view, set-list note, creed, visit card, seat map, hold ticket, to-top plaque) keep the old inherited size */
 .gig, .tonight, .poster-art, .section-view, .setlist, .manners, .bo-visit .ask-card, .map-card, .ticket, .to-top { font-size: var(--f-obj); }
 img, svg, canvas { display: block; max-width: 100%; }
@@ -225,6 +226,10 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 600; line-height: 1.04;
 .plan-pick .pp-ico svg { width: 22px; height: 22px; fill: none; stroke: var(--on-dark); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .plan-pick button[aria-pressed="true"] .pp-ico { background: var(--amber); }
 .plan-pick button[aria-pressed="true"] .pp-ico svg { stroke: var(--ink); }
+/* B3 Rive plan icons (2026-12-13): the poster svg sits in .jh-rvi; rive/jh-icons.js lays a canvas exactly over it once published */
+.plan-pick .jh-rvi { position: relative; display: grid; }
+.plan-pick .jh-rvi > canvas { position: absolute; pointer-events: none; }
+.plan-pick .jh-rvi.is-live > svg > * { visibility: hidden; }
 .plan-pick b { display: block; font-size: var(--t-body); }
 .plan-pick small { display: block; margin-top: 2px; font-size: 14px; color: var(--on-dark-2); }
 .plan-pick .pp-tick { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--line-dark); }
@@ -1011,7 +1016,9 @@ main > section { position: relative; isolation: isolate; }
 .list-head select { background: rgba(8, 5, 10, .6); border-color: rgba(241, 227, 200, .16); }
 .list-head select option { background: #1a1020; }
 .ticket { border-radius: 2px; box-shadow: var(--glass-edge), 0 40px 80px -40px rgba(0, 0, 0, .95), var(--glow-amber); }
-.ticket::before, .ticket::after { background: #0c080e; box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .08); }
+.ticket::before, .ticket::after { background: #0c080e; box-shadow: inset 0 0 0 1px rgba(240, 180, 92, .45); }
+/* B4 (2026-12-13): only the half inside the ticket shows, so each notch reads as a rimmed punched hole */
+.ticket::before { clip-path: inset(0 0 0 50%); } .ticket::after { clip-path: inset(0 50% 0 0); }
 .t-top { border-bottom-color: rgba(241, 227, 200, .18); }
 .t-seats li { background: rgba(241, 227, 200, .05); }
 .ts-id { background: #e0a04a; color: #20140a; }
@@ -1132,10 +1139,10 @@ html::after { content: ""; position: fixed; inset: 0; z-index: 69; pointer-event
 }
 
 /* ---------- shows: whole card is the link to that night's seats ---------- */
-.show { cursor: pointer; background: linear-gradient(180deg, rgba(52, 26, 58, .55), rgba(22, 12, 24, .42) 62%, rgba(22, 12, 24, 0)); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; overflow: visible; isolation: isolate; }
+.show { cursor: pointer; background: linear-gradient(180deg, rgba(52, 26, 58, .55), rgba(22, 12, 24, .42) 62%, rgba(22, 12, 24, 0)); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px rgba(240, 180, 92, .16); overflow: visible; isolation: isolate; } /* B2 (2026-12-13): a resting brass hairline like the other velvet panels; hover brings it to .45 */
 .show::before { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; border: 1px solid rgba(241, 227, 200, .12);
   -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); transition: border-color .45s var(--ease); }
-.show::after { content: ""; position: absolute; inset: 8% 6% -6%; z-index: -1; border-radius: 2px; pointer-events: none; background: radial-gradient(closest-side, rgba(155, 42, 60, .4), transparent); opacity: .5; transition: opacity .5s var(--ease); filter: blur(10px); }
+.show::after { content: ""; position: absolute; inset: 56% 6% -6%; /* B1 (2026-12-13): under the body only, so no hard line at the photo's foot */ z-index: -1; border-radius: 2px; pointer-events: none; background: radial-gradient(closest-side, rgba(155, 42, 60, .4), transparent); opacity: .5; transition: opacity .5s var(--ease); filter: blur(10px); }
 .show .poster-art { border-radius: 2px 2px 0 0; }
 .show:hover, .show:focus-within { transform: translateY(-6px); box-shadow: none; }
 .show:hover::before, .show:focus-within::before { border-color: rgba(240, 180, 92, .6); }
@@ -1695,8 +1702,8 @@ html::after { content: ""; position: fixed; inset: 0; z-index: 69; pointer-event
 
 /* 9. tonight: the next sample night, stamped, at the top of Coming up */
 .tonight { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 10px clamp(16px, 2vw, 36px); align-items: center; margin: 0 0 clamp(18px, 2vw, 28px); padding: clamp(14px, 1.4vw, 20px) clamp(16px, 2vw, 28px); text-decoration: none; color: var(--text);
-  background: linear-gradient(90deg, rgba(155, 42, 60, .35), var(--panel) 40%, var(--panel)); box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .14), inset 4px 0 0 #d0566f, 0 30px 60px -40px rgba(0, 0, 0, .9); transition: box-shadow .3s var(--ease), transform .3s var(--ease); }
-.tonight:hover { box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .3), inset 4px 0 0 #f0b45c, 0 0 60px -20px rgba(208, 86, 111, .55); transform: translateY(-2px); }
+  background: linear-gradient(90deg, rgba(155, 42, 60, .35), var(--panel) 40%, var(--panel)); box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .14), 0 30px 60px -40px rgba(0, 0, 0, .9); /* B3 (2026-12-13): side stripe dropped; the rose wash and the neon stamp carry it */ transition: box-shadow .3s var(--ease), transform .3s var(--ease); }
+.tonight:hover { box-shadow: inset 0 0 0 1px rgba(241, 227, 200, .3), 0 0 60px -20px rgba(208, 86, 111, .55); transform: translateY(-2px); }
 .tonight:focus-visible { outline: 3px solid var(--focus, #f6c172); outline-offset: 3px; }
 .tn-stamp { display: inline-block; padding: 4px 14px 2px; border: 3px solid #ff8aa3; color: #ffb3c4; font: 400 clamp(32px, 2.6vw, 44px)/1 var(--f-hand); letter-spacing: .04em; text-transform: uppercase; transform: rotate(-4deg); text-shadow: 0 0 18px rgba(255, 138, 163, .55); box-shadow: 0 0 22px -6px rgba(255, 138, 163, .6), inset 0 0 12px -4px rgba(255, 138, 163, .5); }
 .tn-copy { display: grid; gap: 2px; min-width: 0; }
@@ -1861,7 +1868,7 @@ main > section::before, main > section::after { pointer-events: none; }
 @media (max-width: 699px) { .the-rail { grid-template-columns: minmax(0, 1fr); } }
 
 /* private events note in the box office copy */
-.ask-copy > .ask-private { margin-top: 14px; padding-left: 14px; border-left: 2px solid #d0566f; font-size: var(--t-body); line-height: 1.6; color: var(--label); }
+.ask-copy > .ask-private { margin-top: 14px; /* rose side rule dropped (DECIDED 2026-12-13) */ font-size: var(--t-body); line-height: 1.6; color: var(--label); }
 .ask-private b { color: var(--cream); }
 
 /* stand-in photo note on the seats page header */
@@ -2951,6 +2958,11 @@ html.es-pending body { visibility: hidden; }
 .bo-visit .ask-card { position: relative; display: grid; gap: 18px; max-width: 1100px; margin-inline: auto; padding: clamp(24px, 2.6vw, 40px) clamp(24px, 3.6vw, 56px); border: 1px solid rgba(240, 180, 92, .45); border-radius: 4px; background: linear-gradient(180deg, rgba(52, 26, 58, .55), rgba(22, 12, 24, .5));
   -webkit-mask: radial-gradient(circle 14px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
           mask: radial-gradient(circle 14px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; }
+/* B4 (2026-12-13): the punched notches get a 1 px brass rim, so the frame no longer stops dead at a black disc */
+@media (min-width: 700px) { .bo-visit .ask-card { background:
+  radial-gradient(circle at 0 50%, transparent 13.2px, rgba(240, 180, 92, .5) 13.8px 14.6px, transparent 15.2px) border-box,
+  radial-gradient(circle at 100% 50%, transparent 13.2px, rgba(240, 180, 92, .5) 13.8px 14.6px, transparent 15.2px) border-box,
+  linear-gradient(180deg, rgba(52, 26, 58, .55), rgba(22, 12, 24, .5)); } }
 .bo-visit .ac-h { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font: 600 clamp(26px, 2.2vw, 34px)/1.1 var(--f-display); color: var(--cream, #F1E3C8); }
 .bo-visit .ask-facts { display: grid; gap: 16px 28px; margin: 0; }
 @media (min-width: 900px) { .bo-visit .ask-facts { grid-template-columns: repeat(4, minmax(0, auto)); justify-content: space-between; } .bo-visit .ask-facts > div + div { padding-left: 28px; border-left: 1px dashed rgba(240, 180, 92, .35); } }
@@ -2965,7 +2977,10 @@ html.es-pending body { visibility: hidden; }
 @media (min-width: 900px) {
   .site-footer .foot-grid { grid-template-columns: 300px repeat(3, minmax(0, 1fr)); padding-inline: 40px;
     -webkit-mask: radial-gradient(circle 12px at 340px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 12px at 340px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
-            mask: radial-gradient(circle 12px at 340px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 12px at 340px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
+            mask: radial-gradient(circle 12px at 340px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 12px at 340px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+    /* B4 (2026-12-13): brass rims on the two notches */
+    background: radial-gradient(circle at 340px 0, transparent 11.2px, rgba(240, 180, 92, .5) 11.8px 12.6px, transparent 13.2px) border-box,
+      radial-gradient(circle at 340px 100%, transparent 11.2px, rgba(240, 180, 92, .5) 11.8px 12.6px, transparent 13.2px) border-box, rgba(36, 20, 40, .45); }
   .site-footer .foot-grid > div:first-child { padding-right: 28px; border-right: 2px dashed rgba(240, 180, 92, .4); }
 }
 @media (max-width: 699px) {
