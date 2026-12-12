@@ -2303,6 +2303,7 @@ html.i18n-wait main, html.i18n-wait .site-header, html.i18n-wait .footer { visib
 .drop-fig .dx-s { font: 600 22px var(--text); fill: #C9C3B8; }
 .drop-fig .dx-coat { fill: var(--saffron); }
 @media (max-width: 699px) { .drop-fig .dx-t { font-size: 42px; } .drop-fig .dx-s { font-size: 32px; } }
+@media (max-width: 559px) { .drop-fig .dx-t, .drop-fig .dx-s, .drop-fig .dx-t + path, .drop-fig .dx-t + path + circle, .drop-fig .dx-s + path, .drop-fig .dx-s + path + circle { display: none; } } /* phones: drop labels would render at 7px; the captions and the key below already say the same, so hide them (Art Manager, 2026-12-13) */
 /* the language switch takes the room the header note had; the note returns on very wide screens */
 @media (max-width: 1679px) { .mast-note { display: none; } }
 @media (min-width: 900px) and (max-width: 1279px) { .header-call span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
