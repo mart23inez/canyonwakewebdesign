@@ -1091,3 +1091,112 @@ html[lang="es"] .map figcaption::before { content: "Arrastre el mapa · "; }
   .head-call { min-width: 40px; padding: 0 10px; min-height: 40px; }
   .menu-btn { min-width: 40px; padding: 0 9px; min-height: 40px; }
 }
+
+/* ===================== upgrade pass 2026-12-12 =====================
+   Role tokens (the round-8 brand look, written down as one system; every value below traces to the logo: black, chrome, red):
+   base #121315 · surface #ECEDEF/#F4F5F6 · ink #141517 · muted #BFC3C9 · accent #B3201A (CTA only) · deep accent #8E1712.
+   Contrast: muted #BFC3C9 on base 10.6:1, ink on surface 16.9:1, white on accent 6.4:1, #9DA3AA on #0E0F10 7.4:1. */
+h1, h3, .cta-copy h2, .faq-head h2 { text-wrap: balance; }
+p, li, blockquote { text-wrap: pretty; }
+html[lang="es"] .map figcaption::before { content: none; }
+
+/* header: deeper shadow and a smaller logo once the page moves (transform only, so nothing below shifts) */
+.site-head { transition: box-shadow .4s var(--ease), background-color .4s var(--ease); }
+.brand img { transform-origin: left center; transition: transform .45s var(--ease); }
+.site-head.is-scrolled { background-color: rgba(14,15,16,.96); box-shadow: 0 1px 0 rgba(255,255,255,.04), 0 18px 34px -18px rgba(0,0,0,.95); }
+.site-head.is-scrolled .brand img { transform: scale(.88); }
+@media (prefers-reduced-motion: reduce) { .site-head, .brand img { transition: none; } }
+
+/* ---- the step viewer (the $150 add-on): each stage is laid on through a roller edge, the tool rides the edge ---- */
+.work-how { font-size: .95rem; color: #A7ACB2 !important; }
+.js .st-1, .js .st-2 {
+  opacity: 1;
+  -webkit-mask-image: url("images/paint-edge.webp"); mask-image: url("images/paint-edge.webp");
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 208% 100%; mask-size: 208% 100%;
+}
+.js .st-1 { -webkit-mask-position: calc((1 - var(--p1, 0)) * 100%) 0; mask-position: calc((1 - var(--p1, 0)) * 100%) 0; }
+.js .st-2 { -webkit-mask-position: calc((1 - var(--p2, 0)) * 100%) 0; mask-position: calc((1 - var(--p2, 0)) * 100%) 0; }
+/* a soft floor of shade under the hint, and a faint top light, so labels read on any photo */
+.step-stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.28), transparent 22%, transparent 72%, rgba(0,0,0,.5)); }
+.st-tag { z-index: 4; }
+.st-tool { position: absolute; top: 50%; left: 0; z-index: 3; height: 58%; opacity: 0; pointer-events: none; will-change: transform; transition: opacity .2s linear; filter: drop-shadow(12px 18px 14px rgba(0,0,0,.42)) drop-shadow(2px 3px 2px rgba(0,0,0,.35)); }
+.st-tool svg { display: block; width: 100%; height: 100%; }
+.st-knife { aspect-ratio: 380 / 440; height: 50%; }
+.st-roller { aspect-ratio: 150 / 440; }
+.st-hint { position: absolute; left: 50%; bottom: 18px; z-index: 4; translate: -50% 0; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; background: rgba(14,15,16,.8); color: #fff; font-weight: 720; font-size: .88rem; letter-spacing: .03em; white-space: nowrap; box-shadow: 0 0 0 1px rgba(255,255,255,.24), 0 12px 22px -10px rgba(0,0,0,.8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); pointer-events: none; transition: opacity .3s var(--ease), translate .3s var(--ease); }
+.st-hint .ic { color: var(--hot); }
+.step-stage.hint-back .st-hint .ic { order: -1; transform: scaleX(-1); }
+.step-stage.is-moving .st-hint, .step-stage.dragging .st-hint { opacity: 0; translate: -50% 8px; }
+.js .st-hint .ic { animation: hint-nudge 1.6s var(--ease) 1.2s 3; }
+.js .step-stage.hint-back .st-hint .ic { animation-name: hint-nudge-back; }
+@keyframes hint-nudge { 0%, 100% { translate: 0 0; } 40% { translate: 6px 0; } }
+@keyframes hint-nudge-back { 0%, 100% { translate: 0 0; } 40% { translate: -6px 0; } }
+@media (prefers-reduced-motion: reduce) { .js .st-hint .ic { animation: none; } .st-tool { transition: none; } }
+@media (max-width: 759px) { .st-hint { bottom: 12px; padding: 9px 14px; font-size: .82rem; } }
+/* the track handle carries the brand red at its core and grows a ring while dragging */
+.track-thumb .knob { position: relative; }
+.step-stage.is-moving ~ .step-side .knob, .track-thumb:active .knob { box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 0 0 7px rgba(179,32,26,.28), 0 6px 14px rgba(0,0,0,.6); }
+
+/* ---- phone bar (trades utility): Call + Free estimate, labelled, after the first screen ---- */
+.call-bar { display: none; }
+@media (max-width: 759px) {
+  .call-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr; padding-bottom: env(safe-area-inset-bottom); background: rgba(14,15,16,.97); border-top: 1px solid var(--line-2); box-shadow: 0 -14px 28px -14px rgba(0,0,0,.85); transform: translateY(105%); transition: transform .45s var(--ease); }
+  .call-bar::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: linear-gradient(90deg, #8A9097, #F4F5F6 30%, #9DA3AA 55%, #E4E6E9 80%, #8A9097); }
+  .call-bar.show { transform: none; }
+  .call-bar a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; color: #fff; font-weight: 760; font-size: 1.02rem; letter-spacing: .01em; text-decoration: none; }
+  .call-bar a + a { border-left: 1px solid var(--line-2); }
+  .call-bar .ic { color: var(--hot); }
+  .call-bar a:active { background: rgba(255,255,255,.06); }
+  body { padding-bottom: calc(57px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 759px) and (prefers-reduced-motion: reduce) { .call-bar { transform: none; transition: none; } }
+
+/* ---- service area: open the towns in Google Maps ---- */
+.map-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-weight: 650; text-decoration: none; }
+.map-link span { border-bottom: 1px solid var(--line-2); transition: border-color .3s; }
+.map-link:hover span { border-color: #fff; }
+.map-link .ic { color: var(--hot); }
+
+/* ---- footer: hours line, language links, year ---- */
+.foot-note { color: #A7ACB2; font-size: .95rem; }
+.foot-lang { display: flex; gap: 6px; align-items: center; }
+.foot-lang a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; text-decoration: none; border-bottom: 0; }
+.foot-lang a[aria-current="true"] { color: #fff; text-decoration: underline; text-decoration-color: var(--hot); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+/* ---- estimate form: email or phone, one is enough ---- */
+.or-note { margin: -4px 0 14px; color: #3A3D42; font-size: .95rem; }
+.row3 .err-pair { grid-column: 1 / -1; margin-top: -6px; }
+
+/* ---- round 1 fixes (2026-12-12) ---- */
+.st-img { color: transparent; } /* never show alt text over the frame while a photo is still loading */
+/* the add-on is the star of this section: give the stage more of the row on desktop */
+@media (min-width: 1000px) { .steps { grid-template-columns: minmax(0, 2.05fr) minmax(250px, 1fr); } }
+@media (min-width: 1800px) { .steps { grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr); } }
+/* phone bar: out of the tab order and out of full-page captures until it slides in */
+@media (max-width: 759px) {
+  .call-bar { visibility: hidden; transition: transform .45s var(--ease), visibility 0s linear .45s; }
+  .call-bar.show { visibility: visible; transition: transform .45s var(--ease), visibility 0s; }
+}
+/* promises on phones: a swipe row like the service chips, so four tall cards don't stack into a long scroll */
+@media (max-width: 639px) {
+  .trust .promises { grid-auto-flow: column; grid-auto-columns: min(82vw, 330px); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px var(--gut) 20px; margin-inline: calc(var(--gut) * -1); scrollbar-width: thin; }
+  .trust .promises li { scroll-snap-align: start; }
+}
+/* the review pause control: small and quiet, under the note */
+.rev-pause { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; color: var(--fg-2); font: inherit; font-weight: 650; font-size: .86rem; cursor: pointer; transition: border-color .25s, color .25s; }
+.rev-pause:hover { border-color: #E4E6E9; color: #fff; }
+.rev-pause .i-playc { display: none; }
+.rev-pause[aria-pressed="true"] .i-pause { display: none; }
+.rev-pause[aria-pressed="true"] .i-playc { display: block; }
+@media (min-width: 1500px) { .rev-pause { display: none; } }
+/* EN/ES: 44px tall targets, same footprint (thinner frame, no inner padding) */
+.lang { padding: 0; border-width: 1px; }
+.lang-btn { height: 44px; min-width: 40px; }
+@media (max-width: 360px) { .lang-btn { height: 44px; min-width: 34px; } }
+/* EN/ES placement (Derick, 2026-12-12): phones and tablets get it inside the opened menu; desktop keeps it in the header */
+.drawer-lang { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; }
+.drawer-lang .dl-t { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2, #BFC3C9); }
+.drawer-lang .lang-btn { min-width: 0; height: 44px; padding: 0 16px; font-size: .9rem; letter-spacing: .02em; }
+@media (max-width: 1079px) { .head-lang { display: none; } }
+@media (min-width: 1080px) { .drawer-lang { display: none; } }

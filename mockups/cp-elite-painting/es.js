@@ -208,5 +208,24 @@ window.CW_ES = {
   'More questions': 'Más preguntas',
   'Free Painting Estimate in Redlands | CP Elite Painting': 'Cotización gratis de pintura en Redlands | CP Elite Painting',
   'Free estimate from CP Elite Painting: interior, exterior, cabinets and popcorn ceilings in Redlands, Yucaipa and nearby. (951) 903-3841.': 'Cotización gratis de CP Elite Painting: interior, exterior, gabinetes y techos popcorn en Redlands, Yucaipa y zonas cercanas. (951) 903-3841.',
-  'Illustrated map: Highland in the north, Loma Linda in the west, Redlands in the middle, Mentone to the east and Yucaipa to the south-east, with I-10, Route 38 and Yucaipa Boulevard, and the San Bernardino Mountains to the north-east': 'Mapa ilustrado: Highland al norte, Loma Linda al oeste, Redlands en el centro, Mentone al este y Yucaipa al sureste, con la I-10, la Ruta 38 y Yucaipa Boulevard, y las montañas de San Bernardino al noreste'
+  'Illustrated map: Highland in the north, Loma Linda in the west, Redlands in the middle, Mentone to the east and Yucaipa to the south-east, with I-10, Route 38 and Yucaipa Boulevard, and the San Bernardino Mountains to the north-east': 'Mapa ilustrado: Highland al norte, Loma Linda al oeste, Redlands en el centro, Mentone al este y Yucaipa al sureste, con la I-10, la Ruta 38 y Yucaipa Boulevard, y las montañas de San Bernardino al noreste',
+  // upgrade pass 2026-12-12
+  'A patch-and-paint job, photographed by the crew before, during and after. Drag across the photo and the work goes on the way it does on site: every hole patched first, then the finish coat.': 'Un trabajo de resane y pintura, fotografiado por la cuadrilla antes, durante y después. Arrastre sobre la foto y el trabajo avanza igual que en la obra: primero se resana cada hoyo y luego va la capa final.',
+  'Drag the photo or the track, tap a step, or use the arrow keys.': 'Arrastre la foto o la pista, toque una etapa o use las flechas del teclado.',
+  'Patch work · photos by the CP Elite crew': 'Resane · fotos de la cuadrilla de CP Elite',
+  'Drag right to patch': 'Arrastre a la derecha para resanar',
+  'Drag right to paint': 'Arrastre a la derecha para pintar',
+  'Drag left to go back': 'Arrastre a la izquierda para regresar',
+  'Quick contact': 'Contacto rápido',
+  'Open Redlands in Google Maps': 'Abrir Redlands en Google Maps',
+  'Office hours: to be confirmed by CP Elite': 'Horario de oficina: por confirmar con CP Elite',
+  'Language': 'Idioma',
+  '© 2026 CP Elite Painting, Corp. · Photos: CP Elite Painting’s own jobs.': '© 2026 CP Elite Painting, Corp. · Fotos: trabajos propios de CP Elite Painting.',
+  'An email or a phone number, whichever you prefer. One is enough.': 'Un correo o un número de teléfono, lo que usted prefiera. Con uno basta.',
+  'That email looks incomplete. Check it, or leave it blank and add a phone.': 'Ese correo parece incompleto. Revíselo, o déjelo en blanco y agregue un teléfono.',
+  'Add an email or a phone number so CP Elite can reach you.': 'Agregue un correo o un número de teléfono para que CP Elite pueda comunicarse con usted.',
+  'by email at': 'por correo a',
+  'by phone at': 'por teléfono al',
+  'Pause the reviews': 'Pausar las reseñas',
+  'Play the reviews': 'Reanudar las reseñas'
 };

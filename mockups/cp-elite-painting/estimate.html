@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://preview-canyonwakewebdesign.canyonwakewebdesign.workers.dev/mockups/cp-elite-painting/images/og.jpg">
 <link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=es1">
+<link rel="stylesheet" href="styles.css?v=up3">
 <script>document.documentElement.classList.add('js')</script>
 <meta name="theme-color" content="#0E0F10">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HousePainter","@id":"https://preview-canyonwakewebdesign.canyonwakewebdesign.workers.dev/mockups/cp-elite-painting/#business","name":"CP Elite Painting","legalName":"CP Elite Painting, Corp.","url":"https://preview-canyonwakewebdesign.canyonwakewebdesign.workers.dev/mockups/cp-elite-painting/","telephone":"+1-951-903-3841","email":"CPElitePainting@gmail.com","image":"https://preview-canyonwakewebdesign.canyonwakewebdesign.workers.dev/mockups/cp-elite-painting/images/og.jpg","logo":"https://preview-canyonwakewebdesign.canyonwakewebdesign.workers.dev/mockups/cp-elite-painting/images/logo-560.webp","slogan":"Real Paint. Real People.","description":"Licensed residential and commercial painting contractor serving Redlands, Yucaipa, Loma Linda, Highland and Mentone, California.","address":{"@type":"PostalAddress","addressLocality":"Redlands","addressRegion":"CA","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Redlands","containedInPlace":{"@type":"State","name":"California"}},{"@type":"City","name":"Yucaipa","containedInPlace":{"@type":"State","name":"California"}},{"@type":"City","name":"Loma Linda","containedInPlace":{"@type":"State","name":"California"}},{"@type":"City","name":"Highland","containedInPlace":{"@type":"State","name":"California"}},{"@type":"City","name":"Mentone","containedInPlace":{"@type":"State","name":"California"}}],"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"California CSLB contractor license","identifier":"1151228","recognizedBy":{"@type":"Organization","name":"California Contractors State License Board"}},"knowsAbout":["Interior painting","Exterior painting","Cabinet refinishing","Popcorn ceiling removal","Commercial painting"],"sameAs":["https://www.instagram.com/elite_paint__remod_company/"]}</script>
@@ -57,7 +57,7 @@
         <li><a href="estimate.html" aria-current="page">Free estimate</a></li>
       </ul>
     </nav>
-    <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
+    <div class="lang head-lang" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
     <a class="head-call" href="tel:+19519033841"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg><span class="hc-long">(951) 903-3841</span><span class="hc-short">Call</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="mb-label">Menu</span></button>
   </div>
@@ -72,6 +72,7 @@
         <li><a href="estimate.html" aria-current="page"><span class="chip-dot" style="--c:var(--red)"></span>Free estimate</a></li>
       </ul>
     </nav>
+    <div class="drawer-lang"><span class="dl-t" aria-hidden="true">Language · Idioma</span><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">Español</button></div></div>
     <a class="drawer-call" href="tel:+19519033841"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg> Call (951) 903-3841</a>
     <a class="drawer-ig" href="https://www.instagram.com/elite_paint__remod_company/" target="_blank" rel="noopener"><svg width="40" height="40" aria-hidden="true"><use href="#i-ig"/></svg> @elite_paint__remod_company</a>
   </div>
@@ -115,17 +116,19 @@
           <div class="field"><label for="f-note">A short note about the job</label><textarea id="f-note" name="note" rows="3" placeholder="Rooms, rough size, timing, anything that needs fixing first"></textarea></div>
         </div>
         <p class="fg-title"><span class="fg-no">3</span>How can CP Elite reach you?</p>
+        <p class="or-note" id="or-note">An email or a phone number, whichever you prefer. One is enough.</p>
         <div class="row3">
           <div class="field"><label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name"><p class="err" id="err-name" hidden>Please add your name.</p></div>
-          <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email"><p class="err" id="err-email" hidden>Add an email so CP Elite can reply.</p></div>
-          <div class="field"><label for="f-phone">Phone <span class="opt">optional</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="or-note err-email err-contact"><p class="err" id="err-email" hidden>That email looks incomplete. Check it, or leave it blank and add a phone.</p></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="or-note err-contact"></div>
+          <p class="err err-pair" id="err-contact" hidden>Add an email or a phone number so CP Elite can reach you.</p>
         </div>
         <button class="btn btn-red btn-send" type="submit">Send my estimate request <svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </form>
         <div class="done" id="est-done" hidden tabindex="-1">
         <span class="done-chip" aria-hidden="true"><svg width="30" height="30"><use href="#i-check"/></svg></span>
         <h3>Thanks, <span data-out="name"></span>. Your request is in.</h3>
-        <p>CP Elite will get back to you about the <b data-out="project"></b> job in <b data-out="town"></b>, at <b data-out="email"></b>.</p>
+        <p>CP Elite will get back to you about the <b data-out="project"></b> job in <b data-out="town"></b>, <span data-out="via">by email at</span> <b data-out="email"></b>.</p>
         <p class="done-mock">This is a mockup, so nothing was actually sent.</p>
         <button type="button" class="text-btn" id="est-again">Start another request</button>
       </div>
@@ -197,6 +200,7 @@
       <p class="foot-h">Call</p>
       <p><a class="foot-phone" href="tel:+19519033841">(951) 903-3841</a></p>
       <p><a href="mailto:CPElitePainting@gmail.com">CPElitePainting@gmail.com</a></p>
+      <p class="foot-note">Office hours: to be confirmed by CP Elite</p>
       <a class="ig-link on-dark" href="https://www.instagram.com/elite_paint__remod_company/" target="_blank" rel="noopener"><svg width="40" height="40" aria-hidden="true"><use href="#i-ig"/></svg><span>@elite_paint__remod_company</span></a>
     </div>
     <div>
@@ -207,15 +211,17 @@
     <div>
       <p class="foot-h">Serving</p>
       <p>Based in Redlands, CA · serving Redlands, Yucaipa, Loma Linda, Highland, Mentone and the surrounding Inland Empire</p>
+      <p class="foot-lang" aria-label="Language"><a href="?lang=en" lang="en" hreflang="en">English</a><span aria-hidden="true">·</span><a href="?lang=es" lang="es" hreflang="es">Español</a></p>
     </div>
   </div>
   <div class="foot-base">
-    <p>Photos: CP Elite Painting’s own jobs.</p>
+    <p>© 2026 CP Elite Painting, Corp. · Photos: CP Elite Painting’s own jobs.</p>
     <p class="concept">Concept mockup by Canyon Wake Web Design. Not the live CP Elite Painting site.</p>
   </div>
 </footer>
-<script src="es.js?v=1" defer></script>
+<nav class="call-bar" aria-label="Quick contact"><a href="tel:+19519033841"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg>Call</a><a href="mailto:CPElitePainting@gmail.com"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-chat"/></svg>Email</a></nav>
+<script src="es.js?v=3" defer></script>
 <script src="lang.js?v=1" defer></script>
-<script src="script.js?v=10" defer></script>
+<script src="script.js?v=13" defer></script>
 </body>
 </html>

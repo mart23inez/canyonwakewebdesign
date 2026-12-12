@@ -36,6 +36,20 @@
     if (history.replaceState) history.replaceState(null, '', location.pathname + '#top');
   });
 
+  /* ---- header scroll state + the phone bar (shows once the first screen has scrolled away) ---- */
+  var head = $('.site-head'), bar = $('.call-bar'), first = $('.hero') || $('.page-top');
+  function onScroll() {
+    var y = window.scrollY || 0;
+    if (head) head.classList.toggle('is-scrolled', y > 8);
+    if (bar && first) bar.classList.toggle('show', reduce || y > first.offsetTop + first.offsetHeight * .6);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---- footer language links: mark the one in use ---- */
+  function markLang() { var l = document.documentElement.lang === 'es' ? 'es' : 'en'; $$('.foot-lang a').forEach(function (a) { a.setAttribute('aria-current', a.lang === l ? 'true' : 'false'); }); }
+  markLang(); document.addEventListener('cwlang', markLang);
+  $$('.foot-lang a').forEach(function (a) { a.addEventListener('click', function (e) { if (window.CW && CW.set) { e.preventDefault(); CW.set(a.lang, true); } }); });
+
   /* ---- reveals ---- */
   var revs = $$('.reveal, .map');
   if ('IntersectionObserver' in window && !reduce) {
@@ -43,63 +57,100 @@
     revs.forEach(function (el) { io.observe(el); });
   } else revs.forEach(function (el) { el.classList.add('in'); });
 
-  /* ---- before -> prep -> after step viewer ----
-     t runs 0..2. 0 = before, 1 = prep, 2 = after; in between, the next photo crossfades in.
-     Drag the roller on the track, swipe the photo, tap a stage, or use the arrow keys. Releasing snaps to the nearest stage. */
+  /* ---- before -> prep -> after: the work goes on as you drag ----
+     t runs 0..2. 0 = before, 1 = prep, 2 = after. Between stages the next photo is laid on from the left through a
+     roller-edge mask (images/paint-edge.webp), and the tool for that pass rides the wet edge: a taping knife for the
+     patch pass, a roller for the paint pass. Drag the photo (the edge follows your finger), drag the track, tap a step
+     or use the arrow keys. Letting go finishes the pass or rolls it back. Shown once on its own the first time it is seen. */
   var steps = $('#steps');
   if (steps) {
     var stage = $('.step-stage', steps), track = $('.track', steps), thumb = $('.track-thumb', steps), tag = $('.st-tag', steps);
+    var knife = $('.st-knife', steps), roller = $('.st-roller', steps), hint = $('.sh-t', steps);
     var tls = $$('.tl', steps);
-    var btns = $$('.step-btn', steps), names = ['Before', 'Prep', 'After'], t = 0, anim = 0;
+    var btns = $$('.step-btn', steps), names = ['Before', 'Prep', 'After'], t = 0, anim = 0, moving = false, touched = false;
+    var EDGE = .08; // width of the roller edge in the mask, as a share of the stage width (matches paint-edge.webp)
+    var HINTS = ['Drag right to patch', 'Drag right to paint', 'Drag left to go back'];
+    var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+    function place(tool, p, anchor, on) {
+      var W = stage.clientWidth, seam = W * ((1 + EDGE) * p - EDGE / 2);
+      tool.style.transform = 'translate3d(' + (seam - anchor * tool.offsetWidth).toFixed(1) + 'px,-50%,0)';
+      tool.style.opacity = on ? Math.min(1, p * 9, (1 - p) * 9).toFixed(2) : 0;
+    }
     function render(v) {
       t = Math.max(0, Math.min(2, v));
-      steps.style.setProperty('--t', t.toFixed(3));
-      steps.style.setProperty('--o1', Math.max(0, Math.min(1, t)).toFixed(3));
-      steps.style.setProperty('--o2', Math.max(0, Math.min(1, t - 1)).toFixed(3));
+      var p1 = clamp(t), p2 = clamp(t - 1);
+      steps.style.setProperty('--t', t.toFixed(4));
+      steps.style.setProperty('--p1', p1.toFixed(4));
+      steps.style.setProperty('--p2', p2.toFixed(4));
+      place(knife, p1, .947, moving && t < 1);
+      place(roller, p2, .72, moving && t > 1);
       var i = Math.round(t);
       tag.textContent = T(names[i]); tag.classList.toggle('is-after', i === 2);
+      hint.textContent = T(HINTS[i]); stage.classList.toggle('hint-back', i === 2);
       thumb.setAttribute('aria-valuenow', i); thumb.setAttribute('aria-valuetext', T(names[i]));
       btns.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
       tls.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     }
-    function go(target) {
+    function setMoving(on) { moving = on; stage.classList.toggle('is-moving', on); }
+    // a pass is a deliberate stroke, so it eases in and out; under reduced motion the stage just changes
+    function go(target, dur) {
       cancelAnimationFrame(anim);
       target = Math.max(0, Math.min(2, target));
-      if (reduce) return render(target);
-      var from = t, start = performance.now(), dur = 420 + 180 * Math.abs(target - from);
+      if (reduce || Math.abs(target - t) < .001) { setMoving(false); return render(target); }
+      var from = t, start = performance.now(); dur = dur || 520 + 520 * Math.abs(target - from);
+      setMoving(true);
       (function step(now) {
-        var k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
+        var k = Math.min(1, (now - start) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
         render(from + (target - from) * e);
-        if (k < 1) anim = requestAnimationFrame(step);
+        if (k < 1) anim = requestAnimationFrame(step); else { setMoving(false); render(target); }
       })(start);
     }
+    function userAct() { touched = true; clearTimeout(demoT); }
     // track drag
     var tDrag = false;
     function fromTrack(e) { var r = track.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 2; }
-    track.addEventListener('pointerdown', function (e) { if (e.button !== 0) return; tDrag = true; cancelAnimationFrame(anim); track.setPointerCapture(e.pointerId); render(fromTrack(e)); thumb.focus({ preventScroll: true }); });
+    track.addEventListener('pointerdown', function (e) { if (e.button !== 0) return; userAct(); tDrag = true; cancelAnimationFrame(anim); setMoving(true); track.setPointerCapture(e.pointerId); render(fromTrack(e)); thumb.focus({ preventScroll: true }); });
     track.addEventListener('pointermove', function (e) { if (tDrag) render(fromTrack(e)); });
     function tEnd() { if (!tDrag) return; tDrag = false; go(Math.round(t)); }
     track.addEventListener('pointerup', tEnd); track.addEventListener('pointercancel', tEnd);
-    // swipe / drag on the photo: dragging left moves forward
+    // drag on the photo: the wet edge follows the finger (right = the next stage goes on, left = back)
     var sDrag = false, sx = 0, st0 = 0, moved = false;
-    stage.addEventListener('pointerdown', function (e) { if (e.button !== 0) return; sDrag = true; moved = false; sx = e.clientX; st0 = t; cancelAnimationFrame(anim); stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); });
-    stage.addEventListener('pointermove', function (e) { if (!sDrag) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; render(st0 - dx / stage.clientWidth * 1.6); });
+    stage.addEventListener('pointerdown', function (e) { if (e.button !== 0) return; userAct(); sDrag = true; moved = false; sx = e.clientX; st0 = t; cancelAnimationFrame(anim); stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); });
+    stage.addEventListener('pointermove', function (e) {
+      if (!sDrag) return; var dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 5) { moved = true; setMoving(true); }
+      if (moved) render(st0 + dx / (stage.clientWidth * (1 + EDGE)));
+    });
     function sEnd() {
       if (!sDrag) return; sDrag = false; stage.classList.remove('dragging');
-      if (!moved) return go(Math.round(t) === 2 ? 0 : Math.round(t) + 1); // a tap moves to the next stage
-      var d = t - st0; go(Math.abs(d) > .18 ? (d > 0 ? Math.ceil(st0 + .01) : Math.floor(st0 - .01)) : Math.round(st0));
+      if (!moved) return go(Math.round(t) === 2 ? 0 : Math.round(t) + 1); // a tap lays on the next stage
+      var d = t - st0; go(Math.abs(d) > .22 ? (d > 0 ? Math.ceil(st0 + .01) : Math.floor(st0 - .01)) : Math.round(st0));
     }
     stage.addEventListener('pointerup', sEnd); stage.addEventListener('pointercancel', function () { sDrag = false; stage.classList.remove('dragging'); go(Math.round(t)); });
     thumb.addEventListener('keydown', function (e) {
       var k = e.key, i = Math.round(t), v;
       if (k === 'ArrowLeft' || k === 'ArrowDown' || k === 'PageDown') v = i - 1; else if (k === 'ArrowRight' || k === 'ArrowUp' || k === 'PageUp') v = i + 1;
       else if (k === 'Home') v = 0; else if (k === 'End') v = 2; else return;
-      e.preventDefault(); go(v);
+      e.preventDefault(); userAct(); go(v);
     });
-    btns.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.i); }); });
-    tls.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.i); }); });
+    btns.forEach(function (b) { b.addEventListener('click', function () { userAct(); go(+b.dataset.i); }); });
+    tls.forEach(function (b) { b.addEventListener('click', function () { userAct(); go(+b.dataset.i); }); });
+    window.addEventListener('resize', function () { render(t); });
     render(0);
     document.addEventListener('cwlang', function () { render(t); });
+    // first look: the crew's two passes play once on their own (never under reduced motion, never after a touch)
+    var demoT = 0;
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es, io) {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        // wait until all three photos are decoded, so the passes never lay on an empty frame
+        Promise.all($$('.st-img', stage).map(function (im) { return im.decode ? im.decode().catch(function () {}) : 0; })).then(function () {
+          demoT = setTimeout(function () { if (touched) return; go(1, 1500);
+            demoT = setTimeout(function () { if (touched) return; go(2, 1500); }, 2700);
+          }, 700);
+        });
+      }, { threshold: .6 }).observe(stage);
+    }
   }
 
 
@@ -169,13 +220,17 @@
     row.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
     if (row.hasAttribute('data-drift') && !reduce) {
-      var paused = false, dir = 1, acc = 0, visible = false, t0 = performance.now() + 3000;
+      var paused = false, held = false, dir = 1, acc = 0, visible = false, t0 = performance.now() + 3000;
+      // one small, quiet pause control (WCAG 2.2.2); no arrows, no pager
+      var pb = $('.rev-pause', row.parentNode);
+      function syncPause() { if (!pb) return; pb.setAttribute('aria-pressed', held ? 'true' : 'false'); $('.rp-t', pb).textContent = T(held ? 'Play the reviews' : 'Pause the reviews'); }
+      if (pb) { pb.hidden = false; pb.addEventListener('click', function () { held = !held; syncPause(); }); document.addEventListener('cwlang', syncPause); }
       ['pointerenter', 'focusin', 'touchstart', 'pointerdown'].forEach(function (ev) { row.addEventListener(ev, function () { paused = true; }, { passive: true }); });
       ['pointerleave', 'focusout'].forEach(function (ev) { row.addEventListener(ev, function () { paused = false; }); });
       row.addEventListener('touchend', function () { setTimeout(function () { paused = false; }, 2500); }, { passive: true });
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(row);
       (function tick() {
-        if (!paused && visible && !down && performance.now() > t0) {
+        if (!paused && !held && visible && !down && performance.now() > t0) {
           var max = row.scrollWidth - row.clientWidth;
           if (max > 2) {
             acc += .35 * dir;
@@ -197,7 +252,9 @@
   });
 
   /* ---- estimate form: inline errors, confirmation card, nothing is sent ---- */
-  var form = $('#est-form'), done = $('#est-done'), lastPicked = [];
+  var form = $('#est-form'), done = $('#est-done'), lastPicked = [], lastVia = 'by email at';
+  function showVia() { var v = done && $('[data-out="via"]', done); if (v) v.textContent = T(lastVia); }
+  document.addEventListener('cwlang', showVia);
   // the job types read back in the confirmation ("interior and exterior" / "interior y exterior")
   var PROJ_ES = { 'interior': 'interior', 'exterior': 'exterior', 'cabinets': 'gabinetes', 'popcorn ceiling': 'techo popcorn', 'bathroom / shower': 'baño / regadera', 'commercial': 'comercial' };
   function showProject() {
@@ -210,8 +267,21 @@
     var rules = [
       ['f-town', 'err-town', function (v) { return v.trim().length > 1; }],
       ['f-name', 'err-name', function (v) { return v.trim().length > 0; }],
-      ['f-email', 'err-email', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }]
+      // trade rule: email OR phone. Email is optional, but if one is typed it has to look like an email
+      ['f-email', 'err-email', function (v) { return !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }]
     ];
+    var fEmail = document.getElementById('f-email'), fPhone = document.getElementById('f-phone'), cErr = document.getElementById('err-contact');
+    function hasContact() { return fEmail.value.trim().length > 0 || fPhone.value.replace(/\D/g, '').length >= 7; }
+    function checkContact(show) {
+      var ok = hasContact();
+      if (show || !cErr.hidden) {
+        cErr.hidden = ok;
+        if (ok) fPhone.removeAttribute('aria-invalid'); else fPhone.setAttribute('aria-invalid', 'true');
+        if (!ok) fEmail.setAttribute('aria-invalid', 'true'); else if (document.getElementById('err-email').hidden) fEmail.removeAttribute('aria-invalid');
+      }
+      return ok;
+    }
+    [fEmail, fPhone].forEach(function (f) { f.addEventListener('input', function () { checkContact(false); }); });
     function check(id, errId, ok, show) {
       var el = document.getElementById(id), err = document.getElementById(errId), good = ok(el.value);
       if (show || el.getAttribute('aria-invalid') === 'true') { el.setAttribute('aria-invalid', good ? 'false' : 'true'); err.hidden = good; }
@@ -231,13 +301,15 @@
       var bad = null;
       if (!picked.length) bad = boxes[0];
       rules.forEach(function (r) { if (!check(r[0], r[1], r[2], true) && !bad) bad = document.getElementById(r[0]); });
+      if (!checkContact(true) && !bad) bad = fEmail;
       if (bad) { bad.focus(); return; }
       lastPicked = picked; showProject();
       $('[data-out="name"]', done).textContent = document.getElementById('f-name').value.trim().split(/\s+/)[0];
       $('[data-out="town"]', done).textContent = document.getElementById('f-town').value.trim();
-      $('[data-out="email"]', done).textContent = document.getElementById('f-email').value.trim();
+      var em = fEmail.value.trim(); lastVia = em ? 'by email at' : 'by phone at';
+      $('[data-out="email"]', done).textContent = em || fPhone.value.trim(); showVia();
       form.hidden = true; done.hidden = false; done.focus();
     });
-    $('#est-again').addEventListener('click', function () { form.reset(); rules.forEach(function (r) { document.getElementById(r[0]).removeAttribute('aria-invalid'); document.getElementById(r[1]).hidden = true; }); done.hidden = true; form.hidden = false; boxes[0].focus(); });
+    $('#est-again').addEventListener('click', function () { form.reset(); cErr.hidden = true; fPhone.removeAttribute('aria-invalid'); rules.forEach(function (r) { document.getElementById(r[0]).removeAttribute('aria-invalid'); document.getElementById(r[1]).hidden = true; }); done.hidden = true; form.hidden = false; boxes[0].focus(); });
   }
 })();
