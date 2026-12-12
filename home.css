@@ -954,6 +954,10 @@ html:has(.cw) { scroll-behavior: smooth; }
    The tab is only visible on collapsed cards, and the writing mode is the same on the active card (its tab is faded out), so nothing re-flows on a switch. */
 .cw .is-spot .cw-demo-tab { top: auto; right: 0; writing-mode: vertical-lr; align-items: flex-start; gap: .35rem; padding: 4rem .55rem 1.1rem; max-height: 100%; }
 .cw .is-spot .cw-demo-tab small, .cw .is-spot .cw-demo-tab b { white-space: nowrap; max-height: 100%; }
+/* Spine band (2026-12-13): a dark band in the card's own dark behind the vertical labels, so they hold contrast over any screenshot. Opacity only; gone on the open card. */
+.cw .is-spot .cw-demo::before { position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 112px; background: linear-gradient(90deg, var(--d-bg) 0, var(--d-bg) 58px, transparent 112px); opacity: .88; pointer-events: none; transition: opacity .3s var(--ease); content: ""; }
+.cw .is-spot .cw-demo.is-active::before { opacity: 0; transition-duration: .15s; }
+@media (prefers-reduced-motion: reduce) { .cw .is-spot .cw-demo::before { transition: none; } }
 .cw .is-spot .cw-demo.is-active .cw-demo-tab { opacity: 0; }
 .cw .is-spot .cw-demo .project-photo { transition: transform 1.4s var(--ease); }
 .cw .is-spot .cw-demo.is-active .project-photo { transform: scale(1.03); }
