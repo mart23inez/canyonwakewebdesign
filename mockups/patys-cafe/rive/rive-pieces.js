@@ -16,19 +16,20 @@
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches) return; // posters only
 
-  var bufferP = null, runtimeP = null;
+  var bufferP = null;
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     });
   }
+  // one runtime per page, shared with rive/paty-icons.js through window.__rvRuntimeP (section B3, 2026-12-13)
   function runtime() {
-    if (!runtimeP) runtimeP = loadScript('rive/vendor/rive.js').then(function () {
+    if (!window.__rvRuntimeP) window.__rvRuntimeP = (window.rive && window.rive.Rive ? Promise.resolve() : loadScript('rive/vendor/rive.js')).then(function () {
       rive.RuntimeLoader.setWasmUrl('rive/vendor/rive.wasm');
-      rive.RuntimeLoader.setWasmFallbackUrl(null);
+      if (rive.RuntimeLoader.setWasmFallbackUrl) rive.RuntimeLoader.setWasmFallbackUrl(null);
     });
-    return runtimeP;
+    return window.__rvRuntimeP;
   }
   function riv() {
     if (!bufferP) bufferP = fetch('rive/paty.riv?v=1').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); });
