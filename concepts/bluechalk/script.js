@@ -605,3 +605,12 @@ var T = function (en, es) { return window.CWI18N ? window.CWI18N.t(en, es) : en;
     }, 500);
   });
 })();
+
+/* sms links: the prefilled body follows the page language (Art Manager, 2026-12-13, Fresh Eyes site-03) */
+(function () {
+  var I = window.CWI18N; if (!I) return;
+  var links = [].slice.call(document.querySelectorAll('a[href^="sms:+19515550129"]'));
+  function paint() { var b = I.t('Hi Bluechalk, I have a drywall repair to ask about: ', 'Hola Bluechalk, tengo una reparación de drywall que quiero consultar: ');
+    links.forEach(function (a) { a.setAttribute('href', 'sms:+19515550129?&body=' + encodeURIComponent(b)); }); }
+  paint(); I.on(paint);
+})();

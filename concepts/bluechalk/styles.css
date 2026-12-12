@@ -146,7 +146,7 @@ p.on-dark, p.on-chalk { max-width: 40rem; }
 @media (min-width: 900px) { .header-row { min-height: 96px; } }
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; margin-right: auto; }
 .brand-name { display: flex; flex-direction: column; font: 900 clamp(1.75rem, 1.3rem + 1vw, 2.35rem)/.88 var(--display); text-transform: uppercase; letter-spacing: .01em; color: #EFF1F2; text-shadow: 0 2px 0 #06080A; }
-.brand-name small { margin-top: 6px; font: 700 .6875rem/1 var(--font-text); letter-spacing: .18em; color: var(--accent); text-shadow: none; }
+.brand-name small { margin-top: 6px; font: 700 .75rem/1 var(--font-text); letter-spacing: .18em; color: var(--accent); text-shadow: none; }
 .rv { position: relative; display: block; }
 .rv > .rv-poster, .rv > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .rv > canvas { opacity: 0; transition: opacity .35s; }
@@ -178,7 +178,7 @@ p.on-dark, p.on-chalk { max-width: 40rem; }
   html:not(.js) .nav ul { flex-wrap: wrap; gap: 4px 16px; padding-bottom: 10px; }
   html:not(.js) .header-row { flex-wrap: wrap; }
 }
-@media (max-width: 379px) { .rv-logo { width: 42px; height: 42px; } .brand-name { font-size: 1.5rem; } .brand-name small { font-size: .5625rem; letter-spacing: .12em; } .menu-b { padding: 0 11px; } }
+@media (max-width: 379px) { .rv-logo { width: 42px; height: 42px; } .brand-name { font-size: 1.5rem; } .brand-name small { font-size: .75rem; letter-spacing: .06em; } .menu-b { padding: 0 11px; } }
 
 /* ---------- home hero ---------- */
 .hero { position: relative; isolation: isolate; color: #fff; background: var(--ink-3); }
@@ -1937,3 +1937,13 @@ p, li, blockquote p { text-wrap: pretty; }
 
 /* inner pages on phones: section H2 sits one tier under the page H1 (40.26): 35.2 at 390 (12.6% under), 32.4 at 320 (the H1 is 36.8 there); outline numerals follow */
 @media (max-width: 599px) { body:has(.page-hero) .sec-h, body:has(.page-hero) .svc-n { font-size: clamp(1.9rem, 1.225rem + 4vw, 2.2rem); } }
+
+/* Fresh Eyes site-03 (Art Manager, 2026-12-13): below 1000 the step list is hidden in the live scene, so the active step's
+   line sits under the photo. Fixed height (3 lines), so a longer or shorter step never moves anything. */
+.cine-say { display: none; }
+@media (max-width: 999px) {
+  .cine-live .cine-say { display: block; width: min(100%, 560px, calc(100svh - var(--top) - var(--bot) - var(--txt) - 24px)); height: 4.5em; margin: 14px auto 0; overflow: hidden; font-size: .9375rem; line-height: 1.5; color: var(--on-ink-2); }
+  .cine-live { --txt: 236px; }
+}
+@media (max-width: 479px) { .brand-name small { white-space: nowrap; letter-spacing: .06em; } } /* 12px tagline stays on one line (Art Manager, 2026-12-13) */
+@media (max-width: 379px) { .brand-name small { white-space: normal; line-height: 1.1; } } /* tiny phones: the 12px tagline may take two lines rather than push the menu off-screen */

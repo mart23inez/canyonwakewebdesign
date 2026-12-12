@@ -54,6 +54,9 @@
     var chap = document.createElement('p'); chap.className = 'cine-chap'; chap.setAttribute('aria-hidden', 'true');
     var line = document.createElement('div'); line.className = 'cine-line'; line.setAttribute('aria-hidden', 'true'); line.innerHTML = '<span></span>';
     frame.appendChild(chap); cine.appendChild(line);   /* r11: chapter label lives inside the frame */
+    /* phones and tablets hide the step list, so the active step's line shows under the photo (Art Manager, 2026-12-13, Fresh Eyes site-03) */
+    var say = document.createElement('p'); say.className = 'cine-say'; say.setAttribute('aria-hidden', 'true');
+    frame.parentNode.insertBefore(say, frame.nextSibling);
     var lineFill = line.firstChild, last = -1;
     /* A0 item 2: in a short scene the active step still looks taller, but no row changes size or reflows. Every row
        keeps one box (the active row's height) and is placed with transforms; inactive rows show a one-unit
@@ -91,6 +94,8 @@
       placeSteps();
       var CHES = ['Cortar', 'Cinta', 'Masilla', 'Textura', 'Pintura', 'Listo'];
       chap.innerHTML = '<span>' + (i < 9 ? '0' : '') + (i + 1) + '</span> ' + (window.CWI18N && window.CWI18N.lang === 'es' ? CHES[i] : CH[i]);
+      var sp = steps[i] && steps[i].querySelector('span'), st = sp && sp.querySelector('strong');
+      if (sp) say.textContent = sp.textContent.slice(st ? st.textContent.length : 0).trim();
       gsap.fromTo(chap, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power2.out', overwrite: true });
     }
     gsap.set(figs, { autoAlpha: 0 });
@@ -107,7 +112,7 @@
       .fromTo(figs[4], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9 }, 2.05)            /* Mud */
       .fromTo(figs[4].querySelector('img'), { scale: 1 }, { scale: 1.1, duration: 2 }, 3)   /* Texture: a closer look */
       .fromTo(figs[5], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9 }, 4.05)            /* Paint */
-      .to(cine.querySelectorAll('.cine-tx'), { autoAlpha: 0.25, duration: 0.6 }, 5.05) /* Gone */
+      .to([].slice.call(steps, 0, steps.length - 1), { autoAlpha: 0.25, duration: 0.6 }, 5.05) /* Gone: earlier steps dim, the active one stays lit (Fresh Eyes site-03) */
       .to(figs, { scale: 1.14, duration: 0.95 }, 5.05);
     var mm = gsap.matchMedia();
     /* the scroll length lives in CSS now (.cine-track: 160% of the screen at 700px and up, 130% below); the trigger
