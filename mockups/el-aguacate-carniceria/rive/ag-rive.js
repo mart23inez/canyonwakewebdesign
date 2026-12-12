@@ -11,7 +11,7 @@
   }
   var ready = null;
   function runtime() {
-    if (!ready) ready = Promise.all([loadScript('rive/vendor/rive.js'), fetch('rive/elaguacate.riv').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); })])
+    if (!ready) ready = Promise.all([loadScript('rive/vendor/rive.js'), fetch('rive/elaguacate.riv?v=2').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); })])
       .then(function (out) { rive.RuntimeLoader.setWasmUrl('rive/vendor/rive.wasm'); return out[1]; });
     return ready;
   }
