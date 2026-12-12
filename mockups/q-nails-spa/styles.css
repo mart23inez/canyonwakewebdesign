@@ -36,6 +36,12 @@
   --fs-body: clamp(1.0625rem, 1rem + .2vw, 1.1875rem);
   --fs-small: .875rem;
   --fs-label: .78rem;
+  /* upgrade A (2026-12-13): one section padding, four text tokens (every value is a size the site already used) */
+  --sec-pad: clamp(84px, 8.33vw, 120px);
+  --t-lead: var(--fs-body);   /* 18.9 / 17: the body size, intros, visit values */
+  --t-body: 1rem;             /* 16 */
+  --t-small: .85rem;          /* 13.6 */
+  --t-label: .78rem;          /* Jost 600 UC .14em, 12.5 */
 }
 @media (min-width: 1000px) { :root { --head-h: 82px; } }
 
@@ -664,3 +670,59 @@ html[lang="es"] .week li.today span:first-child::after { content: " · hoy"; }
 
 /* launch look (2026-12-12): one quiet, always-visible label by the reviews heading; the per-card tags hide unless ?notes=1 */
 .rev-sample { margin: 0; font-size: var(--fs-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-d); }
+
+/* ============================================================
+   Upgrade pass, section A (structure), 2026-12-13
+   Spec: cw-site-maps/upgrade/q-nails-spa.A.md. Designed objects keep their own lettering:
+   the hero (layout E), the printed spa menu card, the pull-quote and its attribution,
+   the illustrated map, the footer brand block.
+   ============================================================ */
+/* A1 type tokens: running text and UI labels */
+.sec-sub, .msg-sub, .lp-facts dd { font-size: var(--t-lead); }
+.perk p, .qa-a, .field label, .week, .f-col { font-size: var(--t-body); }
+.rev figcaption small, .form-note, .foot-base, .mock-line, .err { font-size: var(--t-small); }
+.rev-sample, .lp-facts dt { font-size: var(--t-label); font-weight: 600; letter-spacing: .14em; }
+.menu-btn { font: 500 var(--t-small) var(--text); }
+
+/* A2 one section rhythm (perks is a band and the footer keeps its own) */
+.services, .visit, .reviews, .contact { padding-block: var(--sec-pad); }
+
+/* A3 the visit eyebrow belongs to the location picker, hidden with it in the launch look */
+html:not(.show-notes) .lp-eyebrow { display: none; }
+html:not(.show-notes) .lp-city { margin-top: 0; }
+/* A3 FAQ numerals cut: the answer lines up under the question */
+.qa-a { padding-left: 18px; }
+@media (min-width: 1000px) { .qa-a { padding-left: 26px; } }
+
+/* A4 perks: icon / title / body rows shared across the three cards */
+@media (min-width: 1000px) {
+  .perk-list { grid-template-rows: auto; row-gap: 0; }
+  .perk { grid-row: span 3; grid-template-rows: subgrid; row-gap: 14px; align-content: start; }
+  .perk > div { display: contents; }
+  .perk p { margin-top: -8px; }
+}
+
+/* A5 reduced motion: the still review row starts on the gutter */
+@media (prefers-reduced-motion: reduce) {
+  .rev-track { padding-inline: var(--gut); }
+  .rev-row { scroll-padding-inline: var(--gut); }
+}
+
+/* A6 one tiny pause/play control at the row's end; it only exists while the glide runs */
+.rev-ctl { display: flex; justify-content: flex-end; padding: 0 var(--gut); margin-top: -18px; }
+html:not(.js) .rev-ctl { display: none; }
+@media (prefers-reduced-motion: reduce) { .rev-ctl { display: none; } }
+.rev-pause { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 500 var(--t-small)/1 var(--text); cursor: pointer; }
+.rev-pause:hover { color: var(--accent-d); }
+.rev-pause svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.rev-pause .ic-play { fill: currentColor; stroke: none; display: none; }
+.rev-pause.is-paused .ic-play { display: block; }
+.rev-pause.is-paused .ic-pause { display: none; }
+/* A6 call: the header phone is a plain tel: link, never a second button (44 px target and focus ring kept) */
+.head-call { border: 0; border-radius: 6px; background: none; }
+.head-call:hover { background: none; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }
+@media (min-width: 1000px) { .head-call { padding: 0 4px; } }
+
+/* A9 one card radius (18) for review cards, the form panel and FAQ rows; the review card keeps its nail-tip corner */
+.rev { border-radius: 18px 18px 18px 6px; }
+.msg { border-radius: 18px; }

@@ -175,6 +175,15 @@
     row.addEventListener('touchstart', function () { clearTimeout(holdT); row.classList.add('hold'); }, { passive: true });
     row.addEventListener('touchend', function () { clearTimeout(holdT); holdT = setTimeout(function () { row.classList.remove('hold'); }, 4000); });
     if (IO) new IntersectionObserver(function (es) { es.forEach(function (e) { track.style.animationPlayState = e.isIntersecting ? '' : 'paused'; }); }).observe(row);
+    /* upgrade A (2026-12-13): one tiny pause/play control (WCAG 2.2.2); it reuses the .hold state */
+    var pb = $('.rev-pause'), userHold = false;
+    if (pb) {
+      var pbLabel = $('span', pb);
+      var pbSet = function () { pbLabel.textContent = T(userHold ? 'Play reviews' : 'Pause reviews'); pb.classList.toggle('is-paused', userHold); };
+      pb.addEventListener('click', function () { userHold = !userHold; clearTimeout(holdT); row.classList.toggle('hold', userHold); pbSet(); });
+      document.addEventListener('cwlang', pbSet);
+      row.addEventListener('touchend', function () { if (userHold) { clearTimeout(holdT); row.classList.add('hold'); } });
+    }
   }
 
   /* ---- service cards: swipe progress on phones ---- */
