@@ -1447,3 +1447,144 @@ img.is-broken { visibility: hidden; }
   .station-plate { max-height: min(780px, calc(100svh - 296px)); }
 }
 @media (max-width: 760px) { .foot-fine { padding-right: 0; } }
+
+/* ================================================================ r16: UPGRADE PASS (2026-12-12) ================================================================
+   EN/ES switch, the rendered barber pole, services that say what's included, a calmer rota palette, the footer base row,
+   balanced headings. Palette system (unchanged tokens): base --canvas, surface --surface/--raised, ink --text / --on-tile,
+   muted --muted / --on-tile-muted, one accent --cta (barber red) and one deep accent --burgundy. Pole blue and the four
+   barber chips are identity marks, not accents. */
+
+/* type: no orphans in headings, no stragglers in copy */
+h1, h2, h3, h4, .sec-h, .bleed-h, .close-h, .rota-h, .plate-h { text-wrap: balance; }
+p, li, dd, blockquote { text-wrap: pretty; }
+
+/* Spanish chosen: hide the English flash until lang.js has swapped the page */
+html.es-pending body { visibility: hidden; }
+
+/* EN / ES: two small steel keys, the same platforms as the call key */
+.lang { flex: none; display: inline-flex; gap: 4px; }
+.lang-btn { min-width: 44px; min-height: 44px; padding: 0 8px; border: 0; background: linear-gradient(180deg, var(--raised-2), var(--raised)); box-shadow: var(--bevel), 0 3px 0 var(--side); color: var(--muted); font: 700 .74rem/1 var(--label); letter-spacing: .14em; cursor: pointer; transition: color .2s, background .2s, transform .12s var(--ease), box-shadow .12s var(--ease); }
+.lang-btn:hover { color: var(--text); }
+.lang-btn[aria-pressed="true"] { transform: translateY(3px); background: linear-gradient(180deg, #F2F0EC, #D3CFC8); color: var(--on-tile); box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 rgb(0 0 0 / .2), 0 0 0 var(--side); }
+.lang-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.os-acts { gap: 16px; }
+.lang-mini { display: none; }
+@media (min-width: 961px) { .os-mini .lang-mini { display: inline-flex; } .os-mini .lang-btn { min-height: 40px; min-width: 40px; } .os-mini { grid-template-columns: auto 1fr auto auto; } }
+@media (max-width: 960px) { .os-acts { gap: 8px; } .os-acts .lang-btn { min-width: 40px; padding: 0 6px; } }
+
+
+/* hero: the kicker above the headline is gone (no labels above the H1); the H1 leads */
+.hero-copy > h1 { margin-top: 0; }
+
+/* the rendered pole in the closing band: drawn SVG, stripes climb on a loop */
+.close-pole { display: block; width: 52px; height: 138px; filter: drop-shadow(0 1px 0 rgb(0 0 0 / .25)); }
+.close-pole .pole-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@media (min-width: 900px) { .close-pole { width: 66px; height: 176px; margin-block: -12px; } }
+@media (min-width: 1000px) { .close-pole { width: 76px; height: 202px; margin-block: -24px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .pole-spin { animation: os-pole-climb 6s linear infinite; }
+  .close:hover .pole-spin { animation-duration: 3s; }
+}
+@keyframes os-pole-climb { to { transform: translateY(-104px); } }
+
+/* the rota: "in" tiles are the same charcoal platforms as the barber cards, so green stays Nico's mark only */
+.rota-t td.in { background: linear-gradient(180deg, #34302A, #221F1A); color: #F2F0EC; box-shadow: inset 1px 1px 0 rgb(255 255 255 / .14), 0 4px 0 var(--side); }
+.rota-key .k-in { background: #2A2721; box-shadow: 0 2px 0 var(--side); }
+html[lang="es"] .rota-t thead th.is-today::after { content: "Hoy"; }
+
+/* booking step 2: each service says what's included (two columns from tablet up) */
+.pick-svc { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.pick-svc label { display: block; }
+.pick-svc span { display: flex; width: 100%; min-height: 64px; padding: 12px 16px; gap: 4px; }
+.pick-svc span b { font: 700 1rem/1.2 var(--body); }
+.pick-svc span small { font: 400 .84rem/1.4 var(--body); color: var(--muted); }
+.pick-svc input:checked + span small { color: var(--on-tile-muted); }
+@media (min-width: 640px) { .pick-svc { grid-template-columns: 1fr 1fr; } }
+
+/* footer: service area, and one base row (fine print, EN/ES, credits) instead of a lone credits line */
+.foot-area { max-width: 22rem; color: var(--muted) !important; font-size: .9rem; }
+.foot-base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; border-top: 1px solid var(--border); padding-top: 18px; }
+.foot-base .foot-fine { flex: 1 1 26rem; margin: 0; border-top: 0; padding-top: 0; }
+.foot-base .credits { order: 3; }
+.foot-base .credits[open] { flex-basis: 100%; }
+.foot-base .credits summary { font-size: .86rem; }
+.lang-foot .lang-btn { background: linear-gradient(180deg, #2E2A24, #201D18); }
+.lang-foot .lang-btn[aria-pressed="true"] { background: linear-gradient(180deg, #F2F0EC, #D3CFC8); }
+@media (max-width: 760px) { .foot-base { padding-right: 0; } .foot-base .foot-fine { flex-basis: 100%; } }
+/* phones and tablets: one key that names the other language (the pressed one hides), so the wordmark keeps its room */
+@media (max-width: 960px) { .os-acts .lang-btn[aria-pressed="true"] { display: none; } .os-acts .lang-btn { min-width: 44px; padding: 0 6px; } }
+/* phone hero: room for a three-line photo note under the review card (the Spanish note runs longer) */
+@media (max-width: 760px) { .hero-copy { padding-bottom: 92px; } }
+/* FAQ: once open, the key reads "Fewer questions" and its count hides */
+.faq-more.is-open .n-desk, .faq-more.is-open .n-phone { display: none; }
+/* phones: the EN/ES key joins the call key, so the wordmark tightens a touch and stays on one line */
+@media (max-width: 480px) {
+  .os-bar-in { column-gap: 10px; }
+  .os-brand { min-width: 0; }
+  .os-word b, .os-word small { white-space: nowrap; }
+  .os-word b { font-size: 1.24rem; }
+  .os-word small { gap: 6px; letter-spacing: .14em; font-size: .58rem; }
+}
+@media (max-width: 360px) { .os-word b { font-size: 1.08rem; } .os-word small { letter-spacing: .08em; font-size: .54rem; } .os-acts { gap: 6px; } }
+/* the smallest phones (360 and under): the header keeps the EN/ES key; Call lives in the phone bar below */
+/* (r17: the call key stays visible on every phone; see the phone menu block below) */
+/* laptops (961-1499): with the EN/ES keys in the bar, the call key drops its words (it keeps its name for screen readers)
+   and the section numbers rest, so the Spanish nav fits too */
+@media (min-width: 961px) and (max-width: 1499px) {
+  .os-bar .os-call > span { display: none; }
+  .os-bar .os-nav .os-nav-n { display: none; }
+  .os-bar .os-nav a { padding-inline: 10px; }
+}
+@media (min-width: 961px) and (max-width: 1150px) {
+  .os-bar .os-nav a { padding-inline: 7px; font-size: .8rem; letter-spacing: .06em; }
+  .os-bar-in { column-gap: 18px; }
+  .os-bar .os-word b { font-size: 1.5rem; }
+}
+/* the compact bar with EN/ES: names never wrap; under 1280 the call key is the icon only */
+.os-mini-brand span, .os-mini-links a { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1279px) { .os-mini-call > span { display: none; } .os-mini { gap: 16px; } .os-mini-links a { padding-inline: 6px; font-size: .78rem; } }
+.eyebrow { line-height: 1.4; }
+
+/* ================================================================ r17: PHONE MENU (Derick, 2026-12-12) ================================================================
+   960px and under: the header is the logo, the call key and a menu button. The menu opens as a panel under the header,
+   holding the section links and the EN/ES switch; it closes with its opening motion reversed. Desktop keeps EN/ES in the bar. */
+.os-menu-btn, .lang-menu { display: none; }
+@media (max-width: 960px) {
+  .os-acts .lang { display: none; }
+  .os-menu-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; cursor: pointer; color: var(--text); background: linear-gradient(180deg, var(--raised-2), var(--raised)); box-shadow: var(--bevel), 0 3px 0 var(--side); }
+  .os-menu-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; overflow: visible; }
+  .os-menu-btn path { transform-origin: 12px 12px; transition: transform .22s var(--ease), opacity .15s; }
+  .os-menu-btn[aria-expanded="true"] .mb-1 { transform: translateY(5px) rotate(45deg); }
+  .os-menu-btn[aria-expanded="true"] .mb-2 { opacity: 0; }
+  .os-menu-btn[aria-expanded="true"] .mb-3 { transform: translateY(-5px) rotate(-45deg); }
+  .os-menu-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .os-menu-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .os-bar-in { padding-block: 12px; }
+  .os-bar .os-nav { display: none; position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; right: 0; margin: 0; padding: 8px var(--gut) 22px; overflow: visible; flex-direction: column; align-items: stretch; gap: 0;
+    background: linear-gradient(180deg, #221F19, #12110D); box-shadow: 0 18px 34px -10px rgb(0 0 0 / .75), inset 0 -1px 0 var(--border); transform-origin: top center; }
+  .os-bar .os-nav.is-open { display: flex; animation: os-menu-in .24s var(--ease) both; }
+  .os-bar .os-nav.is-closing { animation: os-menu-out .18s var(--ease) both; }
+  .os-bar .os-nav a { min-height: 52px; padding: 0 2px; align-items: center; gap: 14px; border-bottom: 1px solid var(--border); font-size: 1rem; letter-spacing: .14em; }
+  .os-bar .os-nav a::after { left: 2px; right: auto; width: 2.4em; bottom: 10px; }
+  .os-bar .os-nav .os-nav-n { display: inline; }
+  .lang-menu { display: flex; gap: 8px; margin-top: 18px; }
+  .lang-menu .lang-btn { flex: 1; min-height: 48px; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
+}
+@keyframes os-menu-in { from { opacity: 0; transform: translateY(-10px) scaleY(.98); } }
+@keyframes os-menu-out { to { opacity: 0; transform: translateY(-10px) scaleY(.98); } }
+@media (prefers-reduced-motion: reduce) { .os-bar .os-nav.is-open, .os-bar .os-nav.is-closing { animation: none; } .os-menu-btn path { transition: none; } }
+@media (max-width: 360px) {
+  .os-bar-in { column-gap: 8px; }
+  .os-logo { width: 40px; height: 40px; }
+  .os-word b { font-size: .95rem; }
+  .os-word small { font-size: .5rem; letter-spacing: .06em; gap: 4px; }
+  .os-acts { gap: 6px; }
+}
+/* r17 fixes: the panel spans the full header width, Book is in the menu, and the 320 px wordmark keeps clear of the keys */
+@media (max-width: 960px) {
+  .os-bar .os-bar-in { position: static; }
+  .os-bar .os-nav { top: 100%; }
+  .os-bar .os-nav a.os-nav-book { display: flex; }
+}
+@media (max-width: 360px) { .os-brand { gap: 8px; } .os-logo { width: 36px; height: 36px; } .os-word small i { width: 4px; height: 4px; } }
+@media (max-width: 960px) { .os-bar .os-call > span { display: none; } .os-acts { gap: 8px; } }
