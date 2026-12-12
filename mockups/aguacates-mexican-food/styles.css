@@ -663,3 +663,30 @@ html { touch-action: manipulation; -webkit-tap-highlight-color: rgba(31, 90, 51,
 .ic-rv { position: relative; display: grid; flex: none; }
 .ic-rv > canvas { position: absolute; pointer-events: none; }
 .ic-rv.is-live > svg > * { visibility: hidden; }
+
+/* ==========================================================================
+   Type-snap follow-up (2026-12-13, spec "### Type-count exclusions (shared counter)").
+   Counted text sits on 12.8 / 14.4 / 15.2 / 17 / 21.6 / 25.6 / 27.2 / H2 (+ the frozen hero's own sizes, untouched).
+   Near-duplicates (within about 4%) are folded into the nearest step. The frozen hero, the lake lettering, the review
+   tickets, the SALSA BAR sign, the board-name plate, the open sign, the wordmarks and the drawn map keep their lettering.
+   ========================================================================== */
+:root {
+  --t-fine: .8rem;   /* 12.8: fine print, credits, small labels (same size as --t-label) */
+  --t-ui: .9rem;     /* 14.4: small controls and slip notes */
+}
+/* 12.48 / 13.12 / 11.2 / 11.84 / 13.12 -> 12.8 */
+.map-credit, .lake-line span:first-child, .foot-note, .foot-credit, .pop, .cat-n, .bar-open span { font-size: var(--t-fine); }
+/* 13.6 / 14.08 / 14.72 / 14.88 -> 14.4 (the menu descriptions go down, not up, so no dish line gains a wrap) */
+.slip-count, .slip-notes-l, .slip-call small, .err, .ct-status, .menu-btn, .it-d { font-size: var(--t-ui); }
+@media (max-width: 420px) { .it-l { font-size: var(--t-ui); } .it-add { padding: 0 9px; } }
+/* the "Popular" pill keeps its old width at the larger step (72.8 px), so no dish name gains a wrap */
+.pop { padding: 1px 6px 2px; letter-spacing: 0; }
+/* 14.88 / 15.52 -> 15.2 */
+.slip-empty, .steps li, .ln-n { font-size: var(--t-small); }
+/* 16.32 / 16.8 / 18.4 / 19.2 -> 17 (the contact submit only; the hero buttons keep their own rule) */
+.strip figcaption, .it-n, .steps b, .contact .btn, .ln-q, .bar-open b { font-size: var(--t-body); }
+/* H1 leads at every width: the H2 grew at 6.4vw against the frozen H1's 6.2vw, so from about 880 to 1100 px every H2
+   outranked the H1 (65.5 vs 63.5 at 1024). 5.6vw keeps the same ends (33.6 at 390, 70.4 at 1440) and stays under the H1. */
+.menu h2, .patio h2, .visit h2, .reviews h2, .faq h2, .contact h2 { font-size: clamp(2.1rem, 5.6vw, 4.4rem); }
+/* phone drop-down nav: 24.8 -> 25.6, the Lilita phone-number step */
+@media (max-width: 1099.98px) { .main-nav a { font-size: 1.6rem; } }
