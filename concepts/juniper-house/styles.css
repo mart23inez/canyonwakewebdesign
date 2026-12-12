@@ -2698,3 +2698,162 @@ html { background: #0b080d; }
 /* credits: 13 cards; the last one ("Shows and seats") closes the grid as a full-width row instead of sitting alone */
 .credits-page .help-list > li:last-child { grid-column: 1 / -1; }
 .nav a { min-width: 24px; text-align: center; }
+
+/* =================================================================
+   HERO, layout F (2026-12-12): a gig poster for the next night.
+   A framed sheet hangs on the dark wall: one inset picture (the poster art), the act billed large in Limelight,
+   the headline and the one button printed over the art's calm side, and a billing rail along the foot.
+   Art: images/hero-art*.webp (16:10) and hero-art-phone*.webp (4:5). Their text-safe zones (left 40% and
+   bottom 22% on desktop, bottom 40% on phones) are where the HTML type sits.
+   ================================================================= */
+.gig { --m: clamp(12px, 1.4vw, 22px); position: relative; isolation: isolate; padding: clamp(14px, 1.5vw, 24px) 0 clamp(30px, 3vw, 52px); overflow-x: clip; }
+.gig::before { content: ""; position: absolute; inset: 0 0 -140px; z-index: -1; pointer-events: none;
+  background: radial-gradient(46% 55% at 50% 34%, rgba(214, 140, 60, .13), transparent 72%), radial-gradient(36% 46% at 90% 72%, rgba(155, 42, 60, .2), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+.gig-wall { width: min(1780px, 100% - var(--gutter) * 2); margin-inline: auto; }
+@media (min-width: 700px) { main > .gig > .gig-wall { grid-column: feature; width: auto; margin-inline: 0; } }
+.gig-sheet { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+  min-height: clamp(560px, calc(100svh - 126px - 50px), 900px); padding: var(--m); border-radius: 3px;
+  background: linear-gradient(180deg, #22172b, #160e1b);
+  box-shadow: 0 0 0 1px rgba(240, 180, 92, .3), inset 0 1px 0 rgba(255, 240, 220, .05), 0 60px 100px -50px #000, 0 0 140px -60px rgba(214, 140, 60, .45); }
+.gig-sheet::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit; opacity: .32; mix-blend-mode: overlay; background: url("images/tex/grain.svg") 0 0 / 220px 220px; }
+/* the printed border: one fine cream rule in the margin, a brass diamond at each corner */
+.gig-rule { position: absolute; inset: calc(var(--m) * .42); z-index: 3; pointer-events: none; border: 1px solid rgba(243, 234, 217, .42); }
+.gig-rule i { position: absolute; width: 7px; height: 7px; background: #f0b45c; transform: rotate(45deg); box-shadow: 0 0 10px rgba(240, 180, 92, .6); }
+.gig-rule i:nth-child(1) { left: -4px; top: -4px; } .gig-rule i:nth-child(2) { right: -4px; top: -4px; }
+.gig-rule i:nth-child(3) { left: -4px; bottom: -4px; } .gig-rule i:nth-child(4) { right: -4px; bottom: -4px; }
+
+/* the inset picture */
+.gig-art { grid-area: 1 / 1; position: relative; z-index: 0; min-height: 0; overflow: hidden; border-radius: 1px; background: #150e19; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .5); }
+.gig-art picture, .gig-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gig-art img { object-fit: cover; object-position: 78% 40%; }
+/* a scrim that keeps the type side and the foot calm */
+.gig-art::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(16, 10, 19, .92) 0%, rgba(16, 10, 19, .78) 32%, rgba(16, 10, 19, .2) 56%, transparent 70%),
+              linear-gradient(0deg, rgba(16, 10, 19, .7), transparent 30%), linear-gradient(180deg, rgba(16, 10, 19, .45), transparent 20%); }
+
+/* the type printed over the art */
+.gig-body { grid-area: 1 / 1; position: relative; z-index: 2; display: grid; grid-template-rows: auto minmax(24px, 1fr) auto; align-content: stretch;
+  padding: clamp(22px, 2.8vw, 50px) clamp(22px, 3.2vw, 58px) clamp(22px, 2.6vw, 44px); }
+.gig-bill { grid-row: 1; max-width: min(100%, 780px, 62%); }
+.gig-pitch { grid-row: 3; max-width: min(100%, 720px, 58%); }
+.gig-date { display: flex; align-items: center; gap: 10px; margin: 0; font: 600 13px/1.5 var(--f-body); letter-spacing: .18em; text-transform: uppercase; color: #f3c9a0; text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
+.gig .gig-act { display: grid; gap: clamp(8px, .8vw, 14px); margin: clamp(18px, 2vw, 32px) 0 0; }
+.gig .hx-k { font: 400 clamp(26px, 2vw, 34px)/1.1 var(--f-hand); letter-spacing: .02em; color: #ffb3c4; }
+.gig .gig-act > b { display: block; font: 400 clamp(42px, 4.5vw, 92px)/1.04 var(--f-marquee); letter-spacing: .005em; color: var(--cream); text-wrap: balance;
+  text-shadow: 0 0 44px rgba(214, 140, 60, .3), 0 3px 22px rgba(0, 0, 0, .75); }
+.gig .hx-meta { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 2px; font-size: clamp(14.5px, 1.05vw, 17px); line-height: 1.6; color: var(--label); text-shadow: 0 1px 10px rgba(0, 0, 0, .9); }
+.gig .hx-meta span + span::before { content: "◆"; display: inline-block; margin: 0 12px; font-size: .55em; vertical-align: .25em; color: #f0b45c; }
+/* the ticket note is its own line, so a wrap never starts with a diamond */
+.gig .hx-meta > span:last-child:not(:first-child) { flex-basis: 100%; color: #d9c9cf; }
+.gig .hx-meta > span:last-child::before { content: none; }
+.gig h1 { margin: 0; font-size: clamp(40px, 3.7vw, 76px); line-height: 1; letter-spacing: -.015em; color: var(--cream);
+  text-shadow: 0 0 60px rgba(214, 140, 60, .2), 0 2px 24px rgba(0, 0, 0, .7); }
+.gig h1 .line { display: block; }
+.gig-act-row { display: flex; align-items: center; gap: 14px clamp(20px, 2vw, 34px); margin-top: clamp(20px, 2vw, 30px); }
+.gig-act-row .btn { flex: none; }
+.gig-lede { max-width: 38ch; font-size: clamp(15.5px, 1.1vw, 18.5px); line-height: 1.55; color: #e2d4d6; text-shadow: 0 1px 12px rgba(0, 0, 0, .9); }
+
+/* the date stub, top right, like the tear-off corner of a show bill */
+.gig-stub { grid-area: 1 / 1; align-self: start; justify-self: end; position: relative; z-index: 2; display: grid; justify-items: center; min-width: 108px;
+  margin: clamp(18px, 2.2vw, 40px) clamp(18px, 2.4vw, 44px) 0 0; padding: 12px 16px 10px; border-radius: 2px; background: #f3ead9; color: #1d1620; text-align: center;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .9), inset 0 0 0 4px #f3ead9, inset 0 0 0 5px rgba(29, 22, 32, .35); }
+.gig-stub:empty { display: none; }
+.gig-stub small { font: 700 12px/1.2 var(--f-body); letter-spacing: .2em; text-transform: uppercase; color: #5a1a2c; }
+.gig-stub b { font: 400 clamp(44px, 3.6vw, 62px)/1 var(--f-marquee); margin: 2px 0; }
+.gig-stub span { margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(29, 22, 32, .45); font: 700 12.5px/1.2 var(--f-body); letter-spacing: .04em; white-space: nowrap; }
+
+/* the level-meter card (Rive) rests on the art's lower right */
+.gig .gig-meter { grid-area: 1 / 1; position: relative; left: auto; top: auto; z-index: 2; align-self: end; justify-self: end; margin: 0 clamp(18px, 2.4vw, 44px) clamp(58px, 5vw, 76px) 0; }
+
+/* the billing rail along the foot of the poster */
+.gig-foot { grid-row: 2; position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px clamp(20px, 2.6vw, 48px);
+  padding: clamp(14px, 1.4vw, 20px) clamp(8px, 1.4vw, 22px) 0; }
+.gig-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 0; margin: 0; font-size: 14px; color: var(--on-dark-2); }
+.gig-facts > div + div::before { content: "◆"; display: inline-block; margin: 0 14px; font-size: 8px; vertical-align: 4px; color: #f0b45c; }
+.gig-facts dd { display: inline; margin: 0; }
+.gig-facts b { margin-right: 6px; font: 600 24px/1 var(--f-display); color: var(--on-dark); }
+.gig-quote { display: grid; gap: 4px; margin: 0; padding-left: clamp(16px, 2vw, 30px); border-left: 1px solid rgba(240, 180, 92, .4); }
+.gig-quote blockquote { margin: 0; font: 600 clamp(15px, 1.05vw, 17px)/1.35 var(--f-display); color: var(--cream); }
+.gig-quote figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.gig-quote figcaption b { font: 400 21px/1 var(--f-hand); color: #ffb3c4; }
+.gig-quote figcaption span { font-size: 12.5px; color: #d8c8cf; }
+/* the stand-in note sits on the art itself, bottom right, like a printer's imprint */
+.gig-credit { grid-area: 1 / 1; align-self: end; justify-self: end; position: relative; z-index: 2; max-width: min(380px, 40%); margin: 0 clamp(18px, 2.4vw, 44px) clamp(14px, 1.4vw, 22px) 0; font-size: 12px; line-height: 1.45; color: #ddd0d5; text-align: right; text-shadow: 0 1px 8px #000; }
+
+/* one calm entrance: the art settles, then the print comes up */
+@media (prefers-reduced-motion: no-preference) {
+  .gig-art img { animation: gigSettle 1.6s var(--ease-out) both; }
+  .gig-bill { animation: gigIn .8s var(--ease-out) .1s both; }
+  .gig-pitch { animation: gigIn .8s var(--ease-out) .22s both; }
+}
+@keyframes gigSettle { from { transform: scale(1.045); } }
+@keyframes gigIn { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 1180px) {
+  .gig-act-row { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 1023px) {
+  .gig .hx-meta { gap: 0 18px; }
+  .gig .hx-meta span + span::before { content: none; }
+  .gig-foot { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .gig-quote { padding: 12px 0 0; border-left: 0; border-top: 1px solid rgba(240, 180, 92, .3); }
+}
+@media (min-width: 700px) and (max-width: 1023px) {
+  .gig-sheet { min-height: 620px; }
+  .gig-art::after { background: linear-gradient(90deg, rgba(16, 10, 19, .92) 0%, rgba(16, 10, 19, .8) 44%, rgba(16, 10, 19, .3) 72%, rgba(16, 10, 19, .1)),
+                                linear-gradient(0deg, rgba(16, 10, 19, .7), transparent 34%); }
+  .gig-act-row { flex-direction: column; align-items: flex-start; }
+  .gig .gig-meter { display: none; }
+}
+
+/* phones: the poster stacks. The 4:5 art keeps the date and the act over its calm lower part;
+   the headline and the button follow straight under it, so both sit on the first screen. */
+@media (max-width: 699px) {
+  .gig { --m: 10px; padding: 10px 0 26px; }
+  .gig-wall { width: calc(100% - 24px); }
+  .gig-sheet { min-height: 0; grid-template-rows: auto auto auto auto; }
+  .gig-rule { inset: 4px; }
+  .gig-art { aspect-ratio: 4 / 5; }
+  .gig-art img { object-position: 50% 0; }
+  .gig-art::after { background: linear-gradient(0deg, rgba(16, 10, 19, .9) 0%, rgba(16, 10, 19, .55) 36%, transparent 56%), linear-gradient(180deg, rgba(16, 10, 19, .7), transparent 22%); }
+  .gig-body { display: contents; }
+  .gig-bill { grid-area: 1 / 1; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; max-width: none; padding: 12px 14px 14px; }
+  .gig-date { align-self: flex-start; gap: 8px; margin: -2px 0 0 -4px; padding: 5px 10px 5px 6px; border-radius: 2px; background: rgba(14, 9, 16, .84); font-size: 11.5px; letter-spacing: .12em; line-height: 1.4; }
+  .gig .gig-act { gap: 6px; margin: 0; }
+  .gig .hx-k { font-size: 24px; }
+  .gig .gig-act > b { font-size: clamp(28px, 8.4vw, 36px); line-height: 1.06; }
+  .gig .hx-meta { gap: 0 14px; font-size: 13.5px; line-height: 1.5; }
+  .gig .hx-meta span + span::before { content: none; }
+  .gig-pitch { grid-row: 2; max-width: none; padding: 16px 6px 0; }
+  .gig h1 { font-size: clamp(34px, 10vw, 40px); }
+  .gig-act-row { flex-direction: column; align-items: stretch; gap: 16px; margin-top: 14px; }
+  .gig-act-row .btn { justify-content: center; }
+  .gig-lede { font-size: 16px; }
+  .gig-stub, .gig .gig-meter { display: none; }
+  .gig-foot { grid-row: 3; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px 6px 6px; }
+  .gig-facts { font-size: 13px; }
+  .gig-facts b { font-size: 21px; margin-right: 5px; }
+  .gig-facts > div + div::before { margin: 0 9px; }
+  .gig-quote { padding-left: 14px; }
+  .gig-credit { grid-area: auto; grid-row: 4; justify-self: start; max-width: none; margin: 0; padding: 10px 6px 4px; text-align: left; text-shadow: none; color: #c9b9c2; }
+}
+@media (max-width: 359px) {
+  .gig .gig-act > b { font-size: 27px; }
+  .gig h1 { font-size: 32px; }
+  .gig-facts > div + div::before { content: none; }
+  .gig-facts { gap: 6px 16px; }
+}
+/* short phones (an SE-size screen): a squarer crop of the same art keeps the headline and the button on the first screen */
+@media (max-width: 699px) and (max-height: 700px) {
+  .gig-art { aspect-ratio: 10 / 9; }
+  .gig-art img { object-position: 50% 100%; }
+  .gig-bill { padding: 10px 12px 12px; }
+  .gig .gig-act { gap: 4px; }
+  .gig .hx-k { font-size: 20px; }
+  .gig .gig-act > b { font-size: 25px; }
+  .gig .hx-meta { font-size: 12.5px; line-height: 1.4; }
+  .gig { padding-top: 8px; }
+  .gig-pitch { padding-top: 12px; }
+  .gig-act-row { margin-top: 12px; }
+}

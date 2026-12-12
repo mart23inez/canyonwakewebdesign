@@ -82,6 +82,9 @@
       '<span class="hx-meta"><span>' + esc(n0.genre) + '</span><span>Set ' + esc(n0.time) + '</span><span>' + (96 - n0.taken.length) + ' of 96 seats open</span><span>Tickets: price added at launch</span></span>';
     if (hc) { hc.href = 'box-office.html?show=' + n0.key; hc.firstChild.textContent = (n0.days === 0 ? 'Choose seats for tonight ' : 'Choose seats '); }
   }
+  /* the poster's date stub (decorative: the same night is in #hero-date for screen readers) */
+  var stub = $('#gig-stub');
+  if (stub) stub.innerHTML = '<small>' + esc(n0.date.short) + '</small><b>' + n0.date.num + '</b><small>' + esc(n0.date.month) + '</small><span>Set ' + esc(n0.time) + '</span>';
   if (window.JHRive) JHRive.set('Lamp', n0.days === 0);
   var mbn = $('#mb-next');
   if (mbn) {
