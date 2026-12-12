@@ -3,6 +3,8 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  // EN/ES: lang.js swaps static text; strings built here go through T() and are redrawn on the 'cwlang' event
+  var T = function (s) { return window.CW ? CW.t(s) : s; };
 
   /* ---- phone menu: opens with a clip wipe, closes with the same motion reversed ---- */
   var btn = $('.menu-btn'), drawer = $('#drawer'), closeT = 0;
@@ -55,8 +57,8 @@
       steps.style.setProperty('--o1', Math.max(0, Math.min(1, t)).toFixed(3));
       steps.style.setProperty('--o2', Math.max(0, Math.min(1, t - 1)).toFixed(3));
       var i = Math.round(t);
-      tag.textContent = names[i]; tag.classList.toggle('is-after', i === 2);
-      thumb.setAttribute('aria-valuenow', i); thumb.setAttribute('aria-valuetext', names[i]);
+      tag.textContent = T(names[i]); tag.classList.toggle('is-after', i === 2);
+      thumb.setAttribute('aria-valuenow', i); thumb.setAttribute('aria-valuetext', T(names[i]));
       btns.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
       tls.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     }
@@ -97,6 +99,7 @@
     btns.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.i); }); });
     tls.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.i); }); });
     render(0);
+    document.addEventListener('cwlang', function () { render(t); });
   }
 
 
@@ -109,7 +112,7 @@
     function syncV() {
       var paused = v.paused;
       vPlay.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      vPlay.setAttribute('aria-label', paused ? 'Play the video' : 'Pause the video');
+      vPlay.setAttribute('aria-label', T(paused ? 'Play the video' : 'Pause the video'));
       big.hidden = !(paused && userPaused);
     }
     function tryPlay() { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { userPaused = true; syncV(); }); }
@@ -119,7 +122,7 @@
     if (vSnd) vSnd.addEventListener('click', function () {
       v.muted = !v.muted;
       vSnd.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
-      vSnd.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+      vSnd.setAttribute('aria-label', T(v.muted ? 'Turn sound on' : 'Turn sound off'));
       if (!v.muted && v.paused) { userPaused = false; tryPlay(); }
     });
     if ('IntersectionObserver' in window) {
@@ -129,15 +132,18 @@
       }, { threshold: .4 }).observe(vbox);
     }
     syncV();
+    document.addEventListener('cwlang', function () { syncV(); if (vSnd) vSnd.setAttribute('aria-label', T(v.muted ? 'Turn sound on' : 'Turn sound off')); });
   }
   /* cabinets still: tap swaps before and after (hover does it with a mouse) */
   $$('.swap').forEach(function (b) {
     b.addEventListener('click', function () {
       var on = b.getAttribute('aria-pressed') !== 'true';
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.setAttribute('aria-label', on ? 'Cabinets: show the before photo' : 'Cabinets: show the after photo');
+      b.setAttribute('aria-label', T(on ? 'Cabinets: show the before photo' : 'Cabinets: show the after photo'));
     });
   });
+
+  document.addEventListener('cwlang', function () { $$('.swap').forEach(function (b) { b.setAttribute('aria-label', T(b.getAttribute('aria-pressed') === 'true' ? 'Cabinets: show the before photo' : 'Cabinets: show the after photo')); }); });
 
   /* ---- drag-to-scroll rows (mouse); touch uses native swipe. Reviews drift slowly, pausing on hover, focus, touch and drag ---- */
   $$('.drag-row').forEach(function (row) {
@@ -191,7 +197,15 @@
   });
 
   /* ---- estimate form: inline errors, confirmation card, nothing is sent ---- */
-  var form = $('#est-form'), done = $('#est-done');
+  var form = $('#est-form'), done = $('#est-done'), lastPicked = [];
+  // the job types read back in the confirmation ("interior and exterior" / "interior y exterior")
+  var PROJ_ES = { 'interior': 'interior', 'exterior': 'exterior', 'cabinets': 'gabinetes', 'popcorn ceiling': 'techo popcorn', 'bathroom / shower': 'baño / regadera', 'commercial': 'comercial' };
+  function showProject() {
+    var out = $('[data-out="project"]', done); if (!out || !lastPicked.length) return;
+    var es = window.CW && CW.lang() === 'es', p = lastPicked.map(function (x) { return es ? (PROJ_ES[x] || x) : x; });
+    out.textContent = p.length > 1 ? p.slice(0, -1).join(', ') + (es ? ' y ' : ' and ') + p[p.length - 1] : p[0];
+  }
+  document.addEventListener('cwlang', showProject);
   if (form) {
     var rules = [
       ['f-town', 'err-town', function (v) { return v.trim().length > 1; }],
@@ -218,9 +232,8 @@
       if (!picked.length) bad = boxes[0];
       rules.forEach(function (r) { if (!check(r[0], r[1], r[2], true) && !bad) bad = document.getElementById(r[0]); });
       if (bad) { bad.focus(); return; }
-      var list = picked.length > 1 ? picked.slice(0, -1).join(', ') + ' and ' + picked[picked.length - 1] : picked[0];
+      lastPicked = picked; showProject();
       $('[data-out="name"]', done).textContent = document.getElementById('f-name').value.trim().split(/\s+/)[0];
-      $('[data-out="project"]', done).textContent = list;
       $('[data-out="town"]', done).textContent = document.getElementById('f-town').value.trim();
       $('[data-out="email"]', done).textContent = document.getElementById('f-email').value.trim();
       form.hidden = true; done.hidden = false; done.focus();

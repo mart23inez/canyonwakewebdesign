@@ -1055,3 +1055,23 @@ h3 { font-size: clamp(1.15rem, 2.5vw, 1.35rem); font-weight: 700; line-height: 1
 .motto-stage::after { display: none; }
 .hk-rock { transform-origin: 284px 291px; }
 .hk-wheel * { vector-effect: non-scaling-stroke; }
+
+/* ---------- EN / ES switch ---------- */
+html.es-pending body { visibility: hidden; }
+.lang { flex: none; display: inline-flex; padding: 2px; border-radius: var(--radius, 8px); border: 2px solid var(--line); background: #fff; }
+.lang-btn { min-width: 34px; height: 36px; padding: 0 7px; border: 0; border-radius: calc(var(--radius, 8px) - 2px); background: transparent; color: var(--ink); font: 800 .74rem/1 var(--body); letter-spacing: .07em; cursor: pointer; transition: background .2s, color .2s; }
+.lang-btn:hover { background: var(--mist); }
+.lang-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.lang-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+@media (max-width: 459px) { .head-row { gap: .3rem; } .lang-btn { min-width: 30px; padding: 0 5px; } }
+@media (max-width: 359px) {
+  .brand-emblem { height: 2.5rem; }
+  .brand-name { font-size: .92rem; }
+  .brand { gap: .35rem; }
+  .lang-btn { min-width: 26px; height: 34px; padding: 0 4px; font-size: .7rem; }
+  .head-phone, .menu-btn { min-width: 40px; width: 40px; min-height: 40px; padding: 0; }
+}
+@media (min-width: 360px) and (max-width: 459px) {
+  .brand-name { white-space: normal; font-size: 1.1rem; line-height: 1.02; }
+  .brand-name span { display: block; }
+}

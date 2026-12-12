@@ -3,6 +3,9 @@
   var doc = document.documentElement;
   doc.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // EN/ES: lang.js swaps the static text; strings this script builds go through T() and are redrawn on the 'cwlang' event
+  var T = function (s) { return window.CW ? CW.t(s) : s; };
+  var isES = function () { return window.CW && CW.lang() === 'es'; };
 
   /* ---------- Header height for the drawer ---------- */
   var head = document.querySelector('.site-head');
@@ -15,13 +18,13 @@
     clearTimeout(closeT); setHead();
     drawer.hidden = false; drawer.classList.remove('is-closing');
     requestAnimationFrame(function () { requestAnimationFrame(function () { drawer.classList.add('is-open'); }); });
-    btn.setAttribute('aria-expanded', 'true'); label.textContent = 'Close';
+    btn.setAttribute('aria-expanded', 'true'); label.textContent = T('Close');
     document.body.style.overflow = 'hidden';
   }
   function closeMenu(focusBtn) {
     if (btn.getAttribute('aria-expanded') !== 'true') return;
     drawer.classList.add('is-closing'); drawer.classList.remove('is-open');
-    btn.setAttribute('aria-expanded', 'false'); label.textContent = 'Menu';
+    btn.setAttribute('aria-expanded', 'false'); label.textContent = T('Menu');
     document.body.style.overflow = '';
     closeT = setTimeout(function () { drawer.hidden = true; drawer.classList.remove('is-closing'); }, reduce ? 0 : 520);
     if (focusBtn) btn.focus();
@@ -41,16 +44,17 @@
     } catch (e) { var n = new Date(); return { d: n.getDay(), m: n.getHours() * 60 + n.getMinutes() }; }
   }
   function nextOpen(d, m) {
-    var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    if (d >= 2 && d <= 6 && m < 540) return 'today at 9 am';
-    for (var k = 1; k <= 7; k++) { var nd = (d + k) % 7; if (nd >= 2 && nd <= 6) return (k === 1 ? 'tomorrow' : names[nd]) + ' at 9 am'; }
+    var es = isES(), names = es ? ['el domingo', 'el lunes', 'el martes', 'el miércoles', 'el jueves', 'el viernes', 'el sábado'] : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    if (d >= 2 && d <= 6 && m < 540) return es ? 'hoy a las 9 am' : 'today at 9 am';
+    for (var k = 1; k <= 7; k++) { var nd = (d + k) % 7; if (nd >= 2 && nd <= 6) return (k === 1 ? (es ? 'mañana' : 'tomorrow') : names[nd]) + (es ? ' a las 9 am' : ' at 9 am'); }
   }
   function paintHours() {
     var t = shopNow(), open = t.d >= 2 && t.d <= 6 && t.m >= 540 && t.m < 1020;
-    var heroTxt = open ? 'Open now · walk-ins until 5 pm' : 'Closed now · opens ' + nextOpen(t.d, t.m);
+    var es = isES();
+    var heroTxt = open ? (es ? 'Abierto ahora · sin cita hasta las 5 pm' : 'Open now · walk-ins until 5 pm') : (es ? 'Cerrado ahora · abre ' : 'Closed now · opens ') + nextOpen(t.d, t.m);
     var hs = document.querySelector('[data-status]'); if (hs) hs.textContent = heroTxt;
     var chip = document.querySelector('.chip-live'); if (chip) chip.classList.toggle('is-open', open);
-    var on = document.querySelector('[data-open]'); if (on) { on.classList.toggle('is-open', open); on.querySelector('[data-open-text]').textContent = open ? 'Open now, walk in until 5 pm' : 'Closed now · opens ' + nextOpen(t.d, t.m); }
+    var on = document.querySelector('[data-open]'); if (on) { on.classList.toggle('is-open', open); on.querySelector('[data-open-text]').textContent = open ? (es ? 'Abierto ahora, llega sin cita hasta las 5 pm' : 'Open now, walk in until 5 pm') : (es ? 'Cerrado ahora · abre ' : 'Closed now · opens ') + nextOpen(t.d, t.m); }
     document.querySelectorAll('.hours tr').forEach(function (r) { r.classList.toggle('today', +r.dataset.day === t.d); });
   }
   paintHours(); setInterval(paintHours, 60000);
@@ -80,23 +84,26 @@
   };
   var tabs = [].slice.call(document.querySelectorAll('.pick')), panel = document.getElementById('ch-panel');
   var body = panel && panel.querySelector('.ch-body'), chImg = panel && panel.querySelector('[data-ch-img]'), swapT = 0;
+  function renderCut(c) {
+    body.querySelector('[data-ch="kicker"]').textContent = T('Style ' + c.n + ' of the chair');
+    body.querySelector('[data-ch="name"]').textContent = T(c.name);
+    body.querySelector('[data-ch="desc"]').textContent = T(c.desc);
+    body.querySelector('[data-ch="time"]').textContent = T(c.time);
+    body.querySelector('[data-ch="upkeep"]').textContent = T(c.up);
+    body.querySelector('[data-ch="ask"]').textContent = T(c.ask);
+    body.querySelector('[data-ch-meter="sides"]').style.setProperty('--v', c.sides);
+    body.querySelector('[data-ch-meter="top"]').style.setProperty('--v', c.top);
+    var src = U + c.img + '?auto=format&fit=crop&w=900&h=700&q=70';
+    if (chImg.getAttribute('src') !== src) chImg.src = src;
+    chImg.alt = T(c.alt);
+  }
   function setCut(tab, focus) {
     var c = CUTS[tab.dataset.cut]; if (!c) return;
     tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
     panel.setAttribute('aria-labelledby', tab.id);
     if (focus) tab.focus();
     document.dispatchEvent(new CustomEvent('cut:pick'));
-    var apply = function () {
-      body.querySelector('[data-ch="kicker"]').textContent = 'Style ' + c.n + ' of the chair';
-      body.querySelector('[data-ch="name"]').textContent = c.name;
-      body.querySelector('[data-ch="desc"]').textContent = c.desc;
-      body.querySelector('[data-ch="time"]').textContent = c.time;
-      body.querySelector('[data-ch="upkeep"]').textContent = c.up;
-      body.querySelector('[data-ch="ask"]').textContent = c.ask;
-      body.querySelector('[data-ch-meter="sides"]').style.setProperty('--v', c.sides);
-      body.querySelector('[data-ch-meter="top"]').style.setProperty('--v', c.top);
-      chImg.src = U + c.img + '?auto=format&fit=crop&w=900&h=700&q=70'; chImg.alt = c.alt;
-    };
+    var apply = function () { renderCut(c); };
     clearTimeout(swapT);
     if (reduce) { apply(); return; }
     body.classList.add('is-swapping'); chImg.classList.add('is-swapping');
@@ -171,12 +178,22 @@
       var open = !list.classList.contains('show-all');
       list.classList.toggle('show-all', open);
       more.setAttribute('aria-expanded', String(open));
-      more.firstChild.nodeValue = open ? 'Fewer questions ' : 'More questions ';
+      more.firstChild.nodeValue = T(open ? 'Fewer questions' : 'More questions') + ' ';
       more.querySelector('span').textContent = open ? '−' : '+';
       if (open) { var first = list.querySelector('.q.is-extra summary'); if (first) first.focus(); }
       else { layoutFaq(); list.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
     });
   }
+
+  /* ---------- Language change: redraw everything this script wrote itself ---------- */
+  document.addEventListener('cwlang', function () {
+    label.textContent = T(btn.getAttribute('aria-expanded') === 'true' ? 'Close' : 'Menu');
+    paintHours();
+    var on = document.querySelector('.svc.is-on'); if (on && tag) tag.textContent = on.querySelector('h3').textContent;
+    var cur = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0];
+    if (cur && CUTS[cur.dataset.cut]) renderCut(CUTS[cur.dataset.cut]);
+    if (more) more.firstChild.nodeValue = T(list.classList.contains('show-all') ? 'Fewer questions' : 'More questions') + ' ';
+  });
 
   /* ---------- Reveals: alternate left / right ---------- */
   if (!reduce && 'IntersectionObserver' in window) {

@@ -1074,3 +1074,20 @@ h1 { text-shadow: none; }
 .pt-lead { margin: 12px 0 0; font-weight: 760; font-size: clamp(1.1rem, 1rem + .5vw, 1.45rem); color: #fff; letter-spacing: .01em; }
 @media (max-width: 600px) { .page-top h1 { font-size: 2rem; } }
 @media (min-width: 900px) { .page-top h1 { max-width: 24ch; font-size: clamp(2.4rem, 1.2rem + 2.8vw, 4.4rem); } }
+
+/* ---------- EN / ES switch ---------- */
+html.es-pending body { visibility: hidden; }
+.lang { flex: none; display: inline-flex; padding: 2px; border-radius: 999px; border: 2px solid rgba(245, 238, 226, .35); }
+.lang-btn { min-width: 34px; height: 36px; padding: 0 7px; border: 0; border-radius: 999px; background: transparent; color: #F3EADB; font: 700 .74rem/1 inherit; font-family: inherit; letter-spacing: .08em; cursor: pointer; transition: background .25s, color .25s; }
+.lang-btn:hover { background: rgba(245, 238, 226, .1); }
+.lang-btn[aria-pressed="true"] { background: var(--tape); color: var(--ink); }
+.lang-btn:focus-visible { outline: 2px solid var(--tape); outline-offset: 1px; }
+html[lang="es"] .map figcaption::before { content: "Arrastre el mapa · "; }
+@media (max-width: 560px) { .head-row { gap: 8px; } }
+@media (max-width: 360px) {
+  .head-row { gap: 5px; }
+  .brand img { height: 36px; }
+  .lang-btn { min-width: 26px; height: 32px; padding: 0 4px; font-size: .7rem; }
+  .head-call { min-width: 40px; padding: 0 10px; min-height: 40px; }
+  .menu-btn { min-width: 40px; padding: 0 9px; min-height: 40px; }
+}

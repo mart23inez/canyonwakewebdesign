@@ -4,6 +4,9 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // EN/ES: lang.js swaps static text; strings built here go through T() and are redrawn on the 'cwlang' event
+  var T = function (s) { return window.CW ? CW.t(s) : s; };
+  var isES = function () { return window.CW && CW.lang() === 'es'; };
   document.documentElement.classList.add('js');
 
   /* ---- phone menu: drops open, and closes by playing the same motion backwards ---- */
@@ -46,7 +49,7 @@
   $$('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
       var label = $('span', b), txt = b.getAttribute('data-copy');
-      var done = function () { label.textContent = 'Copied'; setTimeout(function () { label.textContent = 'Copy'; }, 1800); };
+      var done = function () { label.textContent = T('Copied'); setTimeout(function () { label.textContent = T('Copy'); }, 1800); };
       if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, done); else done();
     });
   });
@@ -84,9 +87,10 @@
     btn.addEventListener('click', function () {
       var open = list.classList.toggle('show-all');
       btn.setAttribute('aria-expanded', String(open));
-      btn.firstChild.textContent = open ? 'Fewer questions ' : 'More questions ';
+      btn.firstChild.textContent = T(open ? 'Fewer questions' : 'More questions') + ' ';
       if (open) { var first = $$('.faq-item', list)[window.innerWidth >= 900 ? 5 : 3]; if (first) $('summary', first).focus(); }
     });
+    document.addEventListener('cwlang', function () { btn.firstChild.textContent = T(list.classList.contains('show-all') ? 'Fewer questions' : 'More questions') + ' '; });
   });
 
   /* ---- reveal on scroll ---- */
@@ -123,17 +127,17 @@
       var size = val('size'), junk = val('junk');
       var items = $$('input[name="items"]:checked', form).map(function (i) { return i.value; });
       var packing = $('input[name="packing"]', form).checked;
-      set('size', size || 'Pick a size', !size);
-      var itemTxt = items.filter(function (i) { return i !== 'None'; }).join(', ');
-      if (!itemTxt && items.length) itemTxt = 'Nothing heavy';
-      if (packing) itemTxt = (itemTxt ? itemTxt + ' + ' : '') + 'packing & wrap';
+      set('size', size ? T(size) : T('Pick a size'), !size);
+      var itemTxt = items.filter(function (i) { return i !== 'None'; }).map(T).join(', ');
+      if (!itemTxt && items.length) itemTxt = T('Nothing heavy');
+      if (packing) itemTxt = (itemTxt ? itemTxt + ' + ' : '') + T('packing & wrap');
       set('items', itemTxt || '—', !itemTxt);
-      set('junk', junk ? (junk === 'No junk' ? 'No haul-away' : junk) : '—', !junk);
+      set('junk', junk ? T(junk === 'No junk' ? 'No haul-away' : junk) : '—', !junk);
       var special = items.some(function (i) { return HEAVY.indexOf(i) > -1; });
       out('fragile').hidden = !special;
       out('note').textContent = special
-        ? 'Heavy piece flagged. The crew brings the right gear and enough hands, and confirms it when they call.'
-        : 'Heavy pieces get the right gear and crew size. The crew confirms it when they call.';
+        ? T('Heavy piece flagged. The crew brings the right gear and enough hands, and confirms it when they call.')
+        : T('Heavy pieces get the right gear and crew size. The crew confirms it when they call.');
       var done = { size: !!size, items: items.length > 0 || packing, junk: !!junk };
       var count = 0;
       $$('.step', form).forEach(function (s) { var d = done[s.dataset.step]; s.classList.toggle('done', d); if (d) count++; });
@@ -156,6 +160,7 @@
       bx.classList.remove('hop'); void bx.offsetWidth; bx.classList.add('hop');
     });
     update(true);
+    document.addEventListener('cwlang', function () { update(true); });
   });
 
   /* ---- plain quote form: fills in a move label sent from the picker, checks the required fields, shows a confirmation card ---- */
@@ -163,7 +168,7 @@
     var card = form.parentNode.querySelector('[data-sent]');
     var planBox = $('[data-plan]', form), planField = $('input[name="move_plan"]', form);
     var q = new URLSearchParams(location.search);
-    var rows = [];
+    var rows = [], renderPlan = function () {};
     if (q.get('size')) rows.push(['Size', q.get('size')]);
     var items = q.getAll('items').filter(function (i) { return i && i !== 'None'; });
     var heavy = items.join(', ');
@@ -173,10 +178,14 @@
     if (q.get('junk')) rows.push(['Junk', q.get('junk') === 'No junk' ? 'No haul-away' : q.get('junk')]);
     if (rows.length && planBox) {
       var dl = $('[data-plan-list]', planBox);
-      rows.forEach(function (r) {
-        var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
-        dt.textContent = r[0]; dd.textContent = r[1]; d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
-      });
+      renderPlan = function () {
+        dl.innerHTML = '';
+        rows.forEach(function (r) {
+          var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+          dt.textContent = T(r[0]); dd.textContent = r[1].split(' + ').map(function (p) { return p.split(', ').map(T).join(', '); }).join(' + '); d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
+        });
+      };
+      renderPlan();
       planBox.hidden = false;
       planField.value = rows.map(function (r) { return r[0] + ': ' + r[1]; }).join(' | ');
       // land on the form when arriving from the picker
@@ -188,13 +197,19 @@
       email: function (v) { return !v ? 'Please add an email so the crew can reply.' : (/^\S+@\S+\.\S+$/.test(v) ? '' : 'That email looks incomplete, e.g. name@example.com.'); },
       town: function (v) { return v ? '' : 'Which town or ZIP is the job in?'; }
     };
+    var sentPhone = '';
+    function showPhone() { $('[data-sent-phone]', card).textContent = sentPhone ? (isES() ? ' o una llamada al ' : ' or a call to ') + sentPhone : ''; }
+    document.addEventListener('cwlang', function () {
+      renderPlan(); showPhone();
+      $$('[aria-invalid="true"]', form).forEach(function (f) { if (RULES[f.name]) check(f); });
+    });
     function check(f) {
       var msg = RULES[f.name](f.value.trim());
       var err = f.parentNode.querySelector('.field-err');
       f.setAttribute('aria-invalid', String(!!msg));
       if (msg) {
         if (!err) { err = document.createElement('span'); err.className = 'field-err'; err.id = 'err-' + f.name; f.parentNode.appendChild(err); f.setAttribute('aria-describedby', err.id); }
-        err.textContent = msg;
+        err.textContent = T(msg);
       } else if (err) { err.remove(); f.removeAttribute('aria-describedby'); }
       return !msg;
     }
@@ -212,7 +227,7 @@
       var name = $('[name="name"]', form).value.trim().split(/\s+/)[0];
       var phone = $('[name="phone"]', form).value.trim();
       $('[data-sent-name]', card).textContent = name ? ', ' + name : '';
-      $('[data-sent-phone]', card).textContent = phone ? ' or a call to ' + phone : '';
+      sentPhone = phone; showPhone();
       form.hidden = true; card.hidden = false;
       card.focus({ preventScroll: true });
       card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });

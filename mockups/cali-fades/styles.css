@@ -514,3 +514,25 @@ address strong { display: block; font: 400 1.25rem "Rye", serif; }
 
 /* round 4: responsive hero <picture> wrappers are layout-neutral */
 .frame picture { display: contents; }
+
+/* ---------- EN / ES switch ---------- */
+html.es-pending body { visibility: hidden; }
+.lang { flex: none; display: inline-flex; padding: 2px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(244, 242, 238, .04); }
+.lang-btn { min-width: 36px; height: 38px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent; color: var(--grey); font: 700 .76rem/1 "Figtree", system-ui, sans-serif; letter-spacing: .08em; cursor: pointer; transition: background .25s, color .25s; }
+.lang-btn:hover { color: var(--white); }
+.lang-btn[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+.lang-btn:focus-visible { outline: 2px solid var(--white); outline-offset: 1px; }
+html[lang="es"] .ch-hex::after { content: "La luz sobre tu silla"; }
+@media (max-width: 760px) { .lang-btn { min-width: 32px; padding: 0 6px; } }
+@media (max-width: 360px) {
+  .head-row { gap: 6px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 38px; height: 38px; }
+  .bw-name { font-size: .95rem; }
+  .lang-btn { min-width: 26px; height: 34px; padding: 0 4px; font-size: .7rem; }
+  .head-call, .menu-btn { width: 42px; min-width: 42px; min-height: 42px; }
+}
+@media (max-width: 480px) { .hc-short { display: none; } .head-call { width: 44px; min-width: 44px; padding: 0; justify-content: center; } }
+@media (max-width: 480px) { .head-row { gap: 8px; } .brand { gap: 9px; } .bw-name { font-size: 1.08rem; } .bw-sub { letter-spacing: .26em; } }
+@media (max-width: 360px) { .head-row { gap: 6px; } .bw-name { font-size: .95rem; } }
+html[lang="es"] .hours tr.today th::after { content: " · hoy"; }

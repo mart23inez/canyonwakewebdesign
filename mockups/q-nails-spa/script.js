@@ -94,12 +94,13 @@
       cam.style.transform = 'translate(' + (250 - c[0] * s) + 'px, ' + (200 - c[1] * s) + 'px) scale(' + s + ')';
       $$('.city').forEach(function (g) { g.classList.toggle('on', g.dataset.city === key); });
       if (!reduce) { pinIn.classList.remove('drop'); void pinIn.getBoundingClientRect(); pinIn.classList.add('drop'); }
-      cap.textContent = data[key].cap;
+      cap.textContent = data[key].cap; if (window.CW) CW.apply(cap);
     }
     function fill(key) {
       var d = data[key];
       ['eyebrow', 'city', 'addr', 'phone', 'hours', 'actions'].forEach(function (k) { F(k).innerHTML = d[k]; });
       markToday(panel);
+      if (window.CW) CW.apply(panel);
     }
     function select(key, focus) {
       var b = tabs.filter(function (t) { return t.dataset.loc === key; })[0];

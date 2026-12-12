@@ -555,3 +555,30 @@ section { position: relative; }
 .picon canvas { opacity: 0; }
 .picon.is-live canvas { opacity: 1; }
 .picon.is-live .poster { opacity: 0; }
+/* ---------- EN / ES switch ---------- */
+html.es-pending body { visibility: hidden; }
+.lang { flex: none; display: inline-flex; padding: 2px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .6); }
+.lang-btn { min-width: 34px; height: 38px; padding: 0 7px; border: 0; border-radius: 999px; background: transparent; color: var(--plum); font: 700 .74rem/1 "Figtree", system-ui, sans-serif; letter-spacing: .07em; cursor: pointer; transition: background .25s, color .25s; }
+.lang-btn:hover { background: rgba(178, 58, 94, .1); }
+.lang-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.lang-btn:focus-visible { outline: 2px solid var(--lacquer); outline-offset: 1px; }
+@media (max-width: 400px) {
+  .head-in { gap: 6px; }
+  .brand { gap: 6px; }
+  .brand-word { font-size: 1.12rem; }
+  .lang-btn { min-width: 30px; padding: 0 5px; }
+}
+@media (max-width: 360px) {
+  .head-in { gap: 4px; }
+  .mark { width: 36px; height: 36px; }
+  .brand { gap: 5px; }
+  .brand-word { font-size: .98rem; }
+  .lang-btn { min-width: 26px; height: 34px; padding: 0 4px; font-size: .7rem; }
+  .head-call, .menu-btn { min-width: 40px; width: 40px; height: 40px; padding: 0; }
+}
+/* Spanish labels are longer ("Dirección", "Teléfono") */
+html[lang="es"] .lp-facts > div { grid-template-columns: 124px 1fr; }
+html[lang="es"] .lp-facts dt { letter-spacing: .05em; }
+@media (min-width: 640px) { html[lang="es"] .lp-facts > div { grid-template-columns: 132px 1fr; } }
+html[lang="es"] .week li.today span:first-child::after { content: " · hoy"; }
+.week li.today span:last-child { white-space: nowrap; }
