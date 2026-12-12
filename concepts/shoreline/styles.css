@@ -3079,3 +3079,13 @@ html.es-pending body { visibility: hidden; }
 .cred-list a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .see-tel a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* launch look (2026-12-12): one quiet, always-visible label by the reviews heading; the per-ticket tags hide unless ?notes=1 */
+.said-sample { margin: .7rem 0 0; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--roast); font-variation-settings: "FLAR" 100; }
+/* the FAQ numbers count only the questions on show (Q01, hours, is an owner note) */
+.faq-board { counter-reset: fq; }
+.faq-board .faq-q { counter-increment: fq; }
+.faq-board .fq-n { font-size: 0; letter-spacing: 0; }
+.faq-board .fq-n::before { content: counter(fq, decimal-leading-zero); font-size: .85rem; letter-spacing: .06em; }
+/* with "About these prices" hidden, the menu end splits in two, not three with a gap */
+@media (min-width: 761px) { html:not(.show-notes) .menu-end { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

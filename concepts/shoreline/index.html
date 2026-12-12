@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* owner notes: hidden unless ?notes=1 (kept for the tab) */(function(d){try{var m=/[?&]notes=([01])/.exec(location.search);if(m)sessionStorage.setItem('cw-notes',m[1]);if((m?m[1]:sessionStorage.getItem('cw-notes'))==='1')d.classList.add('show-notes')}catch(e){}})(document.documentElement)</script><style>html:not(.show-notes) .owner-note{display:none!important}</style>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coffee &amp; Breakfast on Main Street, Lake Elsinore | Shoreline Coffee House (concept)</title>
@@ -11,7 +12,7 @@
 <link rel="preload" href="fonts/caprasimo-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/commissioner-oblique-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2719%27 fill=%27%232A1B14%27/%3E%3Cpath d=%27M8 26c3-3 5.5-3 8 0s5 3 8 0 5.5-3 8 0%27 fill=%27none%27 stroke=%27%23E9C99A%27 stroke-width=%272.2%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M14 13h12v3a6 6 0 0 1-12 0z%27 fill=%27%23E9C99A%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=up1212d">
+<link rel="stylesheet" href="styles.css?v=ll3">
 <script>document.documentElement.classList.add('js')</script>
 <script>try{if(/[?&]lang=es\b/.test(location.search)||(!/[?&]lang=en\b/.test(location.search)&&localStorage.getItem('shoreline-lang')==='es'))document.documentElement.classList.add('es-pending')}catch(e){}</script>
 <!-- Fictional concept site: no LocalBusiness schema on purpose (site-builder rule). -->
@@ -19,7 +20,7 @@
 <body data-page="index">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="notice" role="note">
+<div class="notice owner-note" role="note">
   <p><span class="notice-long">A concept website by Canyon Wake Web Design. Shoreline Coffee House is a fictional café: the photos are illustrative and the prices are samples.</span><span class="notice-short">Concept by Canyon Wake. Fictional café, sample prices.</span></p>
 </div>
 
@@ -70,7 +71,7 @@
         </div>
         <dl class="hero-facts">
           <dt>Where</dt><dd>Main Street, historic downtown</dd>
-          <dt>Hours</dt><dd><span class="ph">The café adds its hours</span></dd>
+          <dt class="owner-note">Hours</dt><dd class="owner-note"><span class="ph">The café adds its hours</span></dd>
           <dt>Order</dt><dd><a class="text-link" href="order.html#order">Ahead for pickup</a></dd>
         </dl>
       </div>
@@ -78,7 +79,7 @@
     </div>
     <figure class="hero-photo">
       <img src="images/photos/1613048998835-efa6e3e3dc1b-2000x900-1932c9.webp" srcset="images/photos/1613048998835-efa6e3e3dc1b-1100x495-c00981.webp 1100w, images/photos/1613048998835-efa6e3e3dc1b-2000x900-1932c9.webp 2000w" sizes="100vw" width="2000" height="900" fetchpriority="high" alt="A Spanish-style stucco corner building with a red tile roof, arched windows and a street clock, palms overhead on a sunny morning">
-      <figcaption class="cap">Illustrative photo. The café's own front goes here.</figcaption>
+      <figcaption class="cap owner-note">Illustrative photo. The café's own front goes here.</figcaption>
     </figure>
   </section>
 
@@ -108,7 +109,7 @@
               <li><a class="lead-go" href="order.html?add=Avocado%20toast#order"><span class="nm">Avocado toast</span><span class="dots"></span><span class="pr">$12.00</span><span class="sr-only">: start a pickup ticket with it</span></a></li>
               <li><a class="lead-go" href="order.html?add=Almond%20croissant#order"><span class="nm">Almond croissant</span><span class="dots"></span><span class="pr">$5.75</span><span class="sr-only">: start a pickup ticket with it</span></a></li>
             </ul>
-            <p class="note">Tap a line to put it on a pickup ticket. Nine sections, every item described; sample prices for this concept, the café sets its own.</p>
+            <p class="note">Tap a line to put it on a pickup ticket. Nine sections, every item described<span class="owner-note">; sample prices for this concept, the café sets its own</span>.</p>
             <a class="text-link stretch" href="menu.html">Read the full menu</a>
           </div>
           <figure class="plate"><img src="images/photos/1635107420756-9f930ed6c97b-460x460-a49b41.webp" srcset="images/photos/1635107420756-9f930ed6c97b-253x253-b6637e.webp 253w, images/photos/1635107420756-9f930ed6c97b-460x460-a49b41.webp 460w" sizes="(min-width: 900px) 33vw, 100vw" width="460" height="460" loading="lazy" decoding="async" alt="A breakfast burrito cut in half on a green plate beside a coffee"></figure>
@@ -153,7 +154,7 @@
               <div class="rc-head">
                 <svg class="rc-logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5"/><path d="M8 25c3-3 5.5-3 8 0s5 3 8 0 5.5-3 8 0"/><path d="M8 30c3-3 5.5-3 8 0s5 3 8 0 5.5-3 8 0" opacity=".55"/><path class="cup" d="M15 15.5h10V17a5 5 0 0 1-10 0z"/></svg>
                 <p class="rc-name">Shoreline</p>
-                <p class="rc-meta"><span>Pickup ticket</span><span>Sample</span></p>
+                <p class="rc-meta"><span>Pickup ticket</span><span class="owner-note">Sample</span></p>
               </div>
               <p class="rc-cols"><span>Qty</span><span>Item</span><span>Amt</span></p>
               <div class="rc-lines">
@@ -163,7 +164,7 @@
               </div>
               <div class="rc-totals">
                 <p class="rc-total"><span>Estimate</span><span>$37.75</span></p>
-                <p class="rc-fine">Sample prices. Pay at pickup.</p>
+                <p class="rc-fine"><span class="owner-note">Sample prices. </span>Pay at pickup.</p>
               </div>
               <div class="rc-barcode"></div>
             </div>
@@ -234,8 +235,9 @@
   <section class="said-sec" id="said" aria-labelledby="said-title">
     <div class="wrap">
       <div class="sec-head said-head">
-        <h2 id="said-title" class="h-l">Said at the pickup end</h2>
-        <p>What a morning here could sound like, pinned up with the order that started it. <span class="tag-sample">Sample reviews: fictional, written for this concept. The caf&eacute;&rsquo;s real ones replace them.</span></p>
+        <div class="said-title"><h2 id="said-title" class="h-l">Said at the pickup end</h2>
+        <p class="said-sample">Sample reviews</p></div>
+        <p>What a morning here could sound like, pinned up with the order that started it. <span class="tag-sample owner-note">Sample reviews: fictional, written for this concept. The caf&eacute;&rsquo;s real ones replace them.</span></p>
       </div>
     </div>
     <div class="said-rail" data-said tabindex="0" role="region" aria-label="Sample reviews, fictional">
@@ -245,56 +247,56 @@
           <p class="said-order">1 &times; Cortado<br>1 &times; Almond croissant</p>
           <blockquote><p>I walk up from the lake most mornings and the cortado tastes the same every time. They had my order down by the second visit.</p></blockquote>
           <p class="said-by"><b>Marisol</b><span>walks up from the lake</span></p>
-          <p class="said-tag">Sample review &middot; fictional</p>
+          <p class="said-tag owner-note">Sample review &middot; fictional</p>
         </li>
         <li class="said-tk" data-rv="hang">
           <p class="said-top"><span>Order</span><span>No. 027</span></p>
           <p class="said-order">1 &times; Pour-over<br>1 &times; Avocado toast</p>
           <blockquote><p>Got a seat at the window bar with an outlet and worked until lunch. Nobody rushed me, and the pour-over was worth the four minutes.</p></blockquote>
           <p class="said-by"><b>Dev</b><span>laptop, window bar</span></p>
-          <p class="said-tag">Sample review &middot; fictional</p>
+          <p class="said-tag owner-note">Sample review &middot; fictional</p>
         </li>
         <li class="said-tk" data-rv="hang">
           <p class="said-top"><span>Order</span><span>No. 031</span></p>
           <p class="said-order">2 &times; Bacon, egg &amp; potato burrito<br>2 &times; Cold brew</p>
           <blockquote><p>Sent the ticket from the car and the burritos were wrapped and waiting. They were still hot when we got down to the water.</p></blockquote>
           <p class="said-by"><b>Tanya</b><span>ordered ahead</span></p>
-          <p class="said-tag">Sample review &middot; fictional</p>
+          <p class="said-tag owner-note">Sample review &middot; fictional</p>
         </li>
         <li class="said-tk" data-rv="hang">
           <p class="said-top"><span>Order</span><span>No. 042</span></p>
           <p class="said-order">2 &times; Coffee to go box<br>12 &times; Breakfast burrito</p>
           <blockquote><p>Asked for coffee and burritos for twelve the day before. Everything was labelled, boxed and ready when I walked in.</p></blockquote>
           <p class="said-by"><b>Rob</b><span>group order</span></p>
-          <p class="said-tag">Sample review &middot; fictional</p>
+          <p class="said-tag owner-note">Sample review &middot; fictional</p>
         </li>
         <li class="said-tk" data-rv="hang">
           <p class="said-top"><span>Order</span><span>No. 056</span></p>
           <p class="said-order">1 &times; Horchata latte<br>1 &times; Babyccino</p>
           <blockquote><p>Every price is on the wall, so no surprises at the register. My daughter got her own babyccino and felt very grown up.</p></blockquote>
           <p class="said-by"><b>Priya</b><span>Saturday, with a small one</span></p>
-          <p class="said-tag">Sample review &middot; fictional</p>
+          <p class="said-tag owner-note">Sample review &middot; fictional</p>
         </li>
         <li class="said-tk" data-rv="hang">
           <p class="said-top"><span>Order</span><span>No. 063</span></p>
           <p class="said-order">1 &times; Chilaquiles<br>1 &times; Iced black tea</p>
           <blockquote><p>The chilaquiles came out crisp at the edges with the egg still runny. I sat on the patio and watched Main Street wake up.</p></blockquote>
           <p class="said-by"><b>Luis</b><span>patio, before work</span></p>
-          <p class="said-tag">Sample review &middot; fictional</p>
+          <p class="said-tag owner-note">Sample review &middot; fictional</p>
         </li>
         <li class="said-tk" data-rv="hang">
           <p class="said-top"><span>Order</span><span>No. 071</span></p>
           <p class="said-order">1 &times; Vegan burrito<br>1 &times; Latte, oat milk</p>
           <blockquote><p>Vegan burrito that actually tastes like breakfast, and the board marks what is vegan so I didn&rsquo;t have to ask twice.</p></blockquote>
           <p class="said-by"><b>Hannah</b><span>oat latte, every time</span></p>
-          <p class="said-tag">Sample review &middot; fictional</p>
+          <p class="said-tag owner-note">Sample review &middot; fictional</p>
         </li>
         <li class="said-tk" data-rv="hang">
           <p class="said-top"><span>Order</span><span>No. 088</span></p>
           <p class="said-order">2 &times; Cinnamon roll<br>2 &times; Hot chocolate</p>
           <blockquote><p>Rainy Sunday, two kids, two cinnamon rolls the size of a fist. The big table had room for all of our coats.</p></blockquote>
           <p class="said-by"><b>Grace</b><span>Sunday, the big table</span></p>
-          <p class="said-tag">Sample review &middot; fictional</p>
+          <p class="said-tag owner-note">Sample review &middot; fictional</p>
         </li>
       </ul>
     </div>
@@ -530,7 +532,7 @@
           </li>
           <li class="step">
             <button type="button" class="step-btn" aria-pressed="false" data-leg="4"><span class="step-n">4</span><span class="step-t">Up Main Street to the door</span><span class="step-d">460&nbsp;m</span></button>
-            <p class="step-body">North past City Park and City Hall, through the historic blocks at Sulphur Street and Graham Avenue. <span class="ph">The exact door goes here once confirmed.</span></p>
+            <p class="step-body">North past City Park and City Hall, through the historic blocks at Sulphur Street and Graham Avenue. <span class="ph owner-note">The exact door goes here once confirmed.</span></p>
           </li>
         </ol>
         <p class="walk-status" role="status" data-walk-status></p>
@@ -539,7 +541,7 @@
     <div class="wrap walk-after">
       <div class="getting-here" id="getting-here" data-rv="rise">
         <h3 class="gh-h">Parking and access</h3>
-        <p class="gh-sub">General downtown notes; check posted signs, they change. Anything only the café can confirm is marked.</p>
+        <p class="gh-sub">General downtown notes; check posted signs, they change.<span class="owner-note"> Anything only the café can confirm is marked.</span></p>
         <div class="gh-grid">
           <div class="gh-card">
             <h4><svg viewBox="0 0 38 38" aria-hidden="true"><rect x="5" y="5" width="28" height="28" rx="7"/><path d="M15 27V12h5.5a4.5 4.5 0 0 1 0 9H15"/></svg>Parking</h4>
@@ -548,16 +550,16 @@
               <li><b>Read the curb.</b> California uses the same colors everywhere:
                 <span class="gh-curbs"><span><i style="background:#C0392B"></i>Red: no stopping</span><span><i style="background:#E5B53A"></i>Yellow: loading</span><span><i style="background:#FFFFFF"></i>White: pick-up</span><span><i style="background:#3E8E4A"></i>Green: short stay</span><span><i style="background:#2D6FB0"></i>Blue: placard</span></span></li>
               <li><b>Starting at the lake?</b> OpenStreetMap shows a lot inside Lakepoint Park (the P on the map). Park there and walk the route up. Graham Avenue and the side streets are worth a look when Main is full.</li>
-              <li><b>Bikes.</b> Lock to a rack or a sign post, not to trees or railings. <span class="ph">Nearest lot and bike rack: the café confirms.</span></li>
+              <li><b>Bikes.</b> Lock to a rack or a sign post, not to trees or railings. <span class="ph owner-note">Nearest lot and bike rack: the café confirms.</span></li>
             </ul>
           </div>
           <div class="gh-card">
             <h4><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="8" r="3"/><path d="M19 12v10h8l3 8"/><path d="M13 18a9 9 0 1 0 11 12"/></svg>Access</h4>
             <ul>
-              <li><b>Step-free entrance.</b> <span class="ph">Whether the door is level with the sidewalk: the café confirms.</span> If there&rsquo;s a step, ask for your order on the patio.</li>
-              <li><b>Restroom and seating.</b> <span class="ph">Accessible restroom and standard-height tables: the café confirms.</span> The <a class="text-link" href="work.html#plan">seating plan</a> shows the sample layout.</li>
-              <li><b>Accessible parking.</b> Blue curbs and marked spaces need a disabled placard or plate. <span class="ph">Nearest marked space: the café confirms.</span></li>
-              <li><b>Service animals</b> are welcome inside, as the ADA requires. <span class="ph">Dogs on the patio: the café confirms.</span></li>
+              <li><b>Step-free entrance.</b> <span class="ph owner-note">Whether the door is level with the sidewalk: the café confirms.</span> If there&rsquo;s a step, ask for your order on the patio.</li>
+              <li><b>Restroom and seating.</b> <span class="ph owner-note">Accessible restroom and standard-height tables: the café confirms.</span> The <a class="text-link" href="work.html#plan">seating plan</a> shows the<span class="owner-note"> sample</span> layout.</li>
+              <li><b>Accessible parking.</b> Blue curbs and marked spaces need a disabled placard or plate. <span class="ph owner-note">Nearest marked space: the café confirms.</span></li>
+              <li><b>Service animals</b> are welcome inside, as the ADA requires. <span class="ph owner-note">Dogs on the patio: the café confirms.</span></li>
             </ul>
           </div>
         </div>
@@ -571,15 +573,15 @@
     <div class="wrap faq-wrap">
       <div class="sec-head faq-head">
         <h2 id="faq-title" class="h-l">Asked at the counter</h2>
-        <p>The questions that come up most, answered from what&rsquo;s on this site. <span class="tag-sample">Sample answers for the concept; the caf&eacute; checks them.</span></p>
+        <p>The questions that come up most, answered from what&rsquo;s on this site. <span class="tag-sample owner-note">Sample answers for the concept; the caf&eacute; checks them.</span></p>
         <figure class="faq-side photo mat">
           <img src="images/photos/1469631423273-6995642a6a40-760x640-6819bd.webp" srcset="images/photos/1469631423273-6995642a6a40-418x352-9f76ed.webp 418w, images/photos/1469631423273-6995642a6a40-760x640-6819bd.webp 760w" sizes="(min-width: 900px) 36vw, 100vw" width="760" height="640" loading="lazy" decoding="async" alt="A bright coffee counter with espresso machines and a curved white bar under chalkboard menus">
-          <figcaption class="faq-ask"><b>Still asking?</b><span>Ask at the register, or add it to your pickup note.</span><small>Illustrative photo</small></figcaption>
+          <figcaption class="faq-ask"><b>Still asking?</b><span>Ask at the register, or add it to your pickup note.</span><small class="owner-note">Illustrative photo</small></figcaption>
         </figure>
       </div>
       <div class="faq-board">
-        <p class="faq-cap" aria-hidden="true"><span>Questions</span><span>No. 01&ndash;10</span></p>
-        <details class="faq-q">
+        <p class="faq-cap" aria-hidden="true"><span>Questions</span><span>No. 01&ndash;09</span></p>
+        <details class="faq-q owner-note">
           <summary><span class="fq-n" aria-hidden="true">01</span><span class="fq-t">When are you open?</span><span class="fq-x" aria-hidden="true"></span></summary>
           <div class="faq-a"><p><em class="ph">Opening hours: the caf&eacute; adds them here.</em> They will also sit with the address and phone in the card below.</p></div>
         </details>
@@ -591,7 +593,7 @@
           <summary><span class="fq-n" aria-hidden="true">03</span><span class="fq-t">Can I order ahead?</span><span class="fq-x" aria-hidden="true"></span></summary>
           <div class="faq-a"><p>Yes. Pick from the full menu, choose a pickup time and send the ticket with your name and an email; the caf&eacute; confirms (<a href="order.html#order">order ahead</a>).</p></div>
         </details>
-        <details class="faq-q" data-faq-desk>
+        <details class="faq-q">
           <summary><span class="fq-n" aria-hidden="true">04</span><span class="fq-t">Can I bring a laptop? Is there Wi-Fi?</span><span class="fq-x" aria-hidden="true"></span></summary>
           <div class="faq-a"><p>Yes. The Wi-Fi name and password come from the counter, and the outlets are along the window bar, the bench wall and under the big table (<a href="work.html">stay &amp; work</a>).</p></div>
         </details>
@@ -599,12 +601,12 @@
           <summary><span class="fq-n" aria-hidden="true">05</span><span class="fq-t">Do you have vegan or gluten-free options?</span><span class="fq-x" aria-hidden="true"></span></summary>
           <div class="faq-a"><p>The menu marks vegetarian (V) and vegan (VG) dishes, and gluten-free (GF) on request. Tell the counter about any allergy when you order.</p></div>
         </details>
+        <details class="faq-q" data-faq-desk>
+          <summary><span class="fq-n" aria-hidden="true">06</span><span class="fq-t">Can I pay online?</span><span class="fq-x" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>No. Nothing is paid online; you pay at the counter when you pick up.</p></div>
+        </details>
         <details class="faq-more">
           <summary><span data-faq-more>More questions (5)</span><span class="fq-x" aria-hidden="true"></span></summary>
-          <details class="faq-q">
-            <summary><span class="fq-n" aria-hidden="true">06</span><span class="fq-t">Can I pay online?</span><span class="fq-x" aria-hidden="true"></span></summary>
-            <div class="faq-a"><p>No. Nothing is paid online; you pay at the counter when you pick up.</p></div>
-          </details>
           <details class="faq-q">
             <summary><span class="fq-n" aria-hidden="true">07</span><span class="fq-t">Do you take group or catering orders?</span><span class="fq-x" aria-hidden="true"></span></summary>
             <div class="faq-a"><p>Yes. Send a group request for meetings, teams and catering from the same order page, and the caf&eacute; replies by email, or calls if you leave a number.</p></div>
@@ -619,7 +621,7 @@
           </details>
           <details class="faq-q">
             <summary><span class="fq-n" aria-hidden="true">10</span><span class="fq-t">Are dogs welcome?</span><span class="fq-x" aria-hidden="true"></span></summary>
-            <div class="faq-a"><p>There are patio tables out front. <em class="ph">Dogs on the patio: the caf&eacute; confirms.</em></p></div>
+            <div class="faq-a"><p>There are patio tables out front. <em class="ph owner-note">Dogs on the patio: the caf&eacute; confirms.</em></p></div>
           </details>
           <button type="button" class="faq-fewer"><span>Fewer questions</span><span class="fq-x" aria-hidden="true"></span></button>
         </details>
@@ -633,10 +635,10 @@
         <h2 id="see-title">See you on Main&nbsp;Street</h2>
         <div class="panel seeyou-panel"><p class="card-head" aria-hidden="true"><span>Shoreline · On Main Street</span></p>
         <dl class="facts">
-          <div><dt>Where</dt><dd><p>Main Street, historic downtown<br>Lake Elsinore, CA 92530</p><p><span class="tag-sample">Sample address; the café&rsquo;s street number goes here</span></p></dd></div>
-          <div><dt>Hours</dt><dd class="ph">The café adds its opening hours.</dd></div>
-          <div><dt>Phone</dt><dd><p class="see-tel"><a href="tel:+19515550138">(951) 555-0138</a></p><p><span class="tag-sample">Sample number, not a real line</span></p></dd></div>
-          <div><dt>Out front</dt><dd>Patio tables, for slow mornings and dogs on a lead (<span class="ph">café confirms</span>)</dd></div>
+          <div><dt>Where</dt><dd><p>Main Street, historic downtown<br>Lake Elsinore, CA 92530</p><p class="owner-note"><span class="tag-sample">Sample address; the café&rsquo;s street number goes here</span></p></dd></div>
+          <div class="owner-note"><dt>Hours</dt><dd class="ph">The café adds its opening hours.</dd></div>
+          <div><dt>Phone</dt><dd><p class="see-tel"><a href="tel:+19515550138">(951) 555-0138</a></p><p class="owner-note"><span class="tag-sample">Sample number, not a real line</span></p></dd></div>
+          <div><dt>Out front</dt><dd>Patio tables, for slow mornings and dogs on a lead<span class="owner-note"> (<span class="ph">café confirms</span>)</span></dd></div>
         </dl>
         <ul class="see-perks" aria-label="Good to know">
           <li><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M5 17L21 7l16 10z"/><path d="M21 17v19M14 36h14"/></svg>Patio tables</li>
@@ -649,7 +651,7 @@
       </div>
       <figure class="photo mat rv" data-rv="develop">
         <img src="images/photos/1795001974382-07b9d84fa073-1100x825-6bd0bb.webp" srcset="images/photos/1795001974382-07b9d84fa073-605x453-a9f662.webp 605w, images/photos/1795001974382-07b9d84fa073-1100x825-6bd0bb.webp 1100w" sizes="(min-width: 900px) 79vw, 100vw" width="1100" height="825" loading="lazy" decoding="async" alt="A white stucco building with a small terrace, café chairs and an umbrella in low California sun">
-        <figcaption class="cap">Illustrative photo</figcaption>
+        <figcaption class="cap owner-note">Illustrative photo</figcaption>
       </figure>
     </div>
   </section>
@@ -661,8 +663,8 @@
     <div>
       <p class="foot-name">Shoreline Coffee House</p>
       <p>Main Street, historic downtown<br>Lake Elsinore, CA 92530</p>
-      <p class="ph">Street number, phone and hours: the café adds these.</p>
-      <div class="foot-social">
+      <p class="ph owner-note">Street number, phone and hours: the café adds these.</p>
+      <div class="foot-social owner-note">
         <ul aria-label="Social pages (sample, not linked yet)">
           <li><span class="fs-ic" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".9" class="fs-dot"/></svg></span></li>
           <li><span class="fs-ic" role="img" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M13.2 20.5v-7.3h2.3M10.6 13.2h4.9M13.2 13.2v-2.4c0-1.5.9-2.4 2.6-2.3"/></svg></span></li>
@@ -691,10 +693,10 @@
       </ul>
     </div>
     <div class="credits">
-      <div class="cred-col"><p class="cred-h">Photography</p><p>Illustrative sample photos from Unsplash, to be replaced with the café&rsquo;s own.</p>
+      <div class="cred-col"><p class="cred-h">Photography</p><p class="owner-note">Illustrative sample photos from Unsplash, to be replaced with the café&rsquo;s own.</p>
         <details class="cred-more"><summary>Photographers <span>(41)</span></summary><ul class="cred-list"><li><a href="https://unsplash.com/photos/yr9l_xQPDL0">99.films</a></li><li><a href="https://unsplash.com/photos/qXLReVbjxvg">Andreas Behr</a></li><li><a href="https://unsplash.com/photos/P3uyZxdjhX8">arh Lee</a></li><li><a href="https://unsplash.com/photos/GYwEIAoXUl0">Aurora</a></li><li><a href="https://unsplash.com/photos/Di2oDZKW2es">Barney Goodman</a></li><li><a href="https://unsplash.com/photos/a4IKXD6TV-E">biyunfei yang</a></li><li><a href="https://unsplash.com/photos/_6h13vrKKO4">Benoit Debaix</a></li><li><a href="https://unsplash.com/photos/LlFnVVQIZAE">Chris Kofoed</a></li><li><a href="https://unsplash.com/photos/9rTEwV_G0Do">Crew</a></li><li><a href="https://unsplash.com/photos/V-s4u3Q5HKI">Enras Rams</a></li><li><a href="https://unsplash.com/photos/X-V9r34NYnI">Finn</a></li><li><a href="https://unsplash.com/photos/uOfcSAwYWT0">Francesco Liotti</a></li><li><a href="https://unsplash.com/photos/1r_k74aEK58">Gonzalo Mendiola</a></li><li><a href="https://unsplash.com/photos/HDvVQJNSq9Y">Janesca</a></li><li><a href="https://unsplash.com/photos/pDC7vQrW-EM">João Marcelo Martins</a></li><li><a href="https://unsplash.com/photos/U4kneR_s7bU">Liana S</a></li><li><a href="https://unsplash.com/photos/Mktsq968hdg">Liz Brenden</a></li><li><a href="https://unsplash.com/photos/VANvc2u1eic">Luke Tokaryk</a></li><li><a href="https://unsplash.com/photos/AYdJM-HiSUM">Matt Hoffman</a></li><li><a href="https://unsplash.com/photos/RZJRWMnd0DM">Mohamed Shaffaf</a></li><li>Nadia Valko (<a href="https://unsplash.com/photos/7QlJ79Cj43w">1</a>, <a href="https://unsplash.com/photos/F0XGFD9Z1Uk">2</a>)</li><li><a href="https://unsplash.com/photos/Gem-Yi6p1BU">Natallia Strok</a></li><li>Nathan Dumlao (<a href="https://unsplash.com/photos/So7cyDtlmls">1</a>, <a href="https://unsplash.com/photos/z3em1GBRhvY">2</a>, <a href="https://unsplash.com/photos/2z3MOB3kfJU">3</a>)</li><li><a href="https://unsplash.com/photos/qm7hrKF6lq0">Rexi Pratama</a></li><li><a href="https://unsplash.com/photos/7zow7-ZranQ">Sepehr Moazed</a></li><li><a href="https://unsplash.com/photos/b4lcWyZ0acg">Yuliia Martsynkevych</a></li><li><a href="https://unsplash.com/photos/BQ58QRplx9U">Zhen Yao</a></li><li><a href="https://unsplash.com/photos/aY4cDTBrpmk">Đào Việt Hoàng</a></li><li><a href="https://unsplash.com/photos/eSzClaMXNkk">Ben Moreland</a></li><li><a href="https://unsplash.com/photos/X6aY_j6JD_Y">Blake Wisz</a></li><li>Mae Mu (<a href="https://unsplash.com/photos/eNfR6MUyjBI">1</a>, <a href="https://unsplash.com/photos/t-0rX27Xiy0">2</a>)</li><li><a href="https://unsplash.com/photos/TecD-1MTMiE">Laura Chouette</a></li><li><a href="https://unsplash.com/photos/jzaA_v8ucGs">Mikey Frost</a></li><li><a href="https://unsplash.com/photos/5sD2TgDZOxA">Alexandra Mendívil</a></li><li><a href="https://unsplash.com/photos/vfl6y292kSI">Sebastian Schuster</a></li><li><a href="https://unsplash.com/photos/qj_zfYm-sdI">Natalie Behn</a></li><li><a href="https://unsplash.com/photos/FK-UKNip0pE">Chris Tweten</a></li><li><a href="https://unsplash.com/photos/Pqt1yIF-Fw0">Caroline Green</a></li><li><a href="https://unsplash.com/photos/LMVyTSnPheo">Tayla Brand</a></li><li><a href="https://unsplash.com/photos/_BW-YmENFcM">Benjamin Guardia</a></li><li><a href="https://unsplash.com/photos/UFw41NOCOmw">Alicia Christin Gerald</a></li></ul></details></div>
       <div class="cred-col"><p class="cred-h">Object cut-outs</p><p>From Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Coffee_bean_transparent.png">coffee bean</a> by Chiccodoro (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Fish_knive_IKEA.png">fish knife</a> by Saibo and <a href="https://commons.wikimedia.org/wiki/File:Moka_Express_sideview.png">moka pot</a> by Hans Chr. R. and Saibo (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Napkins_-_isolated.png">napkins</a> and <a href="https://commons.wikimedia.org/wiki/File:Plasticware_-_isolated.png">cutlery</a> by Alanthebox (CC0).</p></div>
-      <div class="cred-col"><p class="cred-h">Map</p><p>Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p><p class="cred-note">Concept by Canyon Wake Web Design; nothing on this site takes payment or sends orders.</p></div>
+      <div class="cred-col"><p class="cred-h">Map</p><p>Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p><p class="cred-note">Concept by Canyon Wake Web Design &middot; fictional caf&eacute; &middot; photos are stand-ins &middot; prices and reviews are samples &middot; nothing here takes payment or sends an order</p></div>
     </div>
   </div>
   <p class="foot-word" aria-hidden="true">Shoreline</p>
@@ -706,7 +708,7 @@
   <a href="order.html#order">Order<span class="util-n" data-util-count hidden></span></a>
 </nav>
 
-<script src="lang.js?v=up1212c"></script>
+<script src="lang.js?v=ll1"></script>
 <script src="script.js?v=up1212e"></script>
 <script src="rive/shoreline-rive.js?v=up1212c" defer></script>
 </body>
