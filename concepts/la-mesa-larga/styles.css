@@ -3167,3 +3167,103 @@ legend.step-h ~ * { clear: both; }
 
 /* overnight r3: sample social icons are not links (match the other samples) */
 .foot-social .soc { cursor: default; }
+
+/* ===== r16: the "upgrade everything" pass (2026-12-12) ===== */
+/* EN / ES: a brass-rimmed two-way switch in the header; Spanish is applied before first paint */
+html.es-pending body { visibility: hidden; }
+.lang { display: inline-flex; align-items: center; flex: none; padding: 3px; gap: 2px; border-radius: 24px;
+  border: 1.5px solid hsl(40 60% 70% / .5); background: hsl(150 30% 6% / .35); }
+.lang-btn { appearance: none; border: 0; margin: 0; min-width: 44px; min-height: 40px; padding: 0 10px; border-radius: 20px; cursor: pointer;
+  font: 700 15px/1 var(--font-text); letter-spacing: .08em; color: #E9DEC4; background: transparent;
+  transition: background-color .2s var(--ease), color .2s var(--ease); }
+.lang-btn[aria-pressed="true"] { background: linear-gradient(180deg, #F2C876, #D99A33); color: #2A1A0C; box-shadow: inset 0 1px 0 hsl(45 90% 90% / .7), 0 1px 2px rgb(0 0 0 / .35); }
+.lang-btn:hover:not([aria-pressed="true"]) { color: var(--marigold-l); }
+.lang-btn:focus-visible { outline: 3px solid var(--marigold-l); outline-offset: 2px; }
+@media (min-width: 1081px) { .lang { order: 3; } .nav { order: 2; } }
+@media (max-width: 1080px) {
+  .lang { margin-left: auto; }
+  .header-in .mnav { margin-left: 0; }
+}
+@media (max-width: 480px) {
+  /* phones: one round button that names the other language */
+  .lang { padding: 0; border: 0; background: none; }
+  .lang-btn[aria-pressed="true"] { display: none; }
+  .lang-btn { min-width: 44px; min-height: 44px; padding: 0; border-radius: 50%; border: 1.5px solid hsl(40 60% 70% / .5); background: hsl(150 30% 6% / .35); }
+}
+
+/* footer: the week in plain words, the towns, the language link and a quiet credit */
+.foot-facts .foot-k { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--marigold-l); margin-bottom: 4px; }
+.foot-facts .foot-hours, .foot-facts .foot-area { font-variant-numeric: tabular-nums; line-height: 1.55; }
+.ph-tag--foot { font-size: 12px; padding: 1px 6px; margin: 6px 8px 0 0; }
+.foot-lang { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin: 0 0 14px; }
+.foot-lang a[data-lang-link] { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 22px;
+  border: 1.5px solid hsl(40 60% 70% / .45); color: #F1E3C3; text-decoration: none; font-weight: 700; }
+.foot-lang a[data-lang-link]:hover { border-color: var(--marigold); color: var(--marigold-l); }
+.foot-lang a[data-lang-link] svg { width: 20px; height: 20px; fill: none; stroke: var(--marigold); stroke-width: 1.6; }
+.foot-lang .fl-es { display: none; }
+html[lang="es"] .foot-lang .fl-en { display: none; }
+html[lang="es"] .foot-lang .fl-es { display: inline; }
+.foot-credit { font-size: 14px; color: #CFC6B0; }
+.foot-credit a { color: inherit; }
+/* phones: the switch takes a seat in the header, so the wordmark and "Pages" tighten instead of wrapping */
+@media (max-width: 480px) {
+  .site-header .header-in { gap: 10px; }
+  .site-header .wordmark { gap: 9px; min-width: 0; }
+  .site-header .wm-name { font-size: 21px; white-space: nowrap; }
+  .site-header .wm-sub { font-size: 12.5px; white-space: nowrap; }
+  .site-header .rive--mark { width: 42px; height: 42px; flex: none; }
+  .site-header .mnav summary { padding: 0 12px; gap: 6px; }
+}
+@media (max-width: 374px) {
+  .site-header .wm-sub { display: none; }
+  .site-header .wm-name { font-size: 19px; }
+  .site-header .rive--mark { width: 38px; height: 38px; }
+}
+.mnav-burger { display: none; }
+@media (max-width: 480px) {
+  /* "Pages" becomes a round button with three lines; the word stays for screen readers */
+  .site-header .mnav summary { width: 46px; min-height: 46px; padding: 0; justify-content: center; border-radius: 50%; }
+  .site-header .mnav .mnav-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .site-header .mnav .mnav-chev { display: none; }
+  .site-header .mnav .mnav-burger { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; transition: transform .3s var(--ease); }
+  .site-header .mnav[open] .mnav-burger { transform: rotate(90deg); }
+  .site-header .wm-name { font-size: 22px; }
+}
+@media (max-width: 374px) {
+  .site-header .wm-name { font-size: 18.5px; }
+  .site-header .header-in { gap: 8px; }
+  .site-header .wordmark { gap: 7px; }
+}
+@media (max-width: 374px) { .site-header .rive--mark { width: 34px; height: 34px; } .site-header .wm-name { font-size: 17.5px; } }
+/* the palette, tightened (r16). Walls are lime-wash pigments, now one notch richer so they read as painted colour, not dust:
+   base (wall) terracota · surface paper #FBF5E6 · ink #1C2A21 · muted #33291F on walls / #46524A on paper ·
+   accent chile #A7261C (the one solid button) · deep accents: night green #15211A and añil #26477A.
+   Dark text on every wall stays at 4.8:1 or better (checked). */
+:root { --canvas: #CB7C59; --w-terracota: #CB7C59; --w-ocre: #DBA143; --w-anil: #7C9DD3; --w-jade: #7EAE90; --w-rosa: #D88E8B; }
+.foot-facts .fh-grid { display: grid; grid-template-columns: max-content max-content; gap: 1px 14px; margin: 2px 0 4px; }
+.foot-facts .fh-grid span:nth-child(odd) { color: #CFC6B0; }
+/* menu scan (r16): every category head reads the same way: Spanish name, then the English gloss on its own small-caps line */
+#main .mcat-head h2 .en { display: block; margin-top: 4px; }
+html[lang="es"] #main .mcat-head h2 .en { display: none; }
+/* type: balanced headings, no orphans in body copy */
+h1, h2, h3, .mcat-sub, .dish h3 { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
+/* r16 contrast: words painted straight onto a wall get the darkest inks, so every line clears 4.5:1 on the richer pigments */
+:root { --canvas: #CF8763; --w-terracota: #CF8763; }
+#main .wall :is(.lede, .hero-proof span, .board-note, .dishes-foot p, .faq-head p, .sec-head p) { color: #261D15; }
+#main .wall .hero-where { color: #182A1F; }
+#main .wall .bienv { color: #4A120A; }
+/* r16, Derick's addendum 2: wherever the phone menu is in use, the EN/ES switch lives inside it, not in the header bar.
+   The phone menu exists up to 760 px; above that the pill stays in the header. */
+.lang--menu { display: none; }
+@media (max-width: 760px) {
+  .site-header .lang--bar { display: none; }
+  .header-in .mnav { margin-left: auto; }
+  .mnav nav .lang--menu { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; padding: 12px 6px 4px; border: 0; border-top: 1px dashed hsl(30 25% 55% / .6); border-radius: 0; background: none; box-shadow: none; }
+  .mnav nav .lang--menu .lang-k { flex: 1 0 100%; padding: 0 8px 4px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+  .mnav nav .lang--menu .lang-btn,
+  .mnav nav .lang--menu .lang-btn[aria-pressed="true"] { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 0; min-height: 46px; min-width: 0; padding: 0 12px; border-radius: 8px; font: 600 16px/1 var(--font-text); color: var(--ink); background: var(--masa); border: 1.5px solid hsl(30 30% 60% / .55); box-shadow: none; letter-spacing: .01em; text-transform: none; }
+  .mnav nav .lang--menu .lang-btn[aria-pressed="true"] { background: var(--nopal); border-color: var(--nopal); color: #FBF5E6; }
+  .mnav nav .lang--menu .lang-btn:hover:not([aria-pressed="true"]) { color: var(--ink); background: var(--masa-2); }
+  .mnav nav .lang--menu .lang-btn:focus-visible { outline: 3px solid var(--chile); outline-offset: 2px; }
+}

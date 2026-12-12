@@ -74,7 +74,19 @@
   }
   // round 7 (item 21): the runtime (570 KB JS + 920 KB wasm) waits until the page has loaded and the browser is idle,
   // so it never competes with the first paint or the first scroll; the SVG posters show until then
-  function go() { boxes.forEach(start); }
-  function idle() { (window.requestIdleCallback || function (f) { setTimeout(f, 600); })(go, { timeout: 2500 }); }
-  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
+  // r16 (weight): the runtime (570 KB JS + 920 KB wasm, ~500 KB gzipped) is no longer part of the first load at all.
+  // The header mark wakes on the visitor's first scroll, touch, pointer move or key; the chile meter and the foil pan wake
+  // when they come near the screen. The drawn SVG posters show until then, so nothing looks different on arrival.
+  function once(box) { if (box._riveOn) return; box._riveOn = 1; start(box); }
+  var marks = boxes.filter(function (b) { return b.dataset.sm === 'Mark'; });
+  var rest = boxes.filter(function (b) { return b.dataset.sm !== 'Mark'; });
+  var evs = ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel'];
+  function wake() { evs.forEach(function (e) { window.removeEventListener(e, wake, true); }); marks.forEach(once); }
+  if (marks.length) evs.forEach(function (e) { window.addEventListener(e, wake, { capture: true, passive: true }); });
+  if (rest.length) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); once(e.target); } }); }, { rootMargin: '300px 0px' });
+      rest.forEach(function (b) { io.observe(b); });
+    } else rest.forEach(once);
+  }
 })();
