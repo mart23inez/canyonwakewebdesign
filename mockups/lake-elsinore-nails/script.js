@@ -4,6 +4,9 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  // EN / ES: i18n.js swaps the HTML copy; strings built here read the language through L() and redraw via I.on()
+  var I = window.CWI18N || { lang: 'en', on: function () {} };
+  function L(en, es) { return I.lang === 'es' ? es : en; }
 
   /* ---------- header shadow + active link ---------- */
   var head = $('.site-head');
@@ -37,7 +40,7 @@
     void drawer.offsetHeight;
     drawer.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
-    $('.mb-label', btn).textContent = 'Close';
+    $('.mb-label', btn).textContent = L('Close', 'Cerrar');
     document.documentElement.classList.add('menu-open');
   }
   function closeMenu(focusBtn) {
@@ -45,11 +48,13 @@
     setDelays(false);
     drawer.classList.remove('open');
     btn.setAttribute('aria-expanded', 'false');
-    $('.mb-label', btn).textContent = 'Menu';
+    $('.mb-label', btn).textContent = L('Menu', 'Menú');
     document.documentElement.classList.remove('menu-open');
     closeTimer = setTimeout(function () { drawer.hidden = true; }, reduce ? 0 : items.length * 40 + 700);
     if (focusBtn) btn.focus();
   }
+  function paintMenuLabel() { $('.mb-label', btn).textContent = btn.getAttribute('aria-expanded') === 'true' ? L('Close', 'Cerrar') : L('Menu', 'Menú'); }
+  paintMenuLabel(); I.on(paintMenuLabel);
   btn.addEventListener('click', function () { btn.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu(); });
   $$('a', drawer).forEach(function (a) { a.addEventListener('click', function () { closeMenu(); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(true); });
@@ -80,14 +85,19 @@
     } catch (e) { var d = new Date(); return { day: d.getDay(), min: d.getHours() * 60 + d.getMinutes() }; }
   }
   function hoursFor(day) { return day === 0 ? [600, 1080, '10 am', '6 pm'] : [570, 1170, '9:30 am', '7:30 pm']; }
-  var now = laNow(), h = hoursFor(now.day), isOpen = now.min >= h[0] && now.min < h[1], line;
-  if (isOpen) line = '<strong>Open now</strong> · until ' + h[3] + ' today';
-  else if (now.min < h[0]) line = '<strong>Closed now</strong> · opens ' + h[2] + ' today';
-  else { var t = hoursFor((now.day + 1) % 7); line = '<strong>Closed now</strong> · opens ' + t[2] + ' tomorrow'; }
-  var st = $('[data-status]');
-  if (st) { $('[data-status-main]', st).innerHTML = line; st.classList.toggle('closed', !isOpen); }
-  var ol = $('[data-open-line]');
-  if (ol) { ol.innerHTML = isOpen ? 'Open now, until ' + h[3] : 'Closed now. Open 7 days a week'; ol.classList.add(isOpen ? 'open' : 'closed'); }
+  var now = laNow(), h = hoursFor(now.day), isOpen = now.min >= h[0] && now.min < h[1];
+  var st = $('[data-status]'), ol = $('[data-open-line]');
+  function paintStatus() {
+    var line;
+    if (isOpen) line = L('<strong>Open now</strong> · until ' + h[3] + ' today', '<strong>Abierto ahora</strong> · hasta las ' + h[3] + ' hoy');
+    else if (now.min < h[0]) line = L('<strong>Closed now</strong> · opens ' + h[2] + ' today', '<strong>Cerrado ahora</strong> · abre hoy a las ' + h[2]);
+    else { var t = hoursFor((now.day + 1) % 7); line = L('<strong>Closed now</strong> · opens ' + t[2] + ' tomorrow', '<strong>Cerrado ahora</strong> · abre mañana a las ' + t[2]); }
+    if (st) $('[data-status-main]', st).innerHTML = line;
+    if (ol) ol.innerHTML = isOpen ? L('Open now, until ' + h[3], 'Abierto ahora, hasta las ' + h[3]) : L('Closed now. Open 7 days a week', 'Cerrado ahora. Abierto los 7 días de la semana');
+  }
+  if (st) st.classList.toggle('closed', !isOpen);
+  if (ol) ol.classList.add(isOpen ? 'open' : 'closed');
+  paintStatus(); I.on(paintStatus);
   var tr = $('.hours tr[data-day="' + now.day + '"]'); if (tr) tr.classList.add('today');
 
   /* ---------- marquees: photo strip glides left, reviews glide right ---------- */
@@ -138,11 +148,13 @@
       more.hidden = qas.length <= limit;
     }
     var label = $('[data-faq-label]', more);
+    function paintFaqLabel() { label.textContent = expanded ? L('Fewer questions', 'Menos preguntas') : L('More questions', 'Más preguntas'); }
+    paintFaqLabel(); I.on(paintFaqLabel);
     more.addEventListener('click', function () {
       var limit = mq.matches ? 5 : 3;
       expanded = !expanded; applyFaq();
       more.setAttribute('aria-expanded', String(expanded));
-      label.textContent = expanded ? 'Fewer questions' : 'More questions';
+      paintFaqLabel();
       more.classList.toggle('is-less', expanded);
       if (expanded) { var next = qas[limit]; if (next) $('summary', next).focus({ preventScroll: true }); }
       else { $('#faq-h').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
@@ -168,6 +180,18 @@
   var SHADE = { nude: ['#E4C3B3', 'Nude'], milk: ['#F3F1EC', 'Milky white'], lake: ['#6F9FB4', 'Lake blue'], cherry: ['#9E2335', 'Cherry'], ink: ['#1B1F27', 'Midnight'] };
   var EXTRAS = { gel: ['Gel polish', 15], french: ['French tip', 10], chrome: ['Chrome', 10], art: ['Nail art', 15], spa: ['Spa treatment', 15] };
   var SHAPE_N = { round: 'Round', square: 'Square', almond: 'Almond', coffin: 'Coffin' };
+  // Spanish names for everything the ticket prints (looked up by the English name)
+  var ES = {
+    'Classic manicure': 'Manicure clásico', 'Gel manicure': 'Manicure de gel', 'Acrylic full set': 'Set completo de acrílico', 'Dip powder': 'Polvo dip', 'Pedicure': 'Pedicure', 'Mani + pedi': 'Mani + pedi',
+    'Round': 'Redonda', 'Square': 'Cuadrada', 'Almond': 'Almendrada', 'Coffin': 'Coffin',
+    'Short': 'Corto', 'Medium': 'Mediano', 'Long': 'Largo', 'Extra long': 'Extra largo',
+    'Nude': 'Nude', 'Milky white': 'Blanco lechoso', 'Lake blue': 'Azul lago', 'Cherry': 'Cereza', 'Midnight': 'Medianoche',
+    'Gel polish': 'Esmalte gel', 'French tip': 'Punta francesa', 'Chrome': 'Cromo', 'Nail art': 'Arte en uñas', 'Spa treatment': 'Tratamiento de spa',
+    'Service': 'Servicio', 'Shape': 'Forma', 'Length': 'Largo', 'Shade': 'Tono', 'Add-ons': 'Extras',
+    'Toes: natural': 'Pies: natural', 'Toes': 'Pies', 'None': 'Ninguno',
+    'toes stay short & natural': 'en los pies se queda corto y natural', 'extra long needs acrylic': 'extra largo es solo con acrílico'
+  };
+  function trn(x) { return I.lang === 'es' && ES[x] ? ES[x] : x; }
 
   // five swatch sticks: hand layout and toe layout
   var X = [-184, -92, 0, 92, 184];
@@ -218,7 +242,7 @@
     gelX.disabled = !!svc.gel;
     if (gelX.disabled) gelX.checked = false;
     $$('input[name="shape"], input[name="length"]', form).forEach(function (i) { if (i.value !== 'xl') i.disabled = !svc.hands; });
-    lnote.textContent = !svc.hands ? 'toes stay short & natural' : (svc.xl ? '' : 'extra long needs acrylic');
+    lnote.textContent = !svc.hands ? trn('toes stay short & natural') : (svc.xl ? '' : trn('extra long needs acrylic'));
 
     var shape = svc.hands ? val('shape') : 'square';
     var lenKey = svc.hands ? val('length') : 'short';
@@ -257,23 +281,23 @@
     var mins = svc.time + (svc.hands ? (svc.xl ? len[3] : (lenKey === 'long' ? 10 : 0)) : 0);
     extras.forEach(function (x) { mins += EXTRAS[x][1]; });
     var rows = [
-      ['Service', svc.name],
-      ['Shape', svc.hands ? SHAPE_N[shape] : 'Toes: natural'],
-      ['Length', svc.hands ? len[1] : 'Short'],
-      ['Shade', shade[1]],
-      ['Add-ons', extras.length ? extras.map(function (x) { return EXTRAS[x][0]; }).join(', ') : 'None']
+      ['Service', trn(svc.name)],
+      ['Shape', svc.hands ? trn(SHAPE_N[shape]) : trn('Toes: natural')],
+      ['Length', svc.hands ? trn(len[1]) : trn('Short')],
+      ['Shade', trn(shade[1])],
+      ['Add-ons', extras.length ? extras.map(function (x) { return trn(EXTRAS[x][0]); }).join(', ') : trn('None')]
     ];
     var vals = {};
     rowsEl.innerHTML = rows.map(function (r) {
       vals[r[0]] = r[1];
       var flash = lastVals[r[0]] !== undefined && lastVals[r[0]] !== r[1] && !reduce;
-      return '<dt>' + r[0] + '</dt><dd' + (flash ? ' class="flash"' : '') + '>' + r[1] + '</dd>';
+      return '<dt>' + trn(r[0]) + '</dt><dd' + (flash ? ' class="flash"' : '') + '>' + r[1] + '</dd>';
     }).join('');
     lastVals = vals;
     var hrs = Math.floor(mins / 60), m = mins % 60;
-    timeEl.textContent = 'about ' + (hrs ? hrs + ' hr' + (m ? ' ' + m + ' min' : '') : m + ' min');
+    timeEl.textContent = L('about ', 'aprox. ') + (hrs ? hrs + L(' hr', ' h') + (m ? ' ' + m + ' min' : '') : m + ' min');
     codeEl.textContent = 'LEN · ' + svc.code + (svc.hands ? '-' + shape.slice(0, 3).toUpperCase() + '-' + len[2] : '');
-    capEl.textContent = [svc.name, svc.hands ? SHAPE_N[shape] : 'Toes', svc.hands ? len[1] : 'Short', shade[1]].concat(extras.map(function (x) { return EXTRAS[x][0]; })).join(' · ');
+    capEl.textContent = [trn(svc.name), svc.hands ? trn(SHAPE_N[shape]) : trn('Toes'), svc.hands ? trn(len[1]) : trn('Short'), trn(shade[1])].concat(extras.map(function (x) { return trn(EXTRAS[x][0]); })).join(' · ');
 
     if (changed && !reduce) {
       var fs = changed.closest('.b-group');
@@ -282,4 +306,5 @@
   }
   form.addEventListener('change', function (e) { update(e.target); });
   update(null);
+  I.on(function () { lastVals = {}; update(null); });
 })();

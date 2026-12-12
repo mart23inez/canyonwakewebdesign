@@ -4,6 +4,9 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var desktop = window.matchMedia('(min-width: 900px) and (hover: hover)');
+  // EN / ES: i18n.js swaps the HTML copy; strings built here read the language through L() and redraw via I.on()
+  var I = window.CWI18N || { lang: 'en', on: function () {} };
+  function L(en, es) { return I.lang === 'es' ? es : en; }
 
   /* ---- menu ---- */
   var menuBtn = $('.menu-btn'), drawer = $('#drawer');
@@ -13,8 +16,10 @@
       drawer.classList.toggle('open', open);
       menuBtn.setAttribute('aria-expanded', open);
       if (mbUse) mbUse.setAttribute('href', open ? '#i-close' : '#i-menu');
-      if (mbLabel) mbLabel.textContent = open ? 'Close' : 'Menu';
+      if (mbLabel) mbLabel.textContent = open ? L('Close', 'Cerrar') : L('Menu', 'Menú');
     };
+    var paintMenu = function () { if (mbLabel) mbLabel.textContent = drawer.classList.contains('open') ? L('Close', 'Cerrar') : L('Menu', 'Menú'); };
+    I.on(paintMenu); paintMenu();
     menuBtn.addEventListener('click', function () { setMenu(!drawer.classList.contains('open')); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
     $$('a', drawer).forEach(function (a) { a.addEventListener('click', function () { if (a.hash && a.pathname === location.pathname) setMenu(false); }); });
@@ -86,7 +91,22 @@
   if (drawBtn && card && tiles.length) {
     drawBtn.hidden = false;
     var info = $('#called-info'), count = $('#tabla-count'), win = $('#loteria-win'), front = $('.face-front', card);
-    var called = [], busy = false;
+    var called = [], busy = false, lastT = null;
+    var hint = $('#called-hint');
+    function paintDraw() {
+      if (hint) hint.textContent = L('Tap “Draw a card” to call the first one.', 'Toca “Sacar una carta” para cantar la primera.');
+      count.textContent = L(called.length + ' of 9 called', called.length + ' de 9 cantadas');
+      if (!called.length) { drawBtn.lastChild.textContent = L('Draw a card', 'Sacar una carta'); return; }
+      count.textContent = L(called.length + ' of 9 called', called.length + ' de 9 cantadas');
+      drawBtn.lastChild.textContent = called.length === tiles.length ? L('Shuffle and play again', 'Revolver y jugar otra vez') : L('Draw another card', 'Sacar otra carta');
+      if (lastT) fillInfo(lastT);
+    }
+    function fillInfo(t) {
+      var was = t.dataset.was ? '<s aria-hidden="true">' + t.dataset.was + '</s>' : '';
+      info.innerHTML = '<p class="price">' + was + t.dataset.price + '</p>' +
+        '<a class="textlink" href="' + t.href + '">' + L('Shop ' + t.dataset.title, 'Comprar ' + t.dataset.title) + ' <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>' +
+        '<p class="count">' + L('Card ' + t.dataset.n + ' called. ' + called.length + ' of 9 on the tabla.', 'Carta ' + t.dataset.n + ' cantada. ' + called.length + ' de 9 en la tabla.') + '</p>';
+    }
     function pick() {
       var left = tiles.filter(function (t) { return called.indexOf(t) < 0; });
       if (!left.length) { called = []; tiles.forEach(function (t) { t.classList.remove('called', 'just-called'); }); win.classList.remove('show'); left = tiles.slice(); }
@@ -97,19 +117,17 @@
       var img = $('[data-f="img"]', front); img.src = t.dataset.img; img.alt = '';
       $('[data-f="title"]', front).textContent = t.dataset.title;
       $('[data-f="name"]', front).textContent = t.dataset.name;
-      var was = t.dataset.was ? '<s aria-hidden="true">' + t.dataset.was + '</s>' : '';
-      info.innerHTML = '<p class="price">' + was + t.dataset.price + '</p>' +
-        '<a class="textlink" href="' + t.href + '">Shop ' + t.dataset.title + ' <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>' +
-        '<p class="count">Card ' + t.dataset.n + ' called. ' + called.length + ' of 9 on the tabla.</p>';
+      lastT = t; fillInfo(t);
     }
     function mark(t) {
       tiles.forEach(function (x) { x.classList.remove('just-called'); });
       t.classList.add('called', 'just-called');
-      count.textContent = called.length + ' of 9 called';
-      if (called.length === tiles.length) { win.classList.add('show'); drawBtn.lastChild.textContent = 'Shuffle and play again'; }
-      else drawBtn.lastChild.textContent = 'Draw another card';
+      count.textContent = L(called.length + ' of 9 called', called.length + ' de 9 cantadas');
+      if (called.length === tiles.length) { win.classList.add('show'); drawBtn.lastChild.textContent = L('Shuffle and play again', 'Revolver y jugar otra vez'); }
+      else drawBtn.lastChild.textContent = L('Draw another card', 'Sacar otra carta');
       document.dispatchEvent(new CustomEvent('yany:draw'));
     }
+    paintDraw(); I.on(paintDraw);
     drawBtn.addEventListener('click', function () {
       if (busy) return;
       var t = pick(); called.push(t);
@@ -127,15 +145,17 @@
   if (more && list) more.addEventListener('click', function () {
     var all = list.classList.toggle('all');
     more.setAttribute('aria-expanded', all);
-    more.firstChild.textContent = all ? 'Fewer questions ' : 'More questions ';
+    paintMore();
   });
+  function paintMore() { if (more) more.firstChild.textContent = list.classList.contains('all') ? L('Fewer questions ', 'Menos preguntas ') : L('More questions ', 'Más preguntas '); }
+  if (more && list) I.on(paintMore);
 
   /* ---- shop: filter chips + sort ---- */
   var grid = $('#pgrid');
   if (grid) {
     var cards = $$('.pcard', grid), chips = $$('.chip'), sortSel = $('#sort'), rc = $('#result-count'), filter = 'all';
     // shelf notes: only facts from Yany's own Square listings and policy
-    var NOTES = {
+    var NOTES_EN = {
       all: 'Every item links to its page on Yany’s Square store for options and checkout.',
       sale: 'Marked down on Yany’s Square store right now. Sale prices can end at any time.',
       'card-skin-covers': 'Skins for your debit or credit card. They work best on flat, non-embossed cards with chip and tap to pay. Message Yany for a personalized or different design.',
@@ -145,6 +165,17 @@
       loterias: 'Laminated sets with 10 tablas and a full deck. The Karol G and Rebelde sets include a free card skin.',
       'digital-files': 'Templates you download: an SVG for Cricut and Silhouette, and printable PDF or PNG files. No shipping needed.'
     };
+    var NOTES_ES = {
+      all: 'Cada artículo lleva a su página en la tienda Square de Yany para ver opciones y pagar.',
+      sale: 'Con descuento ahorita en la tienda Square de Yany. Los precios de oferta pueden terminar en cualquier momento.',
+      'card-skin-covers': 'Forros para tu tarjeta de débito o crédito. Funcionan mejor en tarjetas planas, sin relieve, con chip y pago sin contacto. Escríbele a Yany para un diseño personalizado o distinto.',
+      'phone-cases': 'Para una funda personalizada, mándale a Yany tu idea y el modelo de tu celular antes de comprar.',
+      drinkware: 'Tumblers, vasos Libbey, caballitos y tazas. Los caballitos y los vasos Libbey se pueden personalizar.',
+      'paper-crafts': 'Cajas de cartulina para letras de canciones, cajas de regalo, sombreros de papel y ramos de papel. Los colores de los mini ramos se pueden elegir.',
+      loterias: 'Juegos laminados con 10 tablas y una baraja completa. Los juegos de Karol G y Rebelde incluyen un forro de tarjeta gratis.',
+      'digital-files': 'Plantillas para descargar: un SVG para Cricut y Silhouette, y archivos PDF o PNG para imprimir. No lleva envío.'
+    };
+    var NOTES = NOTES_EN;
     var cbName = $('#cb-name'), cbCount = $('#cb-count'), cbFrom = $('#cb-from'), cbNote = $('#cb-note'), fan = $$('#cb-fan img').map(function (im) { im.dataset.home = im.getAttribute('src'); return im; }), chipBox = $('#chips'), body = $('.shop-body');
     function apply() {
       var n = 0, lo = Infinity, pics = [];
@@ -153,12 +184,13 @@
         c.hidden = !show;
         if (show) { n++; lo = Math.min(lo, +c.dataset.price); var im = $('img', c); if (im && pics.length < fan.length) pics.push(im.getAttribute('src')); }
       });
-      rc.textContent = n + (n === 1 ? ' item' : ' items');
+      NOTES = I.lang === 'es' ? NOTES_ES : NOTES_EN;
+      rc.textContent = n + (I.lang === 'es' ? (n === 1 ? ' artículo' : ' artículos') : (n === 1 ? ' item' : ' items'));
       if (cbName) {
         var chip = chips.filter(function (x) { return x.dataset.filter === filter; })[0];
-        cbName.textContent = filter === 'all' ? 'Everything' : chip.firstChild.textContent.trim();
+        cbName.textContent = filter === 'all' ? L('Everything', 'Todo') : chip.firstChild.textContent.trim();
         cbCount.textContent = rc.textContent;
-        cbFrom.textContent = 'from $' + lo;
+        cbFrom.textContent = L('from $', 'desde $') + lo;
         cbNote.textContent = NOTES[filter] || NOTES.all;
         // the photo fan shows the first pieces on the chosen shelf
         fan.forEach(function (img, i) {
@@ -183,6 +215,10 @@
       if (push && body && window.scrollY > body.offsetTop + 10) window.scrollTo({ top: body.offsetTop - 70, behavior: reduce ? 'auto' : 'smooth' });
     }
     chips.forEach(function (ch) { ch.addEventListener('click', function () { choose(ch.dataset.filter, true); }); });
+    var SORT_ES = { featured: 'Destacados', low: 'Precio: de menor a mayor', high: 'Precio: de mayor a menor', az: 'De la A a la Z' };
+    var SORT_EN = { featured: 'Featured', low: 'Price: low to high', high: 'Price: high to low', az: 'A to Z' };
+    function paintSort() { $$('option', sortSel).forEach(function (o) { o.textContent = (I.lang === 'es' ? SORT_ES : SORT_EN)[o.value] || o.textContent; }); }
+    paintSort(); I.on(function () { paintSort(); apply(); });
     var m = /[?&]cat=([a-z-]+)/.exec(location.search);
     choose(m ? m[1] : 'all', false);
     sortSel.addEventListener('change', function () {
@@ -203,7 +239,7 @@
         var mm = /^(.*) (\(.*\))$/.exec(name);
         t.appendChild(document.createTextNode(mm ? mm[1] : name));
         if (mm) { var pr = document.createElement('span'); pr.className = 't-pr'; pr.textContent = mm[2]; t.appendChild(pr); }
-        var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + name);
+        var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', L('Remove ', 'Quitar ') + name);
         x.innerHTML = '<svg aria-hidden="true"><use href="#i-close"/></svg>';
         x.addEventListener('click', function () { toggle(name); $('#f-msg').focus(); });
         t.appendChild(x); tagsBox.appendChild(t);
@@ -211,10 +247,11 @@
       startIn.value = chosen.join('; ');
       picks.forEach(function (p) {
         var on = chosen.indexOf(p.dataset.pick) > -1;
-        p.setAttribute('aria-pressed', on); p.textContent = on ? 'Clipped on ✓' : 'Start with this';
+        p.setAttribute('aria-pressed', on); p.textContent = on ? L('Clipped on ✓', 'Enganchado ✓') : L('Start with this', 'Empezar con esto');
         p.closest('.slip').classList.toggle('is-picked', on);
       });
     };
+    I.on(function () { syncTags(); });
     var toggle = function (name) { var i = chosen.indexOf(name); if (i > -1) chosen.splice(i, 1); else chosen.push(name); syncTags(); };
     picks.forEach(function (p) {
       p.setAttribute('aria-pressed', 'false');
@@ -230,6 +267,19 @@
         setTimeout(go, 1100);
       });
     });
+    var confState = null;
+    function paintConfirm() {
+      if (!confState) return;
+      var rows = [[L('Name', 'Nombre'), confState.name], [L('Reply to', 'Responder a'), confState.email], [L('Starting point', 'Punto de partida'), confState.start], [L('Needed by', 'Para cuándo'), confState.date], [L('Your idea', 'Tu idea'), confState.msg]];
+      var dl = $('#confirm-list'); dl.innerHTML = '';
+      rows.forEach(function (r) {
+        if (!r[1]) return;
+        var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = r[0]; dd.textContent = r[1]; d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
+      });
+      $('#confirm-phone').textContent = confState.phone ? L(' or text', ' o por texto') : '';
+    }
+    I.on(paintConfirm);
     form.addEventListener('submit', function (e) {
       var ok = true;
       $$('[required]', form).forEach(function (f) {
@@ -242,14 +292,8 @@
       // mockup: nothing is sent; show the confirmation card instead
       e.preventDefault();
       var v = function (id) { return $(id).value.trim(); };
-      var rows = [['Name', v('#f-name')], ['Reply to', v('#f-email')], ['Starting point', chosen.join(', ')], ['Needed by', v('#f-date')], ['Your idea', v('#f-msg')]];
-      var dl = $('#confirm-list'); dl.innerHTML = '';
-      rows.forEach(function (r) {
-        if (!r[1]) return;
-        var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
-        dt.textContent = r[0]; dd.textContent = r[1]; d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
-      });
-      $('#confirm-phone').textContent = v('#f-phone') ? ' or text' : '';
+      confState = { name: v('#f-name'), email: v('#f-email'), start: chosen.join(', '), date: v('#f-date'), msg: v('#f-msg'), phone: v('#f-phone') };
+      paintConfirm();
       var cf = $('#confirm'); form.hidden = true; cf.hidden = false; cf.focus();
     });
     $$('#custom-form input, #custom-form textarea').forEach(function (f) {

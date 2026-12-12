@@ -5,6 +5,9 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var money = function (n) { return '$' + n.toFixed(2); };
+  // EN / ES: i18n.js swaps the HTML copy; strings built here read the language through L() and redraw via I.on()
+  var I = window.CWI18N || { lang: 'en', on: function () {} };
+  function L(en, es) { return I.lang === 'es' ? es : en; }
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   // header shadow once the page scrolls
@@ -49,14 +52,14 @@
   function count() { return slip.reduce(function (n, l) { return n + l.qty; }, 0); }
   function counts() {
     var n = count();
-    $$('[data-ocount]').forEach(function (el) { el.hidden = !n; el.textContent = n; el.setAttribute('aria-label', n + (n === 1 ? ' item' : ' items') + ' on your slip'); });
+    $$('[data-ocount]').forEach(function (el) { el.hidden = !n; el.textContent = n; el.setAttribute('aria-label', L(n + (n === 1 ? ' item' : ' items') + ' on your slip', n + (n === 1 ? ' platillo' : ' platillos') + ' en tu nota')); });
   }
   function linePrice(l) { var d = byId[l.id]; if (!d) return 0; return (l.size === 'l' && d.l ? d.l : d.s) * l.qty; }
   function lineLabel(l) {
     var d = byId[l.id]; if (!d) return '';
     var bits = [];
-    if (d.temp) bits.push(l.temp === 'hot' ? 'Hot' : 'Iced');
-    if (d.l) bits.push(l.size === 'l' ? 'Large' : 'Small');
+    if (d.temp) bits.push(l.temp === 'hot' ? L('Hot', 'Caliente') : L('Iced', 'Helado'));
+    if (d.l) bits.push(l.size === 'l' ? L('Large', 'Grande') : L('Small', 'Chico'));
     return bits.join(', ');
   }
   function addItem(id, opts) {
@@ -68,10 +71,10 @@
     if (hit) hit.qty = Math.min(hit.qty + 1, 20);
     else slip.push({ k: id + '-' + Date.now().toString(36), id: id, size: size, temp: temp, qty: 1 });
     save();
-    toast(d.name + (lineLabel({ id: id, size: size, temp: temp }) ? ' (' + lineLabel({ id: id, size: size, temp: temp }).toLowerCase() + ')' : '') + ' is on your slip.');
+    toast(d.name + (lineLabel({ id: id, size: size, temp: temp }) ? ' (' + lineLabel({ id: id, size: size, temp: temp }).toLowerCase() + ')' : '') + L(' is on your slip.', ' ya está en tu nota.'));
   }
   window.PatySlip = { add: addItem };
-  counts();
+  counts(); I.on(counts);
 
   // toast: bottom-left, clear of the Text us button
   var toastEl = null, toastT = null;
@@ -81,7 +84,7 @@
       document.body.appendChild(toastEl);
     }
     var onOrder = document.body.classList.contains('pg-order');
-    toastEl.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>' + esc(msg) + '</span>' + (onOrder ? '' : '<a href="order.html">See slip</a>');
+    toastEl.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>' + esc(msg) + '</span>' + (onOrder ? '' : '<a href="order.html">' + L('See slip', 'Ver nota') + '</a>');
     toastEl.classList.remove('is-on'); void toastEl.offsetWidth; toastEl.classList.add('is-on');
     clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3600);
   }
@@ -116,18 +119,21 @@
       cup.dataset.temp = temp; cup.dataset.size = size;
       cup.style.setProperty('--c1', d.c[0]); cup.style.setProperty('--c2', d.c[1]); cup.style.setProperty('--c3', d.c[2]);
       var T = temp === 'hot' ? 'Hot' : 'Iced', S = size === 'l' ? 'Large' : 'Small';
-      sum.textContent = T + ' ' + d.name + ', ' + S.toLowerCase() + ' (' + (size === 'l' ? oz[1] : oz[0]) + ' oz)';
+      var Tes = temp === 'hot' ? 'caliente' : 'helado', Ses = size === 'l' ? 'grande' : 'chico';
+      sum.textContent = L(T + ' ' + d.name + ', ' + S.toLowerCase(), d.name + ' ' + Tes + ', ' + Ses) + ' (' + (size === 'l' ? oz[1] : oz[0]) + ' oz)';
       price.textContent = money(size === 'l' ? d.l : d.s);
       link.href = d.url;
-      note.innerHTML = 'Square opens this drink. Choose ' + (d.hot ? '<strong>' + T + '</strong> and ' : '') + '<strong>' + S + '</strong> there, then check out with card, Apple Pay, Google Pay or Cash App.';
-      if (photo && photo.getAttribute('src') !== 'images/' + d.img) { photo.src = 'images/' + d.img; photo.alt = 'Paty’s Café ' + d.name; }
+      note.innerHTML = L('Square opens this drink. Choose ' + (d.hot ? '<strong>' + T + '</strong> and ' : '') + '<strong>' + S + '</strong> there, then check out with card, Apple Pay, Google Pay or Cash App.',
+        'Square abre esta bebida. Elige ' + (d.hot ? '<strong>' + T + '</strong> (' + Tes + ') y ' : '') + '<strong>' + S + '</strong> (' + Ses + ') ahí, y paga con tarjeta, Apple Pay, Google Pay o Cash App.');
+      if (photo && photo.getAttribute('src') !== 'images/' + d.img) { photo.src = 'images/' + d.img; }
+      if (photo) photo.alt = L('Paty’s Café ' + d.name, d.name + ' de Paty’s Café');
       var key = d.id + temp;
       if (e && key !== last && !reduce.matches) { cup.classList.remove('is-pouring'); void cup.getBoundingClientRect(); cup.classList.add('is-pouring'); }
       last = key;
     }
     form.addEventListener('change', update);
     form.addEventListener('submit', function (e) { e.preventDefault(); window.open(link.href, '_blank', 'noopener'); });
-    update();
+    update(); I.on(function () { update(); });
     var badd = document.getElementById('builder-add'), blink = document.getElementById('builder-slip-link');
     if (badd) badd.addEventListener('click', function () {
       var d = bId[val('flavor')]; if (!d) return;
@@ -144,18 +150,20 @@
     var psearch = document.getElementById('psearch'), ptabs = document.getElementById('ptabs'), pempty = document.getElementById('pempty');
     var sec = window.matchMedia('(max-width: 999px)').matches ? 'lattes' : 'all';
     $$('button', ptabs).forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-sec') === sec)); });
-    var SEC = { lattes: 'Specialty latte', seasonal: 'Seasonal latte', coffee: 'Coffee', frozen: 'Frappe & smoothie', pancakes: 'Pancakes', food: 'Breakfast & food', drinks: 'Drinks' };
+    var SEC_EN = { lattes: 'Specialty latte', seasonal: 'Seasonal latte', coffee: 'Coffee', frozen: 'Frappe & smoothie', pancakes: 'Pancakes', food: 'Breakfast & food', drinks: 'Drinks' };
+    var SEC_ES = { lattes: 'Latte especial', seasonal: 'Latte de temporada', coffee: 'Café', frozen: 'Frappé y smoothie', pancakes: 'Hotcakes', food: 'Desayuno y comida', drinks: 'Bebidas' };
+    var SEC = {}; function setSec() { var src = I.lang === 'es' ? SEC_ES : SEC_EN; for (var k in src) SEC[k] = src[k]; } setSec();
     function renderPicker() {
       var q = (psearch.value || '').trim().toLowerCase();
-      var items = MENU.filter(function (d) { return q ? (d.name + ' ' + SEC[d.sec] + ' ' + d.id).toLowerCase().indexOf(q) > -1 : (sec === 'all' || d.sec === sec); });
+      var items = MENU.filter(function (d) { return q ? (d.name + ' ' + SEC_EN[d.sec] + ' ' + SEC_ES[d.sec] + ' ' + d.id).toLowerCase().indexOf(q) > -1 : (sec === 'all' || d.sec === sec); });
       ptabs.classList.toggle('is-searching', !!q);
       var plabel = document.getElementById('plabel');
-      if (plabel) { plabel.hidden = !q; plabel.textContent = 'All results for “' + psearch.value.trim() + '” · ' + items.length + (items.length === 1 ? ' item' : ' items'); }
+      if (plabel) { plabel.hidden = !q; plabel.textContent = L('All results for “' + psearch.value.trim() + '” · ' + items.length + (items.length === 1 ? ' item' : ' items'), 'Todos los resultados para “' + psearch.value.trim() + '” · ' + items.length + (items.length === 1 ? ' platillo' : ' platillos')); }
       plist.innerHTML = items.map(function (d) {
         return '<li class="pitem"><img src="images/' + d.img + '" width="400" height="400" alt="" loading="lazy" decoding="async">' +
           '<span class="pitem__t"><b>' + esc(d.name) + '</b><small>' + SEC[d.sec] + '</small></span>' +
           '<span class="pitem__p">' + money(d.s) + (d.l ? ' / ' + money(d.l) : '') + '</span>' +
-          '<button type="button" class="pitem__add" data-add="' + d.id + '" aria-label="Add ' + esc(d.name) + ' to your slip"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="pl" d="M12 6v12M6 12h12"/><path class="ck" d="m6.5 12.5 3.5 3.5 7.5-8"/></svg></button></li>';
+          '<button type="button" class="pitem__add" data-add="' + d.id + '" aria-label="' + L('Add ' + esc(d.name) + ' to your slip', 'Agregar ' + esc(d.name) + ' a tu nota') + '"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="pl" d="M12 6v12M6 12h12"/><path class="ck" d="m6.5 12.5 3.5 3.5 7.5-8"/></svg></button></li>';
       }).join('');
       pempty.hidden = items.length > 0;
     }
@@ -167,14 +175,15 @@
       renderPicker();
     });
     renderPicker();
+    I.on(function () { setSec(); renderPicker(); });
 
     var lines = document.getElementById('slip-lines'), empty = document.getElementById('slip-empty'), ssum = document.getElementById('slip-sum');
     var quick = document.getElementById('slip-quick');
     quick.innerHTML = ['hello-kitty-latte', 'dub-i-latte', 'hello-kitty-pancakes', 'tamal-1-'].filter(function (id) { return byId[id]; }).map(function (id) {
       return '<button type="button" class="qchip" data-add="' + id + '"><img src="images/' + byId[id].img + '" alt="" width="40" height="40">' + esc(byId[id].name) + '</button>';
     }).join('');
-    function seg(l, name, opts) {
-      return '<div class="lseg" role="group" aria-label="' + name + '">' + opts.map(function (o) {
+    function seg(l, name, opts, label) {
+      return '<div class="lseg" role="group" aria-label="' + (label || name) + '">' + opts.map(function (o) {
         return '<button type="button" data-k="' + l.k + '" data-set="' + name.toLowerCase() + '" data-v="' + o[0] + '" aria-pressed="' + (l[name.toLowerCase()] === o[0]) + '">' + o[1] + '</button>';
       }).join('') + '</div>';
     }
@@ -183,19 +192,19 @@
       lines.innerHTML = slip.map(function (l) {
         var d = byId[l.id];
         var opts = '';
-        if (d.temp) opts += seg(l, 'Temp', [['hot', 'Hot'], ['iced', 'Iced']]);
-        if (d.l) opts += seg(l, 'Size', [['s', 'Small · ' + money(d.s)], ['l', 'Large · ' + money(d.l)]]);
-        if (d.iced) opts += '<span class="lnote">Made iced</span>';
+        if (d.temp) opts += seg(l, 'Temp', [['hot', L('Hot', 'Caliente')], ['iced', L('Iced', 'Helado')]], L('Temp', 'Temperatura'));
+        if (d.l) opts += seg(l, 'Size', [['s', L('Small', 'Chico') + ' · ' + money(d.s)], ['l', L('Large', 'Grande') + ' · ' + money(d.l)]], L('Size', 'Tamaño'));
+        if (d.iced) opts += '<span class="lnote">' + L('Made iced', 'Se hace helado') + '</span>';
         return '<li class="sline" data-k="' + l.k + '"><img src="images/' + d.img + '" alt="" width="400" height="400">' +
           '<div class="sline__main"><div class="sline__top"><b>' + esc(d.name) + '</b><span class="sline__p">' + money(linePrice(l)) + '</span></div>' +
           (opts ? '<div class="sline__opts">' + opts + '</div>' : '') +
-          '<div class="sline__qty"><div class="qty" role="group" aria-label="Quantity of ' + esc(d.name) + '"><button type="button" data-k="' + l.k + '" data-q="-1" aria-label="One less">−</button><output>' + l.qty + '</output><button type="button" data-k="' + l.k + '" data-q="1" aria-label="One more">+</button></div>' +
-          '<button type="button" class="sline__rm" data-k="' + l.k + '" data-rm>Remove</button></div></div></li>';
+          '<div class="sline__qty"><div class="qty" role="group" aria-label="' + L('Quantity of ', 'Cantidad de ') + esc(d.name) + '"><button type="button" data-k="' + l.k + '" data-q="-1" aria-label="' + L('One less', 'Uno menos') + '">−</button><output>' + l.qty + '</output><button type="button" data-k="' + l.k + '" data-q="1" aria-label="' + L('One more', 'Uno más') + '">+</button></div>' +
+          '<button type="button" class="sline__rm" data-k="' + l.k + '" data-rm>' + L('Remove', 'Quitar') + '</button></div></div></li>';
       }).join('');
       empty.hidden = slip.length > 0;
       var t = slip.reduce(function (n, l) { return n + linePrice(l); }, 0);
       ssum.textContent = money(t);
-      var pj = document.getElementById('pjump-n'); if (pj) { var n = count(); pj.textContent = n ? n + (n === 1 ? ' item' : ' items') + ' · ' + money(t) : 'is empty'; }
+      var pj = document.getElementById('pjump-n'); if (pj) { var n = count(); pj.textContent = n ? n + (n === 1 ? L(' item', ' platillo') : L(' items', ' platillos')) + ' · ' + money(t) : L('is empty', 'está vacía'); }
       document.getElementById('slip').classList.toggle('has-lines', slip.length > 0);
       if (slip.length) document.getElementById('err-slip').hidden = true;
     }
@@ -210,7 +219,7 @@
       var nf = focusSel && lines.querySelector(focusSel); if (nf) nf.focus(); else if (!slip.length) document.getElementById('psearch').focus();
     });
     listeners.push(renderSlip);
-    renderSlip();
+    renderSlip(); I.on(renderSlip);
 
     // form
     var of = document.getElementById('oform'), conf = document.getElementById('oconf');
@@ -224,6 +233,20 @@
       f.el.addEventListener('blur', function () { if (f.el.value) check(f); });
       f.el.addEventListener('input', function () { if (f.el.getAttribute('aria-invalid') === 'true') check(f); });
     });
+    var confState = null;
+    function paintConf() {
+      if (!confState) return;
+      document.getElementById('c-name').textContent = confState.name;
+      document.getElementById('c-when').textContent = confState.when;
+      document.getElementById('c-phone').textContent = confState.phone ? L(' or a text to ', ' o por texto al ') + confState.phone : '';
+      var total = confState.snap.reduce(function (n, l) { return n + linePrice(l); }, 0);
+      document.getElementById('c-lines').innerHTML = confState.snap.map(function (l) {
+        return '<li><span>' + l.qty + ' × ' + esc(byId[l.id].name) + (lineLabel(l) ? ' <small>' + lineLabel(l) + '</small>' : '') + '</span><b>' + money(linePrice(l)) + '</b></li>';
+      }).join('') + '<li class="oconf__sum"><span>' + L('Subtotal before tax', 'Subtotal antes de impuestos') + '</span><b>' + money(total) + '</b></li>';
+      var body = L('Hi Paty’s Café! Order for ', '¡Hola Paty’s Café! Pedido para ') + confState.name + L(', pickup ', ', para recoger ') + confState.when + ': ' + confState.snap.map(function (l) { return l.qty + ' ' + byId[l.id].name + (lineLabel(l) ? ' (' + lineLabel(l).toLowerCase() + ')' : ''); }).join(', ') + '.';
+      document.getElementById('c-sms').href = 'sms:+17044491257?&body=' + encodeURIComponent(body);
+    }
+    I.on(paintConf);
     of.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = fields.filter(function (f) { return !check(f); });
@@ -234,13 +257,8 @@
       var name = fields[0].el.value.trim(), when = fields[2].el.value.trim(), phone = document.getElementById('o-phone').value.trim();
       document.getElementById('c-name').textContent = name;
       document.getElementById('c-when').textContent = when;
-      document.getElementById('c-phone').textContent = phone ? ' or a text to ' + phone : '';
-      var total = slip.reduce(function (n, l) { return n + linePrice(l); }, 0);
-      document.getElementById('c-lines').innerHTML = slip.map(function (l) {
-        return '<li><span>' + l.qty + ' × ' + esc(byId[l.id].name) + (lineLabel(l) ? ' <small>' + lineLabel(l) + '</small>' : '') + '</span><b>' + money(linePrice(l)) + '</b></li>';
-      }).join('') + '<li class="oconf__sum"><span>Subtotal before tax</span><b>' + money(total) + '</b></li>';
-      var body = 'Hi Paty’s Café! Order for ' + name + ', pickup ' + when + ': ' + slip.map(function (l) { return l.qty + ' ' + byId[l.id].name + (lineLabel(l) ? ' (' + lineLabel(l).toLowerCase() + ')' : ''); }).join(', ') + '.';
-      document.getElementById('c-sms').href = 'sms:+17044491257?&body=' + encodeURIComponent(body);
+      confState = { name: name, when: when, phone: phone, snap: slip.map(function (l) { return { id: l.id, qty: l.qty, size: l.size, temp: l.temp }; }) };
+      paintConf();
       of.hidden = true; conf.hidden = false;
       conf.classList.remove('is-in'); void conf.offsetWidth; conf.classList.add('is-in');
       conf.focus({ preventScroll: true });
@@ -270,16 +288,31 @@
     var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
     var mins = now.getHours() * 60 + now.getMinutes(), day = now.getDay();
     var open = mins >= 450 && mins < 900;
-    var msg = open ? (900 - mins <= 45 ? 'Open now · closing soon, at 3pm' : 'Open now · until 3pm today')
-      : (mins < 450 ? 'Closed now · opens at 7:30am today' : 'Closed now · opens at 7:30am tomorrow');
-    opens.forEach(function (el) { el.textContent = msg; el.classList.add(open ? 'is-open' : 'is-closed'); });
+    function openMsg() {
+      return open ? (900 - mins <= 45 ? L('Open now · closing soon, at 3pm', 'Abierto ahora · cierra pronto, a las 3pm') : L('Open now · until 3pm today', 'Abierto ahora · hasta las 3pm hoy'))
+        : (mins < 450 ? L('Closed now · opens at 7:30am today', 'Cerrado ahora · abre hoy a las 7:30am') : L('Closed now · opens at 7:30am tomorrow', 'Cerrado ahora · abre mañana a las 7:30am'));
+    }
+    opens.forEach(function (el) { el.textContent = openMsg(); el.classList.add(open ? 'is-open' : 'is-closed'); });
+    I.on(function () { opens.forEach(function (el) { el.textContent = openMsg(); }); document.querySelectorAll('.rv--closed img').forEach(function (im) { im.alt = L('Cerrado: closed now', 'Cerrado ahora'); }); });
     // the hanging sign says HOLA only while open; closed, it becomes a static CERRADO sign (Rive never starts for it)
     if (!open) document.querySelectorAll('.rv[data-rv="Sign"]').forEach(function (el) {
       el.removeAttribute('data-rv'); el.classList.add('rv--closed');
-      var im = el.querySelector('img'); im.src = 'rive/poster-sign-closed.svg'; im.alt = 'Cerrado: closed now';
+      var im = el.querySelector('img'); im.src = 'rive/poster-sign-closed.svg'; im.alt = L('Cerrado: closed now', 'Cerrado ahora');
       var cv = el.querySelector('canvas'); if (cv) cv.remove();
     });
-    if (week) { var tr = week.querySelector('tr[data-d="' + day + '"]'); if (tr) { tr.classList.add('is-today'); var th = tr.querySelector('th'); th.firstChild.after(Object.assign(document.createElement('span'), { className: 'today', textContent: 'Today' })); } }
+    if (week) {
+      var tr = week.querySelector('tr[data-d="' + day + '"]');
+      if (tr) {
+        tr.classList.add('is-today');
+        var paintToday = function () {
+          var th = tr.querySelector('th'), old = th.querySelector('.today');
+          if (th.firstChild && th.firstChild.nodeType === 3 && !/\s$/.test(th.firstChild.textContent)) th.firstChild.textContent += ' ';
+          if (!old) { th.firstChild.after(Object.assign(document.createElement('span'), { className: 'today' })); old = th.querySelector('.today'); }
+          old.textContent = L('Today', 'Hoy');
+        };
+        paintToday(); I.on(paintToday);
+      }
+    }
   }
 
   // ---------- FAQ: 3 on phone, 5 on desktop, then "More questions" ----------
@@ -303,9 +336,9 @@
     var copy = card.querySelector('[data-copy]'), status = card.querySelector('.textus__status');
     copy.addEventListener('click', function () {
       var num = copy.getAttribute('data-copy');
-      var done = function () { status.textContent = 'Copied ' + num; };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(num).then(done, function () { status.textContent = 'Number: ' + num; });
-      else { var t = document.createElement('textarea'); t.value = num; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (err) { status.textContent = 'Number: ' + num; } t.remove(); }
+      var done = function () { status.textContent = L('Copied ', 'Copiado ') + num; };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(num).then(done, function () { status.textContent = L('Number: ', 'Número: ') + num; });
+      else { var t = document.createElement('textarea'); t.value = num; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (err) { status.textContent = L('Number: ', 'Número: ') + num; } t.remove(); }
     });
   }
 

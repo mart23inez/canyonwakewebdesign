@@ -591,3 +591,26 @@ html.menu-open .site-head { background: var(--porcelain); border-bottom-color: v
 
 /* SEO re-check: 44px tap target for the hero call link */
 .call-line a{display:inline-flex;align-items:center;min-height:44px;}
+
+/* EN | ES switch */
+html.i18n-wait body { visibility: hidden; }
+.lang { display: inline-flex; flex: none; padding: 2px; border-radius: 999px; background: var(--ink); }
+.lang-btn { min-width: 34px; min-height: 40px; padding: 0 7px; border: 0; border-radius: 999px; background: transparent; color: #B9CBD1; font: 600 .76rem/1 "Commissioner", sans-serif; letter-spacing: .05em; cursor: pointer; transition: background-color .3s, color .3s; }
+.lang-btn[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.lang-btn:focus-visible { outline: 2px solid var(--lake); outline-offset: 1px; }
+@media (max-width: 379px) { .lang-btn { min-width: 30px; padding: 0 5px; } }
+/* the switch needs room in the header: call link becomes the icon earlier, and under 360px the logo and menu button tighten */
+@media (max-width: 479px) {
+  .hc-short { display: none; }
+  .head-call { padding: 0; width: 44px; }
+  .head-in { gap: 6px; }
+  .lang-btn { min-width: 30px; padding: 0 5px; }
+}
+@media (max-width: 359px) {
+  .head-in { padding: 0 12px; gap: 5px; }
+  .brand { gap: 7px; }
+  .mark { width: 40px; height: 40px; }
+  .wm-bot { font-size: 1.1rem; letter-spacing: .12em; }
+  .menu-btn { padding: 0 13px; gap: 0; }
+  .menu-btn .mb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

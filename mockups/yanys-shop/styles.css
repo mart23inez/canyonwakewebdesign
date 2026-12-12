@@ -800,3 +800,26 @@ p { margin: 0; }
 .faq-page .pol-k { margin-top: 34px; }
 .faq-page .ticket-row { margin-top: 14px; }
 @media (max-width: 359px) { .bar { gap: 8px; } .brand { gap: 6px; } .brand-mark { width: 40px; height: 40px; } .brand-word { font-size: 1.22rem; } .menu-btn { padding: 0 10px; gap: 6px; } }
+
+/* EN | ES switch */
+html.i18n-wait body { visibility: hidden; }
+.lang { display: inline-flex; flex: none; padding: 2px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--raised); }
+.lang-btn { min-width: 34px; min-height: 40px; padding: 0 7px; border: 0; border-radius: 999px; background: transparent; color: var(--text); font: 700 .8rem/1 var(--body); letter-spacing: .04em; cursor: pointer; transition: background-color .2s, color .2s; }
+.lang-btn[aria-pressed="true"] { background: var(--primary); color: var(--cta-text); }
+.lang-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+/* the switch needs room in the header on phones */
+@media (max-width: 479px) {
+  .bar { gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 42px; height: 42px; }
+  .brand-word { font-size: 1.3rem; }
+  .lang-btn { min-width: 28px; padding: 0 5px; }
+}
+@media (max-width: 359px) {
+  .bar { gap: 5px; }
+  .brand { gap: 6px; }
+  .brand-mark { width: 36px; height: 36px; }
+  .brand-word { font-size: 1.12rem; }
+  .lang-btn { min-width: 26px; padding: 0 4px; }
+  .menu-btn { padding: 0 11px; }
+}

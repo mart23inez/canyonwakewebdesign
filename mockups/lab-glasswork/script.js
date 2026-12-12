@@ -8,6 +8,9 @@
   const easeOut = t => 1 - Math.pow(1 - t, 3);
   const easeInOut = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const seg = (p, a, b) => clamp((p - a) / (b - a));
+  // EN / ES: i18n.js swaps the HTML copy; strings built here read the language through L() and redraw via I.on()
+  const I = window.CWI18N || { lang: 'en', on() {} };
+  const L = (en, es) => (I.lang === 'es' ? es : en);
   const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = RM.matches;
   const DPR = () => Math.min(window.devicePixelRatio || 1, 2);
@@ -211,8 +214,13 @@
     shade.style.setProperty('--fade', (seg(p, 0.86, 1) * 0.9).toFixed(3));
     const m = seg(p, 0.3, 0.8);
     heroMeter.style.transform = `scaleX(${(1 - m).toFixed(3)})`;
-    heroMeterLabel.textContent = m > 0.95 ? 'Corrected' : m > 0.02 ? 'Correcting' : 'Swirls visible';
+    mKey = m > 0.95 ? 'corrected' : m > 0.02 ? 'correcting' : 'visible';
+    paintMeter();
   }
+  const MLAB = { corrected: ['Corrected', 'Corregido'], correcting: ['Correcting', 'Corrigiendo'], visible: ['Swirls visible', 'Remolinos visibles'] };
+  let mKey = 'visible';
+  function paintMeter() { heroMeterLabel.textContent = L(MLAB[mKey][0], MLAB[mKey][1]); }
+  paintMeter(); I.on(paintMeter);
 
   /* =================== POLISH DEMO =================== */
   const panel = $('#panel'), gC = $('#glossCanvas'), sC = $('#swirlCanvas'), puck = $('#puck');
@@ -462,7 +470,7 @@
     baX = clamp(v, 0, 100);
     baFrame.style.setProperty('--x', `${baX.toFixed(2)}%`);
     baHandle.setAttribute('aria-valuenow', Math.round(baX));
-    baHandle.setAttribute('aria-valuetext', `${Math.round(baX)}% before`);
+    baHandle.setAttribute('aria-valuetext', L(`${Math.round(baX)}% before`, `${Math.round(baX)}% antes`));
   }
   function baLayout() {
     const r = baFrame.getBoundingClientRect(), d = DPR();
@@ -505,17 +513,19 @@
   const faqList = $('#faqList'), faqMore = $('#faqMore');
   faqMore.addEventListener('click', () => {
     const all = faqList.classList.toggle('is-all');
-    faqMore.textContent = all ? 'Fewer questions' : 'More questions';
+    paintFaq();
     faqMore.setAttribute('aria-expanded', String(all));
   });
+  function paintFaq() { faqMore.textContent = faqList.classList.contains('is-all') ? L('Fewer questions', 'Menos preguntas') : L('More questions', 'Más preguntas'); }
+  I.on(paintFaq);
 
   /* =================== QUOTE BY TEXT =================== */
   const car = $('#car'), notes = $('#notes'), pills = $$('.pill'), smsBtn = $('#smsBtn'), preview = $('#smsPreview'), carErr = $('#carErr');
   function body() {
     const picked = pills.filter(p => p.getAttribute('aria-pressed') === 'true').map(p => p.textContent.trim());
     const c = car.value.trim();
-    let s = `Hi Glasswork, I'd like a price for ${c ? 'my ' + c : 'my car'}.`;
-    if (picked.length) s += ` Interested in: ${picked.join(', ')}.`;
+    let s = L(`Hi Glasswork, I'd like a price for ${c ? 'my ' + c : 'my car'}.`, `Hola Glasswork, quisiera un precio para ${c ? 'mi ' + c : 'mi carro'}.`);
+    if (picked.length) s += L(` Interested in: ${picked.join(', ')}.`, ` Me interesa: ${picked.join(', ')}.`);
     const n = notes.value.trim();
     if (n) s += ` ${n}`;
     return s;
@@ -537,10 +547,11 @@
   $('#quoteForm').addEventListener('submit', e => e.preventDefault());
   $$('[data-pick]').forEach(a => a.addEventListener('click', () => {
     const want = a.dataset.pick.toLowerCase();
-    pills.forEach(p => { if (p.textContent.trim().toLowerCase() === want) p.setAttribute('aria-pressed', 'true'); });
+    pills.forEach(p => { if ((p.dataset.v || p.textContent).trim().toLowerCase() === want) p.setAttribute('aria-pressed', 'true'); });
     syncSms();
   }));
   syncSms();
+  I.on(() => syncSms());
 
   /* =================== RAIL =================== */
   const rail = $('#rail'), railFill = $('#railFill'), railLinks = $$('a', rail);

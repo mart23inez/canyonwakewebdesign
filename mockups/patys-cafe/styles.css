@@ -757,3 +757,28 @@ h3 { font-size: clamp(1.35rem, 2.6vw, 1.6rem); }
 }
 .ohero__photo { border-radius: 999px 999px var(--r) var(--r); overflow: hidden; border: 6px solid #fff; box-shadow: 0 26px 46px -30px rgba(42, 23, 20, .65); background: #FCE3EE; overflow: visible; }
 .ohero__photo img { border: 0; box-shadow: none; transform: scale(1.16); transform-origin: 50% 46%; clip-path: inset(7% 7% 7% 7% round 999px 999px 18px 18px); }
+
+/* EN | ES switch */
+html.i18n-wait body { visibility: hidden; }
+.lang { display: inline-flex; flex: none; padding: 2px; border-radius: 999px; border: 2px solid var(--cocoa); background: transparent; }
+.lang-btn { min-width: 34px; min-height: 40px; padding: 0 7px; border: 0; border-radius: 999px; background: transparent; color: var(--cocoa); font: 800 .8rem/1 var(--body); letter-spacing: .04em; cursor: pointer; transition: background-color .2s, color .2s; }
+.lang-btn[aria-pressed="true"] { background: var(--cocoa); color: #fff; }
+.lang-btn:focus-visible { outline: 3px solid var(--pink-ink); outline-offset: 1px; }
+/* the switch needs room in the header on phones */
+@media (max-width: 559px) {
+  .hdr__in { gap: .5rem; }
+  .brand { gap: .45rem; }
+  .brand__name { font-size: 1.35rem; }
+  .rv--logo { width: 2.6rem; height: 2.6rem; }
+  .lang-btn { min-width: 28px; padding: 0 5px; }
+  .hdr .hdr__slip { width: 44px; min-width: 44px; height: 44px; }
+}
+@media (max-width: 359px) {
+  .hdr__in { gap: .25rem; }
+  .brand { gap: .35rem; }
+  .hdr .brand__name { font-size: 1.12rem; }
+  .brand__name small { font-size: .66rem; }
+  .rv--logo { width: 2.2rem; height: 2.2rem; }
+  .lang-btn { min-width: 26px; padding: 0 4px; }
+  .hdr .hdr__slip { width: 40px; min-width: 40px; margin-right: -.2rem; }
+}
