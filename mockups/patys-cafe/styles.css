@@ -94,7 +94,7 @@ h3 { font-size: clamp(1.35rem, 2.6vw, 1.6rem); }
 .hdr__in { width: var(--wrap); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; min-height: 44px; }
 .brand__name { font-family: var(--head); font-size: 1.6rem; color: var(--pink-ink); line-height: 1; white-space: nowrap; }
-.brand__name small { display: block; font-family: var(--body); font-weight: 700; font-size: .72rem; color: var(--cocoa-2); letter-spacing: .02em; margin-top: .2rem; }
+.brand__name small { display: block; font-family: var(--body); font-weight: 700; font-size: .75rem; color: var(--cocoa-2); letter-spacing: .02em; margin-top: .2rem; }
 .rv { position: relative; display: inline-block; }
 .rv img, .rv canvas { display: block; width: 100%; height: 100%; }
 .rv canvas { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
@@ -844,7 +844,7 @@ html.i18n-wait body { visibility: hidden; }
   .hdr__in { gap: .25rem; }
   .brand { gap: .35rem; }
   .hdr .brand__name { font-size: 1.12rem; }
-  .brand__name small { font-size: .66rem; }
+  .brand__name small { font-size: .75rem; }
   .rv--logo { width: 2.2rem; height: 2.2rem; }
   .lang-btn { min-width: 26px; padding: 0 4px; }
   .hdr .hdr__slip { width: 40px; min-width: 40px; margin-right: -.2rem; }

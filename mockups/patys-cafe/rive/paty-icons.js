@@ -18,6 +18,8 @@
   if (!els.length || !window.fetch || !window.Promise) return;
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches) return;
+  // hover icons: desktop only, as on sites 17 and 18 (Art Manager, 2026-12-13). Phones keep the posters.
+  if (!window.matchMedia('(min-width: 1080px) and (hover: hover) and (pointer: fine)').matches) return;
   var RIV = 'rive/paty-icons.riv?v=i1', SRC = 'rive/vendor/rive.js', fileP = null, live = [];
   function runtime() {
     if (!window.__rvRuntimeP) window.__rvRuntimeP = new Promise(function (ok, no) {
