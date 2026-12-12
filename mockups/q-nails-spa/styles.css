@@ -754,3 +754,12 @@ html:not(.js) .rev-ctl { display: none; }
 .field input, .field textarea { font-size: var(--t-body); }
 /* Fresh Eyes must-fix: on phones the visit plate sits under the H2 (34.5): 1.8rem = 28.8, the top of --t-h3 */
 @media (max-width: 599px) { .lp-city { font-size: 1.8rem; } }
+
+/* type-snap follow-up 3 (2026-12-13): strict skip list (--hero ".hero" --exclude "figure.map svg"), so the
+   services section counts. Three snaps onto existing tokens; the hero's .proof (.95rem) is untouched. */
+/* "best for" notes: the body token (was .95rem, 15.2) */
+.svc .best { font-size: var(--t-body); text-wrap: balance; } /* balance: the new 2-line notes don't end on "an event." */
+/* "Ask the salon": the small token (was --fs-small, 14) */
+.also-list i { font-size: var(--t-small); }
+/* "Also on the menu" under 1000 px: the 22.4 H3 step, as .perk h3 (was 1.5rem, 24); 24 above stays */
+@media (max-width: 999px) { .also-h { font-size: 1.4rem; } }
