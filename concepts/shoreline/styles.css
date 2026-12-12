@@ -3089,3 +3089,100 @@ html.es-pending body { visibility: hidden; }
 .faq-board .fq-n::before { content: counter(fq, decimal-leading-zero); font-size: .85rem; letter-spacing: .06em; }
 /* with "About these prices" hidden, the menu end splits in two, not three with a gap */
 @media (min-width: 761px) { html:not(.show-notes) .menu-end { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ===== Upgrade pass, section A (structure), 2026-12-13 =====
+   One type scale on all five pages (lead 18.7/17, body 17/16, small 15.2/14.4, label 12; one section H2 tier
+   59.5/33.6; card titles 45.1/30.4 and 30.4/24), one section rhythm (--sec-pad 104.8/48), the values and
+   next-stop numerals cut, teaser links pinned, chip rows dealt evenly, radii 8/18/28/999.
+   Exempt designed objects keep their own lettering: heroes and .phero, the menu letterboard and boards,
+   the order ticket and receipts, pickup tickets, the FAQ board, house notes, the floor plan, zones and
+   noise strip, recipe cards, the lake card, walk map, ticker, chalk strip and the footer wordmark. */
+:root {
+  --t-lead: clamp(17px, calc(16.37px + .1619vw), 18.7px);
+  --t-body: clamp(16px, calc(15.63px + .0952vw), 17px);
+  --t-small: clamp(14.4px, calc(14.1px + .0762vw), 15.2px);
+  --t-label: 12px;
+  --h2: clamp(2.1rem, 1.2rem + 2.8vw, 4rem);                 /* 33.6 -> 59.5, the inner pages' .h-l */
+  --h3-xl: clamp(1.9rem, 1.2rem + 1.8vw, 3.2rem);            /* 30.4 -> 45.1, the teaser tile titles */
+  --h3: clamp(24px, calc(21.62px + .6095vw), 30.4px);         /* 24 -> 30.4 card titles */
+  --h4: clamp(20.8px, calc(20.5px + .0762vw), 21.6px);        /* small display lines */
+  --sec-pad: clamp(48px, 7.3vw, 104.8px);
+}
+
+/* A1 section H2s: one tier on every page (the index lake bleed stays the one type moment) */
+#main .teasers .sec-head .h-xl, #main .walk h2, #main .seeyou h2, #main .order h2.h-xl { font-size: var(--h2); line-height: .98; letter-spacing: -.02em; }
+/* card titles */
+#main .setting-card h3 { font-size: var(--h3-xl); }
+#main .gh-h, #main .member h3, #main .team .member h3, #main .value h3, #main .ladder-card h3, #main .next-card .nc-t, #main .om-t, #main .menu-end h2 { font-size: var(--h3); }
+#main .faq-ask b, #main .t-years b { font-size: var(--h4); }
+
+/* A1 lead: section intros */
+#main section:not(.hero):not(.phero):not(.menu-hero) .sec-head > p, #main .film-head p:not(.film-hint),
+#main .order-head .lede, #main .etiquette > p.lede, #main .patio-card p.lede { font-size: var(--t-lead); line-height: 1.6; }
+
+/* A1 body */
+#main .tile .t-copy > p:not(.note), #main .tile.t-about > p, #main .tile .t-in > p, #main .leaders li, #main .t-chips b, #main .tile .text-link, #main .link-row .text-link,
+#main .walk-lead, #main .step-body, #main .faq-a p, #main .seeyou dt, #main .seeyou dd, #main .seeyou dd p, #main .see-tel,
+#main .menu-end p, #main .menu-end .text-link,
+#main .bio, #main .m-in p, #main .timeline li span, #main .sc-in p:not(.src), #main .ladder li span, #main .setting-card .big small,
+#main .value p:not(.v-how), #main .setting > .wrap > p .text-link, #main .next-card .nc-d,
+#main .glance-list b, #main .glance-list span, #main .patio .facts dt, #main .patio .facts dd, #main .close-links .text-link,
+#main .order-form .lane span, #main .order-form legend, #main .order-form .pick-price, #main .order-form .pn, #main .order-form output { font-size: var(--t-body); }
+#main .step-body { line-height: 1.6; }
+#main .next-card .nc-d { font-size: var(--t-small); }
+
+/* A1 small */
+#main .film-hint, #main .gh-sub, #main .gh-card li, #main .faq-ask span, #main .t-menu .note, #main .t-chips li, #main .t-stay ul li,
+#main .t-order .t-tags li, #main .frame figcaption, #main .step-n, #main .step-d, #main .see-perks li, #main .t-years span,
+#main .m-facts dt, #main .m-facts dd, #main .v-how, #main .nc-list li, #main .under-cap span,
+#main .order-form .pick-name small, #main .order-form .om-found, #main .order-form .lb-head span, #main .order-form .pick-price.is-open,
+.footer p, .footer .foot-h, .footer .cred-note, .footer .cred-col p, .footer .cred-col p a, .footer .lang-btn, .film-pause { font-size: var(--t-small); }
+.util a, .mnav summary, #main .vf-open, nav.cat-nav a { font-size: var(--t-small); }
+@media (max-width: 760px) { .util a { font-size: var(--t-small); } }
+
+/* A1 label: running UI labels, credits fine print */
+.footer .cred-h { font-size: var(--t-label) !important; letter-spacing: .14em; }
+.footer .cred-more summary, .footer .cred-more summary span, .footer .cred-list li, .footer .cred-list a,
+#main .bleed .cap, #main .src, #main .src a.text-link, #main .v-kick, #main .order-form .om-meta, .site-header .lang-btn { font-size: var(--t-label); }
+
+/* A2 one section rhythm */
+#main > section:not(.hero):not(.phero):not(.menu-hero):not(.bleed):not(.visit-fold):not(.ticker) { padding-top: var(--sec-pad); padding-bottom: var(--sec-pad); }
+#main > section.seeyou { padding-top: calc(var(--sec-pad) / 2) !important; }
+@media (max-width: 760px) { html.visit-folded #main > section.faq-sec { padding-top: var(--sec-pad); } }
+
+/* A3 the values numerals and next-stop numbers are cut */
+#main .values.panel .value::after { content: none; display: none; }
+#main .values.panel .value h3 { padding-right: 0; }
+
+/* A4 teaser text links sit on the tile's bottom line */
+#main .tile .t-copy, #main .tile .t-in, #main .tile.t-about { display: flex; flex-direction: column; }
+#main .tile .t-copy > .text-link, #main .tile .t-in > .text-link, #main .tile.t-about > .text-link, #main .tile .t-copy > .link-row { margin-top: auto; }
+
+/* A5 rows and wraps */
+#main .t-chips { display: grid; grid-template-columns: repeat(2, max-content); }
+/* three across overflows the tile column at 768-1440, so one per row; phones keep the tags hidden as before */
+@media (min-width: 761px) { #main .t-order .t-tags { display: grid; grid-template-columns: max-content; } }
+@media (max-width: 760px) { #main .t-stay ul { display: grid; grid-template-columns: repeat(2, max-content); } }
+/* the Spanish chips are too long for two across on a phone: they wrap as before, content-sized */
+@media (max-width: 480px) { :lang(es) #main .t-chips, :lang(es) #main .t-stay ul { display: flex; } }
+@media (max-width: 380px) { #main .t-chips { display: flex; } }
+@media (max-width: 760px) { .footer .foot-nav { display: grid !important; grid-template-columns: 1fr; } }
+@media (max-width: 760px) { #main .recipe-row { scroll-padding-inline: 16px; } }
+
+/* A9 radii: 8 buttons and small panels, 18 tiles, photos and cards, 28 big panels, 999 pills */
+#main .leaders .lead-go, #main .faq-ask, #main .gh-card, .footer .cred-more summary { border-radius: 8px; }
+#main .menu-end { border-radius: 18px; }
+#main section:not(.hero):not(.phero):not(.menu-hero) .photo.mat { border-radius: 28px; }
+#main section:not(.hero):not(.phero):not(.menu-hero) .photo.mat img, #main section:not(.hero):not(.phero):not(.menu-hero) .photo.mat::after { border-radius: 18px; }
+
+/* Film strip: one tiny pause / play control (WCAG 2.2.2), the Q Nails review-row pattern. No arrows, no pager. */
+.film-ctrl { display: flex; align-items: center; justify-content: flex-end; gap: .5rem 1rem; flex-wrap: wrap; }
+.film-pause { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font-family: var(--text); font-weight: 600; line-height: 1; cursor: pointer; }
+.film-pause[hidden] { display: none; }
+.film-pause:hover { color: var(--espresso); }
+.film-pause:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.film-pause svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.film-pause .ic-play { fill: currentColor; stroke: none; display: none; }
+.film-pause.is-paused .ic-play { display: block; }
+.film-pause.is-paused .ic-pause { display: none; }
+html:not(.js) .film-pause { display: none; }
+@media (prefers-reduced-motion: reduce) { .film-pause { display: none; } }

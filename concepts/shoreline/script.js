@@ -144,7 +144,7 @@
     /* 2026-12-12: one pass, then it stops for good (Derick's run-once rule, WCAG 2.2.2). Any drag,
        touch, key or focus also stops it at once; after that the row moves only by hand. */
     var stopped = false;
-    function stopGlide() { stopped = true; film.classList.add('is-stopped'); }
+    function stopGlide() { stopped = true; film.classList.add('is-stopped'); pbSet(); }
     var startX = 0, startOff = 0, startScroll = 0, moved = 0;
     if (moving) {
       $$(itemSel, track).forEach(function (f) { var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.removeAttribute('data-rv'); c.classList.add('is-in', 'is-clone'); $$('img', c).forEach(function (i) { i.alt = ''; i.draggable = false; }); $$('a,button,[tabindex]', c).forEach(function (a) { a.setAttribute('tabindex', '-1'); }); track.appendChild(c); });
@@ -213,6 +213,24 @@
     film.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hoverPaused = false; });
     film.addEventListener('touchstart', function () { if (moving) stopGlide(); }, { passive: true });
     film.addEventListener('blur', function () { focusPaused = false; });
+    /* upgrade A (2026-12-13): one tiny pause/play control (WCAG 2.2.2), the Q Nails review-row pattern:
+       no arrows, no pager. It shows only while the row can glide (JS on, motion allowed). Pause stops
+       the glide as a drag or key does; Play starts a fresh pass. The label follows EN / ES. */
+    var pb = moving && film.id ? $('button[aria-controls="' + film.id + '"]') : null;
+    function pbSet() {
+      if (!pb) return;
+      var en = stopped ? 'Play photos' : 'Pause photos';
+      $('span', pb).textContent = window.CW && CW.t ? CW.t(en) : en;
+      pb.classList.toggle('is-paused', stopped);
+    }
+    if (pb) {
+      pb.hidden = false; pbSet();
+      pb.addEventListener('click', function () {
+        if (stopped) { stopped = false; travelled = 0; film.classList.remove('is-stopped'); pbSet(); }
+        else stopGlide();
+      });
+      document.addEventListener('cwlang', pbSet);
+    }
   }
   var film = $('[data-film]');
   if (film && $('.film-track', film)) glideRow(film, $('.film-track', film), '.frame', 90);
@@ -815,8 +833,8 @@
     card.className = 'visit-fold'; card.setAttribute('aria-labelledby', 'vf-title');
     card.innerHTML = '<div class="wrap"><div class="vf-card">' +
       (lakeImg ? '<img class="vf-pic" alt="" width="400" height="400" loading="lazy" src="' + (lakeImg.currentSrc || lakeImg.src).replace('w=2000', 'w=400').replace('h=1000', 'h=400') + '">' : '') +
-      '<div class="vf-txt"><p class="vf-kick">Getting here</p><h2 id="vf-title">From the lake, about 15 minutes on foot</h2>' +
-      '<p>A 1.2 km walk up from Lakepoint Park. Street parking on Main, step-free and access notes.</p></div>' +
+      '<div class="vf-txt"><h2 id="vf-title">From the lake, about 15 minutes on foot</h2>' +
+      '<p>A ¾-mile walk up from Lakepoint Park. Street parking on Main, step-free and access notes.</p></div>' +
       '<button type="button" class="vf-open" aria-expanded="false" aria-controls="walk">Show the walk, parking and access<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
       '</div></div>';
     (bleedSec || walkSec).parentNode.insertBefore(card, bleedSec || walkSec);

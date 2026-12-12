@@ -12,7 +12,7 @@
 <link rel="preload" href="fonts/caprasimo-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/commissioner-oblique-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2719%27 fill=%27%232A1B14%27/%3E%3Cpath d=%27M8 26c3-3 5.5-3 8 0s5 3 8 0 5.5-3 8 0%27 fill=%27none%27 stroke=%27%23E9C99A%27 stroke-width=%272.2%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M14 13h12v3a6 6 0 0 1-12 0z%27 fill=%27%23E9C99A%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=ll3">
+<link rel="stylesheet" href="styles.css?v=sa1">
 <script>document.documentElement.classList.add('js')</script>
 <script>try{if(/[?&]lang=es\b/.test(location.search)||(!/[?&]lang=en\b/.test(location.search)&&localStorage.getItem('shoreline-lang')==='es'))document.documentElement.classList.add('es-pending')}catch(e){}</script>
 <!-- Fictional concept site: no LocalBusiness schema on purpose (site-builder rule). -->
@@ -183,9 +183,10 @@
       </div>
       <div class="film-ctrl">
         <p class="film-hint" data-film-hint>Press and drag the strip to look back.</p>
+        <button type="button" class="film-pause" aria-controls="film-strip" hidden><svg class="ic-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9M11 3.5v9"/></svg><svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3.2v9.6L12.8 8z"/></svg><span>Pause photos</span></button>
       </div>
     </div>
-    <div class="film" data-film role="region" aria-label="Photos from the counter" tabindex="0">
+    <div class="film" id="film-strip" data-film role="region" aria-label="Photos from the counter" tabindex="0">
       <div class="film-track">
         <figure class="frame" style="--ar:3/2">
           <div class="photo"><img src="images/photos/1514066558159-fc8c737ef259-720x480-e66bad.webp" srcset="images/photos/1514066558159-fc8c737ef259-396x264-ccb523.webp 396w, images/photos/1514066558159-fc8c737ef259-720x480-e66bad.webp 720w" sizes="(min-width: 900px) 51vw, 100vw" width="720" height="480" loading="lazy" decoding="async" alt="Hands pouring steamed milk into a cup of coffee"></div>
@@ -316,7 +317,7 @@
       <a class="lake-card" href="#walk" data-rv="slide-r">
         <span class="lk-eyebrow">The walk up</span>
         <span class="lk-title">Lakepoint Park to Main Street</span>
-        <span class="lk-stats"><span><b>1.2</b> km</span><span><b>15</b> min, easy pace</span><span><b>4</b> turns</span></span>
+        <span class="lk-stats"><span><b>¾</b> mi</span><span><b>15</b> min, easy pace</span><span><b>4</b> turns</span></span>
         <svg class="lk-route" viewBox="0 0 400 74" aria-hidden="true" focusable="false">
           <path class="lk-water" d="M2 60c7-6 14-6 21 0s14 6 21 0"/>
           <path class="lk-line" d="M24 44C70 44 78 20 118 20S170 44 214 44 262 20 300 20h74"/>
@@ -516,22 +517,22 @@
       </figure>
       <div class="walk-copy">
         <h2 id="walk-title">From the shore to the counter</h2>
-        <p class="walk-lead">About <strong>1.2&nbsp;km</strong> from Lakepoint Park, roughly a 15-minute walk at an easy pace. Measured along the streets and paths on this map. Tap a step to light it up.</p>
+        <p class="walk-lead">About <strong>¾&nbsp;mile</strong> from Lakepoint Park, roughly a 15-minute walk at an easy pace. Measured along the streets and paths on this map. Tap a step to light it up.</p>
         <ol class="steps">
           <li class="step">
-            <button type="button" class="step-btn" aria-pressed="false" data-leg="1"><span class="step-n">1</span><span class="step-t">Lakepoint Park, by the water</span><span class="step-d">280&nbsp;m</span></button>
+            <button type="button" class="step-btn" aria-pressed="false" data-leg="1"><span class="step-n">1</span><span class="step-t">Lakepoint Park, by the water</span><span class="step-d">920&nbsp;ft</span></button>
             <p class="step-body">Start on the path along the shore and follow it round to the park road.</p>
           </li>
           <li class="step">
-            <button type="button" class="step-btn" aria-pressed="false" data-leg="2"><span class="step-n">2</span><span class="step-t">Out to Lakeshore Drive</span><span class="step-d">310&nbsp;m</span></button>
+            <button type="button" class="step-btn" aria-pressed="false" data-leg="2"><span class="step-n">2</span><span class="step-t">Out to Lakeshore Drive</span><span class="step-d">1,020&nbsp;ft</span></button>
             <p class="step-body">Walk up the park road, past the park's parking lot, to East Lakeshore Drive and turn left to Short Street.</p>
           </li>
           <li class="step">
-            <button type="button" class="step-btn" aria-pressed="false" data-leg="3"><span class="step-n">3</span><span class="step-t">Short Street to Main</span><span class="step-d">180&nbsp;m</span></button>
+            <button type="button" class="step-btn" aria-pressed="false" data-leg="3"><span class="step-n">3</span><span class="step-t">Short Street to Main</span><span class="step-d">590&nbsp;ft</span></button>
             <p class="step-body">Turn right up Short Street to where Main Street begins, at Library Street.</p>
           </li>
           <li class="step">
-            <button type="button" class="step-btn" aria-pressed="false" data-leg="4"><span class="step-n">4</span><span class="step-t">Up Main Street to the door</span><span class="step-d">460&nbsp;m</span></button>
+            <button type="button" class="step-btn" aria-pressed="false" data-leg="4"><span class="step-n">4</span><span class="step-t">Up Main Street to the door</span><span class="step-d">1,510&nbsp;ft</span></button>
             <p class="step-body">North past City Park and City Hall, through the historic blocks at Sulphur Street and Graham Avenue. <span class="ph owner-note">The exact door goes here once confirmed.</span></p>
           </li>
         </ol>
@@ -613,7 +614,7 @@
           </details>
           <details class="faq-q">
             <summary><span class="fq-n" aria-hidden="true">08</span><span class="fq-t">How far is it from the lake?</span><span class="fq-x" aria-hidden="true"></span></summary>
-            <div class="faq-a"><p>About 1.2 km from Lakepoint Park, roughly a 15-minute walk at an easy pace (<a href="#walk">the walk</a>).</p></div>
+            <div class="faq-a"><p>About ¾ mile from Lakepoint Park, roughly a 15-minute walk at an easy pace (<a href="#walk">the walk</a>).</p></div>
           </details>
           <details class="faq-q">
             <summary><span class="fq-n" aria-hidden="true">09</span><span class="fq-t">Is there anything for kids?</span><span class="fq-x" aria-hidden="true"></span></summary>
@@ -708,8 +709,8 @@
   <a href="order.html#order">Order<span class="util-n" data-util-count hidden></span></a>
 </nav>
 
-<script src="lang.js?v=ll1"></script>
-<script src="script.js?v=up1212e"></script>
+<script src="lang.js?v=sa1"></script>
+<script src="script.js?v=sa1"></script>
 <script src="rive/shoreline-rive.js?v=up1212c" defer></script>
 </body>
 </html>
