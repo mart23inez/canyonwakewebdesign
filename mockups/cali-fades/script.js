@@ -10,7 +10,9 @@
   /* ---------- Header height for the drawer ---------- */
   var head = document.querySelector('.site-head');
   function setHead() { doc.style.setProperty('--head-h', Math.round(head.getBoundingClientRect().bottom) + 'px'); }
-  setHead(); window.addEventListener('resize', setHead); window.addEventListener('scroll', setHead, { passive: true });
+  var scrolled = false;
+  function onScroll() { setHead(); var s = window.scrollY > 24; if (s !== scrolled) { scrolled = s; head.classList.toggle('is-scrolled', s); } }
+  setHead(); onScroll(); window.addEventListener('resize', setHead); window.addEventListener('scroll', onScroll, { passive: true });
 
   /* ---------- Phone menu: stripe sweep open, the same sweep reversed on close ---------- */
   var btn = document.querySelector('.menu-btn'), drawer = document.getElementById('drawer'), label = btn.querySelector('.mb-label'), closeT = 0;
@@ -64,8 +66,19 @@
   function showSvc(li) {
     svcs.forEach(function (s) { s.classList.toggle('is-on', s === li); });
     frameImgs.forEach(function (im) { im.classList.toggle('is-on', im.dataset.svc === li.dataset.svc); });
-    if (tag) tag.textContent = li.querySelector('h3').textContent;
+    if (tag) tag.textContent = svcName(li);
+    lazyFrames();
   }
+  function svcName(li) { var n = li.querySelector('.svc-name'); return (n ? n.textContent : '').replace('*', '').trim(); }
+  // the big framed photos (desktop only) load when the section comes near, not on first load
+  var framesLoaded = false;
+  function lazyFrames() {
+    if (framesLoaded) return; framesLoaded = true;
+    frameImgs.forEach(function (im) { if (im.dataset.src) { im.src = im.dataset.src; if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.removeAttribute('data-src'); } });
+  }
+  var svcPhoto = document.querySelector('.svc-photo');
+  if (svcPhoto && 'IntersectionObserver' in window) new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { io.disconnect(); lazyFrames(); } }, { rootMargin: '300px 0px' }).observe(svcPhoto);
+  else lazyFrames();
   svcs.forEach(function (li) {
     li.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') showSvc(li); });
     li.addEventListener('focus', function () { showSvc(li); });
@@ -73,7 +86,7 @@
   });
 
   /* ---------- Cut chooser ---------- */
-  var U = 'https://images.unsplash.com/';
+  var U = 'images/p/';
   var CUTS = {
     skin: { n: '01', name: 'Skin fade', img: 'photo-1640301133543-41fe25ad6450', alt: 'A barber taking a client’s sides down to the skin with clippers', desc: 'Down to the skin at the bottom, blending up into the length on top. The sharpest look in the shop, and the one people ask about.', time: 'About 45 min', up: 'Every 2 weeks', sides: .04, top: .55, ask: 'Skin fade, start it low, leave some length on top.' },
     taper: { n: '02', name: 'Low taper', img: 'photo-1635273051839-003bf06a8751', alt: 'Clippers cleaning up the hair above a client’s ear', desc: 'Only the sideburns and neckline go short; everything else keeps its length. Clean but low-key, and it grows out well.', time: 'About 35 min', up: 'Every 3–4 weeks', sides: .45, top: .62, ask: 'Low taper at the temples and the neck, just clean it up.' },
@@ -93,7 +106,7 @@
     body.querySelector('[data-ch="ask"]').textContent = T(c.ask);
     body.querySelector('[data-ch-meter="sides"]').style.setProperty('--v', c.sides);
     body.querySelector('[data-ch-meter="top"]').style.setProperty('--v', c.top);
-    var src = U + c.img + '?auto=format&fit=crop&w=900&h=700&q=70';
+    var src = U + c.img.replace('photo-', '') + '-900x700.avif';
     if (chImg.getAttribute('src') !== src) chImg.src = src;
     chImg.alt = T(c.alt);
   }
@@ -125,7 +138,7 @@
   });
   // preload chooser photos once the section is near
   if ('IntersectionObserver' in window && panel) new IntersectionObserver(function (es, io) {
-    if (es[0].isIntersecting) { io.disconnect(); Object.keys(CUTS).forEach(function (k) { var im = new Image(); im.src = U + CUTS[k].img + '?auto=format&fit=crop&w=900&h=700&q=70'; }); }
+    if (es[0].isIntersecting) { io.disconnect(); Object.keys(CUTS).forEach(function (k) { var im = new Image(); im.src = U + CUTS[k].img.replace('photo-', '') + '-900x700.avif'; }); }
   }, { rootMargin: '400px 0px' }).observe(panel);
 
   /* ---------- Reviews: drag with momentum, gentle auto-advance that pauses ---------- */
@@ -152,14 +165,25 @@
     ['pointerenter', 'focusin', 'touchstart'].forEach(function (ev) { row.addEventListener(ev, function () { paused = true; }, { passive: true }); });
     ['pointerleave', 'focusout'].forEach(function (ev) { row.addEventListener(ev, function () { paused = false; }); });
     row.addEventListener('touchend', function () { setTimeout(function () { paused = false; }, 4000); }, { passive: true });
-    if (!reduce) auto = setInterval(function () {
-      if (paused || down || document.hidden) return;
-      var r = row.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-      var card = row.querySelector('.stub'); if (!card) return;
-      var step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(row.firstElementChild).columnGap || 24);
-      var max = row.scrollWidth - row.clientWidth;
-      row.scrollTo({ left: row.scrollLeft + step > max + 2 ? 0 : row.scrollLeft + step, behavior: 'smooth' });
-    }, 5200);
+    // seamless glide: one cloned set follows the real one; pauses on hover, focus, touch and drag; still under reduced motion
+    if (!reduce) {
+      var track = row.querySelector('.rv-track'), originals = [].slice.call(track.children);
+      originals.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', ''); c.classList.add('is-clone'); track.appendChild(c); });
+      row.classList.add('is-glide');
+      var pos = row.scrollLeft, last = 0, SPEED = 26; // px per second
+      var setW = function () { return track.children[originals.length].offsetLeft - originals[0].offsetLeft; };
+      row.addEventListener('scroll', function () { if (Math.abs(row.scrollLeft - pos) > 3) pos = row.scrollLeft; }, { passive: true });
+      (function tick(t) {
+        var dt = last ? Math.min(64, t - last) : 0; last = t;
+        var r = row.getBoundingClientRect();
+        if (!paused && !down && !document.hidden && r.bottom > 0 && r.top < innerHeight) {
+          pos += SPEED * dt / 1000; var w = setW();
+          if (pos >= w) pos -= w;
+          row.scrollLeft = pos;
+        }
+        requestAnimationFrame(tick);
+      })(0);
+    }
   }
 
   /* ---------- FAQ: 3 on phone, 5 on desktop, then More ---------- */
@@ -185,19 +209,44 @@
     });
   }
 
+  /* ---------- Contact form: errors next to each field; honest status (wired to the shop's inbox at launch) ---------- */
+  var form = document.querySelector('[data-form]');
+  if (form) {
+    var status = form.querySelector('[data-form-status]');
+    var checks = [
+      { f: form.querySelector('#f-name'), ok: function (v) { return v.trim().length > 0; } },
+      { f: form.querySelector('#f-email'), ok: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); } },
+      { f: form.querySelector('#f-msg'), ok: function (v) { return v.trim().length > 1; } }
+    ];
+    function mark(c) {
+      var bad = !c.ok(c.f.value), err = document.getElementById(c.f.getAttribute('aria-describedby'));
+      c.f.closest('.field').classList.toggle('has-err', bad); err.hidden = !bad;
+      if (bad) c.f.setAttribute('aria-invalid', 'true'); else c.f.removeAttribute('aria-invalid');
+      return !bad;
+    }
+    checks.forEach(function (c) { c.f.addEventListener('blur', function () { if (c.f.value) mark(c); }); c.f.addEventListener('input', function () { if (c.f.closest('.has-err')) mark(c); }); });
+    form.addEventListener('submit', function (e) {
+      var first = null;
+      checks.forEach(function (c) { if (!mark(c) && !first) first = c.f; });
+      if (first) { e.preventDefault(); status.textContent = ''; first.focus(); return; }
+      if (form.getAttribute('action') === 'FORM_ENDPOINT') { e.preventDefault(); status.textContent = T('This mockup’s form is connected to the shop’s inbox at launch, so nothing was sent yet.'); }
+    });
+  }
+
   /* ---------- Language change: redraw everything this script wrote itself ---------- */
   document.addEventListener('cwlang', function () {
     label.textContent = T(btn.getAttribute('aria-expanded') === 'true' ? 'Close' : 'Menu');
     paintHours();
-    var on = document.querySelector('.svc.is-on'); if (on && tag) tag.textContent = on.querySelector('h3').textContent;
+    var on = document.querySelector('.svc.is-on'); if (on && tag) tag.textContent = svcName(on);
     var cur = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0];
     if (cur && CUTS[cur.dataset.cut]) renderCut(CUTS[cur.dataset.cut]);
+    if (form && status && status.textContent) status.textContent = T('This mockup’s form is connected to the shop’s inbox at launch, so nothing was sent yet.');
     if (more) more.firstChild.nodeValue = T(list.classList.contains('show-all') ? 'Fewer questions' : 'More questions') + ' ';
   });
 
   /* ---------- Reveals: alternate left / right ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var els = [].slice.call(document.querySelectorAll('.sec-head, .svc, .pages, .hours-card, .map-card, .visit-photo, .ch-card, .ch-picks, .q, .faq-side, .ig-strip'));
+    var els = [].slice.call(document.querySelectorAll('.sec-head, .svc, .pages, .hours-card, .map-card, .visit-photo, .ch-card, .ch-picks, .q, .faq-side, .ig-strip, .ct-form, .ct-art'));
     els.forEach(function (el, i) { el.classList.add('rv'); if (i % 2) el.classList.add('rv-r'); });
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
     els.forEach(function (el) { io.observe(el); });

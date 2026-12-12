@@ -536,3 +536,122 @@ html[lang="es"] .ch-hex::after { content: "La luz sobre tu silla"; }
 @media (max-width: 480px) { .head-row { gap: 8px; } .brand { gap: 9px; } .bw-name { font-size: 1.08rem; } .bw-sub { letter-spacing: .26em; } }
 @media (max-width: 360px) { .head-row { gap: 6px; } .bw-name { font-size: .95rem; } }
 html[lang="es"] .hours tr.today th::after { content: " · hoy"; }
+
+/* =====================================================================
+   Upgrade pass 2026-12-12: typography polish, paper grain, menu-board prices,
+   header scroll state, contact form + barber-chair render, finished footer.
+   ===================================================================== */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --red-ink: #8c2318;        /* required star + errors on paper: 7.9:1 */
+}
+h1, h2, h3 { text-wrap: balance; }
+p, li, blockquote, dd { text-wrap: pretty; }
+
+/* hero: the trade and town live inside the h1, under the brand line (no label above the headline) */
+.hero h1 .h1-c { display: flex; align-items: center; gap: 12px; margin-top: clamp(16px, 1.6vw, 24px); font: 700 clamp(.74rem, .66rem + .38vw, 1rem)/1.45 "Cinzel", Georgia, serif; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); text-shadow: none; }
+.hero h1 .h1-c::before { content: ""; width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); flex: none; }
+.hex-lines { background: rgba(244, 242, 238, .085); }
+.hex-glow { opacity: .6; }
+@media (max-width: 719px) { .hero-copy > h1 { order: 0; } .hero h1 .h1-c { font-size: .7rem; letter-spacing: .16em; margin-top: 12px; } }
+
+/* header: scroll state deepens the bar without changing its height (no layout shift) */
+.site-head::before { transition: background .4s; }
+.site-head { transition: box-shadow .4s var(--ease); }
+.site-head.is-scrolled { box-shadow: 0 18px 36px -22px rgba(0, 0, 0, .95); }
+.site-head.is-scrolled::before { background: rgba(8, 8, 9, .97); }
+.brand-mark { transition: transform .45s var(--ease); }
+.site-head.is-scrolled .brand-mark { transform: scale(.9); }
+.lang-btn { height: 44px; min-width: 44px; }
+
+/* paper surfaces get a faint print grain (ticket, ledger, review stubs, chooser card, form) */
+.offer, .stub, .ch-body { background-image: var(--grain); background-size: 180px; }
+.page { background-image: var(--grain), repeating-linear-gradient(180deg, transparent 0 31px, rgba(17,17,19,.06) 31px 32px); background-size: 180px, auto; }
+.services::before { background: var(--grain) 0 0 / 180px, linear-gradient(180deg, rgba(0,0,0,.05), transparent 120px), repeating-linear-gradient(90deg, transparent 0 239px, rgba(17,17,19,.035) 239px 240px); }
+
+/* services: a barbershop price board (name ..... $) instead of seven boxed chips */
+.svc { grid-template-columns: auto 1fr; }
+.svc h3.svc-top { display: flex; align-items: baseline; gap: 12px; }
+.svc-name { flex: none; }
+.svc-name sup { font: 700 .45em "Cinzel", serif; color: var(--gold-ink); margin-left: 2px; vertical-align: super; }
+.svc-lead { flex: 1 1 auto; min-width: 20px; height: 0; border-bottom: 2px dotted rgba(17, 17, 19, .32); transform: translateY(-.22em); }
+.svc-price { flex: none; padding: 0; border: 0; background: none; text-transform: none; font: 700 clamp(1.05rem, .95rem + .4vw, 1.35rem) "Cinzel", Georgia, serif; letter-spacing: .04em; color: var(--gold-ink); }
+.svc-note { flex-wrap: wrap; }
+.svc-foot { margin-top: 6px; padding-left: 19px; font-size: .86rem; color: var(--ink-muted); }
+@media (max-width: 760px) { .svc h3.svc-top { gap: 8px; } .svc-price { font-size: 1rem; } }
+
+/* barbers: centre each portrait page vertically so the spread reads balanced */
+.bb-page { align-content: center; padding-bottom: 58px; }
+
+/* reviews: continuous glide (JS); snap would fight it */
+.rv-row.is-glide { scroll-snap-type: none; }
+
+/* ---------- Contact ---------- */
+.contact { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 110px); align-items: center; background: var(--wall); color: var(--ink); isolation: isolate; }
+.contact::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--grain) 0 0 / 180px, linear-gradient(180deg, rgba(0,0,0,.07), transparent 160px), repeating-linear-gradient(90deg, transparent 0 239px, rgba(17,17,19,.035) 239px 240px); }
+.contact .sec-head { margin-bottom: clamp(24px, 3vw, 40px); }
+.contact .sec-head h2 { text-shadow: none; }
+.contact .plate, .contact .orn { color: var(--gold-ink); }
+.contact .sec-sub { color: var(--ink-muted); }
+.ct-form { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; padding: clamp(24px, 2.8vw, 44px); border-radius: 10px; background: var(--grain) 0 0 / 180px, var(--paper); box-shadow: 0 6px 0 #b8b4a9, var(--sh-light); outline: 1px solid rgba(17, 17, 19, .5); outline-offset: -10px; }
+.field { display: grid; gap: 7px; align-content: start; }
+.field-wide, .ct-actions, .ct-status { grid-column: 1 / -1; }
+.field label { font: 700 .78rem "Cinzel", Georgia, serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.req { color: var(--red-ink); }
+.opt { font: 500 .82rem "Figtree", sans-serif; letter-spacing: 0; text-transform: none; color: var(--ink-muted); }
+.field input, .field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid rgba(17, 17, 19, .32); border-radius: 6px; background: #fff; color: var(--ink); font: 500 1rem/1.4 "Figtree", sans-serif; transition: border-color .25s, box-shadow .25s; }
+.field textarea { min-height: 128px; resize: vertical; }
+.field input:hover, .field textarea:hover { border-color: rgba(17, 17, 19, .55); }
+.field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(201, 178, 124, .6); }
+.field.has-err input, .field.has-err textarea { border-color: var(--red-ink); box-shadow: 0 0 0 1px var(--red-ink); }
+.err { color: var(--red-ink); font-size: .88rem; font-weight: 600; }
+.ct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 4px; }
+.contact .btn-primary { background: var(--ink); color: var(--white); box-shadow: 0 4px 0 #000, 0 18px 30px -14px rgba(0, 0, 0, .5); border: 0; cursor: pointer; font-family: "Figtree", sans-serif; }
+.contact .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #000, 0 24px 36px -16px rgba(0, 0, 0, .55); }
+.contact .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #000, 0 10px 20px -12px rgba(0, 0, 0, .5); }
+.ct-req { font-size: .86rem; color: var(--ink-muted); }
+.ct-req span { color: var(--red-ink); }
+.ct-status:empty { display: none; }
+.ct-status { padding: 12px 16px; border-left: 3px solid var(--gold-ink); border-radius: 0 6px 6px 0; background: #fff; font-weight: 600; }
+.ct-art { position: relative; display: grid; justify-items: center; gap: clamp(8px, 1vw, 16px); }
+.ct-art::before { content: ""; position: absolute; left: 50%; top: 4%; width: 92%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .75), rgba(255, 255, 255, .25) 55%, transparent); z-index: -1; }
+.ct-chair { width: min(100%, 640px); height: auto; margin-bottom: clamp(-60px, -4vw, -20px); }
+.ct-facts { width: min(100%, 440px); display: grid; }
+.ct-facts li { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 46px; border-bottom: 1px dotted rgba(17, 17, 19, .45); font-weight: 600; }
+.ct-facts li span:first-child { font: 700 .76rem "Cinzel", Georgia, serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); }
+.ct-facts a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (max-width: 1000px) {
+  .contact { grid-template-columns: 1fr; }
+  .ct-art { order: 2; }
+  .ct-chair { width: min(82%, 460px); }
+}
+@media (max-width: 600px) { .ct-form { grid-template-columns: 1fr; padding: 22px 18px 24px; outline-offset: -7px; } .ct-actions .btn { flex: 1 1 100%; } }
+
+/* ---------- Footer: finished bar ---------- */
+.foot-near { margin-top: 2px; font-size: .9rem; color: var(--grey) !important; }
+.foot-bar { margin-top: clamp(22px, 2.4vw, 34px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.foot-copy { font-size: .88rem; color: #d4d2ce; }
+.foot-bar .foot-note { flex-basis: 100%; margin: 0; text-align: left; }
+@media (max-width: 760px) { .foot-bar { justify-content: flex-start; } }
+@media (max-width: 480px) { .lang-btn { min-width: 36px; padding: 0 4px; } .lang { padding: 1px; } }
+@media (max-width: 360px) { .lang-btn { min-width: 30px; height: 44px; } .head-call, .menu-btn { width: 44px; min-width: 44px; min-height: 44px; } .head-row { gap: 5px; } }
+@media (max-width: 480px) { .bw-sub { letter-spacing: .2em; gap: 6px; } .bw-sub::before, .bw-sub::after { width: 8px; } .head-call, .menu-btn { width: 44px; min-width: 44px; min-height: 44px; } }
+@media (min-width: 1001px) { .ct-art { align-self: center; } .ct-chair { width: min(112%, 700px); margin-bottom: -9%; } }
+.contact .sec-sub a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+/* anchor jumps and keyboard focus land below the sticky header */
+html { scroll-padding-top: calc(var(--head-h, 76px) + 12px); }
+.btn:active { transition-duration: .12s; }
+@media (hover: none) { .btn-primary:hover, .contact .btn-primary:hover { transform: none; } }
+.svc-note { flex-wrap: nowrap; align-items: baseline; } .svc-note .eb-orn { transform: translateY(-2px) rotate(45deg); }
+/* Addendum 2 (Derick, 2026-12-12): below the desktop nav breakpoint the EN/ES switch lives inside the phone menu;
+   the bar keeps only the logo, the call key and the menu button. */
+.drawer-lang { display: grid; gap: 8px; }
+.dl-label { font: 700 .74rem "Cinzel", Georgia, serif; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.lang-drawer { width: fit-content; padding: 3px; }
+.lang-drawer .lang-btn { height: 48px; min-width: 104px; padding: 0 18px; font-size: .92rem; letter-spacing: .02em; }
+@media (max-width: 1180px) { .head-row > .lang { display: none; } }
+@media (max-width: 480px) { .bw-name { font-size: 1.2rem; } .brand-mark { width: 44px; height: 44px; } }
+@media (max-width: 360px) { .bw-name { font-size: 1.05rem; } .bw-sub { display: flex; font-size: .5rem; } }
+/* long Spanish names ("Afeitado con toalla caliente") wrap instead of pushing the price off screen */
+.svc-name { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.svc h3.svc-top { align-items: flex-end; } .svc-lead { transform: translateY(-.32em); } .svc-price { line-height: 1.1; }
