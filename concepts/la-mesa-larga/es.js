@@ -83,6 +83,10 @@ window.CW_ES = {
   'A long table seen from above: plates of tacos and grilled meat, salsas, chips and drinks on blue-and-white tiles, with hands reaching in from both sides.': 'Una mesa larga vista desde arriba: platos de tacos y carne asada, salsas, totopos y bebidas sobre azulejo azul y blanco, con manos que se estiran desde los dos lados.',
   'Bringing everyone?': '¿Vienen todos?',
   'Call ahead for groups of ten or more and the table gets set long before you arrive.': 'Llama antes si son diez o más y la mesa queda puesta antes de que lleguen.',
+  // home: hero bento plates (2026-12-12)
+  'A bowl of red pozole topped with shredded cabbage, chopped onion and radish.': 'Un plato de pozole rojo con repollo picado, cebolla y rábano encima.',
+  'Birria in its red broth with chopped onion, a lime and a dish of green chiles on the side.': 'Birria en su caldo rojo con cebolla picada, un limón y un platito de chiles verdes al lado.',
+  'A bowl of guacamole with tortilla chips on a blue plate.': 'Un tazón de guacamole con totopos en un plato azul.',
 
   // home: three ways
   'Three ways to eat with us': 'Tres maneras de comer con nosotros',
