@@ -17,7 +17,7 @@
     wait.push(cb); if (wait.length > 1) return;
     var done = function () { var raw = window.JH_ES || {}; RX = window.JH_ES_RX || []; Object.keys(raw).forEach(function (k) { M[norm(ent(k))] = raw[k]; }); ready = true; var w = wait; wait = []; w.forEach(function (f) { f(); }); };
     if (window.JH_ES) return done();
-    var sc = document.createElement('script'); sc.src = 'es.js?v=81upA'; sc.onload = done; sc.onerror = function () { wait = []; doc.classList.remove('es-pending'); };
+    var sc = document.createElement('script'); sc.src = 'es.js?v=81upB'; sc.onload = done; sc.onerror = function () { wait = []; doc.classList.remove('es-pending'); };
     document.head.appendChild(sc);
   }
   var SKIP = { SCRIPT: 1, STYLE: 1, CANVAS: 1, NOSCRIPT: 1, TEMPLATE: 1, HEAD: 1 };

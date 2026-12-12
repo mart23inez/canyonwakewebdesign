@@ -618,6 +618,7 @@
     'Step-free spaces are in row H.': 'Los espacios sin escalones están en la fila H.',
     'Seats 1 and 12 are wheelchair spaces, with companion seats 2 and 11 beside them.': 'Los asientos 1 y 12 son espacios para silla de ruedas, con los asientos de acompañante 2 y 11 a su lado.',
     'Up to four seats per hold.': 'Hasta cuatro asientos por reserva.',
+    'That\'s four seats, the most one hold can take. Remove one to choose another, or ask the box office about a group.': 'Son cuatro asientos, el máximo que admite una reserva. Quita uno para elegir otro, o pregunta en taquilla por un grupo.',
     'For a bigger group, say so in the note and the box office will help.': 'Para un grupo más grande, dilo en la nota y la taquilla te ayuda.',
     'Seats together.': 'Asientos juntos.',
     'In List view, Filter shows only the rows with 2 open seats side by side.': 'En la vista de Lista, Filtrar muestra solo las filas con 2 asientos libres juntos.',

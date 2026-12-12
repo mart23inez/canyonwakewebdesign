@@ -208,7 +208,7 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 600; line-height: 1.04;
 .zone-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .zone-body { transition: opacity .25s var(--ease); }
 .zone-body.is-out { opacity: 0; }
-.zone-body h3 { font-size: clamp(28px, 2.4vw, 38px); }
+.zone-body h3 { font-size: var(--t-h3); }
 .zone-body .zb-rows { margin-top: 6px; font: 600 12.5px/1 var(--f-body); letter-spacing: .2em; text-transform: uppercase; color: #a1532b; }
 .zone-body dl { display: grid; gap: 12px; margin-top: 18px; }
 .zone-body dl div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
@@ -367,7 +367,7 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 600; line-height: 1.04;
   .notice { font-size: 13px; }
   .brand .rv-logo { width: 40px; height: 40px; }
   .wordmark b { font-size: 21px; }
-  .wordmark i { font-size: 9.5px; letter-spacing: .26em; }
+  .wordmark i { font-size: var(--t-label); letter-spacing: .14em; }
   .hdr-call { display: none; }
   /* phone nav: one row of short links under the header */
   .nav { display: block; position: absolute; left: 0; right: 0; top: 100%; margin: 0; background: rgba(20, 15, 23, .97); border-bottom: 1px solid var(--line-dark); }
@@ -497,7 +497,7 @@ html { scroll-behavior: auto !important; }
 .seat:focus-visible { outline: 3px solid #fff1e0; outline-offset: 2px; }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 22px; font-size: 13.5px; color: var(--on-dark-2); }
 .legend li { display: inline-flex; align-items: center; gap: 8px; }
-.lg { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 2px 2px 2px 2px; font: 700 11px/1 var(--f-body); font-style: normal; color: var(--ink); }
+.lg { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 2px 2px 2px 2px; font: 700 12.5px/1 var(--f-body); font-style: normal; color: var(--ink); }
 .lg-open { background: linear-gradient(90deg, #f3d39d 33%, #e9b8c3 33% 66%, #bfc8de 66%); }
 .lg-mine { background: var(--amber); }
 .lg-taken { background: rgba(244, 232, 214, .1); color: rgba(244, 232, 214, .5); }
@@ -1473,7 +1473,7 @@ html::after { content: ""; position: fixed; inset: 0; z-index: 69; pointer-event
 .zb-rec, .zb-short, .zl-short { display: none; }
 @media (max-width: 699px) {
   .zb-full, .zl-full { display: none; }
-  .zb-rec { display: block; margin-top: 4px; font: 600 21px/1.25 var(--f-display); color: var(--cream); }
+  .zb-rec { display: block; margin-top: 4px; font: 600 var(--t-h4)/1.25 var(--f-display); color: var(--cream); }
   .zl-short { display: inline; }
   .zb-short { display: grid; gap: 0; margin-top: 12px; }
   .zb-short div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid rgba(241, 227, 200, .12); }
@@ -1556,8 +1556,8 @@ html::after { content: ""; position: fixed; inset: 0; z-index: 69; pointer-event
   .zone-body .zb-full, .zone-link .zl-full { display: none; }
   .sel-bar { gap: 8px; padding: 5px 6px 5px 12px; min-height: 54px; }
   .sel-act { display: flex; align-items: center; gap: 8px; }
-  .sel-go { padding: 0 13px; font-size: 14.5px; }
-  .sel-act small { max-width: 78px; white-space: normal; font-size: 11px; line-height: 1.2; text-align: left; }
+  .sel-go { padding: 0 10px; font-size: 14.5px; }
+  .sel-act small { max-width: 88px; white-space: normal; font-size: 12.5px; line-height: 1.2; text-align: left; }
   .sel-sum b { font-size: 14.5px; }
   .sel-sum span { font-size: 12.5px; }
 }
@@ -1715,10 +1715,10 @@ html::after { content: ""; position: fixed; inset: 0; z-index: 69; pointer-event
 .tn-stamp { display: inline-block; padding: 4px 14px 2px; border: 3px solid #ff8aa3; color: #ffb3c4; font: 400 clamp(32px, 2.6vw, 44px)/1 var(--f-hand); letter-spacing: .04em; text-transform: uppercase; transform: rotate(-4deg); text-shadow: 0 0 18px rgba(255, 138, 163, .55); box-shadow: 0 0 22px -6px rgba(255, 138, 163, .6), inset 0 0 12px -4px rgba(255, 138, 163, .5); }
 .tn-copy { display: grid; gap: 2px; min-width: 0; }
 .tn-copy small { font: 600 12.5px/1.3 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: #f3c9a0; }
-.tn-copy b { font: 600 clamp(22px, 1.9vw, 32px)/1.15 var(--f-display); color: var(--cream); }
-.tn-copy > span { font-size: 15px; color: var(--label); }
-.tn-open { font-size: 14.5px; color: var(--label); white-space: nowrap; }
-.tn-open b { font: 600 22px/1 var(--f-display); color: var(--cream); }
+.tn-copy b { font: 600 clamp(20px, 1.8056vw, 26px)/1.15 var(--f-display); color: var(--cream); }
+.tn-copy > span { font-size: var(--t-small); color: var(--label); }
+.tn-open { font-size: var(--t-small); color: var(--label); white-space: nowrap; }
+.tn-open b { font: 600 var(--t-num)/1 var(--f-display); color: var(--cream); }
 .tn-go { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--label); text-decoration: underline; text-decoration-color: rgba(240, 180, 92, .7); text-underline-offset: .3em; white-space: nowrap; }
 .tn-go svg { width: 18px; height: 18px; fill: none; stroke: var(--amber); stroke-width: 2; }
 @media (max-width: 980px) { .tonight { grid-template-columns: auto minmax(0, 1fr); } .tn-open { grid-column: 2; } .tn-go { grid-column: 1 / -1; } }
@@ -1744,8 +1744,8 @@ html::after { content: ""; position: fixed; inset: 0; z-index: 69; pointer-event
 .key-list li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: center; color: var(--label); }
 .key-list li > span:last-child { display: grid; gap: 1px; font-size: 13.5px; line-height: 1.3; color: #d8c8cf; }
 .key-list b { font-size: 15px; font-weight: 600; color: var(--label); }
-.key-seat { width: 36px !important; max-width: 36px !important; height: 36px; aspect-ratio: auto; margin: 0; font-size: 11px !important; cursor: default; pointer-events: none; }
-.key-seat .mk { font-size: 10px; }
+.key-seat { width: 36px !important; max-width: 36px !important; height: 36px; aspect-ratio: auto; margin: 0; font-size: var(--t-label) !important; cursor: default; pointer-events: none; }
+.key-seat .mk { font-size: var(--t-label); }
 .key-rake { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; width: 36px; height: 36px; }
 .key-rake i { display: block; background: linear-gradient(180deg, #b13e58, #561828); border-top: 2px solid rgba(241, 227, 200, .5); }
 .key-rake i:nth-child(1) { height: 12px; } .key-rake i:nth-child(2) { height: 22px; } .key-rake i:nth-child(3) { height: 32px; }
@@ -2539,7 +2539,7 @@ html { background: #0b080d; }
 /* 1. "Top": a slim tab in the page gutter on wide screens only, so it never sits on content; gone on phones and tablets,
       and it steps aside when the footer arrives (motion.js adds .is-foot) */
 .to-top { right: 0; bottom: 96px; width: clamp(26px, calc(var(--gutter) - 10px), 40px); height: 64px; gap: 4px; border-radius: 2px 0 0 2px; }
-.to-top span { font-size: 9px; letter-spacing: .1em; }
+.to-top span { font-size: var(--t-label); letter-spacing: .06em; }
 .to-top.is-foot { opacity: 0; transform: translateY(8px); pointer-events: none; }
 @media (max-width: 1099px) { .to-top { display: none; } }
 
@@ -2922,7 +2922,7 @@ html.es-pending body { visibility: hidden; }
 .rev-feature .rev-seat { margin: 0 0 14px; font: 600 var(--t-label)/1.3 var(--f-body); letter-spacing: .2em; text-transform: uppercase; color: var(--amber); }
 .rev-feature blockquote { margin: 0; font: 500 clamp(26px, 2.9vw, 44px)/1.22 var(--f-display); color: var(--cream, #F1E3C8); text-wrap: balance; }
 .rev-feature figcaption { display: grid; gap: 4px; justify-items: center; margin-top: 18px; }
-.rev-feature figcaption b { font: 400 30px/1 var(--f-hand); color: #F28AA8; }
+.rev-feature figcaption b { font: 400 var(--t-h3)/1 var(--f-hand); color: #F28AA8; }
 .rev-feature figcaption span { font-size: 13px; color: var(--on-dark-2); }
 .reviews { padding-bottom: var(--sec-pad); }
 @media (min-width: 1280px) { .rev-list:not(.is-gliding) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -3014,7 +3014,7 @@ html:not(.show-notes) .rail-facts li { border-bottom: 0; padding-bottom: 0; }
    ticket art, review signatures, the zone readout, the House manners programme card, the marquee slip head,
    the drawn seat map and the "Your seats" ticket head and pips. Faces, weights and tracking stay as they were. */
 :root {
-  --t-micro: 11px;
+  --t-micro: 12.5px; /* the label floor: was 11 */
   --t-h4: clamp(20px, 1.667vw, 24px);
   --t-num: 24px;
   --t-h3: clamp(26px, 2.2vw, 31.68px);
