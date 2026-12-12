@@ -650,7 +650,7 @@
       var when = tOpt ? (tOpt.getAttribute('data-tile') || tOpt.textContent) : '';
       var count = ($('[data-rc-count]', form) || {}).textContent || '0', total = ($('[data-rc-total]', form) || {}).textContent || '';
       var put = function (sel, text) { var el = $(sel, sent); if (el) el.textContent = text; };
-      put('[data-sent-head]', g ? 'Request at the counter' : 'Sent to the counter');
+      put('[data-sent-head]', g ? 'Request at the counter' : 'Ticket for the counter');
       put('[data-sent-when]', g ? 'Group request' : 'Pickup · ' + when);
       put('[data-sent-name]', val('o-name'));
       put('[data-sent-time]', when);

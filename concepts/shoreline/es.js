@@ -836,7 +836,7 @@ window.CW_ES = {
 "For a quick call if something's sold out.": "Para una llamada rápida si algo se agotó.",
 "Note for the counter": "Nota para el mostrador",
 "(optional)": "(opcional)",
-"Sent to the counter": "Enviado al mostrador",
+"Ticket for the counter": "Ticket para el mostrador",
 "No. 047": "N.º 047",
 "For": "Para",
 "Pickup": "Recoger",
@@ -1238,7 +1238,7 @@ window.CW_ES = {
     'A couple of details are missing. Check the marked fields.': 'Faltan un par de datos. Revisa los campos marcados.',
     'Ticket written up. The café would confirm by email. (Concept page: nothing was sent or charged.)': 'Ticket listo. El café te confirmaría por correo. (Página de concepto: no se envió ni se cobró nada.)',
     'Request at the counter': 'Pedido en el mostrador',
-    'Sent to the counter': 'Enviado al mostrador',
+    'Ticket for the counter': 'Ticket para el mostrador',
     'Group or catering request, as written in your note': 'Pedido para grupo o catering, tal como lo escribiste en tu nota',
     'Say what time in the note below.': 'Di a qué hora en la nota de abajo.',
     'View your ticket': 'Ver tu ticket',
@@ -1271,8 +1271,8 @@ window.CW_ES = {
     [/^Showing zone (\d+) on the plan: (.*)\.$/, function (m, a, b) { return 'Zona ' + a + ' en el plano: ' + b + '.'; }],
     [/^Showing (\d+) items that can be made gluten-free on request, in (\d+) of the (\d+) sections\.$/, function (m, a, b, c) { return 'Se muestran ' + a + ' platillos que pueden ser sin gluten a pedido, en ' + b + ' de las ' + c + ' secciones.'; }],
     [/^Showing (\d+) (vegetarian|vegan) items, in (\d+) of the (\d+) sections\.$/, function (m, a, k, b, c) { return 'Se muestran ' + a + ' platillos ' + d(k) + ', en ' + b + ' de las ' + c + ' secciones.'; }],
-    [/^(\d+) items? shown, (vegetarian|vegan|gluten-free on request)$/, function (m, a, k) { return a + ' ' + n(a, 'platillo', 'platillos') + ' ' + d(k); }],
-    [/^(\d+) items?, (\$[\d.,]+) to (\$[\d.,]+)$/, function (m, a, x, y) { return a + ' ' + n(a, 'platillo', 'platillos') + ', ' + x + ' a ' + y; }],
+    [/^(\d+) items? shown, (vegetarian|vegan|gluten-free on request)$/, function (m, a, k) { return a + ' ' + n(a, 'artículo', 'artículos') + ' ' + d(k); }],
+    [/^(\d+) items?, (\$[\d.,]+) to (\$[\d.,]+)$/, function (m, a, x, y) { return a + ' ' + n(a, 'artículo', 'artículos') + ', ' + x + ' a ' + y; }],
     [/^(\d+) on ticket$/, function (m, a) { return a + ' en el ticket'; }],
     [/^(\d+) items? match(?:es)? “(.*)”\.$/, function (m, a, q) { return a + ' ' + n(a, 'platillo coincide', 'platillos coinciden') + ' con “' + q + '”.'; }],
     [/^No items match “(.*)”\.$/, function (m, q) { return 'Ningún platillo coincide con “' + q + '”.'; }],
@@ -1282,9 +1282,9 @@ window.CW_ES = {
     [/^View your ticket \((\d+)\)$/, function (m, a) { return 'Ver tu ticket (' + a + ')'; }],
     [/^(\$[\d.,]+) estimate, pay at pickup$/, function (m, a) { return a + ' estimado, pagas al recoger'; }],
     [/^, pay at pickup$/, function () { return ', pagas al recoger'; }],
-    [/^(\d+) items? · (\$[\d.,]+) estimate, paid at pickup$/, function (m, a, t) { return a + ' ' + n(a, 'platillo', 'platillos') + ' · ' + t + ' estimado, se paga al recoger'; }],
-    [/^Pickup · (.*)$/, function (m, a) { return 'Para recoger · ' + a; }],
-    [/^(\d+) items?( · .*)?$/, function (m, a, r) { return a + ' ' + n(a, 'platillo', 'platillos') + (r || ''); }],
+    [/^(\d+) items? · (\$[\d.,]+) estimate, paid at pickup$/, function (m, a, t) { return a + ' ' + n(a, 'artículo', 'artículos') + ' · ' + t + ' estimado, se paga al recoger'; }],
+    [/^Pickup · (.*)$/, function (m, a) { var D = window.CW_ES || {}; return 'Para recoger · ' + (D[a] || a); }],  /* the pickup time goes through the dictionary too (Fresh Eyes site-16) */
+    [/^(\d+) items?( · .*)?$/, function (m, a, r) { return a + ' ' + n(a, 'artículo', 'artículos') + (r || ''); }],
     [/^More questions \((\d+)\)$/, function (m, a) { return 'Más preguntas (' + a + ')'; }]
   ];
 })();

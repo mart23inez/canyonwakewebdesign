@@ -13,7 +13,7 @@
   function need(cb) {
     if (loaded) return cb();
     if (window.CW_ES) { prep(); return cb(); }
-    if (!loading) { loading = []; var sc = document.createElement('script'); sc.src = 'es.js?v=sa1'; sc.onload = function () { prep(); loading.forEach(function (f) { f(); }); }; sc.onerror = function () { doc.classList.remove('es-pending'); }; document.head.appendChild(sc); }
+    if (!loading) { loading = []; var sc = document.createElement('script'); sc.src = 'es.js?v=fe1'; sc.onload = function () { prep(); loading.forEach(function (f) { f(); }); }; sc.onerror = function () { doc.classList.remove('es-pending'); }; document.head.appendChild(sc); }
     loading.push(cb);
   }
   var SKIP = { SCRIPT: 1, STYLE: 1, svg: 1, SVG: 1, CANVAS: 1, NOSCRIPT: 1, TEMPLATE: 1, HEAD: 1 };

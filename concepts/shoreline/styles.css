@@ -1841,7 +1841,7 @@ body[data-page="menu"] main { overflow-x: clip; }
 .recipe .rc-kv, .rc-kv { display: block; border-top: 0; font-size: inherit; margin: 0; padding: .35rem 0 .6rem; background: linear-gradient(90deg, #2b232080 50%, #0000 0) 0 100% / 8px 2px repeat-x; }
 .rc-kv > div { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: .6rem; padding: .32rem 0; border: 0; }
 .rc-kv > div + div { background: linear-gradient(90deg, #2b232033 50%, #0000 0) 0 0 / 5px 1px repeat-x; }
-.rc-kv dt { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #2b2320; align-self: center; }
+.rc-kv dt { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #2b2320; align-self: center; }
 .rc-kv dd { margin: 0; font-size: .84rem; font-weight: 500; color: #2b2320; }
 .rc-kv dd.ph { font-style: italic; color: #4a3a31; }
 .bean-receipt .rc-fine { text-align: center; padding-top: .6rem; }
