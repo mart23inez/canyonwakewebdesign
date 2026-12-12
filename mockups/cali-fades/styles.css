@@ -511,3 +511,6 @@ address strong { display: block; font: 400 1.25rem "Rye", serif; }
   .ch-card { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
   .ch-stats dd { white-space: nowrap; }
 }
+
+/* round 4: responsive hero <picture> wrappers are layout-neutral */
+.frame picture { display: contents; }

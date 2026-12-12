@@ -57,6 +57,19 @@
   var lazy = 'IntersectionObserver' in window ? new IntersectionObserver(function (es, io) {
     es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } });
   }, { rootMargin: '300px 0px' }) : null;
-  function go() { boxes.forEach(function (b) { if (b.dataset.sm === 'Mark' || !lazy) start(b); else lazy.observe(b); }); }
+  // Round 4: nothing Rive (runtime, wasm, .riv) downloads at page load. The header roundel waits for the
+  // visitor's first interaction (scroll, touch, pointer, key); the hex strip waits until it nears the viewport.
+  // The SVG posters stay visible until each piece is live.
+  var evs = ['scroll', 'wheel', 'pointerdown', 'pointermove', 'touchstart', 'keydown'], woke = false;
+  function wake(e) {
+    // ignore scripted scrolls inside the page (review strip, etc.); only the visitor scrolling the page counts
+    if (woke || (e && (e.type === 'scroll') && e.target !== document)) return; woke = true;
+    evs.forEach(function (ev) { window.removeEventListener(ev, wake, true); });
+    boxes.forEach(function (b) { if (b.dataset.sm === 'Mark' || !lazy) start(b); });
+  }
+  function go() {
+    evs.forEach(function (ev) { window.addEventListener(ev, wake, { capture: true, passive: true }); });
+    if (lazy) boxes.forEach(function (b) { if (b.dataset.sm !== 'Mark') lazy.observe(b); });
+  }
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
