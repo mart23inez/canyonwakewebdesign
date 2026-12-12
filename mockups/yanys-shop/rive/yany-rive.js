@@ -12,7 +12,7 @@
   }
   var ready = null;
   function runtime() {
-    if (!ready) ready = Promise.all([loadScript('rive/vendor/rive.js'), fetch('rive/yany.riv').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); })])
+    if (!ready) ready = Promise.all([loadScript('rive/vendor/rive.js'), fetch('rive/yany.riv?v=3').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); })])
       .then(function (out) { rive.RuntimeLoader.setWasmUrl('rive/vendor/rive.wasm'); return out[1]; });
     return ready;
   }
