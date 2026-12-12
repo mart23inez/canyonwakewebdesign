@@ -973,7 +973,7 @@ h3 { font-size: clamp(1.15rem, 2.5vw, 1.35rem); font-weight: 700; line-height: 1
 @media (max-width: 380px) {
   .brand-name { white-space: normal; font-size: 1.05rem; line-height: 1.02; }
   .brand-name span { display: block; }
-  .brand-emblem { width: 46px; height: 46px; }
+  .brand-emblem { width: auto; height: 46px; } /* keeps the 560:460 emblem unsquashed (56x46) */
   .brand { gap: .45rem; }
 }
 
@@ -1282,3 +1282,11 @@ p, li, dd { text-wrap: pretty; }
 /* keep the facts clear of the floating "Call or text" pill on the first screen */
 @media (min-width: 900px) { .hp-strip .proof { padding-right: clamp(0px, 11vw, 9rem); column-gap: clamp(1.5rem, 3vw, 2.75rem); } }
 @media (max-width: 599px) { .motto-stage:not(:has(.hk)) { aspect-ratio: 16 / 10; } .motto-stage:not(:has(.hk)) .stage-mark { width: 40%; } }
+
+/* Emblem in Rive (2026-12-12): an overlay, not a swap. The webp stays visible; the canvas is transparent at rest
+   and only draws the crest and glints while they move. The box takes the img's exact size. */
+.rive-box.brand-emblem-box { display: flex; flex: none; margin-block: -.35rem; }
+.brand-emblem-box .brand-emblem { margin-block: 0; }
+.foot-emblem .rive-box { display: inline-block; width: 100%; vertical-align: baseline; }
+.foot-emblem .rive-box img { display: block; }
+.brand-emblem-box canvas, .foot-emblem .rive-box canvas { pointer-events: none; }

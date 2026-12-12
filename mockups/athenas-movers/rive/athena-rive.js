@@ -4,17 +4,20 @@
 // on any load error and under prefers-reduced-motion.
 (function () {
   var boxes = [].slice.call(document.querySelectorAll('[data-rive]'));
-  if (!boxes.length || !window.fetch || !window.Promise) return;
+  var emblems = [].slice.call(document.querySelectorAll('[data-kind^="Emblem"][data-riv]'));
+  if ((!boxes.length && !emblems.length) || !window.fetch || !window.Promise) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   function loadScript(src) {
     return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   }
-  var ready = null;
-  function runtime() {
-    if (!ready) ready = Promise.all([loadScript('rive/vendor/rive.js'), fetch('rive/athena.riv').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); })])
-      .then(function (out) { rive.RuntimeLoader.setWasmUrl('rive/vendor/rive.wasm'); return out[1]; });
-    return ready;
+  // one runtime per page; each .riv (data-riv on the emblem boxes, else athena.riv) is fetched once
+  var rt = null, files = {};
+  function runtime(src) {
+    src = src || 'rive/athena.riv';
+    if (!rt) rt = loadScript('rive/vendor/rive.js').then(function () { rive.RuntimeLoader.setWasmUrl('rive/vendor/rive.wasm'); });
+    if (!files[src]) files[src] = Promise.all([rt, fetch(src).then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); })]).then(function (out) { return out[1]; });
+    return files[src];
   }
   function sizer(canvas, r) {
     return function () {
@@ -64,6 +67,51 @@
       else a.value = true;
     }
   }
+  // Emblem (2026-12-12): an overlay on the webp, never a swap. The canvas is transparent at rest.
+  // Header (Mark): nothing loads until the first hover or keyboard focus on the brand link.
+  // Footer (Once): after load + idle, when the footer emblem is 60% in view, it loads and plays its intro once.
+  function emblem(box) {
+    if (box.dataset.rvState) return; box.dataset.rvState = 'loading';
+    var canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); box.appendChild(canvas);
+    runtime(box.dataset.riv + '?v=1').then(function (buf) {
+      var r = new rive.Rive({
+        buffer: buf, canvas: canvas, artboard: 'Emblem', stateMachines: [box.dataset.sm], autoplay: true, autoBind: true,
+        layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
+        onLoad: function () {
+          var size = sizer(canvas, r); size();
+          if ('ResizeObserver' in window) new ResizeObserver(size).observe(canvas); else window.addEventListener('resize', size);
+          var vm = r.viewModelInstance; box.dataset.rvState = 'live';
+          requestAnimationFrame(function () { box.classList.add('is-live'); });
+          if (!vm) return;
+          if (box.dataset.sm === 'Mark') {
+            var h = vm.boolean('hover'), host = box.closest('a') || box;
+            h.value = !!box._inside; // the pointer may still be on the link from the hover that loaded it
+            ['pointerenter', 'focusin'].forEach(function (ev) { host.addEventListener(ev, function () { h.value = true; }); });
+            ['pointerleave', 'focusout'].forEach(function (ev) { host.addEventListener(ev, function () { h.value = false; }); });
+          } else {
+            vm.boolean('active').value = true;
+          }
+        },
+        onLoadError: function () { canvas.remove(); }
+      });
+    }).catch(function () { canvas.remove(); });
+  }
+  emblems.forEach(function (box) {
+    if (box.dataset.sm !== 'Mark') return;
+    var host = box.closest('a') || box;
+    var first = function () { box._inside = true; emblem(box); };
+    host.addEventListener('pointerenter', first, { once: true }); host.addEventListener('focusin', first, { once: true });
+    host.addEventListener('pointerleave', function () { box._inside = false; }); host.addEventListener('focusout', function () { box._inside = false; });
+  });
+  function footer() {
+    var once = emblems.filter(function (b) { return b.dataset.sm === 'Once'; });
+    if (!once.length || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); emblem(e.target); } }); }, { threshold: 0.6 });
+    once.forEach(function (b) { io.observe(b); });
+  }
+  function idle() { if ('requestIdleCallback' in window) requestIdleCallback(footer, { timeout: 2000 }); else setTimeout(footer, 2000); }
+  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+
   var lazy = 'IntersectionObserver' in window ? new IntersectionObserver(function (es, io) {
     es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } });
   }, { rootMargin: '200px 0px' }) : null;
