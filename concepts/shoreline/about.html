@@ -11,8 +11,9 @@
 <link rel="preload" href="fonts/caprasimo-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/commissioner-oblique-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2719%27 fill=%27%232A1B14%27/%3E%3Cpath d=%27M8 26c3-3 5.5-3 8 0s5 3 8 0 5.5-3 8 0%27 fill=%27none%27 stroke=%27%23E9C99A%27 stroke-width=%272.2%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M14 13h12v3a6 6 0 0 1-12 0z%27 fill=%27%23E9C99A%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=r9-pol3">
+<link rel="stylesheet" href="styles.css?v=up1212c">
 <script>document.documentElement.classList.add('js')</script>
+<script>try{if(/[?&]lang=es\b/.test(location.search)||(!/[?&]lang=en\b/.test(location.search)&&localStorage.getItem('shoreline-lang')==='es'))document.documentElement.classList.add('es-pending')}catch(e){}</script>
 <!-- Fictional concept site: no LocalBusiness schema on purpose (site-builder rule). -->
 </head>
 <body data-page="about">
@@ -38,6 +39,7 @@
         <li class="nav-order-li"><a class="nav-order" href="order.html"><svg class="nav-tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg><span>Order ahead</span></a></li>
       </ul>
     </nav>
+    <div class="lang lang--head" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
     <details class="mnav">
       <summary>Pages<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg></summary>
       <nav aria-label="Main (mobile)">
@@ -47,6 +49,7 @@
         <li><a href="work.html">Stay &amp; work</a></li>
         <li><a href="about.html" aria-current="page">About</a></li>
         <li><a href="order.html">Order ahead</a></li>
+        <li class="mnav-lang"><span class="mnav-lang-h">Language &middot; Idioma</span><div class="lang lang--menu" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">Espa&ntilde;ol</button></div></li>
         </ul>
       </nav>
     </details>
@@ -82,7 +85,7 @@
       </div>
       <div class="team">
         <article class="member owner rv" data-rv="rise">
-          <figure class="portrait"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="pg-o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86604A"/><stop offset="1" stop-color="#2A1B14"/></linearGradient><pattern id="pp-o" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v9" stroke="#FFFFFF" stroke-opacity=".07"/></pattern></defs><rect width="200" height="200" fill="url(#pg-o)"/><rect width="200" height="200" fill="url(#pp-o)"/><g fill="none" stroke="#E9C99A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path d="M40 172V96h120v76"/><path d="M32 96l12-24h112l12 24z"/><path d="M60 72l-8 24M82 72l-4 24M100 72v24M118 72l4 24M140 72l8 24"/><path d="M58 172v-42a15 15 0 0 1 30 0v42"/><path d="M106 116h40v32h-40zM126 116v32M106 132h40"/><path d="M20 172h160"/><path d="M150 52c-5-6 5-10 0-17M162 52c-5-6 5-10 0-17"/></g></svg><span class="portrait-mono" aria-hidden="true">E</span><figcaption class="portrait-tag">Owner</figcaption></figure>
+          <figure class="portrait"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="pg-o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86604A"/><stop offset="1" stop-color="#2A1B14"/></linearGradient><pattern id="pp-o" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v9" stroke="#FFFFFF" stroke-opacity=".07"/></pattern></defs><rect width="200" height="200" fill="url(#pg-o)"/><rect width="200" height="200" fill="url(#pp-o)"/></svg><img class="portrait-prop" src="images/props/crew-owner.webp" width="720" height="720" loading="lazy" decoding="async" alt=""><span class="portrait-mono" aria-hidden="true">E</span><figcaption class="portrait-tag">Owner</figcaption></figure>
           <div class="m-in">
             <h3>Elena <span class="name-sample">sample name</span></h3>
             <p class="role">Owner, most mornings on the register</p>
@@ -100,7 +103,7 @@
           </div>
         </article>
         <article class="member crew rv" data-rv="deal">
-          <figure class="portrait"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="pg-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F6C88"/><stop offset="1" stop-color="#16324A"/></linearGradient><pattern id="pp-b" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v9" stroke="#FFFFFF" stroke-opacity=".07"/></pattern></defs><rect width="200" height="200" fill="url(#pg-b)"/><rect width="200" height="200" fill="url(#pp-b)"/><g fill="none" stroke="#E9C99A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path d="M62 112h66v22a33 33 0 0 1-66 0z"/><path d="M128 118h9a11 11 0 0 1 0 22h-9"/><path d="M46 172h100"/><path d="M84 96c-6-8 6-12 0-21M104 96c-6-8 6-12 0-21"/><path d="M118 52h52M92 44h30v16H92zM98 60v8M116 60v8"/></g></svg><span class="portrait-mono" aria-hidden="true">M</span><figcaption class="portrait-tag">Espresso bar</figcaption></figure>
+          <figure class="portrait"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="pg-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F6C88"/><stop offset="1" stop-color="#16324A"/></linearGradient><pattern id="pp-b" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v9" stroke="#FFFFFF" stroke-opacity=".07"/></pattern></defs><rect width="200" height="200" fill="url(#pg-b)"/><rect width="200" height="200" fill="url(#pp-b)"/></svg><img class="portrait-prop" src="images/props/crew-barista.webp" width="720" height="720" loading="lazy" decoding="async" alt=""><span class="portrait-mono" aria-hidden="true">M</span><figcaption class="portrait-tag">Espresso bar</figcaption></figure>
           <div class="m-in">
             <h3>Mateo <span class="name-sample">sample name</span></h3>
             <p class="role">Head barista, espresso bar</p>
@@ -109,7 +112,7 @@
           </div>
         </article>
         <article class="member crew rv" data-rv="deal">
-          <figure class="portrait"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="pg-k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A0704E"/><stop offset="1" stop-color="#4A2C1C"/></linearGradient><pattern id="pp-k" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v9" stroke="#FFFFFF" stroke-opacity=".07"/></pattern></defs><rect width="200" height="200" fill="url(#pg-k)"/><rect width="200" height="200" fill="url(#pp-k)"/><g fill="none" stroke="#E9C99A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><circle cx="88" cy="112" r="44"/><circle cx="88" cy="112" r="34" opacity=".5"/><path d="M132 112h50"/><path d="M74 98c10-14 34-10 34 8s-20 26-34 18-10-18 0-26z" fill="#FFF4E4" stroke="none" opacity=".9"/><circle cx="91" cy="110" r="8" fill="#E9A23B" stroke="none"/><path d="M30 176h140"/></g></svg><span class="portrait-mono" aria-hidden="true">R</span><figcaption class="portrait-tag">Kitchen</figcaption></figure>
+          <figure class="portrait"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="pg-k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A0704E"/><stop offset="1" stop-color="#4A2C1C"/></linearGradient><pattern id="pp-k" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v9" stroke="#FFFFFF" stroke-opacity=".07"/></pattern></defs><rect width="200" height="200" fill="url(#pg-k)"/><rect width="200" height="200" fill="url(#pp-k)"/></svg><img class="portrait-prop" src="images/props/crew-kitchen.webp" width="720" height="720" loading="lazy" decoding="async" alt=""><span class="portrait-mono" aria-hidden="true">R</span><figcaption class="portrait-tag">Kitchen</figcaption></figure>
           <div class="m-in">
             <h3>Rosa <span class="name-sample">sample name</span></h3>
             <p class="role">Kitchen lead, burritos &amp; plates</p>
@@ -118,7 +121,7 @@
           </div>
         </article>
       </div>
-      <p class="team-note"><span class="tn-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg>Sample crew</span><span>Elena, Mateo and Rosa are sample names with sample lines, written for this concept. The café&rsquo;s real names and photos go here; until then the portraits are drawn, so no stock faces stand in for people who work here.</span></p>
+      <p class="team-note"><span class="tn-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg>Sample crew</span><span>Elena, Mateo and Rosa are sample names with sample lines, written for this concept. The café&rsquo;s real names and photos go here; until then each card shows the tools of that job (the owner&rsquo;s cortado, the barista&rsquo;s portafilter, the kitchen&rsquo;s skillet), rendered for this concept, so no stock faces stand in for people who work here.</span></p>
     </div>
   </section>
 
@@ -267,7 +270,7 @@
         <h2 id="values-title" class="h-l">Made to order, priced on the wall</h2>
       </div>
       <div class="values panel">
-        <div class="v-head"><p class="v-kick">Four house promises</p><p class="v-draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><span><b>Draft</b> for the owner to rewrite or cut</span></p></div>
+        <div class="v-head"><p class="v-kick">Four house promises</p><p class="v-draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><span><b>Sample</b> promises; the owner writes their own</span></p></div>
         <svg class="v-seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="v-ring" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0"/></defs><circle cx="60" cy="60" r="56" class="vs-o"/><circle cx="60" cy="60" r="31" class="vs-i"/><text class="vs-t"><textPath href="#v-ring" startOffset="0" textLength="262" lengthAdjust="spacing">MADE TO ORDER &#183; PRICED ON THE WALL &#183;</textPath></text><path class="vs-cup" d="M47 55h22v6a11 11 0 0 1-22 0z"/><path class="vs-cup" d="M69 57h3a3.5 3.5 0 0 1 0 7h-3"/><path class="vs-cup" d="M52 49c0-2 2-2 2-4M58 49c0-2 2-2 2-4"/></svg>
         <div class="value rv" data-rv="press"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18h24v10a12 12 0 0 1-24 0z"/><path d="M34 21h3a4 4 0 0 1 0 8h-3"/><path d="M8 42h32"/></svg><div><h3>Made when you order</h3><p>Shots pulled, milk steamed and eggs cooked per order. Nothing held warm.</p><p class="v-how">What it means for you: a burrito or an egg plate takes a few minutes. Send a pickup ticket from the Order page and it&rsquo;s ready when you walk in.</p></div></div>
         <div class="value rv" data-rv="press"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30c5-5 9-5 14 0s9 5 14 0 7-4 8-2"/><path d="M6 37c5-5 9-5 14 0s9 5 14 0 7-4 8-2"/><circle cx="34" cy="13" r="5"/></svg><div><h3>A Main Street regular</h3><p>Open to the street, easy to walk to from the lake, and the same face at the register.</p><p class="v-how">Downtown is a walking street. Start at Lakepoint Park, about 1.2&nbsp;km away, and the walk map on the home page shows the way up.</p></div></div>
@@ -307,6 +310,7 @@
         </ul>
         <p class="fs-note">Sample links: the café&rsquo;s own Instagram, Facebook and Google pages go here.</p>
       </div>
+      <div class="foot-lang"><p class="foot-h">Read this site in</p><div class="lang lang--foot" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">Espa&ntilde;ol</button></div></div>
     </div>
     <nav aria-label="Footer">
       <p class="foot-h">Pages</p>
@@ -342,7 +346,8 @@
   <a href="order.html#order">Order<span class="util-n" data-util-count hidden></span></a>
 </nav>
 
-<script src="script.js?v=r9-pol3"></script>
-<script src="rive/shoreline-rive.js" defer></script>
+<script src="lang.js?v=up1212c"></script>
+<script src="script.js?v=up1212e"></script>
+<script src="rive/shoreline-rive.js?v=up1212c" defer></script>
 </body>
 </html>

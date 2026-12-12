@@ -81,5 +81,11 @@
     es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } });
   }, { rootMargin: '200px 0px' }) : null;
   function go() { boxes.forEach(function (b) { if (b.dataset.sm === 'Mark' || !lazy) start(b); else lazy.observe(b); }); }
-  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  // Upgrade 2026-12-12: the runtime (about 1.4 MB before compression) waits for the visitor's first
+  // scroll, tap, key or pointer move, or 4 s of quiet after load, so it never competes with the first
+  // screen. The drawn posters show until then, exactly as before.
+  var went = false, evs = ['scroll', 'pointermove', 'pointerdown', 'keydown', 'touchstart'];
+  function kick() { if (went) return; went = true; evs.forEach(function (e) { window.removeEventListener(e, kick); }); go(); }
+  function arm() { evs.forEach(function (e) { window.addEventListener(e, kick, { passive: true, once: true }); }); setTimeout(kick, 4000); }
+  if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm);
 })();

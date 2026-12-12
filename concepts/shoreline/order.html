@@ -11,8 +11,9 @@
 <link rel="preload" href="fonts/caprasimo-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/commissioner-oblique-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2719%27 fill=%27%232A1B14%27/%3E%3Cpath d=%27M8 26c3-3 5.5-3 8 0s5 3 8 0 5.5-3 8 0%27 fill=%27none%27 stroke=%27%23E9C99A%27 stroke-width=%272.2%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M14 13h12v3a6 6 0 0 1-12 0z%27 fill=%27%23E9C99A%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=r9-pol3">
+<link rel="stylesheet" href="styles.css?v=up1212c">
 <script>document.documentElement.classList.add('js')</script>
+<script>try{if(/[?&]lang=es\b/.test(location.search)||(!/[?&]lang=en\b/.test(location.search)&&localStorage.getItem('shoreline-lang')==='es'))document.documentElement.classList.add('es-pending')}catch(e){}</script>
 <!-- Fictional concept site: no LocalBusiness schema on purpose (site-builder rule). -->
 </head>
 <body data-page="order">
@@ -38,6 +39,7 @@
         <li class="nav-order-li"><a class="nav-order" href="order.html" aria-current="page"><svg class="nav-tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg><span>Order ahead</span></a></li>
       </ul>
     </nav>
+    <div class="lang lang--head" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
     <details class="mnav">
       <summary>Pages<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg></summary>
       <nav aria-label="Main (mobile)">
@@ -47,6 +49,7 @@
         <li><a href="work.html">Stay &amp; work</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="order.html" aria-current="page">Order ahead</a></li>
+        <li class="mnav-lang"><span class="mnav-lang-h">Language &middot; Idioma</span><div class="lang lang--menu" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">Espa&ntilde;ol</button></div></li>
         </ul>
       </nav>
     </details>
@@ -312,6 +315,7 @@
         </ul>
         <p class="fs-note">Sample links: the café&rsquo;s own Instagram, Facebook and Google pages go here.</p>
       </div>
+      <div class="foot-lang"><p class="foot-h">Read this site in</p><div class="lang lang--foot" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">Espa&ntilde;ol</button></div></div>
     </div>
     <nav aria-label="Footer">
       <p class="foot-h">Pages</p>
@@ -347,7 +351,8 @@
   <a href="order.html#order" aria-current="page">Order<span class="util-n" data-util-count hidden></span></a>
 </nav>
 
-<script src="script.js?v=r9-pol3"></script>
-<script src="rive/shoreline-rive.js" defer></script>
+<script src="lang.js?v=up1212c"></script>
+<script src="script.js?v=up1212e"></script>
+<script src="rive/shoreline-rive.js?v=up1212c" defer></script>
 </body>
 </html>

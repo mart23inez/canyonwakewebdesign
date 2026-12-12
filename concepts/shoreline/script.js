@@ -126,9 +126,10 @@
      - Arrow keys scrub too when the strip has keyboard focus; keyboard focus pauses the glide.
      - Hover, touch and keyboard focus hold it. Reduced motion: no clones and no glide, just a scrollable row you can drag.
      - Without JS it is a plain horizontally scrollable row. */
-  var film = $('[data-film]');
-  if (film && $('.film-track', film)) {
-    var track = $('.film-track', film);
+  /* Upgrade 2026-12-12: the glide is shared by the filmstrip and the sample-review rail, and it now
+     runs on without stopping (Derick, 2026-12-12: photo strips and review rows glide infinitely,
+     pausing on hover, focus or touch; still under reduced motion). */
+  function glideRow(film, track, itemSel, secs, onMove) {
     $$('img', track).forEach(function (i) { i.loading = 'eager'; i.draggable = false; });
     /* Round 12: on phones the strip is a plain swipe row (native scroll, snap), not a moving belt */
     /* Round 17: the strip glides by itself on every width (left to right), time-based, sub-pixel
@@ -137,25 +138,30 @@
        Reduced motion: no glide; phones get the plain swipe row, wider screens a scrollable strip. */
     var phoneFilm = window.matchMedia('(max-width: 760px)').matches;
     var moving = !reduce.matches;
-    if (!moving && phoneFilm) { film.classList.add('is-swipe'); var hint = $('[data-film-hint]'); if (hint) hint.textContent = 'Swipe or drag the strip for more.'; }
+    if (!moving && phoneFilm) { film.classList.add('is-swipe'); var hint = $('[data-film-hint]'); if (hint && itemSel === '.frame') hint.textContent = 'Swipe or drag the strip for more.'; }
     var x = 0, half = 0, speed = 0, last = 0, travelled = 0, focusPaused = false, dragging = false, visible = true;
     var hoverPaused = false, touchHold = 0, vel = 0, dragV = 0, lastMoveX = 0, lastMoveT = 0;
+    /* 2026-12-12: one pass, then it stops for good (Derick's run-once rule, WCAG 2.2.2). Any drag,
+       touch, key or focus also stops it at once; after that the row moves only by hand. */
+    var stopped = false;
+    function stopGlide() { stopped = true; film.classList.add('is-stopped'); }
     var startX = 0, startOff = 0, startScroll = 0, moved = 0;
     if (moving) {
-      $$('.frame', track).forEach(function (f) { var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('img', c).forEach(function (i) { i.alt = ''; i.draggable = false; }); track.appendChild(c); });
-      film.classList.add('is-moving');
+      $$(itemSel, track).forEach(function (f) { var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.removeAttribute('data-rv'); c.classList.add('is-in', 'is-clone'); $$('img', c).forEach(function (i) { i.alt = ''; i.draggable = false; }); $$('a,button,[tabindex]', c).forEach(function (a) { a.setAttribute('tabindex', '-1'); }); track.appendChild(c); });
+      film.classList.add('is-moving'); if (onMove) onMove();
     }
-    function measure() { half = track.scrollWidth / 2; speed = half / 90; if (x <= -half || x > 0) x = -half / 2; }
+    function measure() { half = track.scrollWidth / 2; speed = half / secs; if (x <= -half || x > 0) x = -half / 2; }
     function wrapX(v) { if (!half) return v; while (v > 0) v -= half; while (v <= -half) v += half; return v; }
     function paint() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
     function tick(t) {
       if (!last) last = t;
       var dt = Math.min(64, t - last); last = t;
       if (!dragging && visible && !document.hidden) {
-        var held = travelled >= half || focusPaused || hoverPaused || (touchHold && t < touchHold);
-        var target = held ? 0 : speed / 1000;                    /* px per ms */
-        vel += (target - vel) * Math.min(1, dt / (held ? 220 : 650)); /* ease to a stop, ease back */
-        if (Math.abs(vel) > .0005) { x = wrapX(x + vel * dt); travelled += Math.abs(vel * dt); paint(); }
+        var held = focusPaused || hoverPaused || (touchHold && t < touchHold);
+        var target = (held || stopped) ? 0 : speed / 1000;       /* px per ms */
+        vel += (target - vel) * Math.min(1, dt / (held ? 220 : stopped ? 300 : 650)); /* ease to a stop, ease back */
+        if (stopped && Math.abs(vel) < .004) vel = 0;
+        if (Math.abs(vel) > .0005) { x = wrapX(x + vel * dt); if (!stopped) { travelled += Math.abs(vel * dt); if (half && travelled >= half) stopGlide(); } paint(); }
       }
       requestAnimationFrame(tick);
     }
@@ -168,6 +174,7 @@
     }
     film.addEventListener('pointerdown', function (e) {
       if (e.button !== 0 || (!moving && phoneFilm)) return; /* phones: the swipe-row helper below handles it */
+      if (moving) stopGlide();
       dragging = true; moved = 0; startX = lastMoveX = e.clientX; lastMoveT = performance.now(); dragV = 0; startOff = x; startScroll = film.scrollLeft;
       film.classList.add('is-dragging');
       try { film.setPointerCapture(e.pointerId); } catch (err) {}
@@ -181,7 +188,7 @@
     function endDrag(e) {
       if (!dragging) return;
       dragging = false; last = 0; film.classList.remove('is-dragging');
-      if (moving) { vel = Math.max(-2, Math.min(2, dragV)); travelled = 0; if (e.pointerType !== 'mouse') touchHold = performance.now() + 1600; }
+      if (moving) { vel = Math.max(-2, Math.min(2, dragV)); }  /* the fling coasts to a stop */
       try { film.releasePointerCapture(e.pointerId); } catch (err) {}
     }
     film.addEventListener('dragstart', function (e) { e.preventDefault(); });
@@ -192,15 +199,25 @@
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
       var step = (e.key === 'ArrowRight' ? -1 : 1) * 160;
-      if (moving) { x = wrapX(x + step); travelled = 0; paint(); } else { film.scrollLeft -= step; }
+      if (moving) { stopGlide(); vel = 0; x = wrapX(x + step); paint(); } else { film.scrollLeft -= step; }
     });
-    film.addEventListener('focus', function () { if (film.matches(':focus-visible')) focusPaused = true; });
+    film.addEventListener('focus', function () { if (film.matches(':focus-visible')) { focusPaused = true; if (moving) stopGlide(); } });
+    /* trackpad sideways scroll (or shift + wheel) moves the row by hand */
+    film.addEventListener('wheel', function (e) {
+      if (!moving) return;
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!d) return;
+      e.preventDefault(); stopGlide(); vel = 0; x = wrapX(x - d); paint();
+    }, { passive: false });
     film.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hoverPaused = true; });
     film.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hoverPaused = false; });
-    film.addEventListener('touchstart', function () { touchHold = performance.now() + 60000; }, { passive: true });
-    film.addEventListener('touchend', function () { touchHold = performance.now() + 1600; }, { passive: true });
+    film.addEventListener('touchstart', function () { if (moving) stopGlide(); }, { passive: true });
     film.addEventListener('blur', function () { focusPaused = false; });
   }
+  var film = $('[data-film]');
+  if (film && $('.film-track', film)) glideRow(film, $('.film-track', film), '.frame', 90);
+  var saidRail = $('[data-said]');
+  if (saidRail && $('.said-list', saidRail)) glideRow(saidRail, $('.said-list', saidRail), '.said-tk', 120);
 
   /* Walk map: the route draws as the section scrolls through; steps light single legs */
   var walk = document.getElementById('walk');
@@ -797,7 +814,7 @@
     var card = document.createElement('section');
     card.className = 'visit-fold'; card.setAttribute('aria-labelledby', 'vf-title');
     card.innerHTML = '<div class="wrap"><div class="vf-card">' +
-      (lakeImg ? '<img class="vf-pic" alt="" loading="lazy" src="' + (lakeImg.currentSrc || lakeImg.src).replace('w=2000', 'w=400').replace('h=1000', 'h=400') + '">' : '') +
+      (lakeImg ? '<img class="vf-pic" alt="" width="400" height="400" loading="lazy" src="' + (lakeImg.currentSrc || lakeImg.src).replace('w=2000', 'w=400').replace('h=1000', 'h=400') + '">' : '') +
       '<div class="vf-txt"><p class="vf-kick">Getting here</p><h2 id="vf-title">From the lake, about 15 minutes on foot</h2>' +
       '<p>A 1.2 km walk up from Lakepoint Park. Street parking on Main, step-free and access notes.</p></div>' +
       '<button type="button" class="vf-open" aria-expanded="false" aria-controls="walk">Show the walk, parking and access<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
@@ -855,7 +872,11 @@
 
   /* Round 17: closing "More questions" brings the FAQ heading back into view if it has gone above */
   var faqMore = $('.faq-more'), faqSec = $('#faq');
+  /* Upgrade 2026-12-12: once "More" is open, a "Fewer questions" button at the end folds them away again */
+  var faqFewer = faqMore && $('.faq-fewer', faqMore);
+  if (faqFewer) faqFewer.addEventListener('click', function () { faqMore.open = false; var s = $('summary', faqMore); if (s) s.focus({ preventScroll: true }); });
   if (faqMore && faqSec) faqMore.addEventListener('toggle', function () {
+    faqMore.classList.toggle('is-open', faqMore.open);
     if (faqMore.open) return;
     var head = $('.faq-head', faqSec) || faqSec;
     if (head.getBoundingClientRect().top < stickyOffset() - 4) glide(head);
@@ -886,7 +907,7 @@
   if (said) {
     var sDown = false, sX = 0, sLeft = 0, sMoved = 0;
     said.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button !== 0 || getComputedStyle(said).overflowX === 'visible' || said.scrollWidth <= said.clientWidth + 2) return;
+      if (said.classList.contains('is-moving') || e.pointerType !== 'mouse' || e.button !== 0 || getComputedStyle(said).overflowX === 'visible' || said.scrollWidth <= said.clientWidth + 2) return;
       sDown = true; sMoved = 0; sX = e.clientX; sLeft = said.scrollLeft;
     });
     window.addEventListener('pointermove', function (e) {
