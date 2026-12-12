@@ -304,5 +304,8 @@ window.CW_ES = {
   '$50 out-of-zone': 'Fuera de zona, $50',
   'Open in Google Maps': 'Abrir en Google Maps',
   'Hi Athena’s Movers, I’d like a quote for a move.': 'Hola Athena’s Movers, quisiera una cotización para una mudanza.',
-  'My town:': 'Mi ciudad:'
+  'My town:': 'Mi ciudad:',
+  'Hi Athena’s Movers, here are photos of the junk I need hauled from': 'Hola Athena’s Movers, aquí van fotos de la basura que necesito retirar de',
+  'Hi Athena’s Movers, I’d like a quote for a move on': 'Hola Athena’s Movers, quisiera una cotización para una mudanza el',
+  'Hi Athena’s Movers, here are photos of what I need moved or hauled from': 'Hola Athena’s Movers, aquí van fotos de lo que necesito mudar o retirar de'
 };

@@ -1187,8 +1187,9 @@ p, li, dd { text-wrap: pretty; }
 @media (max-width: 599px) {
   .pl-dot { display: none; }
   .proof-line { flex-direction: column; align-items: flex-start; gap: .45rem; }
-  /* phone: crop the drawn map to the local zone so town names stay readable (~15px) */
-  .map-frame.map-drawn img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 0% 50%; }
+  /* phone: the whole drawn map, uncropped (follow-up 2, Fresh Eyes site-02 must-fix 3: the old 5/4 cover crop cut
+     the ATHENA'S pin label, Palm Springs, the north arrow and the scale bar). The town chips above carry the names. */
+  .map-frame.map-drawn img { aspect-ratio: 640 / 398; object-fit: contain; }
 }
 /* header EN/ES: 36px buttons get a 44px-tall hit area without changing the look */
 .site-head .lang-btn { position: relative; }
@@ -1409,3 +1410,30 @@ p, li, dd { text-wrap: pretty; }
 /* 24: why numerals, the why seal 5% (25.6), the FAQ-card phone (25.6), the text-us panel number (24.8) */
 .why-stats b, .laurel-badge span, .fc-phone a, .tu-num { font-size: var(--t-figure); }
 .fc-badge span { font-size: var(--h3-card); }
+
+/* ==========================================================================
+   Type-snap follow-up 2 (2026-12-13, strict skip list): the rate card (a price list) and the motto quote
+   (real text) now COUNT, so they join the scale. Face, weight, case, tracking and colour are unchanged.
+   ========================================================================== */
+/* rate card: dt labels 13.12 -> the 12.8 label; dd lines and their link 16 -> 15.7;
+   its H3 20 -> the card H3 step (21.6 at 1440, still 20 at 390) */
+.rc-list dt { font-size: var(--t-label-size); }
+.rc-list dd { font-size: var(--t-small); }
+.rc-h { font-size: var(--h3-card); }
+/* motto quote: 48.24 at 1440 -> the H2 step (45.6), always under the H1; Cinzel, its weight and the phone size stay */
+@media (min-width: 900px) { .motto blockquote p { font-size: min(2.85rem, 3.35vw); } }
+/* A hidden "Call or text" pill (desktop) or tucked call bar (phone) leaves the tab order: visibility flips to
+   hidden after the .3s slide, and back at once when it returns (Fresh Eyes site-02, must-fix 2). */
+.textus { transition: transform .3s, opacity .3s, visibility 0s; }
+.callbar { transition: transform .3s, visibility 0s; }
+.textus.tuck:not(.open), .callbar.tuck { visibility: hidden; transition-delay: 0s, 0s, .3s; }
+.callbar.tuck { transition-delay: 0s, .3s; }
+@media (min-width: 900px) and (hover: hover) { .textus.away:not(.open) { visibility: hidden; transition-delay: 0s, 0s, .3s; } }
+/* Desktop picker tiles: one tile height in all three steps, and the steps no longer stretch to the label column,
+   so choosing a tile (and the label's "Handle with care" stamp) can't grow or move them (Fresh Eyes site-02,
+   must-fix 4: 168 / 148 / 253 px tiles that grew 11-17 px on a pick). Tiles sit under their legend in every step. */
+@media (min-width: 1280px) {
+  .picker { align-items: start; }
+  .picker .step .chips { grid-auto-rows: 7.75rem; align-content: start; }  /* 124: room for a 3-line Spanish label ("Estudio / 1 recámara") */
+}
+@media (min-width: 1440px) { .picker .step .chips { grid-auto-rows: 6.5rem; } }  /* 104: every label fits in 2 lines here */

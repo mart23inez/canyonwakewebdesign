@@ -9,6 +9,15 @@
   var isES = function () { return window.CW && CW.lang() === 'es'; };
   document.documentElement.classList.add('js');
 
+  /* ---- text links: the pre-filled message follows the page language (data-sms-body holds the English) ---- */
+  var smsBodies = function () {
+    $$('a[data-sms-body]').forEach(function (a) {
+      a.setAttribute('href', 'sms:+19095527737?body=' + encodeURIComponent(T(a.getAttribute('data-sms-body')) + ' '));
+    });
+  };
+  smsBodies();
+  document.addEventListener('cwlang', smsBodies);
+
   /* ---- phone menu: drops open, and closes by playing the same motion backwards ---- */
   var menuBtn = $('.menu-btn'), drawer = $('#drawer');
   if (menuBtn && drawer) {
@@ -152,7 +161,7 @@
         if (hv) parts.push(T('Heavy') + ': ' + hv);
         if (junk) parts.push(T('Junk') + ': ' + T(junk === 'No junk' ? 'No haul-away' : junk));
         var body = T('Hi Athena’s Movers, I’d like a quote for a move.') + (parts.length ? ' ' + parts.join(' | ') + '.' : '') + ' ' + T('My town:') + ' ';
-        sms.setAttribute('href', 'sms:+19095527737?&body=' + encodeURIComponent(body));
+        sms.setAttribute('href', 'sms:+19095527737?body=' + encodeURIComponent(body));
       }
       form.dispatchEvent(new CustomEvent('plan:change', { detail: { count: count, packed: count === 3, bump: !first } }));
     }
