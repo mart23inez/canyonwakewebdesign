@@ -994,7 +994,7 @@
     moreLi.hidden = filtered;
     moreBtn.innerHTML = showAll ? 'Show the first ' + FIRST + ' again' : '<b>+' + (plants.length - FIRST) + '</b> Show all ' + plants.length + ' plants';
     moreBtn.setAttribute('aria-expanded', showAll ? 'true' : 'false');
-    $('#pf-status').textContent = limited ? FIRST + ' favourites of ' + plants.length + ' plants' : shown + ' of ' + plants.length + ' plants';
+    $('#pf-status').textContent = limited ? FIRST + ' favorites of ' + plants.length + ' plants' : shown + ' of ' + plants.length + ' plants';
   }
   $$('.fc').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -1055,9 +1055,9 @@
     wildomar: { k: 'Home base', name: 'Wildomar', drive: 'Where the crew starts most days. The other four towns are about 9 to 21 minutes away by routing estimate, without traffic.',
       notes: [['Yards', 'A mix of newer tract streets and larger, more rural lots.'], ['Ground', 'Soil varies from lot to lot: rocky on some, heavier on others. The crew digs a test hole on the walk.'], ['Weather', 'Hot, dry summers. Low spots can be the first to frost on clear winter nights.']] },
     murrieta: { k: 'About 13 min from Wildomar', name: 'Murrieta', drive: 'About 7.8 miles by road to central Murrieta, by the 15 and Clinton Keith Road.',
-      notes: [['Yards', 'Many tract neighbourhoods, some with an HOA, and some larger lots.'], ['Ground', 'Soil can change from street to street, so the drip is planned after a test hole, not before.'], ['Good to know', 'If you have an HOA, front-yard changes may need its sign-off first. The sketch can go to them.']] },
+      notes: [['Yards', 'Many tract neighborhoods, some with an HOA, and some larger lots.'], ['Ground', 'Soil can change from street to street, so the drip is planned after a test hole, not before.'], ['Good to know', 'If you have an HOA, front-yard changes may need its sign-off first. The sketch can go to them.']] },
     temecula: { k: 'About 14 min from Wildomar', name: 'Temecula', drive: 'About 11.1 miles by road to Old Town Temecula, down the 15.',
-      notes: [['Yards', 'Tract neighbourhoods, some with an HOA, and larger lots toward the edges of town.'], ['Weather', 'Breezy afternoons can dry new plants faster, so the first summer needs a closer eye on the drip.'], ['Good to know', 'Where there is an HOA, get its sign-off before the lawn comes out.']] },
+      notes: [['Yards', 'Tract neighborhoods, some with an HOA, and larger lots toward the edges of town.'], ['Weather', 'Breezy afternoons can dry new plants faster, so the first summer needs a closer eye on the drip.'], ['Good to know', 'Where there is an HOA, get its sign-off before the lawn comes out.']] },
     elsinore: { k: 'About 9 min from Wildomar', name: 'Lake Elsinore', drive: 'About 6.8 miles by road to Main Street downtown, by the 15.',
       notes: [['Yards', 'Older lots near downtown and the lake, and newer tracts on the hills and in the canyons.'], ['Ground', 'Older yards can hide old sprinkler lines and roots, so the walk comes before any digging.'], ['Weather', 'Summers run hot. Exposed hillside lots can also be windier.']] },
     canyonlake: { k: 'About 21 min from Wildomar', name: 'Canyon Lake', drive: 'About 11.8 miles by road, by the 15 and Railroad Canyon Road.',

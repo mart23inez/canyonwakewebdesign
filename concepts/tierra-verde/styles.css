@@ -2335,3 +2335,66 @@ html[lang="es"] .season.is-now .s-months::after { content: "Ahora"; }
 
 /* phone drip chip swap (art wiring 2026-12-12) */
 .pchip .pc-sm { display: none; }
+/* ===== Upgrade pass, section A (structure), 2026-12-13 =====
+   Spec: cw-site-maps/upgrade/tierra-verde.A.md. One H2 tier, four body tokens, one section rhythm, run-in labels and
+   service numerals cut, ragged rows tidied. Designed objects keep their own lettering and are not touched here: the hero,
+   the L-1 planting plan sheet, the how plan plates, plant tags (and the phone tag cards), the drives map and drive line,
+   season tiles and the year ruler, the header call chip. The quote form keeps its own tested form-UI sizes. */
+:root {
+  --t-lead: clamp(17px, calc(16.63px + .0952vw), 18px);    /* 17 → 18 */
+  --t-body: clamp(16px, calc(15.81px + .0476vw), 16.5px);  /* 16 → 16.5 */
+  --t-small: clamp(14px, calc(13.81px + .0476vw), 14.5px); /* 14 → 14.5 */
+  --t-label: clamp(12px, calc(11.81px + .0476vw), 12.5px); /* Alegreya Sans SC 12 → 12.5, w700, .12em */
+  --h2: clamp(31.2px, calc(27.82px + .8667vw), 40.3px);    /* 31.2 → 40.3: the one section H2 tier */
+  --sec-pad: clamp(44px, 6vw, 86px);
+}
+
+/* A1 one H2 tier (the hero H1 stays 63.4 / 36) */
+#main section:not(.hero) h2 { font-size: var(--h2); }
+
+/* A1 lead */
+#main section:not(.hero) .lede, #main .close-lede, #main .ps-lede, #main .rev figcaption b { font-size: var(--t-lead); }
+
+/* A1 body */
+#main .svc-d, #main .hs-copy p, #main .hs-list li, #main .pw-list li > b, #main .pw-list li > span, #main .q-a p,
+#main .next b, #main .close-ready li, #main .cmp-intro, #main .tc-drive, #main .tr-h, #main .svc-ask,
+#main .more-btn, #main .q-more-btn, #main .cmp-more, .skip { font-size: var(--t-body); }
+
+/* A1 small */
+#main dl.cmp dd, #main .town-meta, #main .tc-notes dd, #main .fine, #main .pf-status, #main .rev-town, #main .drives-note,
+#main .q-side-l, #main .q-more, #main .pal-note, #main .close-more p, #main .close-facts dd, #main .next small,
+#main .close-photo figcaption, #main .svc-inc li, #main .tc-fine, #main .tc-label span, #main .tc-photo, #main .map-credit,
+#main .fc, #main .ps-f, #main .ps-send-note, #main .tc-big span,
+.site-footer .foot-fact, .site-footer .foot-hours, .site-footer .foot-tel, .site-footer p, .site-footer li a,
+.site-footer .credits, .site-footer .credits-d summary, .site-footer .lang button { font-size: var(--t-small); }
+
+/* A1 labels: running UI labels only, Alegreya Sans SC */
+#main .cmp-h, #main .tc-k, #main dl.tc-notes dt, #main dl.cmp dt, #main .fl, #main .q-cat, #main .close-facts dt,
+#main .rev-job, #main .cr-h, #main .faq-side-h, #main .pc-svc, #main .tc-label, #main .tr-k, #main .sl-k, .site-footer .foot-h {
+  font-family: var(--f-sc); font-weight: 700; font-size: var(--t-label); letter-spacing: .12em; line-height: 1.3; }
+
+#main .more-btn b, #main .cmp-more span, #main .town-btn b, #main .tr-list li > b { font-size: var(--t-label); }
+
+/* A2 one section rhythm. Exceptions: hero, services top (the hero photo hands off), towns bottom (the map runs to the edge), footer. */
+#main .yards, #main .how, #main .plants, #main .reviews, #main .faq, #main .close { padding-top: var(--sec-pad); padding-bottom: var(--sec-pad); }
+#main .services { padding-bottom: var(--sec-pad); }
+#main .towns { padding-top: var(--sec-pad); }
+
+/* A4 review cards: quote on top, name and job pinned to the foot, so names share a line in each row */
+#main .rev { display: flex; flex-direction: column; }
+#main .rev figcaption { margin-top: auto; }
+
+/* A4 plant tags: "Tag it" pinned to the bottom of each tag */
+#main li.ptag { display: flex; flex-direction: column; }
+#main li.ptag .ptag-btn { margin-top: auto; }
+
+/* A5 rows */
+@media (min-width: 1200px) { :lang(es) #main .svc-inc { display: grid; grid-template-columns: repeat(2, max-content); } }
+@media (min-width: 1024px) { #main .filters { flex-direction: column; align-items: flex-start; } #main .filters .fg { width: auto; } }
+@media (max-width: 599px) { .site-footer .foot-nav ul, .site-footer nav ul { display: grid; grid-template-columns: 1fr; } }
+
+/* A9 radii: chips 6, tags/filters/FAQ 10, rows and tiles 12, reviews and big panels 14, pills 999 */
+#main .q-cat, #main .pchip { border-radius: 6px; }
+#main .fc, #main .cp-frame, #main .preview-frame, #main .svc-thumb, #main .job-face, #main .qform input, #main .qform textarea, #main .ph-add, .skip { border-radius: 10px; }
+#main .price-way, #main .pframe { border-radius: 12px; }
+#main .preview-mat, #main .svc-list, #main .towns-panel { border-radius: 14px; }
