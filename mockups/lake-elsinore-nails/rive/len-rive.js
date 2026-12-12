@@ -10,8 +10,11 @@
   }
   var ready = null;
   function runtime() {
-    if (!ready) ready = Promise.all([loadScript('rive/vendor/rive.js'), fetch('rive/lenails.riv').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); })])
-      .then(function (out) { rive.RuntimeLoader.setWasmUrl('rive/vendor/rive.wasm'); return out[1]; });
+    // one runtime per page: shared with rive/len-icons.js (window.__rvRuntimeP), never loaded twice (2026-12-13)
+    if (!window.__rvRuntimeP) window.__rvRuntimeP = (window.rive && window.rive.Rive ? Promise.resolve() : loadScript('rive/vendor/rive.js'))
+      .then(function () { rive.RuntimeLoader.setWasmUrl('rive/vendor/rive.wasm'); });
+    if (!ready) ready = Promise.all([window.__rvRuntimeP, fetch('rive/lenails.riv').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); })])
+      .then(function (out) { return out[1]; });
     return ready;
   }
   function sizer(canvas, r) {
