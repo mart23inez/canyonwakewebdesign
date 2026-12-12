@@ -299,6 +299,7 @@
       el.removeAttribute('data-rv'); el.classList.add('rv--closed');
       var im = el.querySelector('img'); im.src = 'rive/poster-sign-closed.svg'; im.alt = L('Cerrado: closed now', 'Cerrado ahora');
       var cv = el.querySelector('canvas'); if (cv) cv.remove();
+      var sw = el.querySelector('.sign-word'); if (sw) sw.textContent = 'CERRADO';
     });
     if (week) {
       var tr = week.querySelector('tr[data-d="' + day + '"]');

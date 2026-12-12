@@ -651,6 +651,9 @@ h3 { font-size: clamp(1.35rem, 2.6vw, 1.6rem); }
 .hrs { background-image: radial-gradient(rgba(236, 62, 147, .12) 1.6px, transparent 1.8px); background-size: 22px 22px; }
 .hrs__grid { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
 .rv--signbig { width: 11rem; height: 9.7rem; margin-bottom: .5rem; }
+.rv--signbig .sign-word { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font: 400 1.85rem/1 var(--head); letter-spacing: .04em; color: #FFF6FA; pointer-events: none; }
+.rv--closed .sign-word { top: 42%; font-size: 1.2rem; }
+.rv.is-live .sign-word { visibility: hidden; }
 .hrs__sign .lede { margin-top: .9rem; }
 .week { background: #fff; border-radius: var(--r); border: 1px solid var(--line); padding: .6rem clamp(1rem, 3vw, 1.6rem) 1.2rem; box-shadow: 0 24px 44px -34px rgba(42, 23, 20, .6); }
 .week__t { width: 100%; border-collapse: collapse; }
