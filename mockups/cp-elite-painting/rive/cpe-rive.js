@@ -10,7 +10,7 @@
   }
   var ready = null;
   function runtime() {
-    if (!ready) ready = Promise.all([loadScript('rive/vendor/rive.js'), fetch('rive/cpe.riv?v=4').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); })])
+    if (!ready) ready = Promise.all([loadScript('rive/vendor/rive.js'), fetch('rive/cpe.riv?v=5').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); })])
       .then(function (out) { rive.RuntimeLoader.setWasmUrl('rive/vendor/rive.wasm'); return out[1]; });
     return ready;
   }
@@ -32,7 +32,7 @@
       var r = new rive.Rive({
         buffer: buf, canvas: canvas, artboard: box.dataset.rive, stateMachine: box.dataset.sm,
         autoplay: true, autoBind: true,
-        layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
+        layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: box.dataset.rive === "Roller" ? rive.Alignment.TopLeft : rive.Alignment.Center }),
         onLoad: function () {
           var size = sizer(canvas, r); size();
           if ('ResizeObserver' in window) new ResizeObserver(size).observe(canvas); else window.addEventListener('resize', size);

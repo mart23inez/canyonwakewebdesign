@@ -112,13 +112,13 @@
     row.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
     if (row.hasAttribute('data-drift') && !reduce) {
-      var paused = false, dir = 1, acc = 0, visible = false;
+      var paused = false, dir = 1, acc = 0, visible = false, t0 = performance.now() + 3000;
       ['pointerenter', 'focusin', 'touchstart', 'pointerdown'].forEach(function (ev) { row.addEventListener(ev, function () { paused = true; }, { passive: true }); });
       ['pointerleave', 'focusout'].forEach(function (ev) { row.addEventListener(ev, function () { paused = false; }); });
       row.addEventListener('touchend', function () { setTimeout(function () { paused = false; }, 2500); }, { passive: true });
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(row);
       (function tick() {
-        if (!paused && visible && !down) {
+        if (!paused && visible && !down && performance.now() > t0) {
           var max = row.scrollWidth - row.clientWidth;
           if (max > 2) {
             acc += .35 * dir;
