@@ -695,7 +695,7 @@ html[lang="es"] .week li.today span:first-child::after { content: " · hoy"; }
 .menu-btn { font: 500 var(--t-small) var(--text); }
 /* type-snap follow-up (2026-12-13): <=10 sizes a page; near-duplicates share one step */
 .msg .btn { font-size: var(--t-body); }
-.f-brand > p { font-size: .98rem; } /* the footer brand block's tagline keeps its own size (exempt object) */
+.f-brand > p { font-size: var(--t-body); } /* follow-up 2: the tagline is footer text, so it takes the body token (was .98rem, 15.68) */
 @media (min-width: 1000px) { .perk h3 { font-size: 1.5rem; } }
 
 /* A2 one section rhythm (perks is a band and the footer keeps its own) */
@@ -740,3 +740,17 @@ html:not(.js) .rev-ctl { display: none; }
 /* A9 one card radius (18) for review cards, the form panel and FAQ rows; the review card keeps its nail-tip corner */
 .rev { border-radius: 18px 18px 18px 6px; }
 .msg { border-radius: 18px; }
+
+/* type-snap follow-up 2 (2026-12-13): shared counter (_type-count.mjs) <= 10 sizes; skip list in the spec.
+   Hero, .menu-card and figure.map are untouched. */
+/* one H3 step: the form heading takes the menu card's H3 clamp (27.84 / 22.4), was --fs-h3 (27.92 / 23.2) */
+:root { --t-h3: clamp(1.4rem, 1.2rem + .6vw, 1.8rem); }
+.msg-h { font-size: var(--t-h3); }
+/* perk titles under 1000 px: the same 22.4 step (was 1.45rem, 23.2); 1.5rem (24) above stays */
+@media (max-width: 999px) { .perk h3 { font-size: 1.4rem; } }
+/* review initials are card text: the body token (was 1.05rem, 16.8) */
+.rev .av { font-size: var(--t-body); }
+/* form fields: the body token (was 1.02rem, 16.32); 16 keeps iOS from zooming on focus */
+.field input, .field textarea { font-size: var(--t-body); }
+/* Fresh Eyes must-fix: on phones the visit plate sits under the H2 (34.5): 1.8rem = 28.8, the top of --t-h3 */
+@media (max-width: 599px) { .lp-city { font-size: 1.8rem; } }
