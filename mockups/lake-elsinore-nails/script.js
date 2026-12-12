@@ -93,7 +93,7 @@
     else if (now.min < h[0]) line = L('<strong>Closed now</strong> · opens ' + h[2] + ' today', '<strong>Cerrado ahora</strong> · abre hoy a las ' + h[2]);
     else { var t = hoursFor((now.day + 1) % 7); line = L('<strong>Closed now</strong> · opens ' + t[2] + ' tomorrow', '<strong>Cerrado ahora</strong> · abre mañana a las ' + t[2]); }
     if (st) $('[data-status-main]', st).innerHTML = line;
-    if (ol) ol.innerHTML = isOpen ? L('Open now, until ' + h[3], 'Abierto ahora, hasta las ' + h[3]) : L('Closed now. Open 7 days a week', 'Cerrado ahora. Abierto los 7 días de la semana');
+    if (ol) ol.innerHTML = isOpen ? L('Open now · until ' + h[3], 'Abierto ahora · hasta las ' + h[3]) : L('Closed now · open 7 days a week', 'Cerrado ahora · abierto los 7 días de la semana');
   }
   if (st) st.classList.toggle('closed', !isOpen);
   if (ol) ol.classList.add(isOpen ? 'open' : 'closed');

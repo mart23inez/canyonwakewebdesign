@@ -626,3 +626,62 @@ html.i18n-wait body { visibility: hidden; }
 /* launch look (2026-12-12): one quiet, always-visible label under the reviews heading; the per-card tags hide unless ?notes=1 */
 .rev-sample { margin-top: 14px; font-size: .76rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--lake); }
 @media (min-width: 1000px) { .reviews .sec-head .rev-sample { grid-column: 1; } }
+
+/* ============================================================
+   Upgrade pass, section A (structure), 2026-12-13
+   Spec: cw-site-maps/upgrade/lake-elsinore-nails.A.md. Designed objects keep their own lettering:
+   the hero (layout J), the builder ticket, the Rive preview and logo, the lake map card,
+   the review quotes, every H2's italic line, the footer wordmark.
+   ============================================================ */
+:root {
+  --sec-pad: clamp(64px, 9vw, 129.6px);
+  --t-lead: 1.08rem;      /* 17.3, the hero lede's size */
+  --t-body: 1.0625rem;    /* 17 */
+  --t-small: .92rem;      /* 14.7 phone, 15.2 desktop */
+  --t-label: .76rem;      /* 12.2, w600 UC .18em */
+}
+@media (min-width: 1000px) { :root { --t-small: .95rem; } }
+
+/* A1 type: intros at the lead size (never under the body), one small size, one label voice, three weights */
+.sec-lede, .salon-copy > p:not(.eyebrow) { font-size: var(--t-lead); }
+.svc p, .salon-notes span:not(.sn-i), .strip-track figcaption span, .hours th, .hours td, .foot-base, .lg-note { font-size: var(--t-small); }
+.hours th, .hours td { font-weight: 380; }
+.hours tr.today th, .hours tr.today td, .v-addr strong, .qa-n { font-weight: 600; }
+.strip-track figcaption span { font-weight: 550; }
+.chip { font-size: var(--t-small); font-weight: 550; }
+.lg-note { font-weight: 380; letter-spacing: 0; }
+.rev-sample, .fresh-sample, .b-group legend, .f-col h3, .v-line small { font-size: var(--t-label); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+
+/* the stand-in label on the "Fresh off the bar" row */
+.fresh-title { display: grid; gap: 6px; }
+.fresh-sample { margin: 0; color: var(--lake); }
+
+/* A2 one section rhythm (the fresh band and the footer keep theirs; the FAQ bottom also clears the 60px footer wave) */
+.services, .build, .salon, .reviews, .visit, .faq { padding-top: var(--sec-pad); padding-bottom: var(--sec-pad); }
+
+/* A4 one quote mark per review: the typed quotes stay, the big glyph goes */
+.rev::before { content: none; }
+
+/* A5 the still review row (reduced motion): 5 across, 3 + 2 centred, then stacked; never a lone stretched card */
+@media (prefers-reduced-motion: reduce) {
+  .rev-track { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .rev-track .rev { width: auto; margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .rev-track { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .rev-track .rev { grid-column: span 2; }
+  .rev-track .rev:nth-child(4) { grid-column: 2 / span 2; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 1200px) {
+  .rev-track { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .rev-track .rev, .rev-track .rev:nth-child(4) { grid-column: auto; }
+}
+
+/* A6 call: the header phone is a plain tel: link, never a second button (44px target and focus ring kept) */
+.head-call { background: none; border: 0; box-shadow: none; border-radius: 6px; padding: 0 4px; }
+.head-call:hover { background: none; color: var(--ink); text-decoration: underline; text-decoration-color: var(--lake); text-underline-offset: 5px; }
+@media (max-width: 479px) { .head-call { padding: 0; } }
+
+/* A9 one content-card radius, the service tiles' (22); pills, the nail-tip shapes, the hero pills and the map card keep theirs.
+   The call lines sit nested inside the visit card and stay at 16 so the corners stay concentric. */
+.rev, .v-card, .qa, .salon-notes li { border-radius: var(--r); }
