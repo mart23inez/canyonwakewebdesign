@@ -316,15 +316,35 @@
     }
   }
 
-  // ---------- FAQ: 3 on phone, 5 on desktop, then "More questions" ----------
+  // ---------- FAQ: 3 on phone, 5 on desktop, then "More questions" <-> "Fewer questions" ----------
+  // Counts only the questions on show: an .owner-note item is skipped unless ?notes=1 has set html.show-notes.
   var list = document.getElementById('faq-list'), more = document.getElementById('faq-more');
   if (list && more) {
-    more.hidden = false;
-    more.addEventListener('click', function () {
-      var first = list.querySelectorAll('details')[window.matchMedia('(min-width: 900px)').matches ? 5 : 3];
-      list.classList.remove('is-short'); more.hidden = true;
-      if (first) first.querySelector('summary').focus();
-    });
+    var wide = window.matchMedia('(min-width: 900px)'), notes = document.documentElement.classList.contains('show-notes');
+    var shown = function () { return $$('details', list).filter(function (d) { return notes || !d.classList.contains('owner-note'); }); };
+    var setMoreText = function (open) {
+      var en = open ? 'Fewer questions' : 'More questions', es = open ? 'Menos preguntas' : 'Más preguntas';
+      more.setAttribute('data-en', en); more.setAttribute('data-es', es); more.textContent = L(en, es);
+    };
+    var mark = function () {
+      var keep = wide.matches ? 5 : 3, items = shown();
+      items.forEach(function (d, i) { d.classList.toggle('is-over', i >= keep); });
+      list.classList.add('is-counted');
+      more.hidden = items.length <= keep;
+    };
+    var setOpen = function (open, byUser) {
+      list.classList.toggle('is-short', !open);
+      more.setAttribute('aria-expanded', String(open));
+      setMoreText(open);
+      if (!open && byUser) {
+        $$('details.is-over', list).forEach(function (d) { d.open = false; });
+        var r = more.getBoundingClientRect();
+        if (r.top < 80 || r.bottom > window.innerHeight) more.scrollIntoView({ block: 'center' });
+      }
+    };
+    mark(); setOpen(false);
+    if (wide.addEventListener) wide.addEventListener('change', mark);
+    more.addEventListener('click', function () { setOpen(more.getAttribute('aria-expanded') !== 'true', true); });
   }
 
   // ---------- Text us (desktop card with number + copy) ----------
