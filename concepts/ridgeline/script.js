@@ -60,7 +60,10 @@
     var DUR = 5500, cur = 0, elapsed = 0, last = 0, hovered = false, kbFocus = false, held = false, inView = false, srDone = false, advances = 0;
     room.setAttribute('data-advances', '0');
 
-    var canRun = function () { return !reduce && !srDone; };
+    /* Below 1080 the panel stack is sized to the active panel, so an automatic advance would move the content under the reader.
+       There it never autoplays; tapping a service still switches it (Art Manager, 2026-12-13, Fresh Eyes site-15). */
+    var narrowMQ = window.matchMedia('(max-width: 1079px)');
+    var canRun = function () { return !reduce && !srDone && !narrowMQ.matches; };
     var playing = function () { return canRun() && !hovered && !kbFocus && !held && inView && !document.hidden; };
     /* The bars: while it runs, earlier slides are full and the current one fills. Once stopped, only the current one is lit. */
     var srPaint = function () {
@@ -111,6 +114,7 @@
     room.addEventListener('focusout', function () { setTimeout(checkFocus, 0); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: .25 }).observe(frame);
     else inView = true;
+    if (narrowMQ.addEventListener) narrowMQ.addEventListener('change', srPaint);
     show(0);
     requestAnimationFrame(tick);
     window.__srState = function () { return { cur: cur, elapsed: elapsed, playing: playing(), hovered: hovered, kbFocus: kbFocus, held: held, inView: inView, done: srDone, advances: advances }; };
