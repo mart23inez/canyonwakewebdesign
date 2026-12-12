@@ -306,7 +306,7 @@ window.CW_ES = {
   'Your barber': 'Tu barbero',
   'Sample': 'Muestra',
   "You'd be with": 'Te tocaría con',
-  "You're booked with": 'Tu cita es con',
+  'Your request:': 'Pides cita con',
   'Your name': 'Tu nombre',
   'Add your name.': 'Escribe tu nombre.',
   'Email': 'Correo',
@@ -339,7 +339,7 @@ window.CW_ES = {
   var time = '(\\d{1,2}:\\d{2} [ap]m)';
   window.CW_ES_RULES = [
     [new RegExp('^' + dayRe + '( \\(today\\))?$'), function (m) { return D[m[1]] + ' ' + m[3] + ' de ' + MO[m[2]] + (m[4] ? ' (hoy)' : ''); }],
-    [/^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/, function (m) { var x = MO[m[1]]; return x.charAt(0).toUpperCase() + x.slice(1) + ' de ' + m[2]; }],
+    [/^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/, function (m) { var x = MO[m[1]]; return x.charAt(0).toUpperCase() + x.slice(1) + ' ' + m[2]; }],
     [/^Times on (.+)$/, function (m) { var d = date(m[1]); return d && 'Horarios del ' + d; }],
     [/^(Morning|Midday|Afternoon) times on (.+)$/, function (m) { var d = date(m[2]); return d && 'Horarios de ' + PART[m[1]] + ' del ' + d; }],
     [/^Picked (.+)$/, function (m) { return 'Elegiste ' + m[1]; }],

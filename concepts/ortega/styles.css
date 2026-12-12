@@ -1874,3 +1874,77 @@ html.show-notes .rev { grid-row: span 4; }
   .rev-row { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; column-gap: 14px; row-gap: 0; }
 }
 
+
+/* ===== Type-snap follow-up 2 (2026-12-13): the strict skip list (spec, "Type-count exclusions") counts the rota, the
+   plates, the bill and the close band, so every one of them now sits on the scale. Each designed object keeps its own
+   face, weight and tracking; only the sizes snap. The scale (1440 / 390):
+     label 12.16 · act 13.44 · small 14.4 · body 16 · lead 19.2 / 17.17 · name 19.2 · H3 24 / 21.6
+     display-s 33.6 / 19.2 (the rota board title, the booking and done titles) · display 46.72 / 30.4 (close band, lightbox) · H2 70 / 32
+   Chains collapsed: 10.24-12.8 -> label, 13.76 -> small, 15.2-15.68 -> body, 16.8-17.6 -> body or lead,
+   22.4-25.6 -> H3, 42.24 -> display-s (at 46.72 "Who's in this week" broke to three lines). The rota's In / Off and day letters are floored at the label size on phones. */
+:root {
+  --t-name: 1.2rem;
+  --t-display: clamp(1.9rem, 1.3rem + 1.8vw, 3.1rem);
+  --t-display-s: clamp(1.2rem, .8657rem + 1.3714vw, 2.1rem);
+}
+/* labels: the 10.24-12.8 chain */
+.hair li, .rota-key, .today-key, .today-key small, .plate-h small, .bill-n, .bk-kicker, .bk-rail li, .pick-barbers small,
+.cal-dow span, .slot-tabs button, .slot-tabs button small, .tslot span small, .field label, .field label em, .bk-who-k,
+.lb-kind, .lb-hint { font-size: var(--t-label); }
+/* the hair chips: two columns of content-width chips, so every card has the same two chip rows in EN and ES */
+.hair { display: grid; grid-template-columns: repeat(2, max-content); justify-content: start; justify-items: start; }
+/* the rota board: In / Off and the day letters never drop under the label size; Off reads at 4.5:1 or better */
+.rota-t td { font-size: var(--t-label); }
+.rota-t td.off { color: var(--on-tile-muted); }
+.rota-t tbody th b { font-size: var(--t-label); }
+.rota-h { font-size: var(--t-display-s); }
+.rota-t tbody th { font-size: var(--t-h3); }
+.rota-t thead th { font-size: var(--t-small); }
+.rota-t thead th.is-today::after { font-size: var(--t-label); letter-spacing: .1em; }
+@media (max-width: 760px) {
+  .rota-h { font-size: var(--t-h3); }
+  .rota-t tbody th { font-size: var(--t-label); }
+  .rota-t thead th { font-size: var(--t-label); letter-spacing: .02em; }
+  .rota-t td { letter-spacing: .02em; }
+  /* the pink column and the TODAY key carry "today" on a phone; the 7 px word under the day goes */
+  .rota-t thead th.is-today::after { display: none; }
+}
+/* the visit plate and the In-today keys */
+.plate-h, .bill-rows b, .step legend, .bk-who-name b { font-size: var(--t-h3); }
+.plate-col h4, .today-k b { font-size: var(--t-lead); }
+/* the bill */
+.bill-d, .bill-note { font-size: var(--t-body); }
+/* the close band */
+.close-h { font-size: var(--t-display); }
+.close-lede { font-size: var(--t-body); }
+.close-today-n { font-size: var(--t-small); }
+/* the booking pop-up and the reel lightbox */
+.bk-head h2, .bk-done h3 { font-size: var(--t-display-s); }
+.step .n, .pick-barbers i, .pick-chips span, .cal-day span, .slots-h, .bk-assign, .lb-note, .bk-who-tile { font-size: var(--t-body); }
+.pick-barbers b, .bk-assign b { font-size: var(--t-name); }
+.tslot span, .redo { font-size: var(--t-small); }
+.hint, .field .err, .step > .err { font-size: var(--t-act); }
+.lb-cap h2 { font-size: var(--t-display); }
+@media (max-width: 420px) { .bk-foot .btn { font-size: var(--t-act); } .bk-rail li { letter-spacing: .06em; } }
+/* "Any barber": the word sits on a dark band across the pole, so it reads on every stripe; the pole tiles on its
+   45.25 px diagonal period, so there is no seam */
+.pick-any i, .pick-any input:checked + span i {
+  background: linear-gradient(#1C1A15, #1C1A15) center / 100% 20px no-repeat, var(--pole);
+  background-size: 100% 20px, 45.25px 45.25px;
+  color: #F2F0EC; font-size: var(--t-label); letter-spacing: 0;
+}
+/* the calendar month stays on one line */
+.cal-month { white-space: nowrap; }
+/* a barber's day off is struck through like a past day */
+.cal-day.is-off { cursor: default; }
+.cal-day.is-off span { color: #5A554C; background: none; box-shadow: none; text-decoration: line-through; text-decoration-thickness: 1px; }
+/* the bill's service names: H3 on a wide bill; on a phone they snap down to the name size, so "Hot-towel shave" keeps one line.
+   In Spanish the name column gets the width "Perfilado o retoque" needs at 24 px (349 px), so it keeps one line too */
+@media (max-width: 799px) { .bill-rows b { font-size: var(--t-name); } }
+@media (min-width: 800px) { html[lang="es"] .bill-rows li { grid-template-columns: 52px minmax(356px, 1fr) minmax(0, 1.5fr); } }
+/* the booking rail on a phone: columns sized to their words, so "Day and time" and "Your details" stay on one line */
+@media (max-width: 420px) { .bk-rail { grid-template-columns: repeat(4, auto); } .bk-rail li { letter-spacing: .04em; } }
+/* step 4 on a phone keeps "Pides cita con Mateo Ruiz" on one line at the name size */
+@media (max-width: 760px) { .bk-who-name b { font-size: var(--t-name); } }
+/* the Spanish month ("Septiembre 2026" is the longest) fits between the arrows at the body size */
+html[lang="es"] .cal-month { font-size: var(--t-body); }

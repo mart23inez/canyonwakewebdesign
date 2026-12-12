@@ -336,7 +336,7 @@
     box.className = 'bk-who who-' + w[2];
     $('#bk-who-tile').textContent = w[1];
     $('#bk-who-sample').hidden = !any;
-    $('#bk-who-name').innerHTML = any ? 'You\'d be with <b>' + w[0] + '</b>' : 'You\'re booked with <b>' + w[0] + '</b>';
+    $('#bk-who-name').innerHTML = any ? 'You\'d be with <b>' + w[0] + '</b>' : 'Your request: <b>' + w[0] + '</b>';
     $('#bk-who-when').textContent = (any ? 'First free chair at ' : '') + t.value + ', ' + d.dataset.label + (s ? ' · ' + s.value : '');
     box.hidden = false;
   }
@@ -347,6 +347,10 @@
     back.hidden = cur === 0;
     dlg.classList.toggle('is-last', cur === ORDER.length - 1);
     if (ORDER[cur] === 'reach') showWho();
+    if (ORDER[cur] === 'when') {
+      if (picked) { var pp = picked.split('-'); if (barberOff(new Date(+pp[0], +pp[1] - 1, +pp[2]))) { clearWhen(); assign(); } }
+      renderMonth(0);
+    }
     body.scrollTop = 0;
     update();
     if (focusIt !== false) focusStep();
@@ -372,6 +376,24 @@
   var minM = new Date(today.getFullYear(), today.getMonth(), 1), maxM = new Date(today.getFullYear(), today.getMonth() + 2, 1);
   var viewM = new Date(minM), picked = null; // picked: ISO string
   var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  // a picked barber's days off (from the rota on the page); "Any barber" is open on any day someone is in
+  function rotaChairs() {
+    var rows = $$('.rota-t tbody tr'), out = [];
+    rows.forEach(function (tr) {
+      var m = /\br-([a-z]+)\b/.exec(tr.className), cells = $$('td[data-dow]', tr), bits = ['0', '0', '0', '0', '0', '0', '0'];
+      if (!m || cells.length !== 7) return;
+      cells.forEach(function (td) { bits[+td.getAttribute('data-dow')] = td.classList.contains('in') ? '1' : '0'; });
+      out.push([m[1].charAt(0).toUpperCase() + m[1].slice(1), bits.join('')]);
+    });
+    return out.length === 4 ? out : null;
+  }
+  function barberOff(dt) {
+    var b = val('barber'), wd = (dt.getDay() + 6) % 7;
+    if (!b || typeof CHAIRS === 'undefined' || !CHAIRS) return false;
+    if (b.value === 'Any barber') return !CHAIRS.some(function (c) { return c[1][wd] === '1'; });
+    var first = b.value.split(' ')[0], c = CHAIRS.filter(function (x) { return x[0] === first; })[0];
+    return !!c && c[1][wd] !== '1';
+  }
   function renderMonth(dir) {
     monthEl.textContent = MON[viewM.getMonth()] + ' ' + viewM.getFullYear();
     prevM.disabled = viewM <= minM; nextM.disabled = viewM >= maxM;
@@ -379,12 +401,12 @@
     var lead = viewM.getDay(), days = new Date(viewM.getFullYear(), viewM.getMonth() + 1, 0).getDate();
     for (var b = 0; b < lead; b++) { var sp = document.createElement('span'); sp.className = 'cal-blank'; sp.setAttribute('aria-hidden', 'true'); grid.appendChild(sp); }
     for (var d = 1; d <= days; d++) {
-      var dt = new Date(viewM.getFullYear(), viewM.getMonth(), d), past = dt < today, key = iso(dt);
-      var lab = document.createElement('label'); lab.className = 'cal-day' + (past ? ' is-past' : '') + (+dt === +today ? ' is-today' : '');
-      var inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'day-pick'; inp.value = key; inp.disabled = past;
+      var dt = new Date(viewM.getFullYear(), viewM.getMonth(), d), past = dt < today, key = iso(dt), off = !past && barberOff(dt);
+      var lab = document.createElement('label'); lab.className = 'cal-day' + (past ? ' is-past' : '') + (off ? ' is-off' : '') + (+dt === +today ? ' is-today' : '');
+      var inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'day-pick'; inp.value = key; inp.disabled = past || off;
       inp.dataset.label = DAY[dt.getDay()] + ', ' + MON[dt.getMonth()] + ' ' + d;
       inp.setAttribute('aria-label', inp.dataset.label + (+dt === +today ? ' (today)' : ''));
-      if (picked === key) inp.checked = true;
+      if (picked === key && !off) inp.checked = true;
       var s = document.createElement('span'); s.textContent = d;
       lab.appendChild(inp); lab.appendChild(s); grid.appendChild(lab);
     }
@@ -486,7 +508,7 @@
 
   // ---------- "Any barber": once a day and time are picked, show who you'd get (sample logic from the sample rota) ----------
   // Rota days run Monday to Sunday (1 = in), the same as the sample rota on the page.
-  var CHAIRS = [['Mateo', '0111110'], ['Jordan', '1101110'], ['Alex', '1011101'], ['Nico', '1110011']];
+  var CHAIRS = rotaChairs() || [['Mateo', '0111110'], ['Jordan', '1101110'], ['Alex', '1011101'], ['Nico', '1110011']];
   var assignEl = $('#bk-assign'), assigned = document.createElement('input');
   assigned.type = 'hidden'; assigned.name = 'assigned_barber'; form.appendChild(assigned);
   function assign() {
