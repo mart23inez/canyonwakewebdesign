@@ -294,7 +294,11 @@ html:not(.js) .sr-panel + .sr-panel { grid-area: auto; margin-top: var(--s-12); 
 .step-n::before { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--saffron); }
 .step h3 { font-size: clamp(1.3rem, 1.05rem + .6vw, 1.65rem); margin-top: 10px; line-height: 1.1; }
 .step-body > p:not(.stop-you):not(.step-n) { color: #3A3F43; margin-top: var(--s-2); font-size: 1rem; }
-.stop-you { margin-top: auto; padding: 10px 12px; font-size: .9688rem; background: var(--concrete); border-left: 4px solid var(--saffron); border-radius: 0 6px 6px 0; }
+/* fix1 (2026-12-13): no side bar on the rounded box; the 4 px moved into the left padding and "You:" carries the
+   accent as a small saffron dot that sits in that padding, so nothing reflows */
+.stop-you { margin-top: auto; padding: 10px 12px 10px 16px; font-size: .9688rem; background: var(--concrete); border-radius: 6px; }
+.stop-you > strong:first-child { position: relative; }
+.stop-you > strong:first-child::before { content: ""; position: absolute; right: calc(100% + 5px); top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--saffron); box-shadow: 0 0 0 1px rgb(150 100 10 / .35); }
 .step-body > p:nth-last-child(2) { margin-bottom: var(--s-4); }
 @media (min-width: 640px) and (max-width: 1023px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .step:last-child { grid-column: 1 / -1; width: calc(50% - clamp(9px, .9vw, 15px)); justify-self: center; } }
 @media (min-width: 1024px) and (max-width: 1599px) { .steps { grid-template-columns: repeat(6, minmax(0, 1fr)); } .step { grid-column: span 2; } .step:nth-child(4) { grid-column: 2 / span 2; } .step:nth-child(5) { grid-column: 4 / span 2; } }
@@ -577,7 +581,10 @@ html:not(.js) .sr-panel + .sr-panel { grid-area: auto; margin-top: var(--s-12); 
 .town-tab.is-on { background: var(--ink); color: var(--on-dark); padding-left: 14px; border-radius: 4px; }
 .town-tab.is-on .tm { color: var(--saffron); }
 @media (hover: hover) { .town-tab:not(.is-on):hover { padding-left: 8px; } }
-.town-ask { padding: 22px 24px; border-radius: 10px; background: var(--concrete); box-shadow: inset 0 0 0 1px var(--line), var(--elev-3); border-left: 5px solid var(--saffron); }
+/* fix1 (2026-12-13): the saffron cap moved from the side to the top (5 px border swapped side-to-top and padding
+   moved with it, so the box and its text sit exactly where they did); the inset hairline that bent round the old
+   side band at the top-left corner is gone, the card keeps its elev-3 shadow */
+.town-ask { padding: 17px 24px 22px 29px; border-radius: 10px; background: var(--concrete); box-shadow: var(--elev-3); border-top: 5px solid var(--saffron); }
 .ta-h { font: 400 1.3rem/1.15 var(--display); margin-bottom: 6px; }
 .town-ask p:not(.ta-h) { color: #3A3F43; font-size: 1rem; }
 .map { margin: 0; }
@@ -1422,8 +1429,8 @@ body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 .bleed-card { border-top-color: transparent;
   background: linear-gradient(var(--saffron), var(--saffron)) top / 100% 6px no-repeat border-box,
     linear-gradient(180deg, rgb(255 255 255 / .74), rgb(255 255 255 / .5) 40%, rgb(244 241 234 / .58)), url("textures/spots-light.webp") center / 640px auto, #F4F1EA; }
-.town-ask { border-left-color: transparent;
-  background: linear-gradient(var(--saffron), var(--saffron)) left / 5px 100% no-repeat border-box,
+.town-ask { border-top-color: transparent;
+  background: linear-gradient(var(--saffron), var(--saffron)) top / 100% 5px no-repeat border-box,
     linear-gradient(180deg, rgb(255 255 255 / .74), rgb(255 255 255 / .5) 40%, rgb(244 241 234 / .58)), url("textures/spots-light.webp") center / 560px auto, #F4F1EA; }
 .picker, .arrive {
   background: radial-gradient(120% 80% at 85% 0%, rgb(241 181 58 / .07), transparent 60%), radial-gradient(150% 120% at 50% 50%, transparent 45%, rgb(0 0 0 / .5)), linear-gradient(rgb(28 27 25 / .8), rgb(28 27 25 / .88)), url("textures/asphalt-dark.webp") center / 900px auto, #1F1D1B; }
@@ -1617,7 +1624,7 @@ body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
   .step::before { content: ""; display: block; position: absolute; left: -16px; top: 18px; width: 9px; height: 1px; background: var(--saffron); }
   .step .step-body h3 { font-size: 1.125rem; line-height: 1.15; margin: 0 0 4px; }
   .step .step-body > p { font-size: .9063rem; line-height: 1.45; margin: 0; }
-  .step .stop-you { margin-top: 8px !important; padding: 6px 10px; font-size: .8438rem !important; }
+  .step .stop-you { margin-top: 8px !important; padding: 6px 10px 6px 14px; font-size: .8438rem !important; }
 
   /* service tag: the same tag, printed smaller */
   .tag-stage { padding-top: 54px; gap: var(--s-4); }
@@ -2125,7 +2132,7 @@ html.menu-open { overflow: hidden; }
 }
 @media (min-width: 1100px) {
   .town-photo { min-height: clamp(220px, 17vw, 280px); }
-  .town-ask { padding-block: 20px; }
+  .town-ask { padding-block: 15px 20px; }
 }
 .close { padding-bottom: var(--pad-m); }
 
