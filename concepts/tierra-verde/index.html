@@ -8,11 +8,12 @@
 <link rel="canonical" href="https://canyonwakewebdesign.com/concepts/tierra-verde/">
 <meta name="description" content="Desert-friendly yard makeovers, drip conversion, weekly yard care and hardscape in Wildomar, Murrieta, Temecula, Lake Elsinore and Canyon Lake. Concept mockup.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231a271f'/%3E%3Cpath d='M16 25V12M16 19c-4-1-6-4-6-8 4 0 6 3 6 8Zm0-2c3-1 5-3 5-6-3 0-5 2-5 6Z' fill='none' stroke='%23edeee7' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');(function(){try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('tv-lang');if(q==='es'||(!q&&s==='es')){var d=document.documentElement;d.classList.add('tv-es-wait');d.lang='es';setTimeout(function(){d.classList.remove('tv-es-wait');},3000);}}catch(e){}})();</script>
+<style>.tv-es-wait body{visibility:hidden}</style>
 <link rel="stylesheet" href="fonts/gfonts.css">
 <link rel="preload" href="fonts/young-serif-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=r27">
+<link rel="stylesheet" href="styles.css?v=u2">
 <!-- No LocalBusiness schema: this is a fictional concept page. -->
 </head>
 <body>
@@ -26,12 +27,13 @@
   </div>
 </div>
 
-<header class="site-header" id="top">
+<header class="site-header has-menu" id="top">
   <div class="header-row">
     <a class="plate" href="#top" aria-label="Tierra Verde Landscape, back to top">
       <span class="rive-logo" aria-hidden="true"><img src="logo/poster.png" width="960" height="320" alt="" fetchpriority="high"><canvas width="330" height="110"></canvas></span>
     </a>
-    <nav class="nav" aria-label="Main">
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav"><span class="mb-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="mb-t">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <ul role="list">
         <li><a href="#services">Services</a></li>
         <li><a href="#yards">Yards</a></li>
@@ -39,6 +41,7 @@
         <li><a href="#towns">Towns</a></li>
         <li><a href="#questions">Questions</a></li>
       </ul>
+      <div class="nav-lang"><p class="nav-lang-h">Language</p><div class="lang lang-menu" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true" lang="en" data-no-tr>English</button><button type="button" data-lang="es" aria-pressed="false" lang="es" data-no-tr>Español</button></div></div>
     </nav>
     <a class="season-now" href="#seasons" id="season-now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10"/><path d="M12 15c-4-1-6-4-6-8 4 0 6 3 6 8Z"/><path d="M12 12c3-1 5-3 5-6-3 0-5 2-5 6Z"/></svg><span><b id="sn-season">Planting calendar</b><i id="sn-line">When to plant here</i></span></a>
     <a class="hdr-quote" href="#contact">Get a quote</a>
@@ -46,6 +49,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>
       <span class="call-t"><b>Call</b><i>(951) 555-0142 &middot; sample</i></span>
     </a>
+    <div class="lang lang-hdr" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true" lang="en" data-no-tr>EN</button><button type="button" data-lang="es" aria-pressed="false" lang="es" data-no-tr>ES</button></div>
   </div>
 </header>
 
@@ -62,28 +66,32 @@
           <a class="btn" href="#contact">Get a yard quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           <a class="tlink tlink-light" href="#plants">Pick plants first</a>
         </div>
+        <ul class="hero-proof" role="list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>C-27 landscape contractor &middot; <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" rel="noopener" target="_blank">CSLB #0000000</a> <span class="smp">Sample</span></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Replies the same working day &middot; a text when the crew is on the way</span></li>
+        </ul>
       </div>
 
       <div class="show" id="hero-show" aria-roledescription="slideshow" aria-label="Example desert-friendly yards">
         <div class="show-frame">
-          <figure class="slide is-on" aria-roledescription="slide" aria-label="1 of 5">
-            <img src="images/photos/5365778-9af9d3.webp" srcset="images/photos/5365778-e95fc1.webp 900w, images/photos/5365778-9af9d3.webp 1400w, images/photos/5365778-7864e5.webp 2000w" sizes="(min-width: 1000px) 56vw, 100vw" width="1400" height="933" fetchpriority="high" alt="A single-storey stucco house with gravel beds, dark boulders, bunch grasses and a curving walk to the door">
+          <figure data-thumb="images/hero/y1-240.webp" class="slide is-on" aria-roledescription="slide" aria-label="1 of 5">
+            <img src="images/photos/5365778-9af9d3.webp" srcset="images/hero/y1-900.webp 900w, images/photos/5365778-9af9d3.webp 1400w, images/photos/5365778-7864e5.webp 2000w" sizes="(min-width: 1000px) 56vw, 100vw" width="1400" height="933" fetchpriority="high" alt="A single-storey stucco house with gravel beds, dark boulders, bunch grasses and a curving walk to the door">
             <figcaption><b>Gravel, boulders, grasses on drip</b></figcaption>
           </figure>
-          <figure class="slide" aria-roledescription="slide" aria-label="2 of 5">
-            <img data-src="images/photos/1769881271035-518ca09997ce-1400x933-921a9d.webp" width="1400" height="933" alt="Blue-grey aloes with yellow flower spikes between pale boulders and gravel">
+          <figure data-thumb="images/hero/y2-240.webp" class="slide" aria-roledescription="slide" aria-label="2 of 5">
+            <img data-src="images/photos/1769881271035-518ca09997ce-1400x933-921a9d.webp" data-srcset="images/hero/y2-900.webp 900w, images/photos/1769881271035-518ca09997ce-1400x933-921a9d.webp 1400w" data-sizes="(min-width: 1000px) 56vw, 100vw" width="1400" height="933" alt="Blue-grey aloes with yellow flower spikes between pale boulders and gravel">
             <figcaption><b>Aloe, boulders and pale gravel</b></figcaption>
           </figure>
-          <figure class="slide" aria-roledescription="slide" aria-label="3 of 5">
-            <img data-src="images/photos/1588310313141-4ba7669de845-1400x933-ea2040.webp" width="1400" height="933" alt="A front bed of large rounded boulders with agaves and tall columnar cactus in front of a modern house">
+          <figure data-thumb="images/hero/y3-240.webp" class="slide" aria-roledescription="slide" aria-label="3 of 5">
+            <img data-src="images/photos/1588310313141-4ba7669de845-1400x933-ea2040.webp" data-srcset="images/hero/y3-900.webp 900w, images/photos/1588310313141-4ba7669de845-1400x933-ea2040.webp 1400w" data-sizes="(min-width: 1000px) 56vw, 100vw" width="1400" height="933" alt="A front bed of large rounded boulders with agaves and tall columnar cactus in front of a modern house">
             <figcaption><b>A boulder bed with agave and cactus</b></figcaption>
           </figure>
-          <figure class="slide" aria-roledescription="slide" aria-label="4 of 5">
-            <img data-src="images/photos/1760574152812-446463182358-1400x933-1b3502.webp" width="1400" height="933" alt="A white Spanish-style house behind a planting of tall cactus, agaves and low succulents">
+          <figure data-thumb="images/hero/y4-240.webp" class="slide" aria-roledescription="slide" aria-label="4 of 5">
+            <img data-src="images/photos/1760574152812-446463182358-1400x933-1b3502.webp" data-srcset="images/hero/y4-900.webp 900w, images/photos/1760574152812-446463182358-1400x933-1b3502.webp 1400w" data-sizes="(min-width: 1000px) 56vw, 100vw" width="1400" height="933" alt="A white Spanish-style house behind a planting of tall cactus, agaves and low succulents">
             <figcaption><b>Cactus and succulents at the door</b></figcaption>
           </figure>
-          <figure class="slide" aria-roledescription="slide" aria-label="5 of 5">
-            <img data-src="images/photos/1783211645687-a88d729a2121-1400x933-26f19f.webp" width="1400" height="933" alt="A rocky desert garden of boulders, barrel cactus and tall cactus with hills behind">
+          <figure data-thumb="images/hero/y5-240.webp" class="slide" aria-roledescription="slide" aria-label="5 of 5">
+            <img data-src="images/photos/1783211645687-a88d729a2121-1400x933-26f19f.webp" data-srcset="images/hero/y5-900.webp 900w, images/photos/1783211645687-a88d729a2121-1400x933-26f19f.webp 1400w" data-sizes="(min-width: 1000px) 56vw, 100vw" width="1400" height="933" alt="A rocky desert garden of boulders, barrel cactus and tall cactus with hills behind">
             <figcaption><b>A rock garden against the hills</b></figcaption>
           </figure>
           <p class="show-tag"><span class="st-k">Example yard</span><span class="st-v" id="hs-v">Gravel, boulders, grasses on drip</span><span class="st-f">Illustrative photo, not a Tierra Verde job</span></p>
@@ -203,6 +211,54 @@
         </figure>
       </div>
       <p class="fine">Different houses, shown as examples. None is a Tierra Verde job.</p>
+    </div>
+  </section>
+
+  <!-- HOW (upgrade 2026-12-12): three sheets from the drawing set, in the approved v3/v4 garden style, then the price stance -->
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="how-title">How a dry yard goes in</h2>
+        <p class="lede">The same order on every job: paths and beds first, shade where you sit, then plants spaced for the size they'll reach. Three sheets from the drawing set show why.</p>
+      </div>
+      <div class="how-sheets">
+        <article class="hs hs-plan">
+          <figure class="hs-fig"><div class="hs-mat"><img src="images/draw/tv-path.svg" width="480" height="270" loading="lazy" decoding="async" alt="Plan drawing: a flagstone path set in decomposed granite with a steel edge, a shade tree's dappled shadow across it, and a bed of salvia, grasses, agaves and boulders on bark mulch"></div>
+            <figcaption class="hs-tb"><span>Sheet L&#8209;2</span><span>Plan</span><span>Not to scale</span></figcaption></figure>
+          <div class="hs-copy">
+            <p class="hs-n">01</p>
+            <h3>Lawn out, paths where you walk</h3>
+            <p>The turf is cut out and hauled away, and the ground is shaped so rain runs to the beds instead of the house. Paths follow the way you already cross the yard: flagstone set in decomposed granite, with a steel edge so the DG stays off the planting.</p>
+            <ul class="hs-list" role="list"><li>Drip laid before the mulch, so no line shows</li><li>Boulders bedded a third deep, not perched</li><li>Mulch in the beds, DG where you walk</li></ul>
+          </div>
+        </article>
+        <article class="hs hs-sec">
+          <figure class="hs-fig"><div class="hs-mat"><img src="images/draw/tv-shade.svg" width="480" height="270" loading="lazy" decoding="async" alt="Section drawing: a broad shade tree with its roots spreading under a flagstone patio, a wooden bench and a potted agave in its shade, and salvias at its feet"></div>
+            <figcaption class="hs-tb"><span>Sheet L&#8209;3</span><span>Section</span><span>Shade study</span></figcaption></figure>
+          <div class="hs-copy">
+            <p class="hs-n">02</p>
+            <h3>Shade before flowers</h3>
+            <p>One tree in the right spot does more for a hot yard than a dozen shrubs. It goes west or south of where you sit, on its own deep drip ring, with the bench and paving set clear of the roots.</p>
+          </div>
+        </article>
+        <article class="hs hs-grow">
+          <figure class="hs-fig"><div class="hs-mat"><img src="images/draw/tv-growth.svg" width="480" height="270" loading="lazy" decoding="async" alt="Three soil sections side by side: small new plants with short roots, the same plants larger a year on, and a full bed of sage, grasses and salvia with deep roots"></div>
+            <figcaption class="hs-tb"><span>Sheet L&#8209;4</span><span>Growth</span><span>Planting day to year three</span></figcaption></figure>
+          <div class="hs-copy">
+            <p class="hs-n">03</p>
+            <h3>Planted small, spaced for year three</h3>
+            <p>Most plants go in from one- and five-gallon pots, spaced for their full size. The first year shows more ground between them; by the third summer the sages, grasses and salvias meet.</p>
+          </div>
+        </article>
+      </div>
+      <div class="price-way" aria-labelledby="pw-title">
+        <div class="pw-head"><h3 id="pw-title">How the price works</h3><span class="smp">Sample terms for this concept</span></div>
+        <ol class="pw-list" role="list">
+          <li><b>One written price before work starts.</b><span>Each part on its own line: turf out, irrigation, hardscape, plants. You see what every piece costs.</span></li>
+          <li><b>It changes only if the job does.</b><span>Add something, or the dig finds a broken pipe, and you're shown it and sign off on the change before the crew carries on.</span></li>
+          <li><b>No charge for the yard walk.</b><span>Inside Wildomar, Murrieta, Temecula, Lake Elsinore and Canyon Lake. Further out, any trip charge is said up front.</span></li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -437,6 +493,10 @@
             <div class="q-a"><p>It's quoted in writing after a yard walk, with each part on its own line. The price moves with how much lawn comes out and is hauled away, how much of the old sprinkler system can feed new drip, any boulders, paving or gravel, and the size the plants go in at.</p></div>
           </details>
           <details class="qtag">
+            <summary><span class="q-text">Can the price change once I've said yes?</span><span class="q-cat">Price</span></summary>
+            <div class="q-a"><p>Only if the job changes. If you add something, or the dig turns up a broken pipe or an old slab, you're shown it first and the change is written up and agreed before the crew carries on. Nothing is added to the bill after the fact.</p></div>
+          </details>
+          <details class="qtag">
             <summary><span class="q-text">How long does the work take?</span><span class="q-cat">Timing</span></summary>
             <div class="q-a"><p>It depends on the size of the yard, how much lawn comes out and how much hardscape goes in. The written quote gives the expected days once the yard has been walked, and the start date is agreed with you.</p></div>
           </details>
@@ -457,6 +517,18 @@
             <div class="q-a"><p>Wildomar, where the crew is based, plus Lake Elsinore, Murrieta, Temecula and Canyon Lake. Just outside those towns? Ask anyway.</p></div>
           </details>
           <div class="q-rest" id="q-rest" hidden>
+          <details class="qtag">
+            <summary><span class="q-text">Are you licensed and insured?</span><span class="q-cat">Licence</span></summary>
+            <div class="q-a"><p>A real crew would show its C-27 landscape licence number here, linked to the state's CSLB lookup, and send its insurance certificate on request. On this concept the number (CSLB #0000000) is a sample.</p></div>
+          </details>
+          <details class="qtag">
+            <summary><span class="q-text">Is there a charge for the yard walk?</span><span class="q-cat">The walk</span></summary>
+            <div class="q-a"><p>Not inside the five towns. Further out, ask: if a trip charge applies, you're told before anyone sets out.</p></div>
+          </details>
+          <details class="qtag">
+            <summary><span class="q-text">When does the crew show up, and who cleans up?</span><span class="q-cat">Work days</span></summary>
+            <div class="q-a"><p>The start time is confirmed the day before, and you get a text when the crew is on the way. Turf, roots and green waste are hauled off, and the drive and walks are swept before the crew leaves each day.</p></div>
+          </details>
           <details class="qtag">
             <summary><span class="q-text">How does a yard makeover go, start to finish?</span><span class="q-cat">The makeover</span></summary>
             <div class="q-a"><p>Four steps: the yard walk, then a sketch of your own yard with a written quote, then the dig (turf out, ground shaped to drain, drip run and shown to you before it is buried), then planting, boulders, the top layer and the controller set for the season.</p></div>
@@ -523,10 +595,10 @@
           </details>
           <details class="qtag">
             <summary><span class="q-text">What's the best way to reach the crew?</span><span class="q-cat">Getting in touch</span></summary>
-            <div class="q-a"><p>The form at the bottom of this page: your name, an email, and a phone number too if you like. The reply sets a time for the walk. Or call or text (951) 555-0142, a sample number for this concept.</p></div>
+            <div class="q-a"><p>The form at the bottom of this page: your name, your town, and a phone or an email. The reply sets a time for the walk. Or call or text (951) 555-0142, a sample number for this concept.</p></div>
           </details>
           </div>
-          <button type="button" class="q-more-btn" aria-expanded="false" aria-controls="q-rest">More questions <span>(17)</span></button>
+          <button type="button" class="q-more-btn" aria-expanded="false" aria-controls="q-rest">More questions <span>(22)</span></button>
         </div>
       </div>
     </div>
@@ -538,10 +610,10 @@
     <div class="wrap close-grid">
       <div class="close-copy">
         <h2 id="close-title">Let's walk your yard.</h2>
-        <p class="close-lede">Tell us a little about it. The crew replies by email to set a time to walk it with you, and the written quote follows the walk.</p>
+        <p class="close-lede">Tell us a little about it. The crew replies by text or email, the same working day, to set a time to walk it with you. The written quote follows the walk.</p>
         <ol class="next" role="list">
           <li><span>1</span><div><b>You send a few lines about the yard.</b><small>A photo from the street helps, but it isn't needed.</small></div></li>
-          <li><span>2</span><div><b>We reply to set a time for the walk.</b><small>By email, to the address you give.</small></div></li>
+          <li><span>2</span><div><b>We reply to set a time for the walk.</b><small>By text if you leave a phone, otherwise by email.</small></div></li>
           <li><span>3</span><div><b>You get a sketch and a written quote.</b><small>After the walk, with each part of the job on its own line.</small></div></li>
         </ol>
         <figure class="close-photo">
@@ -596,16 +668,17 @@
         </div>
         <div class="f-row">
           <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+            <label for="f-email">Email <span class="opt">(or a phone)</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email h-reach">
             <p class="err" id="e-email"></p>
           </div>
           <div class="field">
-            <label for="f-phone">Phone <span class="opt">(optional)</span></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-phone">
+            <label for="f-phone">Phone <span class="opt">(or an email)</span></label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-phone h-reach">
             <p class="err" id="e-phone"></p>
           </div>
         </div>
+        <p class="hint reach-hint" id="h-reach">One of the two is enough. Leave a phone and the reply comes by text.</p>
         <div class="field">
           <label for="f-msg">What's going on with your yard?</label>
           <div class="att" id="att-pal" hidden>
@@ -633,7 +706,7 @@
         </div>
         <div class="f-foot">
           <button class="btn btn-submit" type="submit">Get a yard quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
-          <p class="f-quiet">All fields except phone are needed.</p>
+          <p class="f-quiet">Name, town, a few lines, and a phone or an email.</p>
         </div>
         <p class="form-status" role="status" id="form-status"></p>
       </form>
@@ -646,8 +719,10 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <p class="foot-name">Tierra Verde Landscape</p>
-        <p>Family landscaping crew<br>Wildomar, California</p>
-        <p class="foot-tel"><a href="tel:+19515550142">(951) 555-0142</a> <span class="smp">Sample number</span></p>
+        <p class="foot-fact">A family landscaping crew based in Wildomar, California, building and looking after desert-friendly yards in Murrieta, Temecula, Lake Elsinore and Canyon Lake.</p>
+        <p class="foot-tel"><a href="tel:+19515550142">(951) 555-0142</a> <span class="smp">Sample number and hours</span></p>
+        <p class="foot-hours">Mon to Sat, 7 to 5 &middot; closed Sunday</p>
+        <p class="foot-lic">C-27 landscape contractor &middot; <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" rel="noopener" target="_blank">CSLB #0000000</a> <span class="smp">Sample licence</span></p>
       </div>
       <div>
         <p class="foot-h">Towns</p>
@@ -665,6 +740,7 @@
         </ul>
       </nav>
     </div>
+    <div class="foot-lang"><p class="foot-h">Language</p><div class="lang lang-foot" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true" lang="en" data-no-tr>English</button><button type="button" data-lang="es" aria-pressed="false" lang="es" data-no-tr>Español</button></div></div>
     <details class="credits-d"><summary>Photo credits</summary>
     <p class="credits">Illustrative photography. Pexels: Judy Horn, Derwin Edwards. Unsplash: Linda Pomerantz Zhang, Marc Pell, Margarita Shtyfura, Arlind Photography, Don Stouder, Jazmin Wong, Emily Irene Photo Co., ubeyonroad, Sean Foster, Emma, Sijmen van Hooff, Mike Cox, Ryan Schram, snap wander, Grant Durr, J. Young Jeong, Michelle Tresemer, Charlotte Harrison, Emanuel Haas, Alex Gherman, Tyler Hardie, Bruno Aguirre, David Nieto. Wikimedia Commons: Andy Blackledge (desert spoon, CC BY 2.0), Daderot (deer grass, CC0), Patrick Alexander (autumn sage, CC0), Katja Schulz (Parry's penstemon and desert marigold, CC BY 2.0), Forest and Kim Starr (trailing lantana, CC BY 3.0 US), Miguel Ángel Masegosa Martínez (rosemary, CC BY 2.0), Almapayokels (Texas ranger, CC0), Alex Abair (ocotillo, CC BY 4.0), Abu Shawka (blue chalksticks, public domain), Miguel Vieira (toyon, CC BY 2.0), John Rusk (Cleveland sage, CC BY 2.0), Jasper Shide (California buckwheat, CC0), Groogle (red yucca, CC BY-SA 3.0). Town photos, Wikimedia Commons: Z3lvs (Bundy Canyon, Wildomar, CC0), Laura Camp (Oaks and deergrass, Santa Rosa Plateau, CC BY-SA 2.0), michael c (a Temecula vineyard, CC BY-SA 2.0), miheco (Lake Elsinore from Highway 74 (Ortega Highway), CC BY-SA 2.0), Canyonlakepoa (Canyon Lake from the air, CC BY-SA 4.0).</p>
     </details>
@@ -674,11 +750,14 @@
 
 <nav class="mbar is-away" aria-label="Quick contact">
   <a href="tel:+19515550142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg><span>Call</span></a>
-  <a href="sms:+19515550142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/></svg><span>Text</span></a>
+  <a href="sms:+19515550142?&amp;body=Hi%20Tierra%20Verde%2C%20I%27d%20like%20a%20yard%20walk.%20My%20town%3A%20" data-es-href="sms:+19515550142?&amp;body=Hola%20Tierra%20Verde%2C%20quisiera%20una%20visita%20al%20jard%C3%ADn.%20Mi%20ciudad%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/></svg><span>Text</span></a>
   <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 11h7M9 15h7"/></svg><span>Get a quote</span></a>
 </nav>
 
-<script src="script.js?v=r25"></script>
-<script src="logo/logo.js?v=r21b" defer></script>
+<script src="script.js?v=u2"></script>
+<script src="es.js?v=u2" defer></script>
+<script src="lang.js?v=u2" defer></script>
+<script src="upgrade.js?v=u2" defer></script>
+<script src="logo/logo.js?v=u2" defer></script>
 </body>
 </html>
