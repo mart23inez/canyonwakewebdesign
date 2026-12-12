@@ -1934,3 +1934,6 @@ p, li, blockquote p { text-wrap: pretty; }
   .js .nav li:not(.nav-c) a::before { font-size: var(--t-label); }
   .js .nav .nav-here { font-size: var(--t-label); }
 }
+
+/* inner pages on phones: section H2 sits one tier under the page H1 (40.26): 35.2 at 390 (12.6% under), 32.4 at 320 (the H1 is 36.8 there); outline numerals follow */
+@media (max-width: 599px) { body:has(.page-hero) .sec-h, body:has(.page-hero) .svc-n { font-size: clamp(1.9rem, 1.225rem + 4vw, 2.2rem); } }
