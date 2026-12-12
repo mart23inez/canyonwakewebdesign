@@ -1472,6 +1472,7 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; user-select:
   .pside-a .pframe, .pside-b .pframe { min-height: 0; height: auto; aspect-ratio: 4 / 4.4; border-radius: 12px; }
   .pchip, .pside-a .pchip, .pside-b .pchip { left: 6px; right: 6px; bottom: 6px; gap: 5px; padding: 6px 8px; font-size: 13px; line-height: 1.15; border-radius: 7px; }
   .pchip svg { width: 18px; height: 18px; flex: none; }
+  .pchip svg.pc-full { display: none; } .pchip svg.pc-sm { display: block; }
   .cmp-intro { margin: 6px 0 2px; font-size: 14.5px; }
   .cmp-cols { margin: 10px 0 2px; }
   .cmp > div { padding: 7px 0; }
@@ -2331,3 +2332,6 @@ html[lang="es"] .season.is-now .s-months::after { content: "Ahora"; }
 @media (max-width: 900px) { .hero-m h1 { font-size: clamp(36px, 6.4vw, 56px); } }
 /* phones have no plant palette (round 13), so its hero link stays hidden there */
 @media (max-width: 699px) { .hero-m .hero-actions a[href="#plants"] { display: none; } }
+
+/* phone drip chip swap (art wiring 2026-12-12) */
+.pchip .pc-sm { display: none; }

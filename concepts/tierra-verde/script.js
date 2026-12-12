@@ -382,18 +382,64 @@
   var BED = { x0: 20, x1: 586 };
   var ROWS = { wall: 72, back: 140, mid: 214, front: 290 };
   var BOULDERS = [[60, 176, 24, 1], [44, 214, 11, 2], [500, 352, 19, 3], [530, 364, 10, 4], [706, 170, 22, 5], [728, 196, 10, 6], [698, 330, 15, 7]];
-  function boulder(x, y, r, seed) {
-    var n = 8, pts = [];
-    for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2 + rnd(seed) * 0.4, rr = r * (0.78 + rnd(seed + i) * 0.26); pts.push([x + Math.cos(a) * rr * 1.12, y + Math.sin(a) * rr * 0.92]); }
-    var d = 'M' + pts.map(function (q) { return P(q[0], q[1]); }).join('L') + 'Z';
-    var px = x - r * 0.18, py = y - r * 0.2, facets = '';
-    [1, 3, 5, 7].forEach(function (j) { facets += line(px, py, pts[j][0], pts[j][1], INK, 0.55, ' opacity=".55"'); });
-    // lit face (north-west) and shade face (south-east)
-    var lit = 'M' + P(px, py) + 'L' + P(pts[3][0], pts[3][1]) + 'L' + P(pts[4][0], pts[4][1]) + 'L' + P(pts[5][0], pts[5][1]) + 'Z';
-    var shade = 'M' + P(px, py) + 'L' + P(pts[7][0], pts[7][1]) + 'L' + P(pts[0][0], pts[0][1]) + 'L' + P(pts[1][0], pts[1][1]) + 'Z';
-    return '<path d="' + d + '" transform="translate(' + f(r * 0.34) + ' ' + f(r * 0.26) + ')" fill="#1d2a20" opacity=".26" filter="url(#soft)"/>' +
-      path(d, 'url(#rock)', INK, 1.3, ' stroke-linejoin="round"') + path(lit, '#fff', null, 0, ' opacity=".22"') + path(shade, '#2a2a22', null, 0, ' opacity=".14"') + facets;
+/* Tierra Verde planting-plan boulder, plan view (2026-12-12, site art agent).
+   Drop-in replacement for boulder(x, y, r, seed) in concepts/tierra-verde/script.js (inside the sketch IIFE).
+   Uses the sketch's own helpers: rnd, f, P, smooth, path, INK, and the existing defs #soft and #rock.
+   Same footprint as the old function (same x, y, r, seed), so plant layout and the BOULDERS clearances do not move.
+   Replaces the radial "gem" facets with one rounded rock: a lit NW plane and a shaded SE plane split by one curved
+   ridge that sits SE of centre (light from the upper left, like tv-path.svg), a lit cap, a core line on the ridge,
+   a few speckles on the shade side, and the same soft cast shadow lower right. */
+function boulder(x, y, r, seed) {
+  var n = 7, pts = [], i;
+  for (i = 0; i < n; i++) {
+    var a = i / n * Math.PI * 2 + (rnd(seed) - 0.5) * 0.5, rr = r * (0.8 + rnd(seed + i) * 0.28);
+    pts.push([x + Math.cos(a) * rr * 1.1, y + Math.sin(a) * rr * 0.9]);
   }
+  // rounded polygon (corner cuts at 32% of each edge): flat-ish sides like a split granite boulder, not an egg
+  var d = '', m = function (a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
+  for (i = 0; i < n; i++) {
+    var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], s0 = m(p1, p0, 0.32), s1 = m(p1, p2, 0.32);
+    d += (i ? 'L' : 'M') + P(s0[0], s0[1]) + 'Q' + P(p1[0], p1[1]) + ' ' + P(s1[0], s1[1]);
+  }
+  d += 'Z';
+  var id = 'bk' + seed;
+  // ridge: from the NE edge to the SW edge, bowed to the SE, passing SE of centre
+  var ox = x - r * 0.06, oy = y - r * 0.04, k = r * 1.6, tw = (rnd(seed + 7) - 0.5) * 0.6;
+  var ax = ox + Math.cos(-0.95 + tw) * k, ay = oy + Math.sin(-0.95 + tw) * k, bx = ox + Math.cos(2.2 + tw) * k, by = oy + Math.sin(2.2 + tw) * k;
+  var cx = ox + r * 0.3, cy = oy + r * 0.24;
+  var ridge = 'M' + P(ax, ay) + 'Q' + P(cx, cy) + ' ' + P(bx, by);
+  var far = r * 3;
+  var shadeD = ridge + 'L' + P(bx + far, by + far) + 'L' + P(ax + far, ay + far) + 'Z';
+  // lit cap: a small rounded patch NW of centre
+  var cap = [], cr = r * 0.48, cxp = x - r * 0.3, cyp = y - r * 0.26;
+  for (i = 0; i < 7; i++) { var t = i / 7 * Math.PI * 2; cap.push([cxp + Math.cos(t) * cr * (0.8 + rnd(seed + 20 + i) * 0.3) * 1.15, cyp + Math.sin(t) * cr * (0.8 + rnd(seed + 30 + i) * 0.3) * 0.8]); }
+  var specks = '';
+  for (i = 0; i < Math.round(r * 0.7); i++) {
+    var sa = -0.6 + rnd(seed + 40 + i) * 2.2, sr = r * (0.45 + rnd(seed + 60 + i) * 0.38);
+    specks += 'M' + P(x + r * 0.12 + Math.cos(sa) * sr, y + r * 0.1 + Math.sin(sa) * sr * 0.85) + 'h0';
+  }
+  return '<path d="' + d + '" transform="translate(' + f(r * 0.34) + ' ' + f(r * 0.26) + ')" fill="#1d2a20" opacity=".26" filter="url(#soft)"/>' +
+    '<clipPath id="' + id + '"><path d="' + d + '"/></clipPath>' +
+    path(d, 'url(#rock)') +
+    '<g clip-path="url(#' + id + ')">' +
+      path(d, '#f2eee4', null, 0, ' opacity=".38"') +                         // lit NW plane (whole rock, shade laid over)
+      path(shadeD, '#7d776a', null, 0, ' opacity=".42"') +                     // shaded SE plane
+      path(shadeD, 'url(#hatch)', null, 0, '') +                 // hatched like the house poché, the drawing's own shade mark
+      path(ridge, 'none', '#5d584d', f(Math.max(1, r * 0.1)), ' opacity=".35" stroke-linecap="round"') + // core on the ridge
+      path('M' + cap.map(function (q) { return P(q[0], q[1]); }).join('L') + 'Z', '#fbf9f2', null, 0, ' opacity=".26" stroke-linejoin="round"') +                  // lit cap (soft, not a gloss spot)
+      '<path d="' + specks + '" stroke="#4d493f" stroke-width="' + f(Math.max(0.9, r * 0.05)) + '" stroke-linecap="round" opacity=".45"/>' +
+      path(d, 'none', '#fbf9f2', '1', ' opacity=".35" transform="translate(-.8 -.8)"') + // reflected light on the far SE rim reads as the edge lip
+    '</g>' +
+    path(ridge, 'none', INK, 0.6, ' opacity=".5" stroke-linecap="round" clip-path="url(#' + id + ')"') +
+    path(d, 'none', INK, 1.3, ' stroke-linejoin="round"');
+}
+/* Legend swatch (22x14), same rock: replaces the 'Boulder' item in legend() */
+var BOULDER_SWATCH = '<clipPath id="tv-bsw"><path d="M3.2 10.6C2 8.4 3.4 5 6.2 3.6 9 2.2 13.6 2 16.6 3.4 19.6 4.8 20.6 8 19.4 10.2 18 12.2 14 12.6 10.6 12.6 7 12.6 4.4 12.6 3.2 10.6Z"/></clipPath>' +
+  '<path d="M3.2 10.6C2 8.4 3.4 5 6.2 3.6 9 2.2 13.6 2 16.6 3.4 19.6 4.8 20.6 8 19.4 10.2 18 12.2 14 12.6 10.6 12.6 7 12.6 4.4 12.6 3.2 10.6Z" fill="#cbc4b4"/>' +
+  '<path d="M15.4 2Q14.6 8.6 8.4 13.6L22 14 22 2Z" fill="#7d776a" opacity=".42" clip-path="url(#tv-bsw)"/>' +
+  '<path d="M15.4 2Q14.6 8.6 8.4 13.6" fill="none" stroke="#26322a" stroke-width=".5" opacity=".5" clip-path="url(#tv-bsw)"/>' +
+  '<path d="M6.4 6.6C6.6 5.2 8.6 4.4 10.2 4.8 11.4 5.2 11 6.8 9.4 7.2 7.8 7.6 6.2 7.6 6.4 6.6Z" fill="#fbf9f2" opacity=".6"/>' +
+  '<path d="M3.2 10.6C2 8.4 3.4 5 6.2 3.6 9 2.2 13.6 2 16.6 3.4 19.6 4.8 20.6 8 19.4 10.2 18 12.2 14 12.6 10.6 12.6 7 12.6 4.4 12.6 3.2 10.6Z" fill="none" stroke="#26322a" stroke-width="1" stroke-linejoin="round"/>';
   function baseSketch() {
     var s = '<defs>' +
       '<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter>' +
@@ -513,7 +559,7 @@
   (function legend() {
     var lg = $('#legend'); if (!lg) return;
     var items = [
-      ['Boulder', '<path d="M3 11L5 4l7-2 7 3 1 6-8 2Z" fill="#cbc4b4" stroke="#26322a" stroke-width="1"/>'],
+      ['Boulder', BOULDER_SWATCH],
       ['Decomposed granite', '<rect x="1" y="1" width="20" height="12" fill="#ebe0c8" stroke="#26322a" stroke-width=".6"/><g fill="#a48c63"><circle cx="5" cy="4" r=".8"/><circle cx="11" cy="8" r=".6"/><circle cx="16" cy="4" r=".9"/><circle cx="7" cy="10" r=".6"/><circle cx="17" cy="10" r=".7"/></g>'],
       ['River cobble', '<ellipse cx="6" cy="8" rx="4" ry="2.6" fill="#cfc8b8" stroke="#26322a" stroke-width=".6"/><ellipse cx="15" cy="6" rx="4.5" ry="3" fill="#bdb6a6" stroke="#26322a" stroke-width=".6"/>'],
       ['Drip line, emitter', '<path d="M1 7H21" stroke="#3a7ca5" stroke-width="1.2" stroke-dasharray="4 2.5"/><circle cx="11" cy="7" r="2.4" fill="#3a7ca5"/>'],
@@ -749,7 +795,7 @@
      ================================================================= */
   var ICO = {
     'Yards': '<path d="M3 20h18"/><path d="M5 20v-8l7-5 7 5v8"/><path d="M10 20v-4h4v4"/>',
-    'Ground': '<path d="M3 9h18M3 14h18M3 19h18"/><path d="M12 9V3M9 6l3-3 3 3"/><circle cx="7" cy="11.5" r=".6"/><circle cx="15" cy="16.5" r=".6"/><circle cx="17" cy="11.5" r=".6"/>',
+    'Ground': '<path d="M3 9h5.4c0 5 1.2 6.6 3.6 6.6s3.6-1.6 3.6-6.6H21"/><path d="M3 19.5h18" stroke-dasharray="2 2.4" stroke-width="1.2"/><path d="M5.6 13.6h0" stroke-width="2.3"/><path d="M18.6 13h0" stroke-width="1.9"/>',
     'Weather': '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
     'Good to know': '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>'
   };
