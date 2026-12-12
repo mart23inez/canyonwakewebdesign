@@ -53,7 +53,8 @@
     function setChapter(i) {
       if (i === last) return; last = i;
       steps.forEach(function (li, k) { li.classList.toggle('is-on', k === i); li.classList.toggle('is-done', k < i); });
-      chap.innerHTML = '<span>' + (i < 9 ? '0' : '') + (i + 1) + '</span> ' + CH[i];
+      var CHES = ['Cortar', 'Cinta', 'Masilla', 'Textura', 'Pintura', 'Listo'];
+      chap.innerHTML = '<span>' + (i < 9 ? '0' : '') + (i + 1) + '</span> ' + (window.CWI18N && window.CWI18N.lang === 'es' ? CHES[i] : CH[i]);
       gsap.fromTo(chap, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power2.out', overwrite: true });
     }
     gsap.set(figs, { autoAlpha: 0 });
