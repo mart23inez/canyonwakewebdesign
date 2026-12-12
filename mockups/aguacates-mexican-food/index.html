@@ -53,7 +53,7 @@
 <link rel="preload" href="fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rubik-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="images/hero-800.webp" imagesrcset="images/hero-800.webp 800w, images/hero-1600.webp 1600w" imagesizes="(min-width: 960px) 52vw, 100vw">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=up5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -68,6 +68,9 @@
 <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></g></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-avo" viewBox="0 0 40 48"><ellipse cx="20" cy="27" rx="16" ry="19" fill="#1F5A33"/><ellipse cx="20" cy="27" rx="12.4" ry="15.2" fill="#D8D56A"/><ellipse cx="20" cy="31" rx="6" ry="6.6" fill="#5A3A22"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+<symbol id="i-fb" viewBox="0 0 44 44"><rect x="3" y="3" width="38" height="38" rx="11" class="fb-tile"/><path class="fb-f" d="M24.2 34V23.6h3.5l.5-4h-4v-2.6c0-1.2.3-2 2-2h2.1v-3.6c-.4 0-1.6-.2-3.1-.2-3.1 0-5.2 1.9-5.2 5.3v3.1h-3.5v4H20V34z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
 <symbol id="i-ig" viewBox="0 0 44 44"><rect x="3" y="3" width="38" height="38" rx="11" class="ig-tile"/><rect x="12.5" y="12.5" width="19" height="19" rx="6" class="ig-line"/><circle cx="22" cy="22" r="4.6" class="ig-line"/><circle cx="27.4" cy="16.6" r="1.4" class="ig-dot"/></symbol>
 </defs></svg>
 <a class="skip" href="#main" data-es="Saltar al contenido">Skip to content</a>
@@ -80,22 +83,28 @@
         <svg class="rive-poster" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="#14110E"/><ellipse cx="60" cy="76" rx="29" ry="36" fill="#1F5A33"/><ellipse cx="60" cy="76" rx="23" ry="29" fill="#D8D56A"/><ellipse cx="54" cy="70" rx="5" ry="9" fill="#EDEAA6"/><ellipse cx="60" cy="80" rx="11" ry="12.5" fill="#5A3A22"/><ellipse cx="60" cy="38" rx="37" ry="6.5" fill="#9E2420"/><ellipse cx="60" cy="36.4" rx="37" ry="6.5" fill="#C8312A"/><ellipse cx="60" cy="28" rx="13" ry="10" fill="#C8312A"/><rect x="47" y="31" width="26" height="3" fill="#3F8A4E"/><rect x="47" y="30.9" width="26" height="1.6" fill="#FBF8F2"/></svg>
         <canvas width="96" height="96" aria-hidden="true"></canvas>
       </span>
-      <span class="brand-word"><svg class="bw-arc" viewBox="0 0 220 64" aria-hidden="true" focusable="false"><path id="arc" d="M10 58 Q110 6 210 58" fill="none"/><text><textPath href="#arc" startOffset="50%" text-anchor="middle">Aguacates</textPath></text></svg><span class="bw-sub">Mexican Food <span class="bw-no">#2</span></span><span class="sr-only">Aguacates</span></span>
+      <span class="brand-word" translate="no"><svg class="bw-arc" viewBox="0 0 220 64" aria-hidden="true" focusable="false"><path id="arc" d="M10 58 Q110 6 210 58" fill="none"/><text><textPath href="#arc" startOffset="50%" text-anchor="middle">Aguacates</textPath></text></svg><span class="bw-sub">Mexican Food <span class="bw-no">#2</span></span><span class="sr-only">Aguacates</span></span>
     </a>
-    <nav class="main-nav" aria-label="Main" data-es-aria="Principal">
+    <nav class="main-nav" id="site-nav" aria-label="Main" data-es-aria="Principal" data-nav>
       <ul role="list">
-        <li><a href="#menu" data-es="Menú">Menu</a></li>
-        <li><a href="#order" data-es="Pedir por teléfono">Order by phone</a></li>
-        <li><a href="#patio" data-es="Salsas y patio">Salsa bar &amp; patio</a></li>
-        <li><a href="#visit" data-es="Horario y mapa">Hours &amp; map</a></li>
-        <li><a href="#faq" data-es="Preguntas">FAQ</a></li>
+        <li><a href="#menu"><span data-es="Menú">Menu</span><svg class="ic nav-arrow" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#patio"><span data-es="Salsas y patio">Salsa bar &amp; patio</span><svg class="ic nav-arrow" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#visit"><span data-es="Horario y mapa">Hours &amp; map</span><svg class="ic nav-arrow" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#faq"><span data-es="Preguntas">FAQ</span><svg class="ic nav-arrow" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#contact"><span data-es="Contacto">Contact</span><svg class="ic nav-arrow" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       </ul>
+      <div class="lang lang-nav" role="group" aria-label="Language / Idioma">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">Español</button>
+      </div>
+      <p class="nav-foot"><span data-es="Todos los días desde las 8 am">Open daily from 8 am</span> · 1503 Lakeshore Dr</p>
     </nav>
     <div class="lang" role="group" aria-label="Language / Idioma">
       <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button>
     </div>
     <a class="head-call" href="tel:+19514574021" aria-label="Call Aguacates at (951) 457-4021" data-es-aria="Llamar a Aguacates al (951) 457-4021"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg><span class="hc-num">(951) 457-4021</span></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav" data-menu-btn><span class="mb-lines" aria-hidden="true"><i></i><i></i></span><span class="mb-t" data-es="Menú">Menu</span><span class="sr-only" data-es=" de navegación"> navigation</span></button>
   </div>
+  <div class="nav-scrim" data-nav-scrim hidden></div>
 </header>
 
 <main id="main">
@@ -175,7 +184,13 @@
           <button class="slip-close" type="button" data-slip-close aria-label="Close your order" data-es-aria="Cerrar tu pedido"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
         <ol class="slip-lines" role="list" data-lines></ol>
-        <p class="slip-empty" data-empty data-es="Agrega platillos del menú y aparecen aquí, con cantidades.">Add dishes from the menu and they show up here, with quantities.</p>
+        <div class="slip-empty" data-empty>
+          <ol class="steps" role="list">
+            <li><b>1</b><span data-es="Toca «Agregar» en lo que se te antoje. Aparece aquí, con cantidades.">Tap “Add” on whatever you’re craving. It lands here, with quantities.</span></li>
+            <li><b>2</b><span data-es="Llama al (951) 457-4021 y lee tu lista tal cual.">Call (951) 457-4021 and read your list straight off.</span></li>
+            <li><b>3</b><span data-es="Pasa a recogerlo a Lakeshore Drive.">Pick it up on Lakeshore Drive.</span></li>
+          </ol>
+        </div>
         <label class="slip-notes-l" for="notes" data-es="Notas (tamaño, mojado, sin cebolla…)">Notes (size, wet, no onions…)</label>
         <textarea id="notes" class="slip-notes" rows="2" data-notes></textarea>
         <div class="slip-actions">
@@ -183,7 +198,7 @@
           <button class="slip-copy" type="button" data-copy><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-txt data-es="Copiar lista">Copy list</span></button>
           <button class="slip-clear" type="button" data-clear data-es="Borrar todo">Clear</button>
         </div>
-        <p class="slip-fine" data-es="Nada se envía desde esta página: es una notita para tenerla a la mano al llamar. También en Uber Eats y DoorDash (ver abajo).">Nothing is sent from this page: it’s a note to have handy when you call. Also on Uber Eats and DoorDash (see below).</p>
+        <p class="slip-fine" data-es="Nada se envía desde esta página: es una notita para tenerla a la mano al llamar. ¿Prefieres a domicilio? Pide por DoorDash (abajo).">Nothing is sent from this page: it’s a note to have handy when you call. Rather have it delivered? Order on DoorDash (below).</p>
       </div>
     </aside>
   </div>
@@ -216,8 +231,8 @@
     </div>
   </div>
   <div class="lake" aria-hidden="true">
-    <span class="lake-rive" data-rive="Lake" data-sm="Lake"><img class="rive-poster" src="images/lake-poster.svg" width="1200" height="240" alt="" loading="lazy" decoding="async"><canvas width="1200" height="240"></canvas></span>
-    <p class="lake-line"><span data-es="Lakeshore Drive">Lakeshore Drive</span><span class="lk-big">Lake Elsinore</span></p>
+    <img class="lake-art" src="images/lake-view.svg" width="1600" height="420" alt="" loading="lazy" decoding="async">
+    <p class="lake-line"><span data-es="La vista desde el patio">The view from the patio</span><span class="lk-big">Lake Elsinore</span></p>
   </div>
 </section>
 
@@ -245,17 +260,20 @@
         </tbody>
       </table>
       <p class="quiet" data-es="Horario de su perfil de Google; se confirma al lanzar.">Hours from their Google listing; confirmed at launch.</p>
-      <p class="also"><span data-es="¿A domicilio? También están en">Delivery? They’re also on</span> <a href="https://www.ubereats.com/store/aguacates-mexican-food-%232/3eIOG3JsX_24OZbWbuvbTQ" target="_blank" rel="noopener">Uber Eats<span class="sr-only" data-es=" (abre en otra pestaña)"> (opens in a new tab)</span></a> <span data-es="y">and</span> <a href="https://www.doordash.com/store/aguacates-mexican-food--2-lake-elsinore-27724187/" target="_blank" rel="noopener">DoorDash<span class="sr-only" data-es=" (abre en otra pestaña)"> (opens in a new tab)</span></a>.</p>
+      <a class="deliver" href="https://www.doordash.com/store/aguacates-mexican-food--2-lake-elsinore-27724187/" target="_blank" rel="noopener"><span class="dl-t"><b data-es="¿Mejor a domicilio?">Rather have it delivered?</b><span data-es="Pide en DoorDash">Order on DoorDash</span></span><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only" data-es=" (abre en otra pestaña)"> (opens in a new tab)</span></a>
     </div>
     <div class="map-card">
-      <div class="map-frame">
-        <iframe title="Map of Aguacates Mexican Food #2 at 1503 Lakeshore Dr, Lake Elsinore" data-es-title="Mapa de Aguacates Mexican Food #2 en 1503 Lakeshore Dr, Lake Elsinore" src="https://www.google.com/maps?q=Aguacates+Mexican+Food+%232,+1503+Lakeshore+Dr,+Lake+Elsinore,+CA+92530&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-frame" data-map>
+        <img class="map-img" src="images/map-locator.svg" width="800" height="600" alt="Map: Aguacates Mexican Food #2 on Lakeshore Drive, on the north shore of Lake Elsinore, west of the I-15" data-es-alt="Mapa: Aguacates Mexican Food #2 en Lakeshore Drive, en la orilla norte del lago Elsinore, al oeste de la I-15" loading="lazy" decoding="async">
       </div>
       <div class="addr">
         <svg class="ic addr-pin" width="22" height="22" aria-hidden="true"><use href="#i-pin"/></svg>
         <address><strong>Aguacates Mexican Food #2</strong>1503 Lakeshore Dr, Lake Elsinore, CA 92530</address>
-        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Aguacates+Mexican+Food+%232+1503+Lakeshore+Dr+Lake+Elsinore+CA+92530" target="_blank" rel="noopener"><span data-es="Abrir en Google Maps">Open in Google Maps</span><span class="sr-only" data-es=" (abre en otra pestaña)"> (opens in a new tab)</span></a>
-        <a class="text-link" href="tel:+19514574021">(951) 457-4021</a>
+        <div class="addr-links">
+          <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Aguacates+Mexican+Food+%232%2C+1503+Lakeshore+Dr%2C+Lake+Elsinore%2C+CA+92530" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg><span data-es="Indicaciones en Google Maps">Directions in Google Maps</span><span class="sr-only" data-es=" (abre en otra pestaña)"> (opens in a new tab)</span></a>
+          <a class="text-link" href="tel:+19514574021"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>(951) 457-4021</a>
+        </div>
+        <p class="map-credit"><span data-es="Datos del mapa">Map data</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap<span class="sr-only" data-es=" (abre en otra pestaña)"> (opens in a new tab)</span></a> <span data-es="colaboradores">contributors</span></p>
       </div>
     </div>
   </div>
@@ -281,15 +299,33 @@
 <!-- FAQ -->
 <section class="faq" id="faq" aria-labelledby="fq-h">
   <div class="faq-side">
-    <h2 id="fq-h"><span data-es="Preguntas">Quick</span> <span class="accent" data-es="rápidas">answers</span></h2>
+    <h2 id="fq-h" data-es="Preguntas rápidas">Quick answers</h2>
     <p class="sec-sub"><span data-es="¿Algo más? Llama al">Something else? Call</span> <a href="tel:+19514574021">(951) 457-4021</a>.</p>
-    <svg class="faq-avo" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><use href="#i-avo"/></svg>
+    <svg class="faq-avo" viewBox="0 0 200 250" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="fa-skin" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#3E7A45"/><stop offset=".55" stop-color="#1F5A33"/><stop offset="1" stop-color="#0F3520"/></radialGradient>
+<radialGradient id="fa-flesh" cx=".4" cy=".36" r=".72"><stop offset="0" stop-color="#F5F2BC"/><stop offset=".5" stop-color="#E4E08A"/><stop offset=".86" stop-color="#C4CB5E"/><stop offset="1" stop-color="#8FA845"/></radialGradient>
+<radialGradient id="fa-pit" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="#A06C42"/><stop offset=".45" stop-color="#6B4429"/><stop offset="1" stop-color="#3A2414"/></radialGradient>
+<filter id="fa-sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+<pattern id="fa-dot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#0B2A18" fill-opacity=".35"/><circle cx="5.5" cy="5" r=".6" fill="#7FB07A" fill-opacity=".35"/></pattern>
+</defs>
+<ellipse cx="112" cy="232" rx="66" ry="11" fill="#5A3A22" opacity=".22" filter="url(#fa-sh)"/>
+<path d="M100 8C66 8 50 44 44 84C36 132 20 150 24 182C29 222 64 242 100 242S171 222 176 182C180 150 164 132 156 84C150 44 134 8 100 8Z" fill="url(#fa-skin)"/>
+<path d="M100 8C66 8 50 44 44 84C36 132 20 150 24 182C29 222 64 242 100 242S171 222 176 182C180 150 164 132 156 84C150 44 134 8 100 8Z" fill="url(#fa-dot)"/>
+<path d="M100 18C72 18 58 50 53 86C46 132 32 150 35 180C39 214 69 231 100 231S161 214 165 180C168 150 154 132 147 86C142 50 128 18 100 18Z" fill="#4D8A3E"/>
+<path d="M100 22C74 22 61 52 56 87C50 132 37 150 40 179C43 211 71 227 100 227S157 211 160 179C163 150 150 132 144 87C139 52 126 22 100 22Z" fill="url(#fa-flesh)"/>
+<path d="M62 92C66 62 78 36 98 30" fill="none" stroke="#FFFBD6" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<ellipse cx="104" cy="162" rx="41" ry="44" fill="#9DB454" opacity=".5"/>
+<circle cx="100" cy="158" r="37" fill="url(#fa-pit)"/>
+<path d="M76 146C80 132 92 124 104 124" fill="none" stroke="#D9A574" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<ellipse cx="86" cy="140" rx="7" ry="4.5" transform="rotate(-35 86 140)" fill="#F1D2AE" opacity=".75"/>
+<path d="M118 186C128 180 134 170 136 160" fill="none" stroke="#2A170C" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+</svg>
   </div>
   <div class="faq-list" data-faq>
     <details class="q"><summary><span class="q-t" data-es="¿Cuál es su horario?">What are your hours?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p data-es="Todos los días desde las 8 am. Domingo a jueves hasta las 11 pm; viernes y sábado hasta medianoche. Se confirma al lanzar.">Every day from 8 am. Sunday to Thursday until 11 pm; Friday and Saturday until midnight. Confirmed at launch.</p></div></details>
     <details class="q"><summary><span class="q-t" data-es="¿Tienen drive-thru?">Is there a drive-thru?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p data-es="Sí. Puedes comer aquí, pasar por el drive-thru o pedir a domicilio.">Yes. You can eat in, use the drive-thru, or get delivery.</p></div></details>
     <details class="q"><summary><span class="q-t" data-es="¿Puedo pedir por teléfono?">Can I order ahead by phone?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p data-es="Llama al (951) 457-4021. Arma tu lista con «Agregar» en el menú de arriba y léela al llamar.">Call (951) 457-4021. Build your list with “Add” in the menu above and read it out when you call.</p></div></details>
-    <details class="q"><summary><span class="q-t" data-es="¿Hacen entregas a domicilio?">Do you deliver?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p><span data-es="Sí, a través de">Yes, through</span> <a href="https://www.ubereats.com/store/aguacates-mexican-food-%232/3eIOG3JsX_24OZbWbuvbTQ" target="_blank" rel="noopener">Uber Eats<span class="sr-only" data-es=" (abre en otra pestaña)"> (opens in a new tab)</span></a> <span data-es="y">and</span> <a href="https://www.doordash.com/store/aguacates-mexican-food--2-lake-elsinore-27724187/" target="_blank" rel="noopener">DoorDash<span class="sr-only" data-es=" (abre en otra pestaña)"> (opens in a new tab)</span></a>.</p></div></details>
+    <details class="q"><summary><span class="q-t" data-es="¿Hacen entregas a domicilio?">Do you deliver?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p><span data-es="Sí, a través de">Yes, through</span> <a href="https://www.doordash.com/store/aguacates-mexican-food--2-lake-elsinore-27724187/" target="_blank" rel="noopener">DoorDash<span class="sr-only" data-es=" (abre en otra pestaña)"> (opens in a new tab)</span></a>.</p></div></details>
     <details class="q"><summary><span class="q-t" data-es="¿Hay mesas afuera?">Is there outdoor seating?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p data-es="Sí, el patio da directo al lago y a las montañas.">Yes, the patio looks straight out at the lake and the mountains.</p></div></details>
     <details class="q"><summary><span class="q-t" data-es="¿Tienen opciones vegetarianas?">Any vegetarian options?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p data-es="Sí: el burrito vegetariano, el de frijol con queso, las enchiladas y la quesadilla de queso, entre otros.">Yes: the vegetarian burrito, the bean and cheese burrito, cheese enchiladas and the cheese quesadilla, among others.</p></div></details>
     <details class="q"><summary><span class="q-t" data-es="¿Sirven desayuno?">Do you serve breakfast?</span><span class="q-i" aria-hidden="true"></span></summary><div class="a"><p data-es="Sí, burritos de desayuno desde que abren: machaca, chorizo con huevo, tocino, y el super breakfast burrito.">Yes, breakfast burritos from opening: machaca, chorizo and egg, bacon, and the super breakfast burrito.</p></div></details>
@@ -298,23 +334,63 @@
   </div>
 </section>
 
+<!-- CONTACT (Starter: one simple form) -->
+<section class="contact" id="contact" aria-labelledby="ct-h">
+  <div class="ct-side">
+    <h2 id="ct-h" data-es="Mándanos un mensaje">Send us a message</h2>
+    <p class="sec-sub" data-es="Para preguntas que no son un pedido: un pedido grande para la familia, algo del menú o del horario. Para pedir ahora, llamar es lo más rápido.">For questions that aren’t an order: a big family order you want to plan, something about the menu or the hours. To order right now, calling is fastest.</p>
+    <a class="ct-call" href="tel:+19514574021"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-phone"/></svg><span><small data-es="Pedidos por teléfono">Orders by phone</small><b>(951) 457-4021</b></span></a>
+  </div>
+  <form class="ct-form" action="FORM_ENDPOINT" method="post" novalidate data-form>
+    <div class="fld">
+      <label for="f-name"><span data-es="Tu nombre">Your name</span> <abbr title="required" data-es-title="obligatorio">*</abbr></label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+      <p class="err" id="e-name" data-es="Escribe tu nombre." hidden>Please add your name.</p>
+    </div>
+    <div class="fld">
+      <label for="f-email"><span data-es="Correo electrónico">Email</span> <abbr title="required" data-es-title="obligatorio">*</abbr></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="e-email">
+      <p class="err" id="e-email" data-es="Escribe un correo válido, por ejemplo nombre@correo.com." hidden>Please add an email we can reply to, like name@email.com.</p>
+    </div>
+    <div class="fld">
+      <label for="f-phone"><span data-es="Teléfono">Phone</span> <span class="opt" data-es="(opcional)">(optional)</span></label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+    </div>
+    <div class="fld fld-wide">
+      <label for="f-msg"><span data-es="¿En qué te ayudamos?">How can we help?</span> <abbr title="required" data-es-title="obligatorio">*</abbr></label>
+      <textarea id="f-msg" name="message" rows="4" required aria-describedby="e-msg"></textarea>
+      <p class="err" id="e-msg" data-es="Cuéntanos qué necesitas." hidden>Tell us what you need.</p>
+    </div>
+    <div class="fld-wide ct-actions">
+      <button class="btn btn-primary" type="submit"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-send"/></svg><span data-es="Enviar mensaje">Send message</span></button>
+      <p class="ct-status" role="status" data-form-status></p>
+    </div>
+  </form>
+</section>
+
 </main>
 
 <footer class="site-foot">
   <div class="foot-inner">
-    <p class="foot-word" aria-hidden="true"><svg class="fw-arc" viewBox="0 0 220 64" focusable="false"><path id="arc2" d="M10 58 Q110 6 210 58" fill="none"/><text><textPath href="#arc2" startOffset="50%" text-anchor="middle">Aguacates</textPath></text></svg><span class="fw-sub">Mexican Food · Lake Elsinore</span></p>
+    <p class="foot-word" aria-hidden="true" translate="no"><svg class="fw-arc" viewBox="0 0 220 64" focusable="false"><path id="arc2" d="M10 58 Q110 6 210 58" fill="none"/><text><textPath href="#arc2" startOffset="50%" text-anchor="middle">Aguacates</textPath></text></svg><span class="fw-sub">Mexican Food · Lake Elsinore</span></p>
     <div class="foot-cols">
       <div><h2 data-es="Visítanos">Visit</h2><address>Aguacates Mexican Food #2<br>1503 Lakeshore Dr<br>Lake Elsinore, CA 92530</address><a href="https://www.google.com/maps/search/?api=1&amp;query=Aguacates+Mexican+Food+%232+1503+Lakeshore+Dr+Lake+Elsinore+CA+92530" target="_blank" rel="noopener"><span data-es="Abrir en Google Maps">Open in Google Maps</span><span class="sr-only" data-es=" (abre en otra pestaña)"> (opens in a new tab)</span></a></div>
       <div><h2 data-es="Horario">Hours</h2><p data-es="Dom–Jue · 8 am–11 pm">Sun–Thu · 8 am–11 pm</p><p data-es="Vie–Sáb · 8 am–medianoche">Fri–Sat · 8 am–midnight</p></div>
       <div><h2 data-es="Llama">Call</h2><a class="foot-phone" href="tel:+19514574021">(951) 457-4021</a><p data-es="Comer aquí · Drive-thru · A domicilio">Dine-in · Drive-thru · Delivery</p></div>
-      <div><h2 data-es="Síguenos">Follow</h2><a class="ig-link" href="https://www.instagram.com/aguacates.mexican.food/" target="_blank" rel="noopener"><svg width="40" height="40" aria-hidden="true"><use href="#i-ig"/></svg><span>@aguacates.mexican.food</span><span class="sr-only" data-es=" en Instagram (abre en otra pestaña)"> on Instagram (opens in a new tab)</span></a><p class="quiet" data-es="Facebook se enlaza al lanzar.">Facebook linked at launch.</p></div>
+      <div><h2 data-es="Síguenos">Follow</h2><a class="ig-link" href="https://www.instagram.com/aguacates.mexican.food/" target="_blank" rel="noopener"><svg width="40" height="40" aria-hidden="true"><use href="#i-ig"/></svg><span>@aguacates.mexican.food</span><span class="sr-only" data-es=" en Instagram (abre en otra pestaña)"> on Instagram (opens in a new tab)</span></a><p class="fb-soon"><svg width="40" height="40" aria-hidden="true"><use href="#i-fb"/></svg><span data-es="Facebook se enlaza al lanzar">Facebook linked at launch</span></p></div>
     </div>
-    <p class="foot-note" data-es="Maqueta de concepto de Canyon Wake Web Design. No es el sitio oficial de Aguacates Mexican Food. Las fotos son de muestra (Unsplash) y las reseñas son ficticias.">Concept mockup by Canyon Wake Web Design. Not the official Aguacates Mexican Food site. Photos are Unsplash stand-ins; reviews are fictional samples.</p>
+    <div class="foot-base">
+      <div class="lang lang-foot" role="group" aria-label="Language / Idioma">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">Español</button>
+      </div>
+      <p class="foot-note" data-es="Maqueta de concepto de Canyon Wake Web Design. No es el sitio oficial de Aguacates Mexican Food. Las fotos son de muestra (Unsplash) y las reseñas son ficticias.">Concept mockup by Canyon Wake Web Design. Not the official Aguacates Mexican Food site. Photos are Unsplash stand-ins; reviews are fictional samples.</p>
+      <p class="foot-credit"><span data-es="Sitio diseñado por">Website by</span> <b>Canyon Wake Web Design</b></p>
+    </div>
   </div>
 </footer>
 
 <noscript><style>.cats-wrap,.slip,.order-bar{display:none!important}</style></noscript>
-<script src="script.js?v=1" defer></script>
-<script src="rive/ag-rive.js?v=1" defer></script>
+<script src="script.js?v=up5" defer></script>
+<script src="rive/ag-rive.js?v=up5" defer></script>
 </body>
 </html>

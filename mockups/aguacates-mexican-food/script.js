@@ -7,6 +7,9 @@
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
   var lang = 'en';
   try { if (localStorage.getItem('ag-lang') === 'es') lang = 'es'; } catch (e) {}
+  // a ?lang=es (or ?lang=en) link wins, so Derick can text the Spanish version straight to the owner
+  var qLang = /[?&]lang=(es|en)\b/.exec(location.search);
+  if (qLang) { lang = qLang[1]; try { localStorage.setItem('ag-lang', lang); } catch (e) {} }
 
   /* ---------- Menu data: dish names and "comes with" lines from their Google menu. No prices (at launch). ---------- */
   var CATS = [
@@ -134,7 +137,7 @@
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'cat'; b.id = 'cat-' + c.id; b.setAttribute('role', 'tab');
     b.setAttribute('aria-controls', 'menu-panel'); b.setAttribute('aria-selected', i === 0 ? 'true' : 'false'); b.tabIndex = i === 0 ? 0 : -1;
-    b.innerHTML = '<img src="images/' + c.img + '.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="cat-t"></span><span class="cat-n" aria-hidden="true"></span>';
+    b.innerHTML = '<img src="images/t-' + c.id + '.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="cat-t"></span><span class="cat-n" aria-hidden="true"></span>';
     catBox.appendChild(b);
     b.addEventListener('click', function () { pick(i); });
     b.addEventListener('keydown', function (e) {
@@ -355,7 +358,7 @@
 
   /* ---------- Reveals: alternate left / right ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var els = $$('.menu-head, .board, .patio-copy, .salsa-photo, .hours-card, .map-card, .rv-head, .faq-side, .q, .visit-head');
+    var els = $$('.menu-head, .board, .patio-copy, .salsa-photo, .hours-card, .map-card, .rv-head, .faq-side, .q, .visit-head, .ct-side, .ct-form');
     els.forEach(function (el, i) { el.classList.add('rv-in'); if (i % 2) el.classList.add('rv-r'); });
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px', threshold: .06 });
     els.forEach(function (el) { io.observe(el); });
@@ -365,3 +368,105 @@
   setLang(lang, false);
   setInterval(paintHours, 60000);
 })();
+
+/* ---------- Upgrade 2026-12-12: header scroll state, phone menu, drawn map, contact form ---------- */
+(function () {
+  var doc = document.documentElement, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  function es() { return doc.lang === 'es'; }
+
+  // header: a quiet shadow once the page has moved
+  var head = $('.site-head');
+  function onScroll() { head.classList.toggle('is-scrolled', window.scrollY > 8); }
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  // phone menu: drops from under the header; closes by reversing the same transition
+  var btn = $('[data-menu-btn]'), nav = $('[data-nav]'), scrim = $('[data-nav-scrim]'), mq = window.matchMedia('(min-width: 1100px)'), hideT = 0;
+  function setOpen(open, focusBack) {
+    if (mq.matches) open = false;
+    clearTimeout(hideT);
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      scrim.hidden = false; nav.classList.add('is-visible');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { head.classList.add('nav-open'); }); });
+      doc.classList.add('nav-lock');
+      setTimeout(function () { var a = $('a', nav); if (a) a.focus(); }, reduce ? 0 : 120);
+    } else {
+      head.classList.remove('nav-open'); doc.classList.remove('nav-lock');
+      hideT = setTimeout(function () { scrim.hidden = true; nav.classList.remove('is-visible'); }, reduce ? 0 : 320);
+      if (focusBack) btn.focus();
+    }
+  }
+  btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  scrim.addEventListener('click', function () { setOpen(false); });
+  $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { if (!mq.matches) setOpen(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') setOpen(false, true); });
+  nav.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || mq.matches || btn.getAttribute('aria-expanded') !== 'true') return;
+    var f = $$('a, button', nav), first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); btn.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); btn.focus(); }
+  });
+  mq.addEventListener('change', function () { setOpen(false); });
+
+  // drawn map: swap the <img> for the inline SVG near the screen, so it uses the page fonts; crop it on phones
+  var frame = $('[data-map]');
+  function crop() {
+    var svg = $('svg', frame); if (!svg) return;
+    var narrow = frame.clientWidth < 620, furn = $('#mp-furn', svg);
+    svg.setAttribute('viewBox', narrow ? '62 44 536 456' : '0 0 800 600');
+    if (furn) furn.setAttribute('transform', narrow ? 'translate(62 -100)' : '');
+    frame.classList.toggle('is-crop', narrow);
+  }
+  function loadMap() {
+    fetch('images/map-locator.svg').then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (txt) {
+      var svg = new DOMParser().parseFromString(txt, 'image/svg+xml').documentElement;
+      if (!svg || svg.nodeName.toLowerCase() !== 'svg') return;
+      var img = $('img', frame), alt = img ? img.getAttribute('alt') : '';
+      var t = svg.querySelector('title'); if (t && alt) t.textContent = alt;
+      frame.replaceChildren(document.importNode(svg, true));
+      crop(); frame.classList.add('is-live');
+      if (!reduce && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { frame.classList.add('pin-in'); io.disconnect(); } }, { threshold: .4 });
+        io.observe(frame);
+      } else frame.classList.add('pin-in');
+    }).catch(function () {});
+  }
+  if (frame) {
+    if ('IntersectionObserver' in window) {
+      var near = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { near.disconnect(); loadMap(); } }, { rootMargin: '600px 0px' });
+      near.observe(frame);
+    } else loadMap();
+    window.addEventListener('resize', crop);
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.lang-btn')) return;
+      var svg = $('svg title', frame), img = null;
+      if (svg) svg.textContent = es() ? 'Mapa: Aguacates Mexican Food #2 en Lakeshore Drive, en la orilla norte del lago Elsinore, al oeste de la I-15' : 'Map: Aguacates Mexican Food #2 on Lakeshore Drive, on the north shore of Lake Elsinore, west of the I-15';
+    });
+  }
+
+  // contact form: errors next to each field; the endpoint is wired at launch, so nothing is sent from the mockup
+  var form = $('[data-form]');
+  if (form) {
+    var status = $('[data-form-status]', form);
+    function check(el) {
+      var bad = !el.checkValidity() || (el.required && !el.value.trim());
+      var err = el.getAttribute('aria-describedby') && document.getElementById(el.getAttribute('aria-describedby'));
+      el.setAttribute('aria-invalid', String(bad)); if (err) err.hidden = !bad;
+      return !bad;
+    }
+    $$('input[required], textarea[required]', form).forEach(function (el) {
+      el.addEventListener('blur', function () { if (el.value) check(el); });
+      el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(el); });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true, firstBad = null;
+      $$('input[required], textarea[required]', form).forEach(function (el) { if (!check(el)) { ok = false; firstBad = firstBad || el; } });
+      if (!ok) { status.textContent = ''; firstBad.focus(); return; }
+      status.textContent = es() ? 'Esto es una maqueta: el formulario se conecta al lanzar el sitio. No se envió nada.' : 'This is a mockup: the form gets connected at launch. Nothing was sent.';
+    });
+  }
+})();
+
