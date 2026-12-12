@@ -32,14 +32,16 @@
   --gutter: clamp(16px, 3.6vw, 72px);
   --r-card: 10px;
   --r-btn: 999px;
-  --shadow-card: 0 1px 0 rgba(46, 11, 37, .06), 0 10px 24px -12px rgba(94, 18, 64, .35);
-  --shadow-lift: 0 2px 0 rgba(46, 11, 37, .06), 0 22px 40px -18px rgba(94, 18, 64, .45);
+  /* one light from the upper left (upgrade B1, 2026-12-13): every card falls down and right, like the hero's sticker tiles */
+  --shadow-card: 1px 1px 0 rgba(46, 11, 37, .06), 5px 10px 22px -12px rgba(94, 18, 64, .35);
+  --shadow-lift: 1px 2px 0 rgba(46, 11, 37, .06), 9px 20px 38px -18px rgba(94, 18, 64, .45);
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .1 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+::selection { background: var(--rosa-deep); color: var(--text); } /* upgrade B5: selection in the palette */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0; font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; color: var(--text);
@@ -312,7 +314,7 @@ p { margin: 0; }
 .draw-row { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .draw-btn {
   min-height: 52px; padding: .8em 1.5em; border-radius: var(--r-btn); border: 2.5px solid var(--text); background: var(--accent);
-  color: var(--text); font: 800 1.08rem/1 var(--body); cursor: pointer; box-shadow: 0 4px 0 var(--text); transition: background-color .2s, box-shadow .15s;
+  color: var(--text); font: 800 1.08rem/1 var(--body); cursor: pointer; box-shadow: 1px 4px 0 var(--text); transition: background-color .2s, box-shadow .15s;
   display: inline-flex; align-items: center; gap: 10px;
 }
 .draw-btn:hover { background: #EDB451; }
@@ -326,7 +328,7 @@ p { margin: 0; }
 .tabla-head b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; color: var(--primary); }
 .tabla-head span { font-size: .85rem; color: var(--muted); font-weight: 600; }
 .tabla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(6px, 1.2vw, 16px); position: relative; }
-.tile { position: relative; display: block; text-decoration: none; color: var(--text); border: 1.5px solid var(--text); border-radius: 8px; background: var(--raised); padding: 5px 5px 0; transition: box-shadow .2s, border-color .2s; height: 100%; }
+.tile { position: relative; display: block; text-decoration: none; color: var(--text); border: 1.5px solid var(--text); border-radius: 8px; background: var(--raised); padding: 5px 5px 0; transition: box-shadow .2s, border-color .2s, translate .25s var(--ease-out); height: 100%; }
 .tile:hover { box-shadow: var(--shadow-card); border-color: var(--primary); color: var(--text); }
 .tile img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 5px; }
 .tile .n { position: absolute; top: 9px; left: 9px; background: var(--card); border: 1px solid var(--text); border-radius: 4px; font: 800 .7rem/1 var(--body); padding: 3px 4px; }
@@ -350,9 +352,11 @@ p { margin: 0; }
 /* ---------- categories: arch frames ---------- */
 .cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
 .cat a { display: block; text-decoration: none; color: var(--text); }
-.cat .arch { border-radius: 999px 999px 12px 12px; overflow: hidden; border: 2px solid var(--text); background: var(--rosa); aspect-ratio: 4 / 5; box-shadow: var(--shadow-card); transition: box-shadow .25s; }
+.cat .arch { border-radius: 999px 999px 12px 12px; overflow: hidden; border: 2px solid var(--text); background: var(--rosa); aspect-ratio: 4 / 5; box-shadow: var(--shadow-card); transition: box-shadow .25s, translate .25s var(--ease-out); }
 .cat img { width: 100%; height: 100%; object-fit: cover; }
 .cat a:hover .arch { box-shadow: var(--shadow-lift); }
+/* upgrade B6: shelves and tabla tiles are picked up like the hero's photo tiles (2 px), pointer devices with motion only */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .cat a:hover .arch, .cat a:focus-visible .arch, .tile:hover { translate: 0 -2px; } }
 .cat a:hover b { color: var(--primary); }
 .cat b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.22rem; margin-top: 10px; text-align: center; line-height: 1.15; }
 .cat small { display: block; text-align: center; color: var(--muted); font-size: .88rem; }
@@ -411,7 +415,9 @@ p { margin: 0; }
 .real-quote .src { display: block; font-weight: 500; font-size: .86rem; color: var(--muted); margin-top: 2px; }
 .sample-label { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--text); background: var(--accent); padding: 6px 12px; border-radius: 6px; margin-bottom: 16px; }
 .rev-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-.rev-grid li { background: rgba(255, 248, 241, .06); border: 1px solid rgba(255, 248, 241, .18); border-radius: 12px; padding: 20px; }
+.rev-grid li { background: rgba(255, 248, 241, .06); border: 1px solid rgba(255, 248, 241, .18); border-radius: 12px; padding: 20px;
+  /* upgrade B2: printed like the tabla's lotería cards (the draw card's inner frame line), lit top-left lip, one light */
+  outline: 1px solid rgba(247, 210, 228, .16); outline-offset: -7px; box-shadow: inset 1px 1px 0 rgba(255, 248, 241, .07), 5px 12px 24px -14px rgba(0, 0, 0, .6); }
 .rev-grid li:nth-child(even) { background: rgba(247, 210, 228, .1); }
 .rev-grid p { color: #FBE9F1; }
 .rev-grid .who { display: block; margin-top: 10px; font-size: .9rem; color: #E8C9DA; font-weight: 700; }
@@ -442,7 +448,17 @@ p { margin: 0; }
 .ship-map h3 { color: var(--primary); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); }
 .ship-steps { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 0; counter-reset: s; }
 .ship-steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 14px 0; border-top: 1px dashed var(--border); }
-.ship-steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--rosa); border: 1.5px solid var(--text); font-weight: 800; }
+/* upgrade B3/B4 (2026-12-13): the step numbers are drawn stamp discs (.stp: the same 40 px rosa disc and 17 px Figtree 800
+   digit, plus the hero's solid plum offset and a faint inner shade), so Rive can press them like a rubber stamp. */
+.stp { display: block; width: 44px; height: 44px; }
+.stp svg { display: block; width: 44px; height: 44px; }
+/* Rive icon slots (cards, tickets, fact lines, step stamps): the svg poster is the finished rest frame; rive/yanys-icons.js
+   lays a canvas over it (wider than the glyph, so the moving part has room) and only hides the poster once it is live. */
+[data-rvi] { position: relative; }
+.yn-rvi { display: inline-flex; flex: none; line-height: 0; }
+[data-rvi] > canvas { position: absolute; pointer-events: none; opacity: 0; }
+.rvi.is-live > canvas { opacity: 1; }
+.rvi.is-live > svg > * { visibility: hidden; }
 .ship-steps b { display: block; }
 .ship-steps span { color: var(--muted); font-size: .98rem; }
 .contact-card { border-radius: 18px; padding: clamp(20px, 3vw, 36px); background: var(--primary) var(--grain); color: var(--cta-text); box-shadow: var(--shadow-lift); }
@@ -453,7 +469,7 @@ p { margin: 0; }
 .contact-lines a { color: #fff; font-weight: 700; display: inline-flex; gap: 10px; align-items: center; min-height: 44px; }
 .contact-lines svg { width: 22px; height: 22px; }
 .contact-card .placeholder { font-size: .86rem; color: #F6D3E5; }
-.contact-card .soc { border-color: var(--card); color: var(--card); background: transparent; box-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+.contact-card .soc { border-color: var(--card); color: var(--card); background: transparent; box-shadow: 1px 3px 0 rgba(0, 0, 0, .25); }
 .contact-card .soc:hover { background: var(--card); color: var(--primary); }
 .contact-card .social-row { margin-top: 18px; }
 @media (min-width: 900px) { .ship-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
@@ -468,7 +484,7 @@ p { margin: 0; }
 .foot-nav a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; text-decoration: none; }
 .foot-nav a:hover { text-decoration: underline; }
 .site-footer h3 { font-family: var(--body); font-weight: 800; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.site-footer .soc { background: transparent; color: var(--rosa); border-color: var(--rosa); box-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
+.site-footer .soc { background: transparent; color: var(--rosa); border-color: var(--rosa); box-shadow: 1px 3px 0 rgba(0, 0, 0, .35); }
 .site-footer .soc:hover { background: var(--rosa); color: var(--text); }
 .site-footer .soc-wide { color: var(--rosa); }
 .fine { margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(244, 220, 232, .2); font-size: .88rem; color: #D9B5C8; display: grid; gap: 6px; position: relative; }
@@ -513,7 +529,7 @@ p { margin: 0; }
 .pgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
 @media (min-width: 700px) { .pgrid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 30px 18px; } }
 .pcard a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--text); }
-.pcard .ph { position: relative; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--text); background: var(--rosa); aspect-ratio: 1; box-shadow: 0 6px 16px -12px rgba(94, 18, 64, .5); transition: box-shadow .25s; }
+.pcard .ph { position: relative; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--text); background: var(--rosa); aspect-ratio: 1; box-shadow: 3px 6px 16px -12px rgba(94, 18, 64, .5); transition: box-shadow .25s; }
 .pcard .ph img { width: 100%; height: 100%; object-fit: cover; }
 .pcard a:hover .ph { box-shadow: var(--shadow-lift); }
 .pcard a:hover .nm { color: var(--primary); }
@@ -631,7 +647,7 @@ p { margin: 0; }
 .slip-pr { font-family: var(--display); color: var(--primary); font-size: 1.25rem; line-height: 1; }
 .slip-body > p:not(.slip-pr) { color: var(--muted); font-size: .95rem; line-height: 1.5; }
 .slip-acts { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: auto; padding-top: 8px; }
-.pick { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--text); background: var(--raised); color: var(--text); font: 800 .92rem var(--body); cursor: pointer; box-shadow: 0 3px 0 var(--text); transition: background-color .2s, color .2s, box-shadow .15s; }
+.pick { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--text); background: var(--raised); color: var(--text); font: 800 .92rem var(--body); cursor: pointer; box-shadow: 1px 3px 0 var(--text); transition: background-color .2s, color .2s, box-shadow .15s; }
 .pick:hover { background: var(--rosa); }
 .pick:active { box-shadow: 0 1px 0 var(--text); }
 .pick[aria-pressed="true"] { background: var(--text); color: var(--card); }
@@ -774,10 +790,20 @@ p { margin: 0; }
 .policies-band h2 { color: var(--primary-deep); }
 .policies-band .lede { color: #5A2A4B; }
 .ticket-row { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; position: relative; }
-.ticket { background: var(--card); border: 2px solid var(--text); border-radius: 14px; padding: 22px 22px 24px; box-shadow: var(--shadow-card); position: relative;
-  -webkit-mask: radial-gradient(circle 11px at 0 58px, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 58px, #0000 98%, #000) right / 51% 100% no-repeat;
-          mask: radial-gradient(circle 11px at 0 58px, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 58px, #0000 98%, #000) right / 51% 100% no-repeat; }
-.tk-ic { width: 46px; height: 46px; border-radius: 50%; background: var(--rosa); border: 1.5px solid var(--text); display: grid; place-items: center; color: var(--primary); }
+/* upgrade B3 (2026-12-13): the punched notches sit on the dashed tear line (--tear: h3 top - ticket top, measured 1440-360,
+   EN and ES: 84 full size, 68 beside the FAQ title, 66 there at <= 520 with JS off) and keep a plum edge: the ring
+   pseudo-elements are centred on the hole, and the mask leaves only their inner arc. The ticket's own shadow is clipped
+   by its mask, so the row carries the one light as a drop shadow that follows the notches. */
+.ticket { --tear: 84px; background: var(--card); border: 2px solid var(--text); border-radius: 14px; padding: 22px 22px 24px; position: relative;
+  -webkit-mask: radial-gradient(circle 11px at 0 var(--tear), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% var(--tear), #0000 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 11px at 0 var(--tear), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% var(--tear), #0000 98%, #000) right / 51% 100% no-repeat; }
+.ticket::before, .ticket::after { content: ""; position: absolute; top: calc(var(--tear) - 15px); width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--text); pointer-events: none; }
+.ticket::before { left: -15px; }
+.ticket::after { right: -15px; }
+.ticket-row { filter: drop-shadow(4px 7px 7px rgba(94, 18, 64, .16)); }
+/* upgrade B4: the icon disc is a stamped token (the hero's solid offset, scaled down, and a faint inner shade lower right) */
+.tk-ic { width: 46px; height: 46px; border-radius: 50%; background: var(--rosa); border: 1.5px solid var(--text); display: grid; place-items: center; color: var(--primary);
+  box-shadow: inset -1px -2px 0 rgba(94, 18, 64, .14), 2px 2px 0 var(--text); }
 .tk-ic svg { width: 22px; height: 22px; }
 .ticket h3 { margin-top: 14px; color: var(--primary); padding-top: 12px; border-top: 1.5px dashed var(--rosa-deep); }
 .ticket p { margin-top: 8px; color: var(--muted); }
@@ -834,6 +860,8 @@ p { margin: 0; }
 .faq-hero .ticket h3 { font-size: 1.15rem; margin-top: 10px; padding-top: 8px; }
 .faq-hero .ticket p { font-size: .92rem; line-height: 1.5; }
 .faq-hero .tk-ic { width: 40px; height: 40px; }
+.faq-hero .ticket { --tear: 68px; }
+@media (max-width: 520px) { .faq-hero .ticket { --tear: 66px; } }
 .faq-hero .ticket-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 520px) { .faq-hero .ticket p { font-size: .88rem; } .faq-hero .ticket { padding: 14px 12px 16px; } }
 @media (min-width: 1000px) { .faq-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
