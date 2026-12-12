@@ -24,11 +24,12 @@
       document.head.appendChild(s);
     });
   }
+  // one runtime per page: shared with rive/bc-icons.js (the B3 icons) through window.__rvRuntimeP, so it's never loaded twice
   function runtime() {
-    if (!runtimeP) runtimeP = loadScript('rive/vendor/rive.js').then(function () {
+    if (!runtimeP) runtimeP = window.__rvRuntimeP || (window.__rvRuntimeP = loadScript('rive/vendor/rive.js').then(function () {
       rive.RuntimeLoader.setWasmUrl('rive/vendor/rive.wasm');
       rive.RuntimeLoader.setWasmFallbackUrl(null);
-    });
+    }));
     return runtimeP;
   }
   function riv() {

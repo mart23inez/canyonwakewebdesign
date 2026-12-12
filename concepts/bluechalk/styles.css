@@ -592,8 +592,9 @@ main > section + section.dark { box-shadow: inset 0 1px 0 rgb(255 255 255 / .09)
 .topbar { background: linear-gradient(180deg, #0F171E, #131D25); }
 
 /* ---------- type with depth: headings sit in the surface instead of on it ---------- */
-.sec-h { color: #17232D; text-shadow: 0 1px 0 rgb(255 255 255 / .9), 0 2px 2px rgb(23 35 45 / .12), 0 16px 30px rgb(23 35 45 / .16); }
-.sec-h.on-dark { color: #ECF0F2; text-shadow: 0 1px 0 rgb(255 255 255 / .1), 0 3px 0 rgb(5 9 12 / .7), 0 24px 46px rgb(0 0 0 / .5); }
+/* upgrade B4: letterpress lit from the upper left (the 16px straight-down haze read as a smudge under light-band heads) */
+.sec-h { color: #17232D; text-shadow: 1px 1px 0 rgb(255 255 255 / .9), 2px 3px 4px rgb(23 35 45 / .14); }
+.sec-h.on-dark { color: #ECF0F2; text-shadow: 1px 1px 0 rgb(255 255 255 / .08), 2px 3px 0 rgb(5 9 12 / .7), 10px 22px 44px rgb(0 0 0 / .45); }
 .hero-h, .page-h { color: #EEF2F4; text-shadow: 0 2px 0 rgb(5 9 12 / .55), 0 10px 22px rgb(0 0 0 / .35), 0 34px 80px rgb(0 0 0 / .6); }
 .page-h span, .hero-h .dot { color: #A9C2F2; }
 .lede, .svc-lead { text-shadow: 0 1px 0 rgb(255 255 255 / .55); }
@@ -630,7 +631,8 @@ main > section + section.dark { box-shadow: inset 0 1px 0 rgb(255 255 255 / .09)
 .reviews-dark .lede b { color: #E9EDEF; }
 .rv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(16px, 2vw, 28px); }
 .rv-card { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 26px 26px 22px; color: var(--text); background: linear-gradient(175deg, #FFFFFF 0%, #F0F3F5 100%); border: 1px solid #C8CFD3; box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgb(23 35 45 / .08), 0 28px 44px -28px rgb(23 35 45 / .45); }
-.rv-card::before { content: "\201C"; position: absolute; right: 18px; top: -6px; font: 900 6rem/1 Georgia, serif; color: rgb(29 91 214 / .12); }
+/* upgrade B6: still one quote mark, floated top right so the first lines wrap around it (it sat on "straight" / "went") */
+.rv-card blockquote::before { content: "\201C"; float: right; height: .42em; margin: -.04em -.1em 0 .12em; font: 900 60px/.9 Georgia, serif; color: rgb(29 91 214 / .14); pointer-events: none; }
 .rv-tag { align-self: flex-start; padding: 4px 9px; border: 1px dashed #A4ACB1; font: 700 .6875rem/1.2 var(--font-text); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .rv-card blockquote { margin: 0; }
 .rv-card blockquote p { font-size: 1.0625rem; line-height: 1.55; color: var(--text); text-wrap: pretty; }
@@ -799,8 +801,9 @@ main > section + section.dark { box-shadow: inset 0 1px 0 rgb(255 255 255 / .09)
 /* ===== AI-TELLS ROUND: one system (see DESIGN.md). Overrides everything above. ===== */
 :root {
   /* shadows: three tiers, each tied to a material, used on purpose */
-  --sh-sheet: 0 1px 0 rgb(23 35 45 / .10), 0 2px 5px -2px rgb(23 35 45 / .22);           /* paper resting flat on the wall */
-  --sh-plate: 0 1px 0 rgb(23 35 45 / .14), 0 22px 30px -22px rgb(23 35 45 / .55);        /* a board lifted over a seam */
+  /* upgrade B1 (2026-12-13): one light from the upper left, so sheet and plate shadows fall right and down like the plates and photos */
+  --sh-sheet: 1px 1px 0 rgb(23 35 45 / .12), 3px 4px 8px -3px rgb(23 35 45 / .26);       /* paper resting flat on the wall */
+  --sh-plate: 1px 1px 0 rgb(23 35 45 / .14), 10px 22px 30px -20px rgb(23 35 45 / .55);   /* a board lifted over a seam */
   --sh-board: 6px 6px 0 var(--primary);                                                  /* cut board, hard edge, for photos and the CTA */
   --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
@@ -999,7 +1002,7 @@ main > section + section.dark { box-shadow: inset 0 1px 0 rgb(255 255 255 / .09)
 
 /* ===== R9: Derick's full review ===== */
 /* 1. trust strip: a navy plate; a blue rule sweeps across and each icon draws itself as it arrives */
-.trust { gap: 1px; background: rgb(255 255 255 / .1); box-shadow: 8px 8px 0 #0B1117, 0 30px 50px -24px rgb(10 14 18 / .55); }
+.trust { gap: 1px; background: #2E3F4E; /* upgrade B5: steel joints, not white hairlines over the paper band */ box-shadow: 8px 8px 0 #0B1117, 0 30px 50px -24px rgb(10 14 18 / .55); }
 .trust li { align-items: center; gap: 18px; background: linear-gradient(180deg, #213241 0%, #17232D 100%); border: 0 !important; border-bottom: 0; box-shadow: none; }
 .trust li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--cta); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--ease-out) var(--td, 0s); }
 .trust li.is-in::before, html:not(.js) .trust li::before { transform: scaleX(1); }
@@ -1113,6 +1116,8 @@ main > section + section.dark { box-shadow: inset 0 1px 0 rgb(255 255 255 / .09)
 }
 
 /* 21. review carousel */
+::selection { background: #1D5BD6; color: #F9FAFB; } /* upgrade B10 */
+.rv-glide, .faq-list { scrollbar-color: rgb(29 91 214 / .55) transparent; }
 .rv-track { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .3) transparent; margin: -6px; padding: 6px 6px 20px; }
 .rv-track:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .rv-cards.rv-track-list { --g: clamp(16px, 2vw, 24px); display: flex; gap: var(--g); }
@@ -1134,7 +1139,7 @@ main > section + section.dark { box-shadow: inset 0 1px 0 rgb(255 255 255 / .09)
   .m-town.is-hot .m-halo { animation: none; }
 }
 /* r9 follow-ups: the form fills its column; PATCHED. sits behind the foot plate instead of under an empty band */
-.estimate .est-sheet { max-width: none; }
+.estimate .est-sheet { max-width: none; box-shadow: inset 0 1px 0 #fff, 8px 8px 0 #0B1117, 0 44px 64px -30px rgb(0 0 0 / .6); } /* upgrade B7: a board with the trust plate's hard edge */
 .fix { padding-bottom: calc(var(--pad) + clamp(20px, 3vw, 56px)); }
 .fix .emboss { bottom: -.08em; }
 @media (min-width: 1000px) { .svc-c .svc-split { align-items: center; } .svc-c .svc-ph-tall { aspect-ratio: 4 / 3; min-height: 0; } }
@@ -1237,7 +1242,7 @@ main > section + section.dark { box-shadow: inset 0 1px 0 rgb(255 255 255 / .09)
 .townfaq .tf-map { padding: 10px; box-shadow: 8px 8px 0 var(--primary); }
 .townfaq .tf-map:hover { box-shadow: 8px 8px 0 var(--cta); }
 .townfaq .map-mini .m-town text { font-size: 18px; }
-.townfaq .tf-cover-tx { padding: 16px 18px; background: rgb(255 255 255 / .72); border: 1px solid var(--border); border-top: 3px solid var(--cta); }
+.townfaq .tf-cover-tx { padding: 16px 18px; background: rgb(255 255 255 / .72); border: 1px solid var(--border); border-top: 3px solid var(--cta); box-shadow: var(--sh-sheet); }
 @media (max-width: 420px) { .townfaq .tf-map { max-width: none; } }
 /* r11 item 6: "LOCAL." sits in flow under the story cards on the left, so the On-every-job list can't cover it */
 .story .story-emboss { position: static; z-index: auto; display: block; margin: clamp(28px, 3vw, 48px) 0 0 -.04em; font-size: clamp(5.5rem, 1.5rem + 10vw, 13rem); line-height: .8; }
@@ -1331,8 +1336,12 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; z-index:
 /* ===== r12 item 1: worries hover. The icon tile used a gradient that can't transition (so the blue snapped); now
    solid colours ease over 280ms, the top bar grows in from the left, and nothing on the card moves, so the pointer
    can't flicker on the edges. */
-.worry .wo { border-top: 4px solid #2B3D4D; transition: box-shadow .3s cubic-bezier(.22, 1, .36, 1), border-color .3s ease; }
-.worry .wo::after { content: ""; display: block; position: absolute; left: -1px; right: -1px; top: -4px; height: 4px; background: var(--cta); transform: scaleX(.18); transform-origin: 0 50%; transition: transform .32s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
+/* upgrade B2: the 4px navy cap is painted (::before) over the full outer width and the top border is gone, so it no longer
+   mitres into the 1px side rules (the slanted notch); padding keeps the same box. The chalk-blue snap (::after) is unchanged. */
+.worry .wo { border-top: 0; padding-top: calc(clamp(28px, 3vw, 42px) + 4px); transition: box-shadow .3s cubic-bezier(.22, 1, .36, 1); }
+.worry .wo::before { content: ""; display: block; position: absolute; left: -1px; right: -1px; top: 0; grid-area: auto; width: auto; height: 4px; background: #2B3D4D; pointer-events: none; }
+@media (max-width: 699px) { .worry .wo { padding-top: 28px; } }
+.worry .wo::after { content: ""; display: block; position: absolute; left: -1px; right: -1px; top: 0; grid-area: auto; width: auto; height: 4px; border: 0; /* B2: the old checkmark rule (.wo::after: width 10px, 3px borders) had shrunk the run to a 10px chip */  background: var(--cta); transform: scaleX(.18); transform-origin: 0 50%; transition: transform .32s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
 .worry .wo svg { background: #1C2B38; background-image: none; transition: background-color .28s ease, box-shadow .28s ease; }
 @media (hover: hover) and (pointer: fine) {
   .worry .wo:hover { box-shadow: 8px 8px 0 rgb(29 91 214 / .2), 0 30px 44px -34px rgb(23 35 45 / .55); }
@@ -1341,6 +1350,12 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; z-index:
 }
 @media (hover: none) { .worry .wo::after { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .worry .wo, .worry .wo::after, .worry .wo svg { transition: none; } }
+/* upgrade B3 (2026-12-13): Rive icon slots (rive/bc-icons.js, live once bc-icons.riv is published). The wrapper is display:contents,
+   so the svg stays the flex/grid item it always was; the canvas lies over the svg's content box inside the card, and the tile,
+   its hard shadow and its hover colour stay CSS. */
+.trust .bc-rvi, .worry .bc-rvi { display: contents; }   /* two classes: .trust span (display: flex) must not take the wrapper */
+.bc-rvi > canvas { position: absolute; pointer-events: none; }
+.bc-rvi.is-live > svg > * { visibility: hidden; }
 /* r12 item 3: the rows were capped at 60ch inside a wider card; rows now fill the card, which is sized to read well */
 .townfaq .ans, .townfaq .ans p { max-width: none; }
 .townfaq .ans p { padding-right: 56px; }
@@ -1636,10 +1651,11 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; z-index:
 .page-home .reviews-s { position: relative; z-index: 1; padding-bottom: clamp(56px, 5.5vw, 92px); }
 .page-home .reviews-s::after { content: ""; position: absolute; left: 0; right: 0; bottom: -34px; height: 68px; pointer-events: none;
   background:
-    repeating-linear-gradient(90deg, rgb(74 83 91 / .2) 0 1px, transparent 1px 5px) 0 50% / 100% 20px no-repeat,
-    repeating-linear-gradient(0deg, rgb(74 83 91 / .2) 0 1px, transparent 1px 5px) 0 50% / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgb(128 118 92 / .22) 0 1px, transparent 1px 5px) 0 50% / 100% 20px no-repeat,
+    repeating-linear-gradient(0deg, rgb(128 118 92 / .26) 0 1px, transparent 1px 5px) 0 50% / 100% 20px no-repeat,
+    linear-gradient(rgb(250 248 240 / .7), rgb(250 248 240 / .7)) 0 50% / 100% 20px no-repeat,
     linear-gradient(180deg, transparent 0, rgb(244 246 247 / .55) 22%, rgb(246 247 248 / .96) 36%, #F3F5F6 50%, rgb(246 247 248 / .96) 64%, rgb(244 246 247 / .55) 78%, transparent 100%);
-  filter: drop-shadow(0 1px 0 rgb(23 35 45 / .06)); }
+  filter: drop-shadow(1px 1px 0 rgb(23 35 45 / .07)); } /* upgrade B8: warm off-white fibreglass tape, not grey graph paper */
 .page-home .reviews-s + section { box-shadow: none; }
 
 /* =====================================================================================================
@@ -1664,7 +1680,8 @@ html.i18n-wait body { visibility: hidden; }
   content: ""; display: block; width: min(260px, 60%); height: 14px; margin-top: 14px;
   background:
     linear-gradient(90deg, var(--accent-0) 0 92%, transparent 0) 0 50% / 100% 3px no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='14'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .43 0 0 0 0 .58 0 0 0 0 .88 0 0 0 -2.2 1.35'/%3E%3C/filter%3E%3Crect width='260' height='14' filter='url(%23d)'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='14'%3E%3Cdefs%3E%3ClinearGradient id='v' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='260' height='14' fill='url(%23v)'/%3E%3C/mask%3E%3Cfilter id='d' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 2.4' numOctaves='1' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .43 0 0 0 0 .58 0 0 0 0 .88 3.6 0 0 0 -1.45'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='260' height='14' filter='url(%23d)' mask='url(%23m)'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat,
+    linear-gradient(transparent 2px, rgb(110 147 224 / .16) 5px, rgb(110 147 224 / .16) 9px, transparent 12px); /* upgrade B3: fine powder hugging the snap (the .9/.35 noise drew barcode streaks) */
   -webkit-mask: linear-gradient(90deg, #000 70%, transparent);
           mask: linear-gradient(90deg, #000 70%, transparent);
   text-shadow: none;
