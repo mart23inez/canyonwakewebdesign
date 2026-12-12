@@ -1181,3 +1181,101 @@ p, li, dd { text-wrap: pretty; }
 .drawer-lang { opacity: 0; transform: translateY(-8px); transition: opacity .16s, transform .16s; }
 .drawer.is-open .drawer-lang { opacity: 1; transform: none; transition: opacity .3s .23s, transform .3s .23s cubic-bezier(.22, 1, .36, 1); }
 @media (max-width: 359px) { .head-phone, .menu-btn { min-width: 44px; width: 44px; min-height: 44px; } }
+
+/* ================= hero rebuild 2026-12-12 (HERO-MAP layout D: headline + panorama band) =================
+   Desktop: a huge full-width headline, the copy row under it, then a full-bleed band of Athena's own truck and
+   crew photos on moving-blanket navy, with the approved dolly as one tile, and the real facts on a navy strip.
+   Phone: headline, then the band cropped to 4:3 (crew, dolly, packed truck), then the copy. */
+.hero.hero-pano { display: flex; flex-direction: column; padding: clamp(1.25rem, 3.2vw, 2.75rem) 0 0; background: #fff; }
+.hero-pano h1 { font-size: clamp(2.6rem, 11vw, 4rem); line-height: .98; letter-spacing: 0; margin: 0 0 .5em; text-wrap: balance; }
+.hero-pano .lede { margin: 0; }
+.hero-pano .hero-cta { margin: 1.25rem 0 1rem; }
+.hero-pano .proof-line { margin: 0; }
+.hp-band { position: relative; display: grid; gap: 5px; padding: 19px 5px 5px; background: var(--ink); min-height: 0; overflow: hidden; }
+.hp-band::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 12.5H5V1.5H19V9.5H10V5.5H15M19 9.5V12.5H28' fill='none' stroke='%23E2A93A' stroke-width='2'/%3E%3C/svg%3E") repeat-x 0 0 / 24px 12px; }
+.hp-tile { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: 3px; background: #22324F; }
+.hp-tile img, .hp-tile picture { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hp-tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 -40px 40px -30px rgba(10, 18, 36, .35); pointer-events: none; }
+.t-crew img { object-position: 50% 62%; }
+.t-truckcrew img { object-position: 50% 62%; }
+.t-packed img { object-position: 50% 58%; }
+.t-handtruck img { object-position: 50% 40%; }
+.t-dolly img { object-position: 52% 60%; }
+.hp-strip { background: var(--ink); color: #E9EDF5; padding: .35rem 0 1.4rem; }
+.hp-strip .proof { gap: .6rem; color: #E9EDF5; font-size: 1rem; }
+.hp-strip .proof .ic { color: var(--gold-l); }
+
+/* phone: headline, then the band at 4:3, then the copy */
+@media (max-width: 599px) {
+  .hero.hero-pano { padding-top: 1.1rem; }
+  .hp-top { display: contents; }
+  .hero-pano h1 { order: 1; padding-inline: var(--pad); margin-bottom: .45em; }
+  .hp-band { order: 2; aspect-ratio: 4 / 3; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .hp-copy { order: 3; display: flex; flex-direction: column; padding: 1.1rem var(--pad) 1.5rem; }
+  .hp-act { order: -1; }
+  .hero-pano .hero-cta { margin: 0 0 1rem; gap: .5rem 1.4rem; }
+  .hero-pano .proof-line { margin-bottom: 1.1rem; }
+  .hp-strip { order: 4; padding-top: 1.2rem; }
+  .t-crew { grid-row: 1 / 3; }
+  .t-crew img { object-position: 50% 82%; }
+  .t-truckcrew, .t-handtruck { display: none; }
+}
+/* tablet: a wider mosaic, five tiles */
+@media (min-width: 600px) and (max-width: 899px) {
+  .hero-pano h1 { font-size: clamp(3.4rem, 9vw, 5rem); }
+  .hp-copy { margin-bottom: 1.75rem; }
+  .hp-band { aspect-ratio: 16 / 9; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .t-crew { grid-column: 1; grid-row: 1 / 3; }
+  .t-crew img { object-position: 50% 70%; }
+  .t-dolly { grid-column: 2; grid-row: 1; }
+  .t-truckcrew { grid-column: 3; grid-row: 1; }
+  .t-packed { grid-column: 2; grid-row: 2; }
+  .t-handtruck { grid-column: 3; grid-row: 2; }
+  .hp-strip { padding-top: 1rem; }
+  .hp-strip .proof { grid-template-columns: 1fr 1fr; }
+}
+/* desktop: the headline spans the page, the band runs edge to edge */
+@media (min-width: 900px) {
+  .hero-pano h1 { font-size: clamp(4rem, 8.1vw, 9.6rem); margin-bottom: clamp(1rem, 2vw, 1.6rem); text-wrap: wrap; }
+  html[lang="es"] .hero-pano h1 { font-size: clamp(3.4rem, 6.6vw, 7.8rem); }
+  .hp-copy { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: 1rem clamp(2rem, 5vw, 5rem); margin-bottom: clamp(1.5rem, 3vw, 2.4rem); }
+  .hero-pano .lede { max-width: 38rem; }
+  .hp-act { display: flex; flex-direction: column; align-items: flex-start; }
+  .hero-pano .hero-cta { margin: 0 0 .9rem; }
+  .hp-band { grid-template-columns: minmax(0, .75fr) minmax(0, 1.333fr) minmax(0, 1.333fr) minmax(0, .75fr); grid-template-rows: minmax(0, 1fr); grid-auto-flow: column; height: clamp(13rem, min(19vw, 33vh), 26rem); }
+  .t-handtruck { display: none; }
+  .hp-strip { padding: .2rem 0 1.15rem; }
+  .hp-strip .proof { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .5rem clamp(2rem, 4vw, 3.5rem); }
+}
+@media (min-width: 1200px) {
+  .hp-copy { grid-template-columns: minmax(0, 1fr) auto; }
+  .hp-band { grid-template-columns: minmax(0, .75fr) minmax(0, 1.333fr) minmax(0, 1.333fr) minmax(0, .75fr) minmax(0, .8fr); }
+  .t-handtruck { display: block; }
+}
+@media (min-width: 1500px) {
+  .hero-pano .lede { font-size: 1.4rem; max-width: 44rem; }
+}
+
+/* one calm entrance: copy rises, then the band's tiles settle in left to right */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-pano h1 { animation: rise .8s cubic-bezier(.22, 1, .36, 1) both; }
+  .js .hp-copy { animation: rise .8s .1s cubic-bezier(.22, 1, .36, 1) both; }
+  .js .hp-tile { animation: hp-in .9s cubic-bezier(.22, 1, .36, 1) both; }
+  .js .hp-tile:nth-child(2) { animation-delay: .06s; }
+  .js .hp-tile:nth-child(3) { animation-delay: .12s; }
+  .js .hp-tile:nth-child(4) { animation-delay: .18s; }
+  .js .hp-tile:nth-child(5) { animation-delay: .24s; }
+}
+@keyframes hp-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* motto: the dolly moved up into the hero band, so the stage now holds the Athena's medallion alone */
+.motto-stage:not(:has(.hk)) { aspect-ratio: 5 / 4; }
+.motto-stage:not(:has(.hk)) .stage-mark { left: 50%; right: auto; top: 50%; width: 48%; transform: translate(-50%, -54%); }
+@media (max-width: 899px) { .motto-stage:not(:has(.hk)) { width: min(100%, 20rem); aspect-ratio: 4 / 3; justify-self: center; } }
+@media (min-width: 600px) and (max-width: 1199px) {
+  .hero-pano .pl-dot { display: none; }
+  .hero-pano .proof-line { flex-direction: column; align-items: flex-start; gap: .45rem; }
+}
+/* keep the facts clear of the floating "Call or text" pill on the first screen */
+@media (min-width: 900px) { .hp-strip .proof { padding-right: clamp(0px, 11vw, 9rem); column-gap: clamp(1.5rem, 3vw, 2.75rem); } }
+@media (max-width: 599px) { .motto-stage:not(:has(.hk)) { aspect-ratio: 16 / 10; } .motto-stage:not(:has(.hk)) .stage-mark { width: 40%; } }

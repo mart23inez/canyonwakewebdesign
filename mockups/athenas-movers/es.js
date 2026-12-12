@@ -36,6 +36,9 @@ window.CW_ES = {
   'Seven days a week, by appointment': 'Los siete días de la semana, con cita',
   'Three Athena\'s movers in blue crew shirts carrying a blanket-wrapped piece through a bright entry hall': 'Tres mudanceros de Athena’s con camisas azules de la cuadrilla cargando una pieza envuelta en cobijas por un vestíbulo luminoso',
   'A moving truck packed floor to ceiling with neatly stacked boxes': 'Un camión de mudanzas lleno del piso al techo con cajas bien apiladas',
+  // hero band (2026-12-12)
+  'Three Athena’s movers posing beside an open truck with a big wooden cabinet on the curb': 'Tres mudanceros de Athena’s posando junto a un camión abierto, con un mueble grande de madera en la banqueta',
+  'A mover with a hand truck inside a box truck stacked with moving boxes': 'Un mudancero con su diablito dentro de un camión lleno de cajas de mudanza',
   // services
   'Strength for the whole move': 'Fuerza para toda la mudanza',
   'Three things the crew does every week, from a single couch to a full house, a garage cleanout or a grand piano.': 'Tres cosas que la cuadrilla hace cada semana, desde un solo sillón hasta una casa completa, una limpieza de cochera o un piano de cola.',
