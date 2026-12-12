@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Preview dashboard · Canyon Wake</title>
+<style>
+:root{--bg:#0f1a14;--card:#16241c;--line:rgba(255,255,255,.1);--ink:#f2f0e6;--dim:#a9b3a8;--lime:#c8f06e;--amber:#f2b74a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px 48px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.01em}
+.sub{color:var(--dim);margin:.4rem 0 1.6rem}
+h2{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin:2rem 0 .8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+a.card{display:flex;flex-direction:column;gap:.35rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:inherit;text-decoration:none;min-height:44px;transition:transform .2s,border-color .2s}
+a.card:hover,a.card:focus-visible{transform:translateY(-2px);border-color:var(--lime);outline:none}
+.name{font-weight:650;font-size:1.05rem}
+.meta{color:var(--dim);font-size:.88rem}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.04em;padding:.2rem .55rem;border-radius:99px;background:rgba(200,240,110,.14);color:var(--lime)}
+.tag.amber{background:rgba(242,183,74,.14);color:var(--amber)}
+.tag.grey{background:rgba(255,255,255,.08);color:var(--dim)}
+.note{color:var(--dim);font-size:.85rem;margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Preview dashboard</h1>
+<p class="sub">Every mockup and sample in one place. Private: not indexed, not linked from the live site. Bookmark this page on your phone.</p>
+
+<h2>Client mockups (private)</h2>
+<div class="grid">
+<a class="card" href="cp-elite-painting/"><span class="tag">Starter $350 · ready</span><span class="name">CP Elite Painting</span><span class="meta">Redlands area painter · 2 pages · said YES on the call</span></a>
+<a class="card" href="q-nails-spa/"><span class="tag">Starter $350 · ready</span><span class="name">Q Nails &amp; Spa</span><span class="meta">Lake Elsinore + Corona + Moreno Valley · said YES</span></a>
+<a class="card" href="lake-elsinore-nails/"><span class="tag amber">Starter $350 · updating</span><span class="name">Lake Elsinore Nails</span><span class="meta">Callback ~7:30 with Brittany · their site is down</span></a>
+<a class="card" href="cali-fades/"><span class="tag">Starter $350 · ready</span><span class="name">Cali Fades Barbershop</span><span class="meta">Callback ~6 with David</span></a>
+<a class="card" href="athenas-movers/"><span class="tag">Starter $350 · ready</span><span class="name">Athena's Movers</span><span class="meta">Yucaipa · voicemail left, waiting for the right contact</span></a>
+<a class="card" href="patys-cafe/"><span class="tag grey">Full site $750 · private</span><span class="name">Paty's Café</span><span class="meta">Kannapolis, NC · 5 pages</span></a>
+<a class="card" href="yanys-shop/"><span class="tag grey">Full site $750 · private</span><span class="name">Yany's Shop</span><span class="meta">Charlotte, NC · 5 pages</span></a>
+</div>
+
+<h2>Canyon Wake site</h2>
+<div class="grid">
+<a class="card" href="/"><span class="tag grey">Preview</span><span class="name">Homepage (preview)</span><span class="meta">What the next live push will look like</span></a>
+<a class="card" href="/compare"><span class="tag grey">Live</span><span class="name">Compare plans</span><span class="meta">Seven ways to buy, one sample business</span></a>
+<a class="card" href="/pricing"><span class="tag grey">Live</span><span class="name">Pricing</span><span class="meta">Starter $350 · Full site $750 · Care</span></a>
+</div>
+
+<h2>Sample sites (live examples)</h2>
+<div class="grid">
+<a class="card" href="/concepts/bluechalk/"><span class="tag grey">Sample</span><span class="name">Bluechalk Drywall</span><span class="meta">3 pages</span></a>
+<a class="card" href="/concepts/juniper-house/"><span class="tag grey">Sample</span><span class="name">Juniper House</span><span class="meta">Listening room · 3 pages</span></a>
+<a class="card" href="/concepts/la-mesa-larga/"><span class="tag grey">Sample</span><span class="name">La Mesa Larga</span><span class="meta">Restaurant · 4 pages</span></a>
+<a class="card" href="/concepts/ortega/"><span class="tag grey">Sample</span><span class="name">Ortega Street Barbers</span><span class="meta">Barbershop · booking pop-up</span></a>
+<a class="card" href="/concepts/ridgeline/"><span class="tag grey">Sample</span><span class="name">Ridgeline Mobile Detail</span><span class="meta">Detailing · 1 page</span></a>
+<a class="card" href="/concepts/shoreline/"><span class="tag grey">Sample</span><span class="name">Shoreline Coffee House</span><span class="meta">Café · 5 pages</span></a>
+<a class="card" href="/concepts/tierra-verde/"><span class="tag grey">Sample</span><span class="name">Tierra Verde Landscape</span><span class="meta">Landscaping · 1 page</span></a>
+</div>
+
+<p class="note">Practice remakes (Coalhouse, Lakeline, Saltbush, Hartley's, Brandt, Grand Avenue) run on your home computer only, so they aren't listed here. Ask Claude for their home Wi-Fi links.</p>
+</div>
+</body>
+</html>
