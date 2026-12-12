@@ -43,14 +43,23 @@
 
   --ease: cubic-bezier(.22,.75,.25,1);
   --shade: 28 30% 10%;
-  --elev-1: 0 1px 1px hsl(var(--shade)/.10), 0 2px 5px hsl(var(--shade)/.10);
-  --elev-2: 0 1px 1px hsl(var(--shade)/.08), 0 4px 10px hsl(var(--shade)/.12), 0 14px 28px hsl(var(--shade)/.14);
-  --elev-3: 0 2px 2px hsl(var(--shade)/.08), 0 10px 20px hsl(var(--shade)/.16), 0 30px 60px hsl(var(--shade)/.20);
+  --elev-1: 1px 1px 1px hsl(var(--shade)/.10), 2px 3px 5px hsl(var(--shade)/.10); /* upgrade 2026-12-13 B1: one light, upper left */
+  --elev-2: 1px 1px 1px hsl(var(--shade)/.08), 3px 5px 10px hsl(var(--shade)/.12), 8px 16px 28px hsl(var(--shade)/.14);
+  --elev-3: 1px 2px 2px hsl(var(--shade)/.08), 5px 11px 20px hsl(var(--shade)/.16), 14px 32px 60px hsl(var(--shade)/.20);
 
   --header-h: 84px;
   --wrap: 2000px;
   --gut: clamp(20px, 4vw, 56px);
   --sec: clamp(72px, 9vw, 132px);
+  /* type scale (upgrade 2026-12-13, spec A1-A3): one sign size under the H1, three H3 tiers, three body sizes, one label */
+  --t-sign: clamp(30px, 3.4vw, 50px);
+  --t-h3-panel: clamp(26px, 2.5vw, 36px);
+  --t-h3-card: clamp(22px, 1.67vw, 24px);
+  --t-h3-item: clamp(17px, 1.25vw, 18px);
+  --t-lead: clamp(18px, 1.39vw, 20px);
+  --t-body: clamp(17px, 1.25vw, 18px);
+  --t-small: 15px;
+  --t-label: 13px;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -1366,7 +1375,7 @@ body { background-color: var(--canvas); color: var(--text); }
 .btn { background: var(--cta); color: var(--cta-text); }
 .btn:hover { background: #8F2A18; }
 :focus-visible { outline-color: var(--focus); }
-::selection { background: hsl(38 45% 70%); }
+::selection { background: var(--marigold-l); color: var(--ink); }
 
 /* ---------- walls: darker, warmer washes and a sun-faded vignette ---------- */
 .wall { background-image: radial-gradient(130% 90% at 50% 40%, transparent 55%, hsl(25 40% 18% / .16)), var(--cracks), var(--plaster), var(--grain), radial-gradient(1400px 700px at 15% 0, hsl(40 70% 92% / .32), transparent 70%), radial-gradient(1000px 600px at 100% 100%, hsl(20 45% 25% / .14), transparent 70%); background-size: auto, 900px 700px, 640px 640px, 220px 220px, auto, auto; }
@@ -1484,7 +1493,7 @@ main > section.band + section.wall { box-shadow: inset 0 56px 40px -30px hsl(150
 .dish-pic.fr > img { aspect-ratio: 3 / 2; height: auto; }
 .dish--big .dish-pic.fr { min-height: 0; height: auto; }
 .dish--big .dish-pic.fr > img { aspect-ratio: 4 / 3.2; height: auto; }
-.dish figcaption { position: relative; z-index: 1; margin: -16px 10px 0; padding: 12px 14px 10px; border-radius: 3px; background: var(--weave), var(--paper); box-shadow: 0 1px 1px hsl(25 40% 10% / .2), 0 8px 16px -6px hsl(25 40% 10% / .4); transition: transform .7s var(--ease); }
+.dish figcaption { position: relative; z-index: 1; margin: -16px 10px 0; padding: 12px 14px 10px; border-radius: 3px; background: var(--weave), var(--paper); box-shadow: 1px 1px 1px hsl(25 40% 10% / .2), 4px 9px 16px -6px hsl(25 40% 10% / .4); transition: transform .7s var(--ease); }
 .dish--big figcaption { padding: 16px 20px 14px; margin-inline: 18px; }
 .dish h3 { font-size: clamp(17px, 1.15vw, 21px); color: var(--chile); text-shadow: 1px 1px 0 hsl(40 50% 86%), 0 3px 6px hsl(25 45% 10% / .14); }
 .dish--big h3 { font-size: clamp(26px, 2vw, 34px); }
@@ -1955,7 +1964,7 @@ body .sarape { height: 64px; margin-block: -28px; z-index: 4; background: var(--
 body .sarape::before, body .sarape::after { content: none; }
 
 /* papel picado: cleaner square flags, folded over the string; the sway now runs the other way */
-body .picado { background-image: var(--r5-picado); animation-name: picado5; filter: drop-shadow(0 5px 3px hsl(0 0% 0% / .15)); }
+body .picado { background-image: var(--r5-picado); animation-name: picado5; filter: drop-shadow(3px 6px 3px rgba(0,0,0,.17)); }
 @keyframes picado5 { 0% { transform: skewX(1.4deg) rotate(.22deg) translateY(1px); } 50% { transform: skewX(-.3deg) translateY(2px); } 100% { transform: skewX(-1.4deg) rotate(-.22deg); } }
 
 /* ---------- signs: every heading sits on a real object, a different one each time ---------- */
@@ -1997,7 +2006,7 @@ body .picado { background-image: var(--r5-picado); animation-name: picado5; filt
 #main .sign--chalk::after { left: 12%; right: 12%; bottom: -14px; height: 8px; border-radius: 2px; background: linear-gradient(#5A3A22, #2E1A0E); box-shadow: 0 6px 8px -3px rgb(0 0 0 / .5); }
 /* 6. cantera stone, the pink volcanic stone of Mexican doorways, letters cut into it */
 #main .sign--stone { color: #6E2C1F; border-radius: 3px; text-shadow: 0 1px 0 hsl(20 50% 92% / .6), 0 -1px 0 hsl(10 40% 18% / .6);
-  background: radial-gradient(120% 100% at 30% 20%, hsl(20 40% 92% / .3), transparent 60%), var(--r5-stone) 0 0 / 260px 260px;
+  background: linear-gradient(hsl(10 32% 72% / .5), hsl(10 32% 68% / .5)), radial-gradient(120% 100% at 30% 20%, hsl(20 40% 92% / .3), transparent 60%), var(--r5-stone) 0 0 / 260px 260px;
   box-shadow: inset 0 2px 0 hsl(20 40% 92% / .55), inset 0 -3px 0 hsl(15 30% 30% / .35), inset 0 0 0 9px hsl(20 30% 80% / 0), inset 0 0 0 10px hsl(15 30% 32% / .28), inset 0 0 0 11px hsl(20 40% 94% / .35), var(--r5-drop); }
 
 /* old ornaments and shelves: gone everywhere */
@@ -2044,7 +2053,7 @@ body .fr figcaption { position: relative; z-index: 2; }
 #main .dishes-sign .board::before { -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 100% no-repeat; }
 
 /* ---------- three ways: paper cards under the frames ---------- */
-#main .gal-card { background: linear-gradient(180deg, hsl(40 50% 97% / .6), transparent 40%), var(--r5-paper); box-shadow: 0 1px 1px hsl(25 40% 10% / .25), 0 18px 28px -14px hsl(0 0% 0% / .6); }
+#main .gal-card { background: linear-gradient(180deg, hsl(40 50% 97% / .6), transparent 40%), var(--r5-paper); box-shadow: 1px 1px 1px rgba(36,24,15,.25), 6px 18px 28px -14px rgba(0,0,0,.55); }
 
 /* ---------- teaser table + order table: a real floor, a table that stands clear of the wall ---------- */
 body .table-scene { background: linear-gradient(hsl(25 40% 20% / .12), hsl(25 40% 20% / .12)), var(--saltillo) 0 0 / 120px 120px; padding: calc(var(--seat) * 1.2) clamp(26px, 3vw, 48px); border-radius: 10px;
@@ -2426,11 +2435,11 @@ html.is-scrolled body .site-header { box-shadow: 0 1px 0 #0D1510, 0 12px 26px hs
 .to-top { position: fixed; right: clamp(14px, 2vw, 28px); bottom: clamp(18px, 2.4vw, 32px); z-index: 45; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
   display: grid; place-items: center; color: #F4EEE0; opacity: 0; visibility: hidden; transform: translateY(8px);
   background: radial-gradient(circle at 36% 30%, hsl(0 0% 100% / .35), transparent 40%), radial-gradient(circle, #2F4C7E 0 54%, #F0E7D3 56% 62%, #2F4C7E 64% 70%, transparent 71%), radial-gradient(circle, #E2C27A, #8A6428);
-  box-shadow: 0 2px 2px rgb(0 0 0 / .3), 0 10px 18px -6px rgb(0 0 0 / .5);
+  box-shadow: 1px 2px 2px rgba(0,0,0,.3), 4px 10px 16px -6px rgba(0,0,0,.45);
   transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s linear .2s, box-shadow .2s var(--ease); }
 .to-top.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s, box-shadow .2s var(--ease); }
 .to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-@media (hover: hover) { .to-top:hover { box-shadow: 0 2px 2px rgb(0 0 0 / .3), 0 14px 24px -6px rgb(0 0 0 / .6), 0 0 0 3px hsl(40 70% 70% / .45); } }
+@media (hover: hover) { .to-top:hover { box-shadow: 1px 2px 2px rgba(0,0,0,.3), 5px 14px 24px -6px rgba(0,0,0,.55), 0 0 0 3px hsl(40 70% 70% / .45); } }
 .to-top:focus-visible { outline: 3px solid #E2C27A; outline-offset: 3px; }
 @media (max-width: 760px) { .to-top { width: 44px; height: 44px; right: 12px; bottom: calc(56px + env(safe-area-inset-bottom, 0px) + 14px); } }
 /* ambient loops settle instead of running forever: the picado sways a few times, the ristras swing a few times, the tin glint passes twice */
@@ -2656,9 +2665,9 @@ body .fr.fr--wood, body .fr.fr--mesq, body .fr.fr--ebon { box-shadow: 0 0 0 1px 
 #main .comanda figure { margin: 0; padding: 22px 18px 14px; border-radius: 2px; color: #2A2116;
   background: linear-gradient(180deg, transparent 0 46px, hsl(150 40% 34% / .55) 46px 47.5px, transparent 47.5px), repeating-linear-gradient(180deg, transparent 0 25px, hsl(150 35% 40% / .22) 25px 26px), linear-gradient(180deg, #FAF6EA, #F1EAD6);
   background-position: 0 0, 0 52px, 0 0;
-  box-shadow: 0 1px 1px hsl(25 40% 10% / .25), 0 12px 18px -8px hsl(25 45% 10% / .5); -webkit-mask: radial-gradient(circle 4px at 50% 100%, transparent 98%, #000) 0 0 / 12px 100% repeat-x; mask: radial-gradient(circle 4px at 50% 100%, transparent 98%, #000) 0 0 / 12px 100% repeat-x; }
+  box-shadow: 1px 1px 1px rgba(36,24,15,.25), 5px 13px 18px -8px rgba(37,24,14,.5); -webkit-mask: radial-gradient(circle 4px at 50% 100%, transparent 98%, #000) 0 0 / 12px 100% repeat-x; mask: radial-gradient(circle 4px at 50% 100%, transparent 98%, #000) 0 0 / 12px 100% repeat-x; }
 #main .comanda .pin { position: absolute; z-index: 2; left: 50%; top: 0; width: 14px; height: 40px; margin-left: -7px; border-radius: 3px;
-  background: linear-gradient(90deg, #A8794A, #E2BE8C 40%, #A8794A 52%, #C99A64 60%, #8A5E34); box-shadow: 0 3px 3px hsl(0 0% 0% / .35), inset 0 -10px 0 -7px #5A3C20; }
+  background: linear-gradient(90deg, #A8794A, #E2BE8C 40%, #A8794A 52%, #C99A64 60%, #8A5E34); box-shadow: 2px 3px 3px rgba(0,0,0,.35), inset 0 -10px 0 -7px #5A3C20; }
 #main .comanda .c-head { display: flex; justify-content: space-between; margin: 0 0 18px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: hsl(150 40% 26%); }
 #main .comanda blockquote { margin: 0; }
 #main .comanda blockquote p { margin: 0; font-family: var(--font-text); font-style: italic; font-size: 16px; line-height: 26px; color: #22304E; }
@@ -2667,7 +2676,7 @@ body .fr.fr--wood, body .fr.fr--mesq, body .fr.fr--ebon { box-shadow: 0 0 0 1px 
 @media (max-width: 1080px) { #main .comandas { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 30px; } #main .cordel::before { display: none; } }
 @media (max-width: 760px) { #main .comandas { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 6px 4px 18px; margin-inline: -4px; }
   #main .comanda { flex: 0 0 78%; scroll-snap-align: center; } #main .comanda figure, #main .comanda:nth-child(n) figure { transform: none; margin-top: 0; } }
-#main #resenas-title { padding: .34em 1em .4em; }
+#main #resenas-title { padding: .3em .62em .36em; } /* upgrade 2026-12-13: at the shared sign size the plate takes the same em padding as the others, so it clears the corner slips */
 @media (max-width: 760px) { #main #resenas .sec-head--stack { margin-bottom: 4px; } #main #resenas .cordel { padding-top: 0; } }
 /* item 19: the order-page photo pair hangs straight too, so hover (shadow only) never snaps it level */
 #main .ph-duo .fr, #main .ph-duo .fr:last-child, #main .ph-duo .fr:hover { transform: none; }
@@ -3413,3 +3422,49 @@ p, li, figcaption { text-wrap: pretty; }
 
 /* launch look (2026-12-12): one quiet, always-visible label by the reviews sign; per-card tags hide unless ?notes=1 */
 #main .rev-sample { margin: 14px auto 0; font-family: Rosario, system-ui, sans-serif; font-weight: 700; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: #3B1F14; text-align: center; }
+
+/* ==== Upgrade pass (2026-12-13), spec cw-site-maps/upgrade/la-mesa-larga.md. Tokens live in the first :root.
+   Section B's light, picado, stone, ticket, pin, to-top and selection changes are edited in place above; this block holds
+   what has to win over the layered #main rules: the type scale (A1-A3), the rhythm fix (A4), the dish wall (B2) and the plaque (B5). ==== */
+
+/* A1: every section sign letters at one size, under the H1; the plate keeps its material and its em padding shrinks with it */
+#main .sec h2.sign, #main .sec .letter h2.paint--sm, #main .mcat-head h2 .es { font-size: var(--t-sign); }
+#main .dishes .dishes-sign .board { font-size: var(--t-sign); padding: .36em .68em .4em; }
+#main .dishes .dishes-sign .board h2 { font-size: 1em; }
+
+/* A2: three H3 tiers */
+#main .salsa .salsa-swap h3 { font-size: var(--t-h3-panel); }
+#main .ways .gal-card h3, #main .dishes .dish--big figcaption h3, #main .niche-body h3 { font-size: var(--t-h3-card); }
+#main .dishes .dish:not(.dish--big) figcaption h3, #main .mcat .item h3 { font-size: var(--t-h3-item); line-height: 1.2; }
+
+/* A3: lead (the one italic intro under each sign), body, small, label */
+#main :is(.sec, .page-hero) :is(.lede, .board-note, [class*="sec-head"] > p:not(.rev-sample)) { font-size: var(--t-lead); line-height: 1.55; font-style: italic; }
+#main :is(.gal-card p:not(.gal-way), .dish--big figcaption p, .s-desc, .niche-body p, .faq-a, .story-body p, .teaser-sum, .fact dd) { font-size: var(--t-body); line-height: 1.58; }
+#main .comanda blockquote p { font-style: normal; font-size: var(--t-body); line-height: 28px; }
+#main .comanda figure { background-image: linear-gradient(180deg, transparent 0 46px, hsl(150 40% 34% / .55) 46px 47.5px, transparent 47.5px), repeating-linear-gradient(180deg, transparent 0 27px, hsl(150 35% 40% / .22) 27px 28px), linear-gradient(180deg, #FAF6EA, #F1EAD6); }
+#main .dishes .dish .gl, #main .salsa .s-facts dd, #main .faq-pic figcaption, #main .mcat .item p { font-size: var(--t-small); line-height: 1.5; }
+.footer :is(.foot-line, .foot-facts, .foot-tag), .footer .foot-base { font-size: var(--t-small); }
+#main :is(.gal-way span, .rev-sample, .comanda .c-head, .s-no, .s-try-h, .legend-h, .letter .kick, .heat-scale, .s-facts dt),
+.footer :is(.foot-h, .foot-facts .foot-k) { font-family: var(--font-text); font-size: var(--t-label); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+
+/* A4: section rhythm, the ways band ends on the same padding as the rest now its picado row is gone (A6) */
+#main .ways { padding-bottom: var(--sec); }
+
+/* B2: every small dish frame the same outer size, so the captions hang on one line */
+#main .dishes .dish:not(.dish--big) .dish-pic { box-sizing: border-box; aspect-ratio: 4 / 3; height: auto; }
+#main .dishes .dish:not(.dish--big) .dish-pic img { height: 100%; aspect-ratio: auto; object-fit: cover; }
+
+/* B5 + clash check: the visit plaque labels are the one label style, each on a 34 px talavera medallion
+   (anil ring, brass hairline, masa centre, 17 px glyph), centred on the label line; label and value share a baseline */
+#main :is(.plaque, .glass-card) .fact { align-items: baseline; }
+#main :is(.plaque, .glass-card) .fact dt { position: relative; display: block; padding: 7px 0 7px 46px; font-family: var(--font-text); font-size: var(--t-label); font-weight: 700; line-height: 1.58; letter-spacing: .14em; text-transform: uppercase; color: #8B3527; }
+#main :is(.plaque, .glass-card) .fact dt svg { position: absolute; left: 0; top: 50%; width: 34px; height: 34px; margin-top: -17px; padding: 8.5px; box-sizing: border-box; border-radius: 50%;
+  stroke: var(--anil); stroke-width: 2.6;
+  background: radial-gradient(circle at 35% 30%, #FFFBF0, #F1E3C3 70%);
+  box-shadow: inset 0 0 0 1.5px var(--anil), inset 0 0 0 3.5px #FBF5E6, inset 0 0 0 4.5px hsl(38 60% 55% / .7), 2px 3px 5px -2px hsl(25 40% 10% / .35); }
+@media (min-width: 761px) { #main :is(.plaque, .glass-card) .fact { grid-template-columns: 132px minmax(0, 1fr); } }
+
+/* ways cards: the three paper cards end on one line, now the body copy is 18 px and one card runs a line longer */
+#main .ways3 .gal-slide { display: grid; }
+/* reviews head: at the shared sign size the board sits between the two corner slips with air on both sides */
+@media (min-width: 1081px) { #main #resenas .sec-head--stack { max-width: min(480px, 34vw); } }
