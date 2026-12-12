@@ -18,6 +18,14 @@
 @font-face { font-family: "Franklin fallback"; src: local("Franklin Gothic Book"), local("Arial"); size-adjust: 100%; }
 
 :root {
+  /* upgrade section A (2026-12-13): type tokens for running text and UI labels, one H2 size, one section rhythm */
+  --t-h2: clamp(32px, 4.9vw, 70px);
+  --t-lead: clamp(1.04rem, 1rem + .3vw, 1.2rem);
+  --t-body: 1rem;
+  --t-small: .9rem;
+  --t-label: .76rem;
+  --t-act: .84rem;
+  --sec-pad: clamp(56px, 6vw, 86.4px);
   /* role tokens: dark */
   --ink: #0F0E0B;
   --canvas: #181611;
@@ -1803,3 +1811,49 @@ html[lang="es"] .rota-t thead th.is-today::after { content: "Hoy"; }
 
 /* launch look (2026-12-12): one quiet, always-visible label under the reviews heading; owner notes hide unless ?notes=1 */
 .rev-head .rev-sample { grid-column: 1; margin: 20px 0 0; font: 700 .68rem/1.25 var(--label); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+/* ===== Upgrade pass, section A (structure), 2026-12-13 =====
+   The tokens cover running text and UI labels only. Designed objects keep their own lettering: the poster hero, the bill
+   (incl. its book link), the chair plates, the rota board, the visit plate, the barber poles, the reel's tags and captions,
+   the close band, the wordmark and the FAQ numerals. */
+
+/* A1: one H2 size for every section, so the H1 leads at every width (70/32 against 79.2/34.2) */
+.sec-h, .bleed-h { font-size: var(--t-h2); }
+.lede, .bleed-lede { font-size: var(--t-lead); line-height: 1.6; }
+.rev blockquote, .qa-a p, .faq-ask { font-size: var(--t-body); line-height: 1.55; }
+.bio, .rev figcaption span, .foot-col p:not(.foot-h), .foot-brand p, .foot-small, .foot-area, .foot-hours dt, .foot-hours dd { font-size: var(--t-small); line-height: 1.5; }
+.rev-head .rev-sample, .known, .foot-h, .work-filter button { font-size: var(--t-label); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+/* UC action links: one size for one job (they were 11.8, 12.8, 13.4 and 14.4) */
+.sel, .see, .foot-nav a, .foot-dir, #lb-book { font-size: var(--t-act); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+/* A2: one section rhythm. Named exceptions: the hero, the bill's 0 top (the poster hangs from the barbers), the close band */
+.barbers, .work, .reviews, .bleed, .faq { padding-top: var(--sec-pad); padding-bottom: var(--sec-pad); }
+.bill { padding-bottom: var(--sec-pad); }
+
+/* A3: the eyebrows are cut, so the H2 starts each head; side-by-side heads keep H2 and lede on one row */
+@media (min-width: 1000px) { .sec-head .sec-h, .rev-head .sec-h, .sec-head .lede, .rev-head .lede { grid-row: 1; } .rev-head .rev-sample { grid-row: 2; } }
+/* A9: stacked heads share one H2-to-lede gap (18) */
+.faq-head { row-gap: 14px; }
+.faq-head > .lede { margin-top: 4px; }
+@media (max-width: 999px) { .work .lede { margin-top: 14px; } }
+/* type-scale check (10 sizes or fewer): near-duplicates snap to their token */
+.lang-btn, .lang-menu .lang-btn { font-size: var(--t-label); }
+.faq-more, .foot-base .credits summary { font-size: var(--t-act); }
+
+/* A4: barber cards share rows across the crew (photo, known line, name, bio, chips, actions) */
+.crew { grid-auto-rows: auto; }
+.barber { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+.b-over { grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: 0; }
+.b-over > .b-act { margin-top: 0; align-self: start; }
+/* review cards share rows too (photo, quote, name); with ?notes=1 the sample tag takes a row of its own */
+.rev-row { grid-auto-rows: auto; }
+.rev { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 14px; }
+html.show-notes .rev { grid-row: span 4; }
+.rev figcaption { align-self: start; }
+.known { text-wrap: balance; }
+@media (max-width: 760px) {
+  /* A5: the phone rows are grids too (same swipe and snap), and the crew sits on the 18 px page gutter like the reviews */
+  .crew { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; column-gap: 18px; row-gap: 0; padding-inline: var(--gut); scroll-padding-inline: var(--gut); }
+  .rev-row { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; column-gap: 14px; row-gap: 0; }
+}
+
