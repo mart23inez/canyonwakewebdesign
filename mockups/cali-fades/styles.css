@@ -753,3 +753,34 @@ html { scroll-padding-top: calc(var(--head-h, 76px) + 12px); }
 .ct-art::before { top: 8%; width: 120%; }
 .ct-copy { width: min(100%, 860px); }
 .contact .ct-chair { width: clamp(190px, 20vw, 300px); margin-bottom: -6px; }
+
+/* Derick's review 2026-12-12: no half-empty frames.
+   Services: one price board, a single column of 7 rows, as tall as the photo beside it (the photo stretches to the board). */
+@media (min-width: 1001px) {
+  .svc-grid { align-items: stretch; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(24px, 3vw, 56px); }
+  .svc-photo { position: relative; top: auto; display: flex; }
+  .svc-frame { flex: 1; aspect-ratio: auto; min-height: 100%; }
+  .svc-list, .svc-list[class] { grid-template-columns: 1fr !important; align-content: stretch; padding: clamp(18px, 1.8vw, 30px) clamp(20px, 2.4vw, 40px); background: var(--black); color: #F3F0E8; border-radius: 4px; box-shadow: var(--sh-light), inset 0 0 0 1px rgba(201, 178, 124, .55), inset 0 0 0 7px var(--black), inset 0 0 0 8px rgba(201, 178, 124, .25); }
+  .svc-list .svc { grid-template-columns: auto 1fr !important; align-items: center; padding: clamp(10px, 1vw, 16px) clamp(8px, .8vw, 14px); border-bottom: 1px solid rgba(201, 178, 124, .2); border-radius: 0; }
+  .svc-list .svc:last-child { border-bottom: 0; }
+  .svc-list .svc::before { color: var(--gold); }
+  .svc-list .svc h3 { font-size: clamp(1.35rem, .9rem + 1vw, 2rem); color: #F7F3EA; }
+  .svc-list .svc p { margin-top: 3px; font-size: .92rem; color: #B9B5AC; max-width: 60ch; }
+  .svc-list .svc-lead { border-bottom-color: rgba(201, 178, 124, .45); }
+  .svc-list .svc-price { grid-column: auto !important; color: var(--gold); }
+  .svc-list .svc.is-on { background: rgba(201, 178, 124, .1); box-shadow: inset 3px 0 0 var(--gold); }
+  .svc-list .svc:hover { background: rgba(201, 178, 124, .07); }
+  .svc-list .svc:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+}
+
+/* FAQ: stacked and centred like the rest of the page, the rows given more presence; the tools photo becomes a slim band under the heading */
+@media (min-width: 1001px) {
+  .faq { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: clamp(28px, 3vw, 48px); }
+  .faq-side { position: static; justify-items: center; text-align: center; max-width: 760px; gap: 14px; }
+  .faq-side .orn { margin-inline: auto; }
+  .faq-photo { width: min(100%, 760px); aspect-ratio: 760 / 220; margin-top: 8px; }
+  .faq-photo img { object-position: 50% 55%; }
+  .faq-list { width: min(100%, 900px); gap: 12px; }
+  .faq-list .q summary { min-height: 76px; font-size: 1.14rem; }
+  .faq-more { justify-self: center; }
+}
