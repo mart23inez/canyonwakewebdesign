@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* owner notes: hidden unless ?notes=1 (kept for the tab) */(function(d){try{var m=/[?&]notes=([01])/.exec(location.search);if(m)sessionStorage.setItem('cw-notes',m[1]);if((m?m[1]:sessionStorage.getItem('cw-notes'))==='1')d.classList.add('show-notes')}catch(e){}})(document.documentElement)</script><style>html:not(.show-notes) .owner-note{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Juniper House | A 96-seat listening room (concept)</title>
@@ -13,24 +14,24 @@
 <link rel="preload" as="image" media="(max-width: 699px)" imagesrcset="images/hero-art-phone-780.webp 780w, images/hero-art-phone-1170.webp 1170w, images/hero-art-phone.webp 1560w" imagesizes="calc(100vw - 44px)" fetchpriority="high">
 <link rel="preload" as="image" media="(min-width: 700px)" imagesrcset="images/hero-art-800.webp 800w, images/hero-art-1600.webp 1600w, images/hero-art.webp 2400w" imagesizes="calc(100vw - 120px)" fetchpriority="high">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<script>(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)/.exec(location.search),l=m?m[1]:localStorage.getItem('jh-lang');if(l==='es'){d.lang='es';d.className+=' es-pending';var p=document.createElement('link');p.rel='preload';p.as='script';p.href='es.js?v=80';document.head.appendChild(p);setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
+<script>(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)/.exec(location.search),l=m?m[1]:localStorage.getItem('jh-lang');if(l==='es'){d.lang='es';d.className+=' es-pending';var p=document.createElement('link');p.rel='preload';p.as='script';p.href='es.js?v=81ll';document.head.appendChild(p);setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=flow2">
-<script src="script.js?v=82" defer></script>
+<link rel="stylesheet" href="styles.css?v=flow2ll">
+<script src="script.js?v=83ll" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
 <script src="motion.js?v=68" defer></script>
 <script src="rive/rive-pieces.js?v=80" defer></script>
 <script src="upgrade.js?v=80" defer></script>
-<script src="lang.js?v=82" defer></script>
+<script src="lang.js?v=83ll" defer></script>
 </head>
 <body>
 <div class="safe-top" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="notice">
-  <div class="wrap n-row"><p role="note"><span class="n-chip">Concept</span><span class="n-long">Juniper House is a fictional business: a design concept by Canyon Wake Web Design. Shows, seats and forms are samples and send nothing.</span><span class="n-short">Fictional venue, design concept. Nothing here is sent.</span></p><div class="lang lang-top" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div></div>
+  <div class="wrap n-row"><p role="note" class="owner-note"><span class="n-chip">Concept</span><span class="n-long">Juniper House is a fictional business: a design concept by Canyon Wake Web Design. Shows, seats and forms are samples and send nothing.</span><span class="n-short">Fictional venue, design concept. Nothing here is sent.</span></p><div class="lang lang-top" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div></div>
 </div>
 
 <header class="site-header" id="top">
@@ -51,7 +52,7 @@
         <li><a href="#private" data-nav="private">Private events</a></li>
       </ul>
     </nav>
-    <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night · sample</small><b>See the calendar</b></span></a>
+    <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night<span class="owner-note"> · sample</span></small><b>See the calendar</b></span></a>
     <a class="hdr-call" href="#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>Ask the box office</b><i>Questions, groups, access</i></span></a>
     <div class="lang lang-hdr" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
   </div>
@@ -94,14 +95,14 @@
           </span>
           <p><b>A room built to listen</b>Phones down, ears up.</p>
         </div>
-        <p class="gig-credit">Stand-in photo: a band under red and violet stage light. Not the venue or its players.</p>
+        <p class="gig-credit owner-note">Stand-in photo: a band under red and violet stage light. Not the venue or its players.</p>
         <div class="gig-foot">
           <dl class="gig-facts">
             <div><dt class="vh">Seats</dt><dd><b>96</b>seats, 8 rows</dd></div>
             <div><dt class="vh">Furthest seat</dt><dd><b>Row H</b>is the back row</dd></div>
             <div><dt class="vh">Access</dt><dd><b>2 + 2</b>wheelchair &amp; companion</dd></div>
           </dl>
-          <figure class="gig-quote"><blockquote>&ldquo;I could hear the brushes on the snare from row B.&rdquo;</blockquote><figcaption><b>Marisol</b><span>Sample review · fictional, for this concept</span></figcaption></figure>
+          <figure class="gig-quote"><blockquote>&ldquo;I could hear the brushes on the snare from row B.&rdquo;</blockquote><figcaption><b>Marisol</b><span class="owner-note">Sample review · fictional, for this concept</span></figcaption></figure>
         </div>
       </div>
     </div>
@@ -115,7 +116,7 @@
           <p class="kicker">Coming up</p>
           <h2 id="shows-h">Pick your <span class="hl">night.</span></h2>
         </div>
-        <p class="lede">Three sample nights to show how the listings work. The real calendar, artists and ticket prices are added at launch.</p>
+        <p class="lede owner-note">Three sample nights to show how the listings work. The real calendar, artists and ticket prices are added at launch.</p>
       </div>
       <a class="tonight" id="tonight" href="box-office.html" hidden></a>
       <div class="show-row" id="show-row" role="list" aria-label="Sample shows">
@@ -123,9 +124,9 @@
         <article class="show" role="listitem"><div class="poster-art pa-jazz"><p class="pa-day"><span>Friday</span><span>7:30 PM</span></p><div><h3 class="pa-name">The Blue Hour Quartet</h3><p class="pa-sub">late-night jazz</p></div></div><div class="show-body"><p class="show-d">Brush drums, warm bass and a horn line that hangs in the room.</p><a class="tlink" href="box-office.html?show=blue">Choose seats for this night</a></div></article>
       </div>
       <div class="cal-wrap" id="cal-wrap" hidden>
-        <div class="cal-head"><h3 class="cal-h">The next nights</h3><p>Every set is seated. Times are Pacific. Ticket prices are added at launch.</p></div>
+        <div class="cal-head"><h3 class="cal-h">The next nights</h3><p>Every set is seated. Times are Pacific.<span class="owner-note"> Ticket prices are added at launch.</span></p></div>
         <ol class="cal-list" id="cal-list" role="list"></ol>
-        <a class="tlink cal-all" href="box-office.html#calendar">See all sample nights on the calendar</a>
+        <a class="tlink cal-all" href="box-office.html#calendar">See all nights on the calendar</a>
       </div>
     </div>
   </section>
@@ -299,8 +300,8 @@
         </div>
         <ul class="rail-facts" role="list">
           <li><b>21+</b><span>to drink, ID at the bar</span></li>
-          <li><b>Drink list</b><span>added at launch</span></li>
-          <li><b>Bar hours</b><span>added at launch</span></li>
+          <li class="owner-note"><b>Drink list</b><span>added at launch</span></li>
+          <li class="owner-note"><b>Bar hours</b><span>added at launch</span></li>
         </ul>
       </aside>
     </div>
@@ -325,11 +326,11 @@
         <div class="setlist-wrap"><div class="setlist" id="setlist" aria-live="polite">
           <h3>Set list: just the music</h3>
           <ol>
-            <li style="--i:0"><b>Pick the night</b><span>Find the sample show that fits under Shows.</span></li>
+            <li style="--i:0"><b>Pick the night</b><span>Find the show that fits under Shows.</span></li>
             <li style="--i:1"><b>Sit rows A to C</b><span>The front three rows hear the instruments before the speakers.</span></li>
             <li style="--i:2"><b>Ask for a hold</b><span>Send the seats to the box office. Nothing is charged online.</span></li>
           </ol>
-          <p class="sl-foot">Door times and ticket prices: added at launch.</p>
+          <p class="sl-foot owner-note">Door times and ticket prices: added at launch.</p>
         </div></div>
       </div>
     </div>
@@ -342,14 +343,15 @@
       <div class="rev-head">
         <p class="kicker">From the seats</p>
         <h2 id="reviews-h">What a quiet room <span class="hl">sounds like.</span></h2>
-        <p class="rev-note">Sample reviews, written for this concept. Real ones from real guests replace them at launch.</p>
+        <p class="rev-sample">Sample reviews</p>
+        <p class="rev-note owner-note">Sample reviews, written for this concept. Real ones from real guests replace them at launch.</p>
       </div>
-      <figure class="rev-feature"><p class="rev-seat">Row B · Thursday Standards Trio</p><blockquote>&ldquo;Row B for the trio. I could hear the brushes on the snare, and nobody talked through a single song.&rdquo;</blockquote><figcaption><b>Marisol</b><span>Sample review · fictional, for this concept</span></figcaption></figure>
+      <figure class="rev-feature"><p class="rev-seat">Row B · Thursday Standards Trio</p><blockquote>&ldquo;Row B for the trio. I could hear the brushes on the snare, and nobody talked through a single song.&rdquo;</blockquote><figcaption><b>Marisol</b><span class="owner-note">Sample review · fictional, for this concept</span></figcaption></figure>
       <ul class="rev-list" role="list">
-        <li><figure class="rev"><p class="rev-seat">Row E · a night out for two</p><blockquote>&ldquo;We picked our two seats on the map at lunch. They were exactly where the map said they would be.&rdquo;</blockquote><figcaption><b>Dev</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
-        <li><figure class="rev"><p class="rev-seat">Row H · wheelchair space</p><blockquote>&ldquo;Wheelchair space at the end of the back row, the companion seat right beside it. I did not have to ask twice.&rdquo;</blockquote><figcaption><b>Ren&eacute;e</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
-        <li><figure class="rev"><p class="rev-seat">Row C · Velvet Static</p><blockquote>&ldquo;Small enough that the singer thanked people between songs. I am coming back for the soul nights.&rdquo;</blockquote><figcaption><b>Tom&aacute;s</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
-        <li><figure class="rev"><p class="rev-seat">Row G · by the bar rail</p><blockquote>&ldquo;We sat near the back and still heard every word of the stories between songs.&rdquo;</blockquote><figcaption><b>Priya</b><span>Sample review · fictional, for this concept</span></figcaption></figure></li>
+        <li><figure class="rev"><p class="rev-seat">Row E · a night out for two</p><blockquote>&ldquo;We picked our two seats on the map at lunch. They were exactly where the map said they would be.&rdquo;</blockquote><figcaption><b>Dev</b><span class="owner-note">Sample review · fictional, for this concept</span></figcaption></figure></li>
+        <li><figure class="rev"><p class="rev-seat">Row H · wheelchair space</p><blockquote>&ldquo;Wheelchair space at the end of the back row, the companion seat right beside it. I did not have to ask twice.&rdquo;</blockquote><figcaption><b>Ren&eacute;e</b><span class="owner-note">Sample review · fictional, for this concept</span></figcaption></figure></li>
+        <li><figure class="rev"><p class="rev-seat">Row C · Velvet Static</p><blockquote>&ldquo;Small enough that the singer thanked people between songs. I am coming back for the soul nights.&rdquo;</blockquote><figcaption><b>Tom&aacute;s</b><span class="owner-note">Sample review · fictional, for this concept</span></figcaption></figure></li>
+        <li><figure class="rev"><p class="rev-seat">Row G · by the bar rail</p><blockquote>&ldquo;We sat near the back and still heard every word of the stories between songs.&rdquo;</blockquote><figcaption><b>Priya</b><span class="owner-note">Sample review · fictional, for this concept</span></figcaption></figure></li>
       </ul>
     </div>
   </section>
@@ -376,16 +378,16 @@
         <p>The ones people ask most are first. Anything else, ask the box office below.</p>
       </div>
       <div class="q-list" id="q-list">
-        <details class="qa"><summary>How do I get tickets?</summary><p class="a">Pick your seats on the seat map and send them as a hold request. The box office replies by email to confirm, and ticket prices are added at launch.</p></details>
+        <details class="qa"><summary>How do I get tickets?</summary><p class="a">Pick your seats on the seat map and send them as a hold request. The box office replies by email to confirm.<span class="owner-note"> Ticket prices are added at launch.</span></p></details>
         <details class="qa"><summary>Can I choose exactly where I sit?</summary><p class="a">Yes. Every seat on the map is a numbered seat in the room, and you can hold up to four at once.</p></details>
         <details class="qa"><summary>Is there wheelchair seating?</summary><p class="a">Row H has two wheelchair spaces, each next to a companion seat. On the seat map they carry the wheelchair symbol and a C.</p></details>
         <details class="qa"><summary>Will I be charged when I send a request?</summary><p class="a">No. A hold request only asks the box office to keep the seats for you; nothing is charged on this site.</p></details>
-        <details class="qa"><summary>What time do doors open?</summary><p class="a">Each listing shows when the set starts. Door times for each show are added at launch.</p></details>
+        <details class="qa"><summary>What time do doors open?</summary><p class="a">Each listing shows when the set starts.<span class="owner-note"> Door times for each show are added at launch.</span></p></details>
         <details class="qa"><summary>Can two of us sit together?</summary><p class="a">Yes. On the seat map, open List view and use Filter to show only rows with 2 open seats side by side.</p></details>
         <div class="q-rest" id="q-rest" hidden>
           <details class="qa"><summary>Is it really a quiet room?</summary><p class="a">During the set, yes. Talk between songs, and keep phones down while the band plays.</p></details>
           <details class="qa"><summary>What if a show is full?</summary><p class="a">Ask the box office with the form below and say which night. They can tell you if seats come back.</p></details>
-          <details class="qa"><summary>Where do I park?</summary><p class="a">The address, parking and directions are added at launch.</p></details>
+          <details class="qa owner-note"><summary>Where do I park?</summary><p class="a">The address, parking and directions are added at launch.</p></details>
         </div>
         <button class="more-btn" type="button" id="q-more" aria-expanded="false" aria-controls="q-rest">More questions <span>(3)</span></button>
       </div>
@@ -396,14 +398,14 @@
   <section class="bo-visit" id="visit" aria-label="Box office details (sample)">
     <div class="wrap">
       <div class="ask-card">
-            <p class="ac-h">Box office <span class="ac-tag">Sample details</span></p>
+            <p class="ac-h">Box office <span class="ac-tag owner-note">Sample details</span></p>
             <dl class="ask-facts">
-              <div><dt>Phone</dt><dd>(951) 555-0147 <small>sample</small></dd></div>
-              <div><dt>Email</dt><dd>boxoffice@juniperhouse.example <small>sample</small></dd></div>
-              <div><dt>Hours</dt><dd>Tuesday to Saturday, 2 to 8 PM<br>Show nights until the set starts <small>sample</small></dd></div>
-              <div><dt>Address</dt><dd>Main Street, Lake Elsinore, CA <small>sample</small></dd></div>
+              <div><dt>Phone</dt><dd>(951) 555-0147 <small class="owner-note">sample</small></dd></div>
+              <div><dt>Email</dt><dd>boxoffice@juniperhouse.example <small class="owner-note">sample</small></dd></div>
+              <div><dt>Hours</dt><dd>Tuesday to Saturday, 2 to 8 PM<br>Show nights until the set starts <small class="owner-note">sample</small></dd></div>
+              <div><dt>Address</dt><dd>Main Street, Lake Elsinore, CA <small class="owner-note">sample</small></dd></div>
             </dl>
-            <p class="ac-note">Made-up details for this concept. The real number, hours and address replace them at launch.</p>
+            <p class="ac-note owner-note">Made-up details for this concept. The real number, hours and address replace them at launch.</p>
           </div>
     </div>
   </section>
@@ -429,7 +431,7 @@
         <div class="marquee">
           <form class="form-card slip" id="ask-form" action="FORM_ENDPOINT" method="post" novalidate>
         <p class="fc-h"><span class="slip-to">To: the box office</span><span id="ask-title">Send a message</span></p>
-        <p class="fc-sub">Concept form: it checks your answers and confirms here, but sends nothing.</p>
+        <p class="fc-sub owner-note">Concept form: it checks your answers and confirms here, but sends nothing.</p>
         <fieldset class="tiles-set" id="ask-topic">
           <legend>What's it about?</legend>
           <div class="tiles">
@@ -475,19 +477,19 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
-      <div><p class="foot-name">Juniper House</p><p>A fictional 96-seat listening room. Concept only.</p><div class="foot-social" role="group" aria-label="Social links (sample, not live)"><span class="fs-i" role="img" aria-label="Instagram (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg></span><span class="fs-i" role="img" aria-label="Facebook (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7h3l.5-3.5H14V8.6c0-1 .4-1.8 1.9-1.8h1.7V3.7c-.6-.1-1.6-.2-2.6-.2-2.6 0-4.3 1.6-4.3 4.4v2.6H8V14h2.7v7"/></svg></span><span class="fs-i" role="img" aria-label="Google (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9.5A8 8 0 1 0 20 12h-8"/></svg></span><small class="smp">Sample links</small></div></div>
-      <div><p class="foot-h">Visit</p><ul role="list"><li>Main Street, Lake Elsinore, CA <small class="smp">sample</small></li><li>Box office Tue to Sat, 2 to 8 PM <small class="smp">sample</small></li></ul></div>
+      <div><p class="foot-name">Juniper House</p><p>A 96-seat listening room in Lake Elsinore.<span class="owner-note"> Fictional, concept only.</span></p><div class="foot-social" role="group" aria-label="Social links (sample, not live)"><span class="fs-i" role="img" aria-label="Instagram (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg></span><span class="fs-i" role="img" aria-label="Facebook (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7h3l.5-3.5H14V8.6c0-1 .4-1.8 1.9-1.8h1.7V3.7c-.6-.1-1.6-.2-2.6-.2-2.6 0-4.3 1.6-4.3 4.4v2.6H8V14h2.7v7"/></svg></span><span class="fs-i" role="img" aria-label="Google (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9.5A8 8 0 1 0 20 12h-8"/></svg></span><small class="smp owner-note">Sample links</small></div></div>
+      <div><p class="foot-h">Visit</p><ul role="list"><li>Main Street, Lake Elsinore, CA <small class="smp owner-note">sample</small></li><li>Box office Tue to Sat, 2 to 8 PM <small class="smp owner-note">sample</small></li></ul></div>
       <div><p class="foot-h">Pages</p><ul role="list"><li><a href="#shows">Shows</a></li><li><a href="box-office.html">Seat map</a></li><li><a href="#faq">Questions</a></li></ul></div>
       <div><p class="foot-h">Made by</p><ul role="list"><li>Canyon Wake Web Design</li><li><a href="credits.html">Photo &amp; font credits</a></li></ul><p class="foot-h foot-lang-h">Language · Idioma</p><div class="lang lang-foot" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div></div>
     </div>
-    <p class="credits">Photos are illustrative stock, not the venue or its performers: stage by Priyanka Chechi (Unsplash); crowd by donterase (StockSnap, CC0); bar and microphone via rawpixel (CC0); saxophone by Image Catalog and piano keys by Affettuosamente via Flickr (CC0). The room diagram and the ridge poster are drawn for the concept. Piano: &ldquo;Streicher 1869 Grand Piano&rdquo; by kkmarais on Flickr (CC BY 2.0), colour-graded. Full list on the <a href="credits.html">credits page</a>. Fonts: Bodoni Moda, Limelight, Commissioner, Source Serif 4 and Just Another Hand (SIL Open Font License), self-hosted.</p>
+    <p class="credits">Concept by Canyon Wake Web Design &middot; fictional listening room &middot; photos are stand-ins &middot; reviews are samples &middot; nothing here takes payment or sends a message.<span class="owner-note"> Photos are illustrative stock, not the venue or its performers: stage by Priyanka Chechi (Unsplash); crowd by donterase (StockSnap, CC0); bar and microphone via rawpixel (CC0); saxophone by Image Catalog and piano keys by Affettuosamente via Flickr (CC0). The room diagram and the ridge poster are drawn for the concept. Piano: &ldquo;Streicher 1869 Grand Piano&rdquo; by kkmarais on Flickr (CC BY 2.0), colour-graded. Full list on the <a href="credits.html">credits page</a>. Fonts: Bodoni Moda, Limelight, Commissioner, Source Serif 4 and Just Another Hand (SIL Open Font License), self-hosted.</span></p>
   </div>
 </footer>
 
 <nav class="mbar mbar-tix is-away" id="mbar" aria-label="Tickets and box office">
-  <a class="mb-next" id="mb-next" href="box-office.html"><span class="mb-copy"><small>Next night · sample</small><b>See the calendar</b></span><span class="mb-go">Choose seats</span></a>
-  <a class="mb-util" href="#ask" data-no-number="call" aria-label="Call the box office: the number is added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>
-  <a class="mb-util" href="#ask" data-no-number="text" aria-label="Text the box office: texting is set up at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>Text</span></a>
+  <a class="mb-next" id="mb-next" href="box-office.html"><span class="mb-copy"><small>Next night<span class="owner-note"> · sample</span></small><b>See the calendar</b></span><span class="mb-go">Choose seats</span></a>
+  <a class="mb-util" href="tel:+19515550147" aria-label="Call the box office, (951) 555-0147"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>
+  <a class="mb-util" href="sms:+19515550147" aria-label="Text the box office, (951) 555-0147"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>Text</span></a>
 </nav>
 </body>
 </html>

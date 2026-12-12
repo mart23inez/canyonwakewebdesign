@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* owner notes: hidden unless ?notes=1 (kept for the tab) */(function(d){try{var m=/[?&]notes=([01])/.exec(location.search);if(m)sessionStorage.setItem('cw-notes',m[1]);if((m?m[1]:sessionStorage.getItem('cw-notes'))==='1')d.classList.add('show-notes')}catch(e){}})(document.documentElement)</script><style>html:not(.show-notes) .owner-note{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Seat map | Juniper House (concept)</title>
@@ -11,25 +12,25 @@
 <link rel="preload" href="fonts/bodoni-moda-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<script>(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)/.exec(location.search),l=m?m[1]:localStorage.getItem('jh-lang');if(l==='es'){d.lang='es';d.className+=' es-pending';var p=document.createElement('link');p.rel='preload';p.as='script';p.href='es.js?v=80';document.head.appendChild(p);setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
+<script>(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)/.exec(location.search),l=m?m[1]:localStorage.getItem('jh-lang');if(l==='es'){d.lang='es';d.className+=' es-pending';var p=document.createElement('link');p.rel='preload';p.as='script';p.href='es.js?v=81ll';document.head.appendChild(p);setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=flow2">
-<script src="script.js?v=80" defer></script>
+<link rel="stylesheet" href="styles.css?v=flow2ll">
+<script src="script.js?v=83ll" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="box-office.js?v=68" defer></script>
+<script src="box-office.js?v=69ll" defer></script>
 <script src="motion.js?v=68" defer></script>
 <script src="rive/rive-pieces.js?v=80" defer></script>
 <script src="upgrade.js?v=80" defer></script>
-<script src="lang.js?v=82" defer></script>
+<script src="lang.js?v=83ll" defer></script>
 </head>
 <body>
 <div class="safe-top" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="notice">
-  <div class="wrap n-row"><p role="note"><span class="n-chip">Concept</span><span class="n-long">Juniper House is a fictional business: a design concept by Canyon Wake Web Design. Shows, seats and forms are samples and send nothing.</span><span class="n-short">Fictional venue, design concept. Nothing here is sent.</span></p><div class="lang lang-top" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div></div>
+  <div class="wrap n-row"><p role="note" class="owner-note"><span class="n-chip">Concept</span><span class="n-long">Juniper House is a fictional business: a design concept by Canyon Wake Web Design. Shows, seats and forms are samples and send nothing.</span><span class="n-short">Fictional venue, design concept. Nothing here is sent.</span></p><div class="lang lang-top" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div></div>
 </div>
 
 <header class="site-header" id="top">
@@ -50,7 +51,7 @@
         <li><a href="index.html#private" data-nav="private">Private events</a></li>
       </ul>
     </nav>
-    <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night · sample</small><b>See the calendar</b></span></a>
+    <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night<span class="owner-note"> · sample</span></small><b>See the calendar</b></span></a>
     <a class="hdr-call" href="index.html#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>Ask the box office</b><i>Questions, groups, access</i></span></a>
     <div class="lang lang-hdr" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
   </div>
@@ -60,7 +61,7 @@
 
   <section class="bo-head bo-head-photo" id="bo-top" aria-labelledby="bo-h">
     <img class="head-photo" src="images/stage-band.webp" width="1180" height="1000" alt="" decoding="async">
-    <p class="photo-note">Stand-in photo: musicians on a red-lit stage. Not the venue.</p>
+    <p class="photo-note owner-note">Stand-in photo: musicians on a red-lit stage. Not the venue.</p>
     <div class="wrap">
       <p class="kicker">Box office · seat map</p>
       <h1 id="bo-h">Pick your <span class="hl">seats.</span></h1>
@@ -174,7 +175,7 @@
           <p class="t-empty" id="t-empty">No seats yet. Tap an open seat on the map, or use the list.</p>
           <dl class="t-facts">
             <div><dt>Seats</dt><dd id="t-count">0 of 4</dd></div>
-            <div><dt>Ticket prices</dt><dd>Added at launch</dd></div>
+            <div class="owner-note"><dt>Ticket prices</dt><dd>Added at launch</dd></div>
             <div><dt>Charged today</dt><dd>Nothing</dd></div>
           </dl>
           <button type="button" class="btn t-go" id="t-go" disabled>Hold these seats <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -184,7 +185,7 @@
 
         <form class="form-card hold-form" id="hold-form" action="FORM_ENDPOINT" method="post" novalidate hidden>
           <p class="fc-h">Where should we send the hold?</p>
-          <p class="fc-sub">Concept form: it checks your answers and confirms here, but sends nothing.</p>
+          <p class="fc-sub owner-note">Concept form: it checks your answers and confirms here, but sends nothing.</p>
           <input type="hidden" name="show" id="h-show"><input type="hidden" name="seats" id="h-seats">
           <div class="fields">
             <div class="field full"><label for="h-name">Your name</label><input id="h-name" name="name" autocomplete="name" required><p class="err" id="eh-name"></p></div>
@@ -209,7 +210,7 @@
           <li><i class="hl-ico" aria-hidden="true">4</i><b>Up to four seats per hold.</b><span>For a bigger group, say so in the note and the box office will help.</span></li>
           <li><i class="hl-ico" aria-hidden="true">2</i><b>Seats together.</b><span>In List view, Filter shows only the rows with 2 open seats side by side.</span></li>
           <li><i class="hl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></i><b>Holds are confirmed by email.</b><span>The box office replies to the address you give.</span></li>
-          <li><i class="hl-ico" aria-hidden="true">0</i><b>Nothing is charged online.</b><span>Ticket prices and how to pay are added at launch.</span></li>
+          <li><i class="hl-ico" aria-hidden="true">0</i><b>Nothing is charged online.</b><span class="owner-note">Ticket prices and how to pay are added at launch.</span></li>
         </ul>
       </aside>
     </div>
@@ -220,19 +221,19 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
-      <div><p class="foot-name">Juniper House</p><p>A fictional 96-seat listening room. Concept only.</p><div class="foot-social" role="group" aria-label="Social links (sample, not live)"><span class="fs-i" role="img" aria-label="Instagram (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg></span><span class="fs-i" role="img" aria-label="Facebook (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7h3l.5-3.5H14V8.6c0-1 .4-1.8 1.9-1.8h1.7V3.7c-.6-.1-1.6-.2-2.6-.2-2.6 0-4.3 1.6-4.3 4.4v2.6H8V14h2.7v7"/></svg></span><span class="fs-i" role="img" aria-label="Google (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9.5A8 8 0 1 0 20 12h-8"/></svg></span><small class="smp">Sample links</small></div></div>
-      <div><p class="foot-h">Visit</p><ul role="list"><li>Main Street, Lake Elsinore, CA <small class="smp">sample</small></li><li>Box office Tue to Sat, 2 to 8 PM <small class="smp">sample</small></li></ul></div>
+      <div><p class="foot-name">Juniper House</p><p>A 96-seat listening room in Lake Elsinore.<span class="owner-note"> Fictional, concept only.</span></p><div class="foot-social" role="group" aria-label="Social links (sample, not live)"><span class="fs-i" role="img" aria-label="Instagram (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg></span><span class="fs-i" role="img" aria-label="Facebook (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7h3l.5-3.5H14V8.6c0-1 .4-1.8 1.9-1.8h1.7V3.7c-.6-.1-1.6-.2-2.6-.2-2.6 0-4.3 1.6-4.3 4.4v2.6H8V14h2.7v7"/></svg></span><span class="fs-i" role="img" aria-label="Google (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9.5A8 8 0 1 0 20 12h-8"/></svg></span><small class="smp owner-note">Sample links</small></div></div>
+      <div><p class="foot-h">Visit</p><ul role="list"><li>Main Street, Lake Elsinore, CA <small class="smp owner-note">sample</small></li><li>Box office Tue to Sat, 2 to 8 PM <small class="smp owner-note">sample</small></li></ul></div>
       <div><p class="foot-h">Pages</p><ul role="list"><li><a href="index.html#shows">Shows</a></li><li><a href="index.html#room">The room</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
       <div><p class="foot-h">Made by</p><ul role="list"><li>Canyon Wake Web Design</li><li><a href="credits.html">Photo &amp; font credits</a></li></ul><p class="foot-h foot-lang-h">Language · Idioma</p><div class="lang lang-foot" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div></div>
     </div>
-    <p class="credits">Photos are illustrative stock, not the venue or its performers: stage by Priyanka Chechi (Unsplash); crowd by donterase (StockSnap, CC0); bar and microphone via rawpixel (CC0); saxophone by Image Catalog and piano keys via Flickr (CC0). Full list on the <a href="credits.html">credits page</a>. Fonts: Bodoni Moda, Commissioner, Source Serif 4 and Just Another Hand (SIL Open Font License), self-hosted.</p>
+    <p class="credits">Concept by Canyon Wake Web Design &middot; fictional listening room &middot; photos are stand-ins &middot; reviews are samples &middot; nothing here takes payment or sends a message.<span class="owner-note"> Photos are illustrative stock, not the venue or its performers: stage by Priyanka Chechi (Unsplash); crowd by donterase (StockSnap, CC0); bar and microphone via rawpixel (CC0); saxophone by Image Catalog and piano keys via Flickr (CC0). Full list on the <a href="credits.html">credits page</a>. Fonts: Bodoni Moda, Commissioner, Source Serif 4 and Just Another Hand (SIL Open Font License), self-hosted.</span></p>
   </div>
 </footer>
 
 <nav class="mbar mbar-tix is-away" id="mbar" aria-label="Tickets and box office">
   <a class="mb-next" href="#bo-aside"><span class="mb-copy"><small>Your hold</small><b>Your seats</b></span><span class="mb-go">Review</span></a>
-  <a class="mb-util" href="index.html#ask" data-no-number="call" aria-label="Call the box office: the number is added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>
-  <a class="mb-util" href="index.html#ask" data-no-number="text" aria-label="Text the box office: texting is set up at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>Text</span></a>
+  <a class="mb-util" href="tel:+19515550147" aria-label="Call the box office, (951) 555-0147"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>
+  <a class="mb-util" href="sms:+19515550147" aria-label="Text the box office, (951) 555-0147"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>Text</span></a>
 </nav>
 </body>
 </html>

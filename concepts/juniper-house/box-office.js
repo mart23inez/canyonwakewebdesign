@@ -89,7 +89,7 @@
     $('#cal-mnext').setAttribute('aria-label', calM < calMonths.length - 1 ? 'Next month, ' + calMonths[calM + 1].label : 'Next month');
     spList.innerHTML = html;
     var last = JH.shows[JH.shows.length - 1];
-    $('#sp-count').textContent = JH.shows.length + ' sample nights, through ' + last.date.month + ' ' + last.date.num + '. The real calendar is added at launch.';
+    $('#sp-count').innerHTML = JH.shows.length + ' nights, through ' + last.date.month + ' ' + last.date.num + '.<span class="owner-note"> Sample nights; the real calendar is added at launch.</span>';
   }
   /* anything that opens also closes with its opening motion reversed: the element keeps its place while
      .is-closing fades it back out (styles.css), then it is hidden. Opening again mid-close simply cancels the close. */
