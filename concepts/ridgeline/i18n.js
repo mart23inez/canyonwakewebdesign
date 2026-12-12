@@ -15,7 +15,7 @@
   function dict() {
     if (!dictP) dictP = new Promise(function (res, rej) {
       if (window.RIDGELINE_ES) return res();
-      var s = document.createElement('script'); s.src = 'i18n-es.js?v=sa1'; s.onload = res; s.onerror = rej;
+      var s = document.createElement('script'); s.src = 'i18n-es.js?v=ts1'; s.onload = res; s.onerror = rej;
       document.head.appendChild(s);
     });
     return dictP;

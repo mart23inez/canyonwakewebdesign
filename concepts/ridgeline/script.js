@@ -145,17 +145,17 @@
     pickup: { name: 'Pickup truck', inside: 'Cab interior', load: 'Truck bed', issues: ['dust', 'mud', 'crumbs', 'pets', 'swirls', 'spots'], spots: ['Home driveway', 'Jobsite or company yard', 'Office or work lot', 'Apartment or condo lot'],
       loadNote: 'Say if the bed needs washing out, and whether it has a liner or a cover.' },
     van: { name: 'Work van', inside: 'Cab interior', load: 'Cargo area', issues: ['dust', 'mud', 'grease', 'crumbs', 'swirls', 'spots'], spots: ['Company yard', 'Jobsite', 'Home driveway', 'Office or work lot'],
-      loadNote: "Say what's in the cargo area and whether it can be emptied before the visit." },
+      loadNote: "Say what’s in the cargo area and whether it can be emptied before the visit." },
     coupe: { name: 'Weekend sports car', inside: 'Interior', load: 'Trunk', issues: ['dust', 'brake', 'bugs', 'swirls', 'spots', 'crumbs'], spots: ['Home garage', 'Home driveway', 'Office or work lot', 'Apartment or condo lot'],
       loadNote: 'Empty the trunk first, or say what can stay.' }
   };
-  var condNames = ['This month', 'A few months ago', 'Six months or more', "Can't remember"];
+  var condNames = ['This month', 'A few months ago', 'Six months or more', "Can’t remember"];
   var times = { 'Maintenance wash': 'About 1 to 2 hours on site', 'Interior deep clean': 'About 2 to 4 hours on site', 'Paint correction + ceramic coating': 'Usually a full day on site', 'Fleet and work trucks': 'Depends on how many vehicles' };
   var spotNotes = {
-    'Home driveway': "Driveway or curb both work. You don't need to leave a hose or an outlet out.",
+    'Home driveway': "Driveway or curb both work. You don’t need to leave a hose or an outlet out.",
     'Home garage': 'A garage works if there is room to walk around the car with every door open. It also helps if a coating needs shade to cure.',
     'Office or work lot': 'Say which lot and space in the form, and check your building allows washing on site.',
-    'Apartment or condo lot': "Check your lot's rules first; some HOAs and managers don't allow washing. Ridgeline asks when it confirms.",
+    'Apartment or condo lot': "Check your lot’s rules first; some HOAs and managers don’t allow washing. Ridgeline asks when it confirms.",
     'Company yard': 'Several vehicles can be done in one visit. List them in the message box.',
     'Jobsite or company yard': 'Several trucks can be done in one visit. Say who on site has the keys, and check the site allows washing.',
     'Jobsite': 'Say the site address and who has the keys, and check the site allows washing on site.'
@@ -198,11 +198,11 @@
       why = area('paint') ? 'Dusty paint without swirls usually needs a proper hand wash, not polishing.' : 'A full hand wash, wheels and glass. It keeps a car in good shape looking that way.';
     } else {
       service = 'Maintenance wash';
-      why = "Pick the parts and what it's been through, and the tag will suggest a service.";
+      why = "Pick the parts and what it’s been through, and the tag will suggest a service.";
     }
     if (also.length) why += ' Also: ' + also.join(', ') + '.';
     if (area('load')) why += ' ' + VEH[s.veh].loadNote;
-    if (s.cond >= 2 && (s.issues.length || s.areas.length)) why += " It's been a while, so expect the longer end of the time.";
+    if (s.cond >= 2 && (s.issues.length || s.areas.length)) why += " It’s been a while, so expect the longer end of the time.";
     return { service: service, why: why };
   }
 
@@ -505,11 +505,11 @@
      ========================================================= */
   var towns = {
     'Menifee': { mi: 0, drive: 'Starting point. Every distance on this map is measured by road from central Menifee.', route: 'Local streets. Newport Road is the main way across town.', dw: 'Driveway or the curb out front both work, and nothing runs from your house.', lot: 'Business park or office lot: check the property allows washing on site, and say which space.' },
-    'Canyon Lake': { mi: 8.5, drive: 'About 8.5 miles, roughly 20 minutes with no traffic.', route: 'Newport Road west, then Canyon Lake Drive North into the community.', dw: "Canyon Lake is a gated community. Send a guest pass or gate instructions with your request, and check your association's rules on washing in driveways.", lot: 'For anywhere other than your own driveway inside the gates, say exactly where the car will be.' },
+    'Canyon Lake': { mi: 8.5, drive: 'About 8.5 miles, roughly 20 minutes with no traffic.', route: 'Newport Road west, then Canyon Lake Drive North into the community.', dw: "Canyon Lake is a gated community. Send a guest pass or gate instructions with your request, and check your association’s rules on washing in driveways.", lot: 'For anywhere other than your own driveway inside the gates, say exactly where the car will be.' },
     'Lake Elsinore': { mi: 10.3, drive: 'About 10.3 miles, roughly 18 minutes with no traffic.', route: 'Newport Road west to Railroad Canyon Road, then Lakeshore Drive into town.', dw: 'Driveway or curb both work. If the paint has water spots, stamp them on the service tag so it points to the right wash.', lot: 'Apartment or condo lot: many managers have rules about washing cars on site. Check first; Ridgeline asks when it confirms.' },
     'Wildomar': { mi: 11.7, drive: 'About 11.7 miles, roughly 22 minutes with no traffic.', route: 'Newport Road, Murrieta Road south, then Bundy Canyon Road west.', dw: 'Some driveways here are gravel or dirt. Say so in the form so the detailer can plan where to set up.', lot: 'Office or shop lot: say which building and space, and check washing is allowed.' },
-    'Murrieta': { mi: 12.4, drive: 'About 12.4 miles, roughly 19 minutes with no traffic.', route: 'I-215 south from Newport Road, off at Los Alamos Road.', dw: "Driveway or curb both work. You don't need to leave a hose or an outlet out.", lot: 'Office lot: say the building and space. Managed lots may want notice, so check with the property manager first.' },
-    'Temecula': { mi: 15.9, drive: 'About 15.9 miles, roughly 22 minutes with no traffic.', route: 'I-215 south from Newport Road until it joins I-15, then off at Rancho California Road.', dw: 'Driveway or curb both work.', lot: "Street parking in Old Town isn't a workable spot for a detail. A driveway or a private lot is." }
+    'Murrieta': { mi: 12.4, drive: 'About 12.4 miles, roughly 19 minutes with no traffic.', route: 'I-215 south from Newport Road, off at Los Alamos Road.', dw: "Driveway or curb both work. You don’t need to leave a hose or an outlet out.", lot: 'Office lot: say the building and space. Managed lots may want notice, so check with the property manager first.' },
+    'Temecula': { mi: 15.9, drive: 'About 15.9 miles, roughly 22 minutes with no traffic.', route: 'I-215 south from Newport Road until it joins I-15, then off at Rancho California Road.', dw: 'Driveway or curb both work.', lot: "Street parking in Old Town isn’t a workable spot for a detail. A driveway or a private lot is." }
   };
   var tnTabs = $$('.town-tab'), tnDots = $$('.mt'), tnRoutes = $$('.map-routes path');
   var note = $('#town-note'), tnStatus = $('#town-status'), tnBar = $('[data-tn-bar]'), tnGo = $('[data-tn-go]');
@@ -598,7 +598,7 @@
     e.preventDefault();
     var first = null;
     ['f-name', 'f-email', 'f-town', 'f-msg'].forEach(function (k) { if (!run(k) && !first) first = document.getElementById(k); });
-    if (first) { done.hidden = true; status.textContent = "A few things are missing. They're marked on the work order."; first.focus(); return; }
+    if (first) { done.hidden = true; status.textContent = "A few things are missing. They’re marked on the work order."; first.focus(); return; }
     status.textContent = '';
     done.hidden = false; done.focus();
     arrive.classList.add('is-next');
