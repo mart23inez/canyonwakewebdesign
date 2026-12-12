@@ -1301,3 +1301,76 @@ html[lang="es"] .map figcaption::before { content: none; }
 .jp-cap { margin-top: 16px; color: var(--fg-2); font-size: .95rem; }
 @media (min-width: 1000px) { .job-pair { max-width: 980px; justify-self: end; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .jp img { transition: none; } .jp:hover img { transform: none; } }
+
+/* ==========================================================================
+   Flow pass, 2026-12-12: slider → licence proof on the light drop cloth →
+   swatches → tall job panels (no second before/after pair) → reviews →
+   a slim light towns strip → the red estimate band → a licence-label footer.
+   ========================================================================== */
+:root { --cloth-light: #ECE6DB; --weave-light: repeating-linear-gradient(0deg, rgba(120, 98, 70, .05) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(120, 98, 70, .045) 0 1px, transparent 1px 5px); }
+
+/* header C: a utility strip (licence + towns) over the nav row, desktop only */
+.util { display: none; }
+@media (min-width: 1000px) {
+  .util { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 34px; padding: 0 var(--gut); background: #08090A; border-bottom: 1px solid var(--line); font-size: .8rem; letter-spacing: .06em; color: #BFC3C9; }
+  .util a { color: #F1F2F4; font-weight: 700; text-decoration: none; }
+  .util a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .util-towns { margin: 0; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
+  html { scroll-padding-top: calc(var(--head-h) + 48px); }
+}
+@media (min-width: 980px) { .hero.hx { height: clamp(600px, calc(100svh - var(--head-h) - 34px), 1040px); } }
+
+/* proof band G on the light drop cloth, straight under the slider */
+.trust.cloth { background-color: var(--cloth-light); background-image: var(--weave-light); color: #17181B; }
+.trust h2 { color: #141517; text-shadow: none; }
+.trust .kicker { color: #B3201A; }
+.trust .sec-sub { color: #43474D; }
+.trust .promises li { background: #FBF9F5; border: 1px solid rgba(20, 21, 23, .1); border-top: 4px solid var(--c); box-shadow: 0 22px 36px -26px rgba(40, 30, 20, .45); color: #17181B; }
+.trust .promises h3 { color: #141517; }
+.trust .promises p { color: #43474D; }
+.trust .promises .p-more { color: #575B61; border-top-color: rgba(20, 21, 23, .1); }
+.trust .p-no { -webkit-text-stroke: 1.2px rgba(20, 21, 23, .22); }
+.trust .p-ic { box-shadow: 0 0 0 5px #FBF9F5, 0 0 0 6px rgba(20, 21, 23, .14); }
+
+/* work F: one row of tall photo and video panels */
+.work-top { display: grid; gap: 14px clamp(30px, 4vw, 80px); align-items: end; margin-bottom: clamp(26px, 3vw, 44px); }
+.work-copy h2 { margin-bottom: 0; }
+.work-text p { color: var(--fg-2); max-width: 54ch; margin: 0 0 10px; }
+@media (min-width: 1000px) { .work-top { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.reel-grid.panels { grid-template-columns: auto repeat(4, minmax(0, 1fr)); height: clamp(380px, 34vw, 560px); }
+@media (max-width: 699px) {
+  .reel-grid.panels { display: flex; gap: 10px; height: min(118vw, 520px); margin-inline: calc(var(--gut) * -1); padding: 0 var(--gut) 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .reel-grid.panels::-webkit-scrollbar { display: none; }
+  .reel-grid.panels .vid, .reel-grid.panels .still { flex: 0 0 auto; width: auto; height: 100%; aspect-ratio: 9 / 16; scroll-snap-align: start; }
+}
+
+/* area C: a slim light strip of the five towns */
+.area { background-color: var(--cloth-light); background-image: var(--weave-light); color: #17181B; padding-block: clamp(52px, 5vw, 84px); }
+.area h2 { color: #141517; text-shadow: none; margin-bottom: 14px; }
+.area .kicker { color: #B3201A; }
+.area-copy > p { color: #43474D; }
+.area .towns li, .towns li { background: #fff; box-shadow: 0 0 0 1px rgba(20, 21, 23, .12), 0 10px 18px -12px rgba(40, 30, 20, .5); }
+.area .call-link, .area .map-link { color: #141517; }
+.area .map-link span { border-bottom-color: rgba(20, 21, 23, .3); }
+.area .map-link .ic, .area .call-link .ic { color: #B3201A; }
+.area-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) {
+  .area-grid { grid-template-columns: minmax(0, 1fr); }
+  .area-copy { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 5vw; align-items: start; }
+  .area-copy > .kicker { grid-area: 1 / 1; }
+  .area-copy > h2 { grid-area: 2 / 1 / 6 / 2; margin-bottom: 0; }
+  .area-copy > p { grid-area: 1 / 2 / 3 / 3; }
+  .area-copy > .towns { grid-area: 3 / 2; }
+  .area-copy > .call-link { grid-area: 4 / 2; }
+  .area-copy > .map-link { grid-area: 5 / 2; }
+}
+
+/* contact E: the home band hands over to the estimate page with a text link (the big buttons stay hero + form) */
+.est-link { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: #fff; font-weight: 800; font-size: 1.15rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; text-decoration-color: rgba(255, 255, 255, .55); transition: text-decoration-color .3s; }
+.est-link:hover { text-decoration-color: #fff; }
+.est-link .ic { transition: transform .3s var(--ease); }
+.est-link:hover .ic { transform: translateX(4px); }
+
+/* footer J: a licence label */
+.foot-label { border: 1px solid var(--line-2); border-radius: 6px; padding: 0 clamp(18px, 2.4vw, 40px) clamp(22px, 2.4vw, 36px); box-shadow: inset 0 0 0 6px #0E0F10, inset 0 0 0 7px var(--line); }
+.fl-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin: 0 calc(clamp(18px, 2.4vw, 40px) * -1) clamp(22px, 2.4vw, 36px); padding: 12px clamp(18px, 2.4vw, 40px); border-radius: 5px 5px 0 0; background: var(--red); color: #fff; font-weight: 800; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; }

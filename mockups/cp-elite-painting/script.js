@@ -241,16 +241,17 @@
     syncV();
     document.addEventListener('cwlang', function () { syncV(); if (vSnd) vSnd.setAttribute('aria-label', T(v.muted ? 'Turn sound on' : 'Turn sound off')); });
   }
-  /* cabinets still: tap swaps before and after (hover does it with a mouse) */
+  /* cabinets and patch stills: tap swaps before and after (hover does it with a mouse) */
+  function swapLabel(b, on) { var w = b.classList.contains('swap-patch') ? 'Patch work' : 'Cabinets'; return T(w + (on ? ': show the before photo' : ': show the after photo')); }
   $$('.swap').forEach(function (b) {
     b.addEventListener('click', function () {
       var on = b.getAttribute('aria-pressed') !== 'true';
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.setAttribute('aria-label', T(on ? 'Cabinets: show the before photo' : 'Cabinets: show the after photo'));
+      b.setAttribute('aria-label', swapLabel(b, on));
     });
   });
 
-  document.addEventListener('cwlang', function () { $$('.swap').forEach(function (b) { b.setAttribute('aria-label', T(b.getAttribute('aria-pressed') === 'true' ? 'Cabinets: show the before photo' : 'Cabinets: show the after photo')); }); });
+  document.addEventListener('cwlang', function () { $$('.swap').forEach(function (b) { b.setAttribute('aria-label', swapLabel(b, b.getAttribute('aria-pressed') === 'true')); }); });
 
   /* ---- drag-to-scroll rows (mouse); touch uses native swipe. Reviews drift slowly, pausing on hover, focus, touch and drag ---- */
   $$('.drag-row').forEach(function (row) {
