@@ -93,6 +93,7 @@ window.CW_ES = {
   'Pickup is the default.': 'Normalmente se recoge.',
   'Delivery and setup options are confirmed by the restaurant at launch.': 'Las opciones de entrega y montaje las confirma el restaurante al lanzar.',
   'Sample guest reviews': 'Reseñas de muestra',
+  'Sample reviews': 'Reseñas de muestra',
   'real ones at launch': 'las reales al lanzar',
   'A long table seen from above: plates of tacos and grilled meat, salsas, chips and drinks on blue-and-white tiles, with hands reaching in from both sides.': 'Una mesa larga vista desde arriba: platos de tacos y carne asada, salsas, totopos y bebidas sobre azulejo azul y blanco, con manos que se estiran desde los dos lados.',
   'Bringing everyone?': '¿Vienen todos?',
