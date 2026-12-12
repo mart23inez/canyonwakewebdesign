@@ -122,7 +122,7 @@ window.CW_ES = {
   'Walk in, sit down': 'Llega y siéntate',
   'Opening hours': 'Horario',
   'Tuesday': 'Martes', 'Wednesday': 'Miércoles', 'Thursday': 'Jueves', 'Friday': 'Viernes', 'Saturday': 'Sábado', 'Sunday': 'Domingo', 'Monday': 'Lunes',
-  '9 am – 5 pm': '9 am – 5 pm',
+  '9 am–5 pm': '9 am–5 pm',
   'Closed': 'Cerrado',
   'Hours confirmed at launch.': 'Horario por confirmar al lanzar el sitio.',
   'Walk-ins welcome.': 'Sin cita, bienvenidos.',

@@ -26,6 +26,12 @@
   --gold-ink: #7a6331;      /* gold used as text on paper: 5.3:1 */
   --gut: clamp(16px, 4.2vw, 88px);
   --sec: clamp(72px, 8.5vw, 150px);
+  /* upgrade A (2026-12-13): one section padding, four text tokens (every value is a size the site already used) */
+  --sec-pad: clamp(72px, 8.5vw, 122px);
+  --t-lead: clamp(1.02rem, .98rem + .3vw, 1.18rem);  /* 18.9 / 16.9 */
+  --t-body: clamp(1rem, .96rem + .2vw, 1.12rem);     /* 17.9 / 16.1 */
+  --t-small: .9rem;                                  /* 14.4 */
+  --t-label: .76rem;                                 /* Cinzel 700 UC .16em, 12.2 */
   --r: 14px;
   --ease: cubic-bezier(.22, .8, .24, 1);
   --sh: 0 26px 60px -26px rgba(0, 0, 0, .75), 0 6px 16px -8px rgba(0, 0, 0, .55);
@@ -366,6 +372,7 @@ address strong { display: block; font: 400 1.25rem "Rye", serif; }
 
 /* ---------- Wide ---------- */
 @media (min-width: 1700px) {
+  :root { --t-body: 1.16rem; }
   body { font-size: 1.16rem; }
   .svc-list { grid-template-columns: 1fr 1fr; column-gap: 28px; }
   .svc { grid-template-columns: auto 1fr; }
@@ -787,3 +794,52 @@ html { scroll-padding-top: calc(var(--head-h, 76px) + 12px); }
 
 /* launch look (2026-12-12): one quiet, always-visible label by the reviews heading; the per-card tags hide unless ?notes=1 */
 .reviews .rv-sample { margin: 0; font: 700 .78rem "Cinzel", serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+
+/* ============================================================
+   Upgrade pass, section A (structure), 2026-12-13
+   Spec: cw-site-maps/upgrade/cali-fades.A.md. Designed objects keep their own lettering:
+   the hero + 10% ticket, the chair-menu board, the barbers ledger, the chooser card,
+   the hex band, the address sign, the review stubs and the footer wordmark.
+   ============================================================ */
+/* A1 type tokens: running text and UI labels */
+body { font-size: var(--t-body); }
+.sec-sub { font-size: var(--t-lead); }
+.q summary, .faq-list .q summary { font-size: var(--t-body); }
+.open-now, .perks li { font-size: var(--t-body); }
+.at-near, .foot-copy, .ct-req, .opt, .err, .ch-body .quiet { font-size: var(--t-small); }
+.field label, .reviews .rv-sample, .foot-cols h2 { font-size: var(--t-label); letter-spacing: .16em; }
+
+/* A2 one section rhythm (the reviews photo band and the footer keep their own) */
+.services, .barbers, .chooser, .visit, .faq, .contact { padding-block: var(--sec-pad); }
+
+/* A3 numerals that carry no sequence: the price board's 01-07 and the FAQ's 01-07 */
+.svc::before { content: none; display: none; }
+@media (min-width: 1001px) { .svc-list .svc { grid-template-columns: 1fr !important; } }
+.q summary { grid-template-columns: 1fr auto; }
+
+/* A4 review stubs: quote and name rows shared across the row, so every name sits on one top */
+.rv-feature::before { content: none; }
+@media (min-width: 601px) {
+  .rv-more { grid-auto-rows: auto; row-gap: 0; }
+  .rv-q { grid-row: span 2; grid-template-rows: subgrid; row-gap: 12px; }
+  html.show-notes .rv-q { grid-row: span 3; }
+}
+@media (max-width: 600px) { .rv-q { display: flex; flex-direction: column; gap: 12px; } .rv-q blockquote { flex: 1; } }
+/* A4 barbers ledger: one internal grid, ovals and names on one top (the spread page loses its gutter width, so its oval gets it back) */
+.bb-page { align-content: start; }
+.bb-page .oval { --ov-max: 240px; }
+.page:nth-child(3) .oval { width: min(calc(78% + 10.92px), var(--ov-max)); }
+@media (min-width: 1700px) { .bb-page .oval { --ov-max: 280px; } }
+@media (max-width: 760px) { .page:nth-child(3) .oval { width: min(calc(78% + 7.8px), var(--ov-max)); } }
+
+/* A6 the visit links take the footer's text-link pattern (no outline-only pills) */
+.addr-type .addr-links { gap: 4px 28px; }
+.addr-links .pill { min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; font-size: var(--t-body); font-weight: 600; text-decoration: underline; }
+.addr-links .pill:hover { background: none; text-decoration-color: var(--gold); }
+/* A6 call: the header phone is a plain tel: link, never a second button (44 px target and focus ring kept) */
+.head-call { border: 0; border-radius: 6px; background: none; min-height: 44px; }
+.head-call:hover { background: none; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 5px; }
+@media (min-width: 481px) { .head-call { padding-inline: 2px; } }
+
+/* A9 one card radius for the FAQ rows */
+.q { border-radius: 10px; }
