@@ -1799,3 +1799,6 @@ html[lang="es"] .rota-t thead th.is-today::after { content: "Hoy"; }
 @media (min-width: 1360px) { html[lang="es"] .os-bar-in { --nav-nudge: 34px; --brand-gap: 376px; } html[lang="es"] .os-bar-in > .os-nav a { letter-spacing: .07em; } }
 @media (min-width: 1360px) and (max-width: 1579px) { html[lang="es"] .os-bar-in { --nav-nudge: 28px; } html[lang="es"] .os-bar-in > .os-nav a { letter-spacing: .05em; } }
 @media (min-width: 1580px) { html[lang="es"] .os-bar-in { --nav-nudge: 42px; } }
+
+/* launch look (2026-12-12): one quiet, always-visible label under the reviews heading; owner notes hide unless ?notes=1 */
+.rev-head .rev-sample { grid-column: 1; margin: 20px 0 0; font: 700 .68rem/1.25 var(--label); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }

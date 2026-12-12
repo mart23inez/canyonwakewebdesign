@@ -7,6 +7,18 @@ window.CW_ES = {
 
   // concept bar, header, phone bar
   'Skip to content': 'Saltar al contenido',
+  // launch look (2026-12-12): the footer line, the reviews label, and text nodes split out of owner notes
+  'Concept by Canyon Wake Web Design · fictional barbershop · photos are stand-ins · reviews are samples · nothing here takes payment or sends a booking.': 'Concepto de Canyon Wake Web Design · barbería ficticia · fotos de muestra · reseñas de ejemplo · este sitio no cobra ni envía citas.',
+  'Sample reviews': 'Reseñas de muestra',
+  'Style references for the cuts each barber specializes in.': 'Referencias de estilo de los cortes en que se especializa cada barbero.',
+  'They\'re stock photos, not the barbers\' own work.': 'Son fotos de banco, no el trabajo de los barberos.',
+  'The reel moves on by itself. Drag or swipe it, pick a barber, or tap a photo to see it larger.': 'La tira avanza sola: arrástrala o deslízala, escoge un barbero o toca una foto para verla en grande.',
+  'Call or reply to your confirmation.': 'Llama o contesta tu confirmación.',
+  'The shop\'s cancellation policy goes here at launch.': 'La política de cancelación de la barbería va aquí al lanzar el sitio.',
+  'At the register after your cut.': 'En la caja después de tu corte.',
+  'The payment methods the shop accepts go here at launch.': 'Las formas de pago que acepta la barbería van aquí al lanzar el sitio.',
+  'Illustrative times. The shop\'s real hours and open slots replace these at launch.': 'Horarios de ejemplo. Al lanzar el sitio se cambian por el horario y los espacios reales de la barbería.',
+  'Swipe or drag the calendar to change month.': 'Desliza o arrastra el calendario para cambiar de mes.',
   'Concept': 'Concepto',
   'Mockup by Canyon Wake Web Design. Ortega Street Barbers is a fictional shop and every photo is illustrative stock.': 'Maqueta de Canyon Wake Web Design. Ortega Street Barbers es una barbería ficticia y todas las fotos son de banco, solo como ejemplo.',
   'Ortega Street Barbers, back to the top': 'Ortega Street Barbers, volver arriba',

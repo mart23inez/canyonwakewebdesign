@@ -497,7 +497,7 @@
     var m = /(\d+):(\d+) (am|pm)/.exec(t.value), mins = (+m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2];
     var who = free[(mins / 15 + +p[2]) % free.length][0];
     assigned.value = who;
-    assignEl.innerHTML = '<span class="sample-tag">Sample</span> You\'d be with <b>' + who + '</b>, the first free chair at ' + t.value + '.';
+    assignEl.innerHTML = '<span class="sample-tag owner-note">Sample</span> You\'d be with <b>' + who + '</b>, the first free chair at ' + t.value + '.';
     assignEl.hidden = false;
   }
 
