@@ -2416,6 +2416,17 @@ html[lang="es"] .season.is-now .s-months::after { content: "Ahora"; }
 #main .preview-cap .pc-now { display: none; }
 #main .preview-cap { grid-template-columns: minmax(0, 1fr) auto; }
 
+/* Strict skip list (2026-12-13): only the L-1 sheet's drawing, title block and legend stay skipped, so the sheet's own UI
+   and the how-plate captions now count. Their stray sizes move onto the tokens; family, weight, tracking and colour stay. */
+#main .hs-tb span, #main .sh-k, #main .w-h, #main .sh-count, #main .plan-empty,
+#main .sched th, #main .sched .k, #main .att-h { font-size: var(--t-label); }
+#main .w-h em, #main .pal-send-note, #main .pal-flags, #main .att-x, #main .att-plants li { font-size: var(--t-small); }
+#main .pal-send, #main .plan-drop span { font-size: var(--t-body); }
+/* the flags box keeps its "about three lines, then it scrolls" cap at the new small size */
+@media (min-width: 1101px) { #main .pal-flags { max-height: 72px; } }
+/* the label step widens the plate strips; trim their phone padding so "Hoja L-4 · Crecimiento · Del día…" stays one row at 390 */
+@media (max-width: 420px) { #main .hs-tb span { padding-left: 6px; padding-right: 6px; letter-spacing: .06em; } }
+
 /* A2 one section rhythm. Exceptions: hero, services top (the hero photo hands off), towns bottom (the map runs to the edge), footer. */
 #main .yards, #main .how, #main .plants, #main .reviews, #main .faq, #main .close { padding-top: var(--sec-pad); padding-bottom: var(--sec-pad); }
 #main .services { padding-bottom: var(--sec-pad); }
