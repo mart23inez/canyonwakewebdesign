@@ -518,6 +518,10 @@
   const mbar = $('#mbar'), mbarText = $('#mbarText');
   const paintMbar = () => { mbarText.href = 'sms:+19515550186?&body=' + encodeURIComponent(L("Hi Glasswork, can I get a price? I'll text a photo of the paint.", 'Hola Glasswork, ¿me pueden dar un precio? Les mando una foto de la pintura.')); };
   paintMbar(); I.on(paintMbar);
+  // header "Text for a price" texts too (2026-12-13): a link that says Text opens sms:, never the form
+  const headText = $('#headText');
+  const paintHeadText = () => { headText.href = 'sms:+19515550186?&body=' + encodeURIComponent(L('Hi Glasswork, can I get a price?', 'Hola Glasswork, ¿me pueden dar un precio?')); };
+  paintHeadText(); I.on(paintHeadText);
   const mbarUpdate = () => mbar.classList.toggle('is-on', reduced || hero.getBoundingClientRect().bottom < vh * 0.6);
   document.addEventListener('focusin', ev => { if (ev.target.matches('input, textarea')) mbar.classList.add('is-kb'); });
   document.addEventListener('focusout', ev => { if (ev.target.matches('input, textarea')) mbar.classList.remove('is-kb'); });

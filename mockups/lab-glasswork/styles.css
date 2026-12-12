@@ -3,6 +3,8 @@
 /* A7 (2026-12-13): Arial sized to Archivo's widths (measured 0.981 regular, 0.975 bold) and Archivo's ascent/descent, so text wraps the same before the webfont lands */
 @font-face{font-family:"Archivo Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:100 550;size-adjust:98.1%;ascent-override:89.5%;descent-override:21.4%;line-gap-override:0%}
 @font-face{font-family:"Archivo Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:551 900;size-adjust:97.5%;ascent-override:90%;descent-override:21.5%;line-gap-override:0%}
+/* Type-snap follow-up (2026-12-13): the hero headlines run Archivo 800 at font-stretch 112%, about 20% wider than the face above, so the hidden second line (#hlB) wrapped one line short until Archivo landed and jumped 41 px (ES load shift). This face is picked only for that stretch: Arial Bold sized to Archivo's wide widths, with Archivo's own ascent .878 / descent .210. Swept 2026-12-13: hlA and hlB break on the same words at 320-1920, EN and ES, at 116.5-117%. */
+@font-face{font-family:"Archivo Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:551 900;font-stretch:111% 113%;size-adjust:116.75%;ascent-override:75.2%;descent-override:17.99%;line-gap-override:0%}
 @font-face{font-family:"JB Mono";src:url("fonts/jetbrains-mono.woff2") format("woff2");font-weight:400;font-display:swap}
 
 :root{
@@ -72,13 +74,13 @@ h1,h2,h3{margin:0;font-weight:800}
 .brand-mark{width:28px;height:28px}
 .brand-word{font-weight:800;font-stretch:122%;font-size:19px;letter-spacing:.06em;text-transform:uppercase}
 .nav{display:none;margin-left:auto;gap:28px}
-.nav a{font-size:14.5px;font-weight:500;color:#d5d9df;text-decoration:none;position:relative;padding:6px 0}
+.nav a{font-size:var(--t-small);font-weight:500;color:#d5d9df;text-decoration:none;position:relative;padding:6px 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .nav a:hover{color:#fff}.nav a:hover::after{transform:scaleX(1)}
 .site-head .head-link{margin-left:auto;white-space:nowrap}
 .head-link .short{display:none}
 /* A6 (2026-12-13): "Text for a price" is a plain header link like the nav (the big buttons stay hero + form) */
-.head-link{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:500;color:#fff;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1.5px;text-underline-offset:6px;transition:text-decoration-color .3s,color .3s}
+.head-link{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t-small);font-weight:500;color:#fff;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1.5px;text-underline-offset:6px;transition:text-decoration-color .3s,color .3s}
 .head-link:hover,.head-link:focus-visible{text-decoration-color:var(--accent)}
 @media (max-width:370px){.site-head{gap:12px}.brand-word{font-size:15px!important;letter-spacing:.04em}.brand-mark{width:24px;height:24px}.btn-sm{padding:0 13px}}
 @media (max-width:520px){.head-link .long{display:none}.head-link .short{display:inline}.brand-word{font-size:17px}.concept-note{font-size:10.5px;letter-spacing:0;padding:6px 12px}}
@@ -435,7 +437,7 @@ html.i18n-wait body{visibility:hidden}
 .menu-btn,.phone-menu{display:none}
 @media (max-width:1023px){
   .site-head>.lang:not(.lang-menu){display:none}
-  .menu-btn{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 14px 0 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(10,11,13,.5);color:#f2f3f5;font-family:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;transition:background-color .3s,border-color .3s}
+  .menu-btn{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 14px 0 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(10,11,13,.5);color:#f2f3f5;font-family:inherit;font-size:var(--t-small);font-weight:600;line-height:1;cursor:pointer;transition:background-color .3s,border-color .3s}
   .menu-btn:hover{border-color:rgba(255,255,255,.45)}
   .menu-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .menu-ico{position:relative;display:block;width:16px;height:10px}
