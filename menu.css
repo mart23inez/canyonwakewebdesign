@@ -17,3 +17,25 @@
 .apex-site .site-submenu{border-radius:4px;border-top:3px solid #aee8ff}
 @media(max-width:790px){.nav:has(>.site-menu){flex-wrap:wrap}.nav>.site-menu,.top>.site-menu,.header>.site-menu{display:flex;order:10;width:100%;gap:11px;justify-content:flex-start}.bar .nav>.site-menu{margin-top:-7px;padding-bottom:5px}.site-menu .menu-group{position:static}.site-submenu{left:0;transform:none;width:min(100%,335px)}}
 @media(prefers-reduced-motion:reduce){.site-menu summary span{transition:none}}
+
+/* EN | ES switch (i18n.js). The pressed look follows <html class="cw-es">, so it is right from the first paint. */
+.cw-lang{display:inline-flex;flex:none;align-items:center;--cwl-fg:currentColor;--cwl-line:#9cab95;--cwl-on:#162d24;--cwl-on-fg:#f8f9f2;--cwl-h:36px}
+.cw-lang button{min-width:40px;min-height:var(--cwl-h);margin:0;padding:0 .55rem;border:1px solid var(--cwl-line);background:transparent;color:var(--cwl-fg);font:700 .78rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.cw-lang button:first-child{border-radius:999px 0 0 999px;border-right-width:0}
+.cw-lang button:last-child{border-radius:0 999px 999px 0}
+html:not(.cw-es) .cw-lang [data-lang=en],html.cw-es .cw-lang [data-lang=es]{background:var(--cwl-on);border-color:var(--cwl-on);color:var(--cwl-on-fg);cursor:default}
+.cw-lang button:focus-visible{position:relative;z-index:1;outline:3px solid currentColor;outline-offset:2px}
+@media (hover:hover){html:not(.cw-es) .cw-lang [data-lang=es]:hover,html.cw-es .cw-lang [data-lang=en]:hover{background:color-mix(in srgb,currentColor 14%,transparent)}}
+@media (prefers-reduced-motion:reduce){.cw-lang button{transition:none}}
+/* Demo pages: the switch sits in the "fictional" notice bar, so the demo's own header stays as designed */
+.concept .cw-lang,.apex-site .top .cw-lang,.fieldstone-site .notice .cw-lang,.venue-notice .cw-lang{--cwl-h:30px;--cwl-line:#ffffff80;--cwl-on:#f4f6f7;--cwl-on-fg:#191b19;margin-left:auto}
+.apex-site .top .cw-lang{--cwl-line:#101721;--cwl-on:#101721;--cwl-on-fg:#a5e4ff}
+@media(max-width:640px){
+  .concept .cw-lang,.fieldstone-site .notice .cw-lang,.venue-notice .cw-lang{order:1}
+  .concept>.wrap>span,.fieldstone-site .notice>span,.venue-notice .venue-wrap>span{order:2;flex-basis:100%}
+}
+@media(max-width:790px){
+  .apex-site aside.top,.ortega-site .concept>.wrap{grid-template-columns:1fr auto;align-items:center}
+  .apex-site aside.top>span,.ortega-site .concept>.wrap>span{grid-column:1/-1;grid-row:2}
+  .ortega-site .concept .cw-lang{justify-self:end}
+}

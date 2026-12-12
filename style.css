@@ -34,3 +34,14 @@
 
 /* Accessibility: skip navigation, image sizing or footer tap targets. */
 .footer a:not(.brand){display:inline-flex;align-items:center;min-height:24px;padding-block:2px;box-sizing:border-box}
+
+/* EN | ES switch (i18n.js). The pressed look follows <html class="cw-es">, so it is right from the first paint. */
+.cw-lang{display:inline-flex;flex:none;align-items:center;--cwl-fg:currentColor;--cwl-line:#9cab95;--cwl-on:#162d24;--cwl-on-fg:#f8f9f2;--cwl-h:36px}
+.cw-lang button{min-width:40px;min-height:var(--cwl-h);margin:0;padding:0 .55rem;border:1px solid var(--cwl-line);background:transparent;color:var(--cwl-fg);font:700 .78rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.cw-lang button:first-child{border-radius:999px 0 0 999px;border-right-width:0}
+.cw-lang button:last-child{border-radius:0 999px 999px 0}
+html:not(.cw-es) .cw-lang [data-lang=en],html.cw-es .cw-lang [data-lang=es]{background:var(--cwl-on);border-color:var(--cwl-on);color:var(--cwl-on-fg);cursor:default}
+.cw-lang button:focus-visible{position:relative;z-index:1;outline:3px solid currentColor;outline-offset:2px}
+@media (hover:hover){html:not(.cw-es) .cw-lang [data-lang=es]:hover,html.cw-es .cw-lang [data-lang=en]:hover{background:color-mix(in srgb,currentColor 14%,transparent)}}
+@media (prefers-reduced-motion:reduce){.cw-lang button{transition:none}}
+.cw-lang-top{display:flex;justify-content:flex-end;width:min(1170px,calc(100% - 40px));margin:12px auto 0}

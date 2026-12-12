@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
- <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta charset="utf-8">
+<script>/* EN|ES: apply the saved choice or ?lang=es before first paint, see i18n.js */(function(h){var l=/[?&]lang=(es|en)\b/.exec(location.search);l=l&&l[1];try{if(l)localStorage.setItem("cw-lang",l);else l=localStorage.getItem("cw-lang")}catch(e){}if(l!=="es")return;h.lang="es";h.className+=" cw-es cw-wait";var d=document,s=d.createElement("script");s.src="/i18n-es.js?v=1";s.async=true;s.setAttribute("data-cw-es","");d.head.appendChild(s);s=d.createElement("style");s.textContent=".cw-wait body{visibility:hidden}";d.head.appendChild(s);setTimeout(function(){h.classList.remove("cw-wait")},3000)})(document.documentElement)</script>
+<script defer src="/i18n.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="theme-color" content="#211823">
  <meta name="description" content="Explore a fictional listening room and try its interactive assigned-seat box office.">
  <title>Juniper House · Live Music &amp; Box Office</title>
@@ -9,7 +11,7 @@
 </head>
 <body class="juniper-site">
 <a class="venue-skip" href="#main">Skip to content</a>
-<aside class="venue-notice"><div class="venue-wrap"><a href="./#work">Canyon Wake examples</a><span>Fictional venue · No payments or real reservations</span></div></aside>
+<aside class="venue-notice"><div class="venue-wrap"><a href="./#work">Canyon Wake examples</a><span>Fictional venue · No payments or real reservations</span><div class="cw-lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" lang="en" aria-pressed="true" title="English">EN</button><button type="button" data-lang="es" lang="es" aria-pressed="false" title="Español">ES</button></div></div></aside>
 <header class="venue-head"><div class="venue-wrap venue-nav">
 <a href="./venue.html" class="venue-brand"><span class="venue-stamp" aria-hidden="true">JH</span><span>Juniper House<small>THE LISTENING ROOM</small></span></a>
 <nav class="site-menu" aria-label="Main navigation">
