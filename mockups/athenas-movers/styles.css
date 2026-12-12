@@ -1296,3 +1296,54 @@ p, li, dd { text-wrap: pretty; }
 .show-notes .rev-sample { margin-bottom: .6rem; }
 @media (min-width: 900px) { html:not(.show-notes) .reviews .sec-head.row { grid-template-columns: 1fr; row-gap: .75rem; } }
 @media (min-width: 800px) { html:not(.show-notes) .foot-base { grid-template-columns: auto 1fr; } }
+
+
+/* ==========================================================================
+   Section A, structure (upgrade pass 2026-12-13, spec cw-site-maps\upgrade\athenas-movers.A.md)
+   Type tokens cover running text and UI labels only. The designed objects keep their own lettering:
+   the approved hero, the rate card, the clock dial and step numerals, the box label, the laurel seals and
+   why numerals, the motto band, the footer emblem/wordmark/column heads/honesty line, the contact call tiles.
+   ========================================================================== */
+:root {
+  --t-lead: clamp(1.125rem, 1.097rem + .1143vw, 1.2rem);   /* 18 at 390, 19.2 at 1440 */
+  --t-body: 1.0625rem;                                      /* 17 */
+  --t-small: .98rem;                                        /* 15.7 */
+  --t-label-size: .8rem;                                    /* Cinzel 12.8, UC, .10em */
+  --h3-card: clamp(1.25rem, 1.213rem + .152vw, 1.35rem);    /* 20 at 390, 21.6 at 1440 */
+  --h3-small: 1.12rem;                                      /* 17.9 */
+  --sec-pad: clamp(56px, 7.8vw, 112px);
+}
+
+/* A1 running text */
+.clock-head p, .sec-head > p:not(:has(.rev-sample)), .ah-copy > p, .q-intro { font-size: var(--t-lead); line-height: 1.6; }
+.rev p:first-child { font-size: var(--t-lead); line-height: 1.6; }
+.trade-body > p, .cs p { font-size: var(--t-body); line-height: 1.6; }
+.label-note, .why-stats span, .wm-cap, .either, .form-note, .fine, .foot-area, .map-key, .crumb { font-size: var(--t-small); }
+.why-stats span { line-height: 1.5; }
+/* A1 labels */
+.boxlabel dt, .zone-card .area-sub span, .at-addr > span { font-family: var(--display); font-size: var(--t-label-size); letter-spacing: .1em; text-transform: uppercase; }
+/* A1 headings: one H2 size, two H3 tiers */
+.ah-copy h2 { font-size: clamp(1.75rem, 4.6vw, 2.85rem); }
+.trade h3, .why h3, .faq-card h3 { font-size: var(--h3-card); }
+.trade h3 { padding-right: 0; }
+.area-sub, .picker .step legend, .qs-h { font-size: var(--h3-small); line-height: 1.2; }
+
+/* A2 one section rhythm (named exceptions: hero, motto band, contact page head, footer) */
+.clock-sec, .picker-sec, .why, .area-home, .area { padding-block: var(--sec-pad); }
+.services, .reviews, .faq { padding-block: calc(var(--sec-pad) + 10px) var(--sec-pad); }
+.quote-sec { padding-block: var(--sec-pad); }
+
+/* A4 service cards: photo, H3, text, list, then the link on one line across the row */
+.trade-body { display: flex; flex-direction: column; }
+.trade .text-link { margin-top: auto; }
+
+/* A6 header phone: a plain tel: link in the nav's face and size, not a button */
+@media (min-width: 1100px) {
+  .head-phone { padding: 0 .4rem; border: 0; font-size: 1rem; }
+}
+.head-phone:hover span, .head-phone:focus-visible span { text-decoration: underline; text-underline-offset: .2em; }
+/* A6 contact "Get directions": the same text link as the home page */
+.map-info .text-link { justify-self: start; }
+
+/* A9 town chips: 38 px on both pages */
+.area .towns li { border: 1px solid var(--mist); }
