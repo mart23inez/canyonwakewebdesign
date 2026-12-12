@@ -123,8 +123,8 @@
     none: ['Nothing added yet', 'Aún no agregas nada'], item: ['item', 'platillo'], items: ['items', 'platillos'],
     copied: ['Copied', 'Copiado'], copy: ['Copy list', 'Copiar lista'], more: ['More questions', 'Más preguntas'], fewer: ['Fewer questions', 'Menos preguntas'],
     less: ['One less', 'Uno menos'], plus: ['One more', 'Uno más'], hi: ['Hi! I’d like to order:', '¡Hola! Quisiera ordenar:'], notes: ['Notes', 'Notas'],
-    openNow: ['Open now · until ', 'Abierto · hasta las '], closedNow: ['Closed now · opens ', 'Cerrado · abre '],
-    today8: ['today at 8 am', 'hoy a las 8 am'], tom8: ['tomorrow at 8 am', 'mañana a las 8 am'], mid: ['midnight', 'medianoche'], eleven: ['11 pm', '11 pm'],
+    openNow: ['Open now · until ', 'Abierto · hasta '], closedNow: ['Closed now · opens ', 'Cerrado · abre '],
+    today8: ['today at 8 am', 'hoy a las 8 am'], tom8: ['tomorrow at 8 am', 'mañana a las 8 am'], mid: ['midnight', 'la medianoche'], eleven: ['11 pm', 'las 11 pm'],
     see: ['See your order', 'Ver tu pedido'], close: ['Close', 'Cerrar']
   };
   function t(k) { return T[k][lang === 'es' ? 1 : 0]; }
