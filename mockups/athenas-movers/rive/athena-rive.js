@@ -67,6 +67,6 @@
   var lazy = 'IntersectionObserver' in window ? new IntersectionObserver(function (es, io) {
     es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } });
   }, { rootMargin: '200px 0px' }) : null;
-  function go() { boxes.forEach(function (b) { if (b.dataset.sm === 'Mark' || !lazy) start(b); else lazy.observe(b); }); }
+  function go() { boxes.forEach(function (b) { if (!lazy) start(b); else lazy.observe(b); }); } // all pieces wait until near the viewport (keeps the 1.4 MB runtime off first load)
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();

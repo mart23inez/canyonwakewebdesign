@@ -143,6 +143,17 @@
       $$('.step', form).forEach(function (s) { var d = done[s.dataset.step]; s.classList.toggle('done', d); if (d) count++; });
       out('count').textContent = count;
       form.classList.toggle('is-packed', count === 3);
+      var sms = $('[data-sms]', form);
+      if (sms) {
+        var parts = [];
+        if (size) parts.push(T('Size') + ': ' + T(size));
+        var hv = items.filter(function (i) { return i !== 'None'; }).map(T).join(', ') || (items.length ? T('Nothing heavy') : '');
+        if (packing) hv = (hv ? hv + ' + ' : '') + T('packing & wrap');
+        if (hv) parts.push(T('Heavy') + ': ' + hv);
+        if (junk) parts.push(T('Junk') + ': ' + T(junk === 'No junk' ? 'No haul-away' : junk));
+        var body = T('Hi Athena’s Movers, I’d like a quote for a move.') + (parts.length ? ' ' + parts.join(' | ') + '.' : '') + ' ' + T('My town:') + ' ';
+        sms.setAttribute('href', 'sms:+19095527737?&body=' + encodeURIComponent(body));
+      }
       form.dispatchEvent(new CustomEvent('plan:change', { detail: { count: count, packed: count === 3, bump: !first } }));
     }
     form.addEventListener('change', function (e) {
@@ -162,6 +173,24 @@
     update(true);
     document.addEventListener('cwlang', function () { update(true); });
   });
+
+  /* ---- "You watch the clock" dial: the hand sweeps from step 3 (clock starts) to step 4 (clock stops), once, on view ---- */
+  $$('[data-clock]').forEach(function (el) {
+    if (reduce || !('IntersectionObserver' in window)) return; // static default is the finished drawing
+    if (el.getBoundingClientRect().top < window.innerHeight * .8) return; // already on screen at load: leave it finished
+    el.classList.add('mc-armed');
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { io2.disconnect(); requestAnimationFrame(function () { el.classList.add('mc-play'); }); } });
+    }, { threshold: .55 });
+    io2.observe(el);
+  });
+
+  /* ---- header: a quiet shadow once the page scrolls ---- */
+  var head = $('.site-head');
+  if (head) {
+    var onS = function () { head.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onS, { passive: true }); onS();
+  }
 
   /* ---- plain quote form: fills in a move label sent from the picker, checks the required fields, shows a confirmation card ---- */
   $$('[data-quote]').forEach(function (form) {
@@ -192,13 +221,17 @@
       if (!location.hash) { var qs = $('#quote'); if (qs) setTimeout(function () { qs.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 60); }
     }
 
+    // trades form: name + town + phone OR email (one is enough) + one open box
+    var emailF = $('[name="email"]', form), phoneF = $('[name="phone"]', form);
     var RULES = {
       name: function (v) { return v ? '' : 'Please add your name.'; },
-      email: function (v) { return !v ? 'Please add an email so the crew can reply.' : (/^\S+@\S+\.\S+$/.test(v) ? '' : 'That email looks incomplete, e.g. name@example.com.'); },
-      town: function (v) { return v ? '' : 'Which town or ZIP is the job in?'; }
+      town: function (v) { return v ? '' : 'Which town or ZIP is the job in?'; },
+      phone: function (v) { return (v || emailF.value.trim()) ? '' : 'Add a phone number or an email so the crew can reply.'; },
+      email: function (v) { return !v || /^\S+@\S+\.\S+$/.test(v) ? '' : 'That email looks incomplete, e.g. name@example.com.'; }
     };
+    emailF.addEventListener('input', function () { if (phoneF.getAttribute('aria-invalid') === 'true') check(phoneF); });
     var sentPhone = '';
-    function showPhone() { $('[data-sent-phone]', card).textContent = sentPhone ? (isES() ? ' o una llamada al ' : ' or a call to ') + sentPhone : ''; }
+    function showPhone() { $('[data-sent-phone]', card).textContent = sentPhone ? (isES() ? ' al ' : ' at ') + sentPhone : ''; }
     document.addEventListener('cwlang', function () {
       renderPlan(); showPhone();
       $$('[aria-invalid="true"]', form).forEach(function (f) { if (RULES[f.name]) check(f); });
@@ -225,7 +258,7 @@
       if (firstBad) { firstBad.focus(); return; }
       // Mockup: nothing is sent. Show the confirmation card instead.
       var name = $('[name="name"]', form).value.trim().split(/\s+/)[0];
-      var phone = $('[name="phone"]', form).value.trim();
+      var phone = phoneF.value.trim() || emailF.value.trim();
       $('[data-sent-name]', card).textContent = name ? ', ' + name : '';
       sentPhone = phone; showPhone();
       form.hidden = true; card.hidden = false;
