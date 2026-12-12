@@ -745,3 +745,26 @@ html:not(.js) .rev-ctl, .rev-row:not(.mq-on) + .rev-ctl { display: none; }
 /* the live map: the iframe's own ring is clipped by its rounded frame, so the frame carries the ring (lake on the white card, 6.5:1).
    Chrome matches neither :focus nor :focus-visible on the iframe once the map holds focus, so script.js sets .is-focus on a Tab */
 .map-frame.is-focus, .map-frame:has(iframe:focus-visible) { outline: 3px solid var(--lake); outline-offset: 2px; }
+
+/* ============================================================
+   Type-snap follow-up 2, 2026-12-13 (strict skip list ".brand, .f-word, .tk-code"; only the ticket's code pill is ticket art).
+   The ticket and the preview caption are working UI, so they take the page's tokens. The ticket keeps its own voice
+   (UC tracked dt, the light title) at the token sizes.
+   ============================================================ */
+.tk-rows dt { font-size: var(--t-label); }                          /* 11.84 -> 12.16 */
+.pv-cap, .tk-hint .quiet { font-size: var(--t-label); }             /* 12.8 -> 12.16 */
+.tk-hint { font-size: var(--t-small); text-wrap: balance; }         /* 13.44 -> 15.2 / 14.72: the booking instruction stays readable */
+.btn-book { font-size: var(--t-body); }                             /* 16 -> 17 (the hero button keeps its 16) */
+.tk-title { font-size: 1.4rem; }                                    /* 21.6 -> 22.4, the H3 size */
+.tk-rows, .tk-time, .tk-price { font-size: var(--t-small); }        /* 15.2 at 1440, 14.72 under 1000 px */
+
+/* Fresh Eyes site-11 must-fixes (B's paint, folded into follow-up 2) */
+/* 1. a horizontal scroller clips on both axes, so the cards' one-light shadow (about 32 px deep) was cut flat at 18 px.
+   40 px of room, given back with a negative margin, so nothing below moves. (The figcaption padding stays as it is.) */
+.strip { padding-bottom: 40px; margin-bottom: -22px; }
+/* 2a. the builder leaves the way it came in: the same lake wave, mirrored, in the salon's top colour (sits in the bottom padding) */
+.build::after { top: auto; bottom: -1px; z-index: 1; height: clamp(22px, 2.8vw, 40px); background: var(--porcelain-2); transform: scaleY(-1);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C120 46 240 46 360 30s240-16 360 0 240 16 360 0 240-16 360 0V0H0z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C120 46 240 46 360 30s240-16 360 0 240 16 360 0 240-16 360 0V0H0z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+/* 2b. salon -> reviews: light to light, so a short fade from the salon's porcelain instead of a second wave (sits in the top padding) */
+.reviews::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: clamp(40px, 5vw, 72px); background: linear-gradient(180deg, var(--porcelain), rgba(244, 246, 245, 0)); pointer-events: none; }
