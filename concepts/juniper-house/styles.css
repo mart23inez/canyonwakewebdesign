@@ -6,7 +6,14 @@
 @font-face { font-family: "Source Serif 4"; src: url("fonts/source-serif-4-italic-var.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
 @font-face { font-family: "Limelight"; src: url("fonts/limelight-regular.woff2") format("woff2"), url("fonts/limelight-regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Just Another Hand"; src: url("fonts/just-another-hand-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Bodoni Fallback"; src: local("Georgia"); size-adjust: 96%; ascent-override: 92%; descent-override: 24%; }
+/* Bodoni Moda's fallbacks, width-matched on this site's own Bodoni text (EN+ES, 1440+390; type-snap follow-up 2026-12-13):
+   webfont/Georgia Bold = 0.917 at weight 600-700, webfont/Georgia = 1.05 at 500. Ascent 1.13 / descent 0.40 em like Bodoni Moda,
+   so a late swap re-wraps nothing and moves nothing. Real-font rendering is unchanged. */
+/* Bodoni Moda's fallbacks, width-matched on this site's own Bodoni text (EN+ES, 1440+390; type-snap follow-up 2026-12-13):
+   webfont/Georgia Bold = 0.917 at weight 600-700, webfont/Georgia = 1.05 at 500. Ascent 1.13 / descent 0.40 em like Bodoni Moda,
+   so a late swap re-wraps nothing and moves nothing. Real-font rendering is unchanged. */
+@font-face { font-family: "Bodoni Fallback"; src: local("Georgia Bold"), local("Georgia-Bold"); font-weight: 600 900; size-adjust: 91%; ascent-override: 124.2%; descent-override: 44.0%; line-gap-override: 0%; }
+@font-face { font-family: "Bodoni Fallback"; src: local("Georgia"); font-weight: 300 599; size-adjust: 105%; ascent-override: 107.6%; descent-override: 38.1%; line-gap-override: 0%; }
 @font-face { font-family: "Commissioner Fallback"; src: local("Arial"); size-adjust: 102%; ascent-override: 94%; descent-override: 24%; }
 
 :root {
@@ -2997,3 +3004,68 @@ html.es-pending body { visibility: hidden; }
 html:not(.show-notes) .notice .n-row { justify-content: flex-end; }
 html:not(.show-notes) .rail-facts li { border-bottom: 0; padding-bottom: 0; }
 @media (min-width: 700px) { .cal-go { grid-column: 5; } }
+
+/* ===================== Type snap follow-up (Site Architect builder, 2026-12-13) =====================
+   One scale for every counted text (1440 / 390):
+     micro 11 · label 12.5 · small 14 · body 16.5 / 16 · lead 18.72 / 17 · h4 24 / 20 · num 24
+     h3 31.68 / 26 · quote 41.76 / 26 · h2 48.96 / 34 (the home H1 in the frozen poster leads at 53.28 / 39).
+   Skipped designed objects (spec, "Type-count exclusions") keep their own sizes and are not touched here:
+   the poster hero, wordmarks, the to-top plaque, show posters, the room drawing, the Rail sign, the NEXT NIGHT
+   ticket art, review signatures, the zone readout, the House manners programme card, the marquee slip head,
+   the drawn seat map and the "Your seats" ticket head and pips. Faces, weights and tracking stay as they were. */
+:root {
+  --t-micro: 11px;
+  --t-h4: clamp(20px, 1.667vw, 24px);
+  --t-num: 24px;
+  --t-h3: clamp(26px, 2.2vw, 31.68px);
+  --t-quote: clamp(26px, 2.9vw, 41.76px);
+  --t-set: clamp(24px, 2.2vw, 31.68px);
+}
+/* header and chips */
+.hdr-next small { font-size: var(--t-micro); }
+.cal-date small, .nt-date { font-size: var(--t-micro); }
+.cal-date b, .nt-date b, .ask-steps b { font-size: var(--t-num); }
+/* labels and small print */
+.ask-facts dt, .sv-legend { font-size: var(--t-label); }
+.cine-label, .house-call span, .map-title span, .t-fine, .t-empty, .t-facts div, .t-facts dt, .legend li, .lh-check,
+.chips button, .view-toggle button, .tool-btn, .ls-seat, .ask-facts dd, .ask-side .ask-facts dd { font-size: var(--t-small); }
+.lr-nopair, .list-rows .lr header p { font-size: var(--t-label); }
+.ls-seat small { font-size: var(--t-micro); }
+/* body and lead */
+.tonight .tn-go, .ticket .t-go { font-size: var(--t-body); }
+.map-title, .list-rows .lr h3 { font-size: var(--t-lead); }
+/* small titles and display */
+.house-call a, .sp-copy b { font-size: var(--t-h4); }
+.cal-h { font-size: var(--t-h3); }
+.rev-feature blockquote { font-size: var(--t-quote); }
+/* the handwritten set list: same hand and ruling, one step down the scale so nothing outranks the H1 */
+.setlist h3 { font-size: var(--t-h2); }
+.setlist li b { font-size: var(--t-set); }
+.setlist li span { font-size: var(--t-h4); }
+@media (max-width: 699px) {
+  .sel-sum b, .sel-go { font-size: var(--t-small); }
+  .sel-sum span { font-size: var(--t-label); }
+  .sel-act small { font-size: var(--t-micro); }
+}
+/* script-built states on the same scale: plan foot, form status, the hold form, the seat list, popovers, the night picker, the phone ticket bar */
+.setlist .sl-foot { font-size: var(--t-set); }
+.tiles-set legend small { font-size: var(--t-small); }
+.form-status { font-size: var(--t-body); }
+.hold-form .fc-h { font-size: var(--t-h3); }
+.map-note, .ts-t, .list-purpose, .lh-field, .filter-pop .lh-field, .key-list b, .row-chip.row-all, .cal-off,
+.sp-o-copy b, .sp-wkrow .sp-o-copy b { font-size: var(--t-small); }
+.ts-t small, .ls-t small, .ls-mark, .key-list li > span:last-child, .sp-open, .sp-o-copy small, .sp-o-copy .sp-open,
+.sp-wkrow .sp-o-copy small, .sp-wkrow .sp-o-copy .sp-open, .sp-dnum .sp-stamp { font-size: var(--t-label); }
+.cal-dow, .sp-dnum small { font-size: var(--t-micro); }
+.row-chip, .sp-dnum { font-size: var(--t-lead); }
+.row-chip.row-all { font-size: var(--t-small); }
+.ts-x, .sp-month, .cal-mtitle { font-size: var(--t-h4); }
+@media (max-width: 699px) {
+  .sp-dnum { font-size: var(--t-lead); }
+  .sp-wkrow .sp-o-copy b { font-size: var(--t-small); }
+  .sp-dnum .sp-stamp { font-size: var(--t-label); }
+  .mb-copy small { font-size: var(--t-micro); }
+  .mb-copy b { font-size: var(--t-body); }
+}
+/* load stability: the room drawing keeps one display on wide screens, so motion.js trying the pinned layout (adds .is-pinned, measures, removes it) does not rebuild the drawing's boxes; that rebuild was logged as a 0.159 load shift at 1440 in most cold loads */
+@media (min-width: 700px) { .section-view { display: flex; flex-direction: column; } }

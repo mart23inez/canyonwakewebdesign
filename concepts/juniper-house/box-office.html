@@ -14,7 +14,7 @@
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <script>(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)/.exec(location.search),l=m?m[1]:localStorage.getItem('jh-lang');if(l==='es'){d.lang='es';d.className+=' es-pending';var p=document.createElement('link');p.rel='preload';p.as='script';p.href='es.js?v=81upA';document.head.appendChild(p);setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=upB1">
+<link rel="stylesheet" href="styles.css?v=upTS1">
 <script src="script.js?v=83ll" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
@@ -70,7 +70,7 @@
         <p class="sp-label" id="sp-label">Your night</p>
         <div class="sp-bar">
           <button type="button" class="sp-step" id="sp-prev" aria-label="Previous night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <button type="button" class="sp-current" id="sp-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sp-panel" aria-describedby="sp-label"></button>
+          <button type="button" class="sp-current" id="sp-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sp-panel" aria-describedby="sp-label"><!-- same lines as the night box-office.js writes here, so the picker keeps its height when it fills in --><span class="nt-date" aria-hidden="true"><b>&nbsp;</b>&nbsp;</span><span class="sp-copy" aria-hidden="true"><small>&nbsp;</small><b>&nbsp;</b><span>&nbsp;</span></span></button>
           <button type="button" class="sp-step" id="sp-next" aria-label="Next night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
         <div class="sp-scrim" id="sp-scrim" hidden></div>
@@ -89,7 +89,7 @@
           <div class="cal-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
           <ul class="sp-list" id="sp-list" role="listbox" aria-label="Upcoming sample nights" tabindex="-1"></ul>
         </div>
-        <p class="sp-count" id="sp-count"></p>
+        <p class="sp-count" id="sp-count">&nbsp;</p>
       </div>
     </div>
   </section>
