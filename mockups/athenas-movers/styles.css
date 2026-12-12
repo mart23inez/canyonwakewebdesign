@@ -1328,7 +1328,7 @@ p, li, dd { text-wrap: pretty; }
    why numerals, the motto band, the footer emblem/wordmark/column heads/honesty line, the contact call tiles.
    ========================================================================== */
 :root {
-  --t-lead: clamp(1.125rem, 1.097rem + .1143vw, 1.2rem);   /* 18 at 390, 19.2 at 1440 */
+  --t-lead: clamp(1.12rem, 1.0903rem + .1219vw, 1.2rem);   /* 17.9 at 390, 19.2 at 1440 (type-snap: 18 -> 17.9) */
   --t-body: 1.0625rem;                                      /* 17 */
   --t-small: .98rem;                                        /* 15.7 */
   --t-label-size: .8rem;                                    /* Cinzel 12.8, UC, .10em */
@@ -1370,3 +1370,42 @@ p, li, dd { text-wrap: pretty; }
 
 /* A9 town chips: 38 px on both pages */
 .area .towns li { border: 1px solid var(--mist); }
+
+/* ==========================================================================
+   Type-snap follow-up (2026-12-13, spec cw-site-maps\upgrade\athenas-movers.md, "Type-snap follow-up").
+   Every visible size lands on one of: 12.8 label, 15.7 small, 17 body, 17.9 small H3 / lead at 390,
+   19.2 lead, 20 / 21.6 card H3, 24 figure, the H2 and the H1. Not counted: the frozen home hero (never resized),
+   and the designed objects in the spec's exclusion list (rate card, clock dial, box label, the two wordmarks,
+   the motto quote).
+   ========================================================================== */
+:root {
+  --t-lede: clamp(1.12rem, 1.0346rem + .3505vw, 1.35rem);  /* 17.9 at 390, 21.6 at 1440: page ledes share the card H3 step */
+  --t-figure: 1.5rem;                                      /* 24: numerals and the FAQ-card phone */
+}
+/* 12.8: the EN/ES buttons (11.8 -> 12.8) and the call-tile sub-labels (13.6 -> 12.8) */
+@media (min-width: 360px) { .lang-btn { font-size: var(--t-label-size); } }
+.call-tile small, .drawer-lang .dl-label { font-size: var(--t-label-size); }
+/* 15.7: review meta (14.1), the footer line (14.7), nav, header phone, quiet buttons, planner step numerals,
+   the text-us pill (16; the frozen hero's proof list stays 16), form errors and the text-us panel (14.1 / 14.7) */
+.rev-who, .foot-base, .main-nav a, .head-phone, .menu-btn, .btn-quiet, .step-no, .tu-btn,
+.field-err, .tu-title, .tu-note, .tu-actions a, .tu-actions button, .drawer-lang .lang-btn { font-size: var(--t-small); }
+@media (min-width: 1100px) { .head-phone { font-size: var(--t-small); } }
+/* 17: the phone call bar (16.8) and the motto note on desktop (16.8) */
+.callbar a { font-size: var(--t-body); }
+/* A4 kept: at 15.7 one Spanish review name ("Mudanza de 2 recámaras, Redlands") wraps to two lines in the phone
+   scroll row. Quote and name share subgrid rows, so every name starts on one top (no ellipsis, nothing cut). */
+@media (max-width: 759px) {
+  .rev-list { grid-template-rows: auto auto; row-gap: 0; }
+  .rev-list > .rev { grid-row: span 2; display: grid; grid-template-rows: subgrid; row-gap: 0; }
+}
+@media (min-width: 900px) { .motto-note { font-size: var(--t-body); } }
+/* 17.9: FAQ questions (18), clock step numerals (18.4), footer column heads (16.8), the text tile (18.4) */
+.faq-item summary, .cs-no, .foot-h, .ct-text { font-size: var(--h3-small); }
+/* the contact page-head lede: 20.8 -> 21.6 at 1440, 18 -> 17.9 at 390. The home hero is frozen (President,
+   2026-12-13): its lede and proof list keep their sizes, so this is scoped to .c-hero. */
+.c-hero .lede { font-size: var(--t-lede); }
+/* 20 / 21.6: the FAQ-card 5% seal takes the card H3 token; the phone drawer links (20.8) too */
+.fc-badge span, .drawer nav a { font-size: var(--h3-card); }
+/* 24: why numerals, the why seal 5% (25.6), the FAQ-card phone (25.6), the text-us panel number (24.8) */
+.why-stats b, .laurel-badge span, .fc-phone a, .tu-num { font-size: var(--t-figure); }
+.fc-badge span { font-size: var(--h3-card); }
