@@ -55,6 +55,12 @@
   --font-text: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
   --gut: clamp(18px, 3.5vw, 72px);
   --pad: clamp(72px, 8vw, 136px);
+  --sec-pad: var(--pad);   /* upgrade A2 (2026-12-13): the one section rhythm, 115.2 at 1440 and 72 at 390 */
+  /* upgrade A1 (2026-12-13): running text and UI labels use these four; designed objects keep their own lettering */
+  --t-lead: clamp(1.0625rem, 1rem + .3vw, 1.25rem);   /* 20 / 17.2 */
+  --t-body: 1.0625rem;                                 /* 17 */
+  --t-small: .9375rem;                                 /* 15 */
+  --t-label: .8125rem;                                 /* 13, w700 UC .16em */
   --ease: cubic-bezier(.22, .8, .24, 1);
   /* lit plaster relief, generated in the browser from an SVG filter: fractal noise lit by a low distant light */
   --relief: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='f' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23ffffff' surfaceScale='2.2' diffuseConstant='1.05'%3E%3CfeDistantLight azimuth='210' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
@@ -381,7 +387,7 @@ p.on-dark, p.on-chalk { max-width: 40rem; }
 .areas::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .55; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520' fill='none' stroke='%237E8A99' stroke-opacity='.35' stroke-width='1.2'%3E%3Cpath d='M-20 120C80 60 160 170 260 110S440 40 540 90'/%3E%3Cpath d='M-20 170C90 110 170 220 270 160S450 90 540 140'/%3E%3Cpath d='M-20 230C100 170 180 280 280 220S460 150 540 200'/%3E%3Cpath d='M-20 300C110 250 190 350 290 290S470 220 540 270'/%3E%3Cpath d='M-20 380C120 330 200 430 300 370S480 300 540 350'/%3E%3Cpath d='M-20 460C130 410 210 510 310 450S490 380 540 430'/%3E%3Cpath d='M-20 40C70 0 150 100 250 40S430 -20 540 20'/%3E%3C/svg%3E") 0 0 / 520px 520px; }
 .areas::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--relief) 0 0 / 280px 280px; mix-blend-mode: multiply; opacity: .2; pointer-events: none; }
 .kicker-ink { color: var(--cta); }
-.areas-tx .sec-h { margin-top: 12px; }
+.areas-tx .sec-h { margin-top: 0; }   /* upgrade A3: the "Service area" kicker above it is cut */
 .areas-grid { display: grid; gap: 48px clamp(40px, 5vw, 100px); align-items: center; }
 @media (min-width: 1000px) { .areas-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
 .area-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin-block: 30px 26px; }
@@ -1370,7 +1376,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; z-index:
 @media (min-width: 1000px) {
   .story-grid { align-items: stretch; }
   .story .story-emboss { bottom: -.12em; font-size: clamp(9rem, 3rem + 11vw, 18rem); }
-  .story .story-tx { padding-bottom: clamp(70px, 7vw, 130px); }
+  .story .story-tx { padding-bottom: calc(clamp(70px, 7vw, 130px) + .32 * clamp(9rem, 3rem + 11vw, 18rem)); }   /* upgrade 2026-12-13: the fact cards sit above LOCAL., never on its letters */
   .story-side { display: flex; flex-direction: column; }
   .story-side .ways { flex: 1; grid-auto-rows: 1fr; }
   .story-side .ways li { align-content: center; }
@@ -1390,12 +1396,27 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; z-index:
   .cine.cine-live .cine-steps li span strong { font-size: clamp(1.3rem, .95rem + .65vw, 1.65rem); margin: 0; }
 }
 @media (max-width: 999px) { .story .story-emboss { opacity: .5; } }
-/* r12: when space is short, only the active step shows its sentence; its row grows (eased) to fit it */
-.cine.cine-live .cine-steps li { transition: background-color .3s ease, color .3s ease, flex-grow .4s cubic-bezier(.22, 1, .36, 1); }
+/* r12: when space is short, only the active step shows its sentence and its row looks 2.3 times taller.
+   A0 (2026-12-13): that growth used to be flex-grow plus a font-size switch, which reflowed every row on each
+   chapter (about 60 small layout shifts). Now every row keeps one fixed box (the active height) and motion.js places
+   the rows, numerals and dividers with transforms (--ty, --nb, --lb). Sentences are always laid out and only change
+   colour, so nothing changes size when the chapter changes. Same look, same eased .4s move. */
+.cine.cine-live .cine-steps li { transition: background-color .3s ease, color .3s ease; }
 @container (max-height: 620px) {
-  .cine.cine-live .cine-steps li.is-on { flex-grow: 2.3; }
-  .cine.cine-live .cine-steps li.is-on span { font-size: clamp(.875rem, .78rem + .2vw, 1rem); }
+  .cine.cine-live .cine-steps { position: relative; display: block; border-top: 1px solid rgb(255 255 255 / .1); }
+  .cine.cine-live .cine-steps li, .cine.cine-live .cine-steps li:first-child { position: absolute; left: 0; right: 0; top: 0; height: var(--ha, 0px); border: 0; transform: translateY(var(--ty, 0px));
+    transition: background-color .3s ease, color .3s ease, transform .4s cubic-bezier(.22, 1, .36, 1); }
+  .cine.cine-live .cine-steps li span { font-size: clamp(.875rem, .78rem + .2vw, 1rem); color: transparent; }
+  .cine.cine-live .cine-steps li.is-on span { color: #E1E7EC; }
+  .cine.cine-live .cine-steps li b { transform: translateY(var(--nb, 0px)); transition: color .3s ease, transform .4s cubic-bezier(.22, 1, .36, 1); }
+  .cine.cine-live .cine-steps li::before { bottom: auto; height: calc(var(--ha, 0px) - 16px); }
+  .cine.cine-live .cine-steps li::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgb(255 255 255 / .1); transform: translateY(var(--lb, 0px)); transition: transform .4s cubic-bezier(.22, 1, .36, 1); }
 }
+/* A0: the scene is held by CSS sticky inside a tall track (motion.js adds the track only when motion runs).
+   Track = the scene's own height plus the scroll length: 160% of the screen at 700px and up, 130% below. */
+.cine-track { position: relative; height: calc(100svh + 130vh); }
+@media (min-width: 700px) { .cine-track { height: calc(100svh + 160vh); } }
+.cine-track > .cine.cine-live { position: sticky; top: 0; }
 
 /* ===== r13: footer photo credits in a native <details> toggle (keyboard-operable; the text stays in the DOM) */
 .foot-credits { margin: 0 0 12px; }
@@ -1822,3 +1843,49 @@ p, li, blockquote p { text-wrap: pretty; }
 .dark .rev-sample, .reviews-dark .rev-sample { color: var(--on-ink-2); }
 @media (min-width: 1000px) { .sec-head.split .rev-sample { grid-column: 1; grid-row: 2; } }
 @media (max-width: 899px) { .utility { grid-template-columns: .8fr .8fr 1.4fr; } .utility a { white-space: nowrap; } }
+
+/* =====================================================================================================
+   UPGRADE 2026-12-13 · section A (structure), spec cw-site-maps/upgrade/bluechalk.md. Only the rules that
+   must beat the earlier layers live here; tokens are in the first :root. Designed objects keep their own
+   lettering: the hero, the "From hole to gone" scene, PATCHED./LOCAL., the map, the texture swatches, the
+   trust plate titles, the town names, the 01-04 / 01-03 outline numerals and the logo lockups.
+   ===================================================================================================== */
+/* A1 type tokens: running text */
+.svc-lead { font-size: var(--t-lead); line-height: 1.55; }
+.worry .wo p, .price-plate li { font-size: var(--t-body); line-height: 1.6; }
+.svc-ask .text-link, .areas-cta { font-size: var(--t-body); }
+.rv-who, .rv-who span:last-child, .rv-cap, .rv-hint, .f-reach .reach-note, .ph-s, .deep > summary small,
+.svc-facts p, .svc-facts li { font-size: var(--t-small); }
+@media (min-width: 900px) { .topbar { font-size: var(--t-small); } }
+.area-list span { font-size: var(--t-label); }   /* town sub-lines are caption lines, 13 like the home page's */
+/* A1 labels: one 13 px UC tier */
+.foot-k, .jump-k { font-size: var(--t-label); }
+/* A1 heading tiers: one card tier (35.2 / 27.2), one panel tier (20, w900) */
+.worry .wo h3, .pp-k { font-size: clamp(1.7rem, 1.3rem + 1vw, 2.3rem); }
+.tf-k, .fa-k, .es-k, .svc-facts h3, .deep > summary span, .seq figcaption b { font-size: 1.25rem; font-weight: 900; }
+/* A1 small snaps onto the tiers (within 4%): form button 18.4 -> 18, avatar initials 17.6 -> 17, step badges
+   15.2 -> 15, jump numerals 16.8 -> 17, about fact titles 17.6 -> 18, photo-guide labels 16 -> 17 */
+.tc-b { font-size: 1.125rem; }
+.rv-in, .jump a b, .est-shots figcaption b { font-size: var(--t-body); }
+.est-next span { font-size: var(--t-small); }
+.story-facts dt { font-size: 1.125rem; }
+/* A9 one text-link style: 17 w700 with the blue underline, on all three pages */
+.text-link { font-weight: 700; }
+
+/* A2 one section rhythm: the reviews band ends on --sec-pad like the rest (the mesh tape hangs below the seam either way) */
+.page-home .reviews-s { padding-bottom: var(--sec-pad); }
+
+/* A4 card anatomy: photo, title, text, list and link each start on one line across the three service cards */
+@media (min-width: 1024px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0; }
+  .cards > .card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .cards > .card > .card-link { margin-top: 0; align-self: start; justify-self: start; }
+}
+/* A4 trust strip: icon and words sit at the top of each cell, so the four titles share one line */
+@media (min-width: 700px) { .trust li { align-items: flex-start; } }
+
+/* A5 rows: the home reviews row starts on the 18 px gutter on phones (the list's -18 px margin cancelled it);
+   the glide itself still runs edge to edge */
+@media (max-width: 699px) { .page-home .reviews-s .rv-glide .rv-cards { margin-inline: 0; } }
+/* A5 the services map key goes 2 + 2 on phones, never 3 + 1 */
+@media (max-width: 599px) { .map-key { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; } }

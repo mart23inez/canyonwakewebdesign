@@ -1,6 +1,6 @@
 /* Bluechalk motion layer (video-skills round). Rules: DESIGN.md > Motion.
    - Lenis smooth scroll (wheel only; touch stays native), driven by the GSAP ticker so ScrollTrigger stays in sync.
-   - One cinematic moment: "From hole to gone" (#disappear), pinned for ~1.4 screens and scrubbed by scroll.
+   - One cinematic moment: "From hole to gone" (#disappear), held on screen by CSS sticky inside a tall track and scrubbed by scroll.
    - Micro-interactions: magnetic hero CTA, cursor spotlight on navy card sets, header that tightens, back-to-top.
    Everything is skipped under prefers-reduced-motion; the page is complete without any of it. */
 (function () {
@@ -32,6 +32,11 @@
     var steps = cine.querySelectorAll('.cine-steps li');
     var frame = cine.querySelector('.cine-frame');
     var CH = ['Cut', 'Tape', 'Mud', 'Texture', 'Paint', 'Gone'];
+    /* A0 (2026-12-13): no JS pin. The scene sits in a tall track and sticks with CSS (position: sticky), so it never
+       swaps between fixed and in-flow position (that swap scored a 1.0 layout shift at each end of the old pin).
+       The track only exists with motion on; reduced motion keeps the plain section and its still grid. */
+    var track = document.createElement('div'); track.className = 'cine-track';
+    cine.parentNode.insertBefore(track, cine); track.appendChild(cine);
     cine.classList.add('cine-live');
     /* r13: the stage photos were lazy and hidden until their step, so a fast jump could land on a frame whose photo
        hadn't loaded (a near-black frame). Load + decode them all now, and keep the frame's own background set to the
@@ -50,9 +55,40 @@
     var line = document.createElement('div'); line.className = 'cine-line'; line.setAttribute('aria-hidden', 'true'); line.innerHTML = '<span></span>';
     frame.appendChild(chap); cine.appendChild(line);   /* r11: chapter label lives inside the frame */
     var lineFill = line.firstChild, last = -1;
+    /* A0 item 2: in a short scene the active step still looks taller, but no row changes size or reflows. Every row
+       keeps one box (the active row's height) and is placed with transforms; inactive rows show a one-unit
+       window centred on their title. Transforms aren't layout, so switching chapters can't shift anything. */
+    var list = cine.querySelector('.cine-steps'), placeQ = 0;
+    function placeSteps() {
+      placeQ = 0;
+      if (!list || !steps.length) return;
+      if (getComputedStyle(steps[0]).position !== 'absolute') {   /* tall scene: plain equal rows, nothing to place */
+        list.style.removeProperty('--ha');
+        steps.forEach(function (li) { ['--ty', '--nb', '--lb'].forEach(function (p) { li.style.removeProperty(p); }); });
+        return;
+      }
+      /* the same sizes the old flex rows had: each row is its padding + 1px rule (p) plus a share of the rest,
+         one share for a resting row and 2.3 for the active one */
+      var cs = getComputedStyle(steps[0]), p = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 1;
+      var g = (list.clientHeight - steps.length * p) / (steps.length - 1 + 2.3), hI = p + g, hA = p + 2.3 * g, on = Math.max(0, last);
+      list.style.setProperty('--ha', hA.toFixed(2) + 'px');
+      steps.forEach(function (li, k) {
+        var st = li.querySelector('strong'), b = li.querySelector('b');
+        var tc = st.offsetTop + st.offsetHeight / 2, bc = b.offsetTop + b.offsetHeight / 2;
+        var top = k * hI + (k > on ? hA - hI : 0), half = (hI - 1) / 2;
+        var ty = k === on ? top : top + half - tc;
+        li.style.setProperty('--ty', ty.toFixed(2) + 'px');
+        li.style.setProperty('--nb', (k === on ? 0 : tc - bc).toFixed(2) + 'px');
+        li.style.setProperty('--lb', (k === on ? hA - 1 : tc + half).toFixed(2) + 'px');
+      });
+    }
+    function queuePlace() { if (!placeQ) placeQ = requestAnimationFrame(placeSteps); }
+    window.addEventListener('resize', queuePlace);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queuePlace);
     function setChapter(i) {
       if (i === last) return; last = i;
       steps.forEach(function (li, k) { li.classList.toggle('is-on', k === i); li.classList.toggle('is-done', k < i); });
+      placeSteps();
       var CHES = ['Cortar', 'Cinta', 'Masilla', 'Textura', 'Pintura', 'Listo'];
       chap.innerHTML = '<span>' + (i < 9 ? '0' : '') + (i + 1) + '</span> ' + (window.CWI18N && window.CWI18N.lang === 'es' ? CHES[i] : CH[i]);
       gsap.fromTo(chap, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power2.out', overwrite: true });
@@ -74,12 +110,13 @@
       .to(cine.querySelectorAll('.cine-tx'), { autoAlpha: 0.25, duration: 0.6 }, 5.05) /* Gone */
       .to(figs, { scale: 1.14, duration: 0.95 }, 5.05);
     var mm = gsap.matchMedia();
-    mm.add({ wide: '(min-width: 700px)', narrow: '(max-width: 699px)' }, function (ctx) {
+    /* the scroll length lives in CSS now (.cine-track: 160% of the screen at 700px and up, 130% below); the trigger
+       only scrubs the timeline across the track, with the same scrub feel as before */
+    mm.add({ wide: '(min-width: 700px)', narrow: '(max-width: 699px)' }, function () {
       ScrollTrigger.create({
-        trigger: cine,
+        trigger: track,
         start: 'top top',
-        end: ctx.conditions.wide ? '+=160%' : '+=130%',
-        pin: true,
+        end: 'bottom bottom',
         scrub: 0.3,
         animation: tl,
         invalidateOnRefresh: true,
