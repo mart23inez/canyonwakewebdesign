@@ -431,3 +431,5 @@ html.i18n-wait body{visibility:hidden}
   .pm-call a:hover{border-color:rgba(255,255,255,.45)}
   .pm-call span{margin-left:4px;color:#9aa1ab;font-size:13px}
 }
+/* launch look (2026-12-12): the top concept bar is an owner note, so the fixed header sits at the very top from the first frame (no slide up when script.js measures the hidden bar) */
+html:not(.show-notes) .site-head{top:0}
