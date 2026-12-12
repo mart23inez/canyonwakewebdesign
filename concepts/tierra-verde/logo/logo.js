@@ -31,7 +31,10 @@
     mq.addEventListener('change', on);
   }
   function start() {
-    loadScript('logo/vendor/rive.js').then(function () {
+    // upgrade B3 (2026-12-13): one shared runtime promise, so the service-medallion loader (logo/icons.js, after the
+    // icons .riv is published) never fetches or runs rive.js a second time
+    if (!window.__rvRuntimeP) window.__rvRuntimeP = loadScript('logo/vendor/rive.js');
+    window.__rvRuntimeP.then(function () {
       rive.RuntimeLoader.setWasmUrl('logo/vendor/rive.wasm');
       rive.RuntimeLoader.setWasmFallbackUrl(null);
       r = new rive.Rive({

@@ -45,9 +45,11 @@
   --ease: cubic-bezier(.22, .75, .25, 1);
   --ease-io: cubic-bezier(.65, 0, .35, 1);
 
-  --elev-1: 0 1px 1px rgba(28, 36, 24, .06), 0 2px 6px rgba(28, 36, 24, .07);
-  --elev-2: 0 1px 2px rgba(28, 36, 24, .08), 0 6px 16px rgba(28, 36, 24, .1), 0 18px 40px rgba(28, 36, 24, .08);
-  --elev-3: 0 2px 4px rgba(10, 16, 12, .16), 0 14px 30px rgba(10, 16, 12, .22), 0 40px 80px rgba(10, 16, 12, .22);
+  /* upgrade B1 (2026-12-13): one light from the upper left, like the drawing set's sun, so every shadow
+     falls right and down; the negative spread stops cards glowing on all four sides */
+  --elev-1: 1px 1px 1px rgba(28, 36, 24, .07), 2px 3px 6px -2px rgba(28, 36, 24, .10);
+  --elev-2: 1px 1px 2px rgba(28, 36, 24, .08), 3px 7px 14px -6px rgba(28, 36, 24, .14), 8px 20px 38px -18px rgba(28, 36, 24, .18);
+  --elev-3: 1px 2px 4px rgba(10, 16, 12, .16), 5px 15px 28px -12px rgba(10, 16, 12, .28), 14px 42px 76px -30px rgba(10, 16, 12, .34);
 
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .08 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
   --hdr: 64px;
@@ -59,6 +61,7 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--hdr) + 16p
 body { margin: 0; font: 400 17px/1.55 var(--f-body); color: var(--ink-2); background: var(--paper); overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
+::selection { background: rgba(226, 167, 79, .45); color: #1b231c; } /* upgrade B6: golden-hour sun */
 button { font: inherit; color: inherit; }
 h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 400; color: var(--ink); margin: 0; text-wrap: balance; font-synthesis: none; letter-spacing: -.01em; }
 p { margin: 0; text-wrap: pretty; }
@@ -783,7 +786,7 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; user-select:
 .sheet::before { content: ""; position: absolute; inset: -60px -80px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(236, 214, 160, .2), transparent); pointer-events: none; }
 .sheet-in { box-shadow: inset 0 0 0 1px rgba(27, 35, 28, .1), inset 0 0 0 6px #f4f2e8, inset 0 0 0 7px rgba(27, 35, 28, .18), 0 2px 4px rgba(0, 0, 0, .18), 0 30px 70px -20px rgba(0, 0, 0, .65), 0 0 120px -30px rgba(236, 214, 160, .35); }
 .tags { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
-.ptag { box-shadow: 0 1px 2px rgba(0, 0, 0, .18), 0 14px 30px -14px rgba(0, 0, 0, .55); }
+.ptag { box-shadow: 1px 1px 2px rgba(0, 0, 0, .18), 5px 14px 26px -14px rgba(0, 0, 0, .55); }
 .ptag:hover { box-shadow: 0 2px 4px rgba(0, 0, 0, .18), 0 22px 40px -16px rgba(0, 0, 0, .65); }
 
 /* ---------- towns: map bleeds from the left edge; list and site-notes card share the right ---------- */
@@ -886,8 +889,9 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; user-select:
 .close-facts div { padding-top: 12px; border-top: 1px solid rgba(233, 234, 223, .2); }
 .close-facts dt { font: 700 12px/1.2 var(--f-sc); letter-spacing: .12em; color: var(--sun); }
 .close-facts dd { margin: 4px 0 0; color: var(--on-dark); max-width: 22ch; }
-.qform { max-width: none; background: linear-gradient(160deg, rgba(248, 246, 238, .93), rgba(240, 237, 226, .86)); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 0 2px 6px rgba(0, 0, 0, .2), 0 40px 90px -30px rgba(0, 0, 0, .75); }
+.qform { max-width: none; background: linear-gradient(160deg, #f8f6ee, #f0ede2);
+  /* upgrade B4 (2026-12-13): opaque paper with the plan sheets' inner rule, the last sheet of the set (was frosted glass) */
+  box-shadow: inset 0 0 0 1px rgba(27, 35, 28, .12), inset 0 0 0 7px #f4f2e9, inset 0 0 0 8px rgba(27, 35, 28, .16), 1px 2px 6px rgba(0, 0, 0, .2), 14px 40px 84px -30px rgba(0, 0, 0, .75); }
 .qf-h { font-size: 28px; }
 .field input, .field textarea { background: rgba(255, 255, 253, .85); }
 
@@ -1172,8 +1176,14 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; user-select:
 .svc-ico { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #f3eee0;
   box-shadow: inset 0 0 0 1px rgba(92, 70, 40, .24), inset 0 0 0 4px #f3eee0, inset 0 0 0 5px rgba(92, 70, 40, .14); transition: background-color .5s var(--ease), box-shadow .5s var(--ease); }
 .svc-ico svg { width: 27px; height: 27px; fill: none; stroke: #56604f; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .5s var(--ease); }
-.svc.is-on .svc-ico { background-color: #94472a; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18), inset 0 0 0 4px #94472a, inset 0 0 0 5px rgba(255, 236, 214, .4), 0 8px 16px -8px rgba(138, 64, 36, .7); }
+.svc.is-on .svc-ico { background-color: #94472a; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18), inset 0 0 0 4px #94472a, inset 0 0 0 5px rgba(255, 236, 214, .4), 3px 7px 14px -8px rgba(138, 64, 36, .7); }
 .svc.is-on .svc-ico svg { stroke: #fbf3e6; }
+/* upgrade B3 (2026-12-13): the medallion glyph sits in a Rive slot. The svg stays as the poster (equal to the Rive rest
+   frame); after publish, logo/icons.js lays a canvas over it, then hides the poster's marks. The 27 px box never changes. */
+.tv-rvi { position: relative; display: inline-flex; flex: none; line-height: 0; }
+.tv-rvi > canvas { position: absolute; pointer-events: none; opacity: 0; }
+.tv-rvi.is-live > canvas { opacity: 1; }
+.tv-rvi.is-live > svg > * { visibility: hidden; }
 .svc h3 { font-size: clamp(22px, 1.7vw, 28px); }
 .svc-d { font-size: 16.5px; }
 .svc-inc li { background: rgba(255, 252, 242, .45); box-shadow: inset 0 0 0 1px rgba(92, 70, 40, .14); transition: background-color .5s var(--ease); }
@@ -1181,7 +1191,7 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; user-select:
 
 /* ---------- services photo: a matted print with its caption on the mat ---------- */
 .preview-mat { padding: 14px 14px 0; border-radius: 16px; background: var(--warm-paper);
-  box-shadow: inset 0 0 0 1px rgba(27, 35, 28, .1), 0 2px 4px rgba(28, 36, 24, .08), 0 34px 70px -30px rgba(28, 36, 24, .45); }
+  box-shadow: inset 0 0 0 1px rgba(27, 35, 28, .1), 1px 2px 4px rgba(28, 36, 24, .08), 12px 34px 64px -30px rgba(28, 36, 24, .45); }
 .preview-frame { max-height: 540px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(27, 35, 28, .2); }
 .preview-cap { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 8px 14px; border-radius: 0; background: none; box-shadow: none; border-bottom: 1px dashed rgba(92, 70, 40, .24); }
 .pc-now { font: 400 38px/1 var(--f-display); letter-spacing: 0; color: var(--rust); }
@@ -1239,7 +1249,8 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; user-select:
 .tc-k { color: var(--tc); }
 .tc-big b { color: var(--tc); }
 .towns-panel .tc-big { background: color-mix(in srgb, var(--tc) 9%, rgba(255, 255, 255, .55)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 24%, transparent); }
-.tc-ico { background: color-mix(in srgb, var(--tc) 12%, rgba(255, 255, 255, .5)); }
+.tc-ico { border-radius: 50%; background: #f3eee0; /* upgrade B3: the services' plan-symbol medallion, ringed in the town colour */
+  box-shadow: inset 0 0 0 1px rgba(92, 70, 40, .24), inset 0 0 0 3px #f3eee0, inset 0 0 0 4px color-mix(in srgb, var(--tc, #6c7d5c) 30%, transparent); }
 .tc-notes > div + div { border-top-color: color-mix(in srgb, var(--tc) 22%, transparent); }
 /* the town motif: generic landscape linework in the town colour, behind the content, faded out toward the text */
 .tc-motif { position: absolute; left: 0; right: 0; bottom: 0; height: 74%; width: 100%; z-index: 0; pointer-events: none;
@@ -1757,8 +1768,12 @@ html:not(.js) .field .ph-input { min-height: 48px; padding: 9px; }
 .rev-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(16px, 1.6vw, 26px); }
 .rev-row:focus-visible { outline: 3px solid var(--sun); outline-offset: 6px; border-radius: 14px; }
 .rev { grid-column: span 2; position: relative; display: flex; flex-direction: column; margin: 0; padding: clamp(20px, 1.7vw, 28px); border-radius: 14px; color: var(--ink-2);
-  background: linear-gradient(180deg, #f8f6ee, var(--card)); box-shadow: inset 0 3px 0 var(--rust), 0 2px 4px rgba(0, 0, 0, .2), 0 24px 50px -24px rgba(0, 0, 0, .6);
+  background: linear-gradient(180deg, #f8f6ee, var(--card)); box-shadow: 1px 2px 4px rgba(0, 0, 0, .2), 9px 24px 46px -24px rgba(0, 0, 0, .6);
   transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+/* upgrade B2 (2026-12-13): the corten edge is a straight steel strip between the corner radii, square-ended,
+   with rolled-steel shading and a hairline catch-light (it was an inset shadow that bent into the corners) */
+.rev::after { content: ""; position: absolute; top: 0; left: 14px; right: 14px; height: 3px; border-radius: 0 0 1px 1px; pointer-events: none;
+  background: linear-gradient(180deg, #b0603a, #9a4b2a 55%, #7a3a20); box-shadow: 0 1px 0 rgba(255, 236, 214, .35); }
 .rev:nth-child(-n+2) { grid-column: span 3; }
 .rev .sample-tag { align-self: flex-start; position: relative; padding: 5px 10px 6px 18px; border-radius: 3px 6px 6px 3px; background: rgba(205, 184, 148, .42); font: 700 12.5px/1.15 var(--f-sc); letter-spacing: .08em; color: #5c4a2c; }
 .rev .sample-tag::before { content: ""; position: absolute; left: 6px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 1px rgba(92, 74, 44, .5); }
@@ -1772,7 +1787,7 @@ html:not(.js) .field .ph-input { min-height: 48px; padding: 9px; }
 .rev-town { font-size: 15.5px; color: var(--muted); }
 .rev-town::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 10px; border-radius: 50%; background: var(--water); vertical-align: 3px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .rev:hover { transform: translateY(-4px); box-shadow: inset 0 3px 0 var(--rust), 0 2px 4px rgba(0, 0, 0, .2), 0 34px 60px -24px rgba(0, 0, 0, .7); }
+  .rev:hover { transform: translateY(-4px); box-shadow: 1px 2px 4px rgba(0, 0, 0, .2), 12px 34px 56px -24px rgba(0, 0, 0, .7); }
 }
 @media (max-width: 1100px) {
   .rev-head.head { grid-template-columns: 1fr; }
@@ -1784,9 +1799,12 @@ html:not(.js) .field .ph-input { min-height: 48px; padding: 9px; }
   .rev-lede { font-size: 17px; padding-left: 16px; }
   .rev-row { display: flex; gap: 14px; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .rev-row::-webkit-scrollbar { display: none; }
-  .rev, .rev:nth-child(-n+2), .rev:nth-child(5) { flex: 0 0 min(84%, 340px); scroll-snap-align: start; padding: 20px 18px; box-shadow: inset 0 3px 0 var(--rust), 0 12px 24px -14px rgba(0, 0, 0, .6); }
+  .rev, .rev:nth-child(-n+2), .rev:nth-child(5) { flex: 0 0 min(84%, 340px); scroll-snap-align: start; padding: 20px 18px; box-shadow: 4px 12px 22px -14px rgba(0, 0, 0, .6); }
   .rev blockquote, .rev:nth-child(-n+2) blockquote { font-size: 19px; line-height: 1.38; margin: 16px 0 18px; }
   .rev .sample-tag { font-size: 12px; letter-spacing: .06em; }
+  /* upgrade B5: the town takes its own line, so no dot is orphaned at the start of it */
+  .rev-town { flex-basis: 100%; }
+  .rev-town::before { content: none; }
 }
 @media (prefers-reduced-motion: reduce) { .rev { transition: none; } }
 
@@ -1866,7 +1884,7 @@ html:not(.js) .field .ph-input { min-height: 48px; padding: 9px; }
 .next li > div { display: grid; gap: 3px; padding-top: 3px; }
 .next b { font-weight: 600; }
 .next small { font-size: 15px; line-height: 1.4; color: var(--on-dark-2); }
-.close-photo { display: flex; flex-direction: column; margin: 28px 0 0; padding: 8px 8px 0; max-width: 560px; border-radius: 12px; background: var(--warm-paper); box-shadow: 0 2px 4px rgba(0, 0, 0, .25), 0 24px 50px -22px rgba(0, 0, 0, .7); text-shadow: none; }
+.close-photo { display: flex; flex-direction: column; margin: 28px 0 0; padding: 8px 8px 0; max-width: 560px; border-radius: 12px; background: var(--warm-paper); box-shadow: 1px 2px 4px rgba(0, 0, 0, .25), 8px 24px 46px -22px rgba(0, 0, 0, .7); text-shadow: none; }
 .cp-frame { position: relative; flex: 1 1 auto; min-height: 190px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(27, 35, 28, .2); }
 .cp-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .close-photo figcaption { padding: 10px 6px 12px; font-size: 15px; line-height: 1.4; color: var(--ink); }
