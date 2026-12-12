@@ -15,7 +15,7 @@
   --gut: clamp(16px, 4.6vw, 72px);
   --r: 22px;
   --ease: cubic-bezier(.22, .8, .24, 1);
-  --shadow: 0 1px 2px rgba(20, 17, 14, .06), 0 18px 40px -22px rgba(20, 17, 14, .45);
+  --shadow: 1px 1px 2px rgba(20, 17, 14, .07), 8px 18px 36px -22px rgba(20, 17, 14, .45); /* B1: one light from the upper left */
   --terrazzo: url(images/terrazzo.svg);
   --terrazzo-d: url(images/terrazzo-dark.svg);
 }
@@ -169,7 +169,7 @@ main > section, .strip, .site-foot { overflow-x: clip; }
 .strip-track li { margin-right: clamp(10px, 1.4vw, 20px); }
 .strip figure { position: relative; margin: 0; width: clamp(190px, 26vw, 330px); aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); background: var(--paper-2); }
 .strip img { width: 100%; height: 100%; object-fit: cover; }
-.strip figcaption { position: absolute; left: 10px; bottom: 10px; padding: 5px 12px 6px; border-radius: 12px; background: var(--card); color: var(--green); font-family: var(--display); font-size: 1.02rem; line-height: 1; box-shadow: 0 6px 14px -8px rgba(20, 17, 14, .6); }
+.strip figcaption { position: absolute; left: 10px; bottom: 10px; padding: 5px 12px 6px; border-radius: 12px; background: var(--card); color: var(--green); font-family: var(--display); font-size: 1.02rem; line-height: 1; box-shadow: 2px 3px 0 -1px rgba(20, 17, 14, .16), 5px 9px 16px -9px rgba(20, 17, 14, .6); }
 [data-marquee] { overflow: hidden; touch-action: pan-y; }
 .mq-on .strip-track, .mq-on .rv-track { animation: mq-left var(--mq-dur, 60s) linear infinite; will-change: transform; }
 .mq-on.mq-right .rv-track { animation-name: mq-right; }
@@ -197,17 +197,18 @@ main > section, .strip, .site-foot { overflow-x: clip; }
 .cats { display: flex; gap: 8px; overflow-x: auto; padding: 4px var(--gut) 10px; scroll-padding: 0 var(--gut); scrollbar-width: none; }
 .cats::-webkit-scrollbar { display: none; }
 .cat { position: relative; display: flex; align-items: center; gap: 10px; flex: none; min-height: 56px; padding: 6px 16px 6px 6px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; background: var(--ink-2); color: #EFE8DC; font-weight: 600; font-size: .95rem; cursor: pointer; text-align: left; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease); }
-.cat img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.cat img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #F4EFE6, 2px 3px 6px -2px rgba(0, 0, 0, .55); } /* B5: a cream plate rim, like the white plates in their photos */
 .cat:hover { border-color: rgba(237, 234, 166, .5); }
 .cat[aria-selected="true"] { background: var(--flesh); color: var(--ink); border-color: var(--flesh); }
+.cat[aria-selected="true"] img { box-shadow: 0 0 0 2px #FFFDF8, 2px 3px 6px -2px rgba(20, 17, 14, .4); }
 .cat-n { display: none; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--red); color: #fff; font-size: .74rem; line-height: 22px; text-align: center; }
 .cat.has .cat-n { display: inline-block; }
-.board { display: grid; border-radius: 26px; overflow: hidden; background: var(--card); color: var(--ink); box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .9); transition: opacity .18s ease, transform .3s var(--ease); }
+.board { display: grid; border-radius: 26px; overflow: hidden; background: var(--card); color: var(--ink); box-shadow: 1px 1px 0 rgba(0, 0, 0, .18), 12px 30px 56px -34px rgba(0, 0, 0, .85); transition: opacity .18s ease, transform .3s var(--ease); }
 .board.is-swapping { opacity: .25; transform: translateY(6px); }
 .board:focus-visible { outline-offset: 4px; outline-color: var(--flesh); }
 .board-photo { position: relative; margin: 0; aspect-ratio: 16 / 9; background: var(--paper-2); }
 .board-photo img { width: 100%; height: 100%; object-fit: cover; }
-.board-name { position: absolute; left: 14px; bottom: -18px; padding: 8px 18px 10px; border-radius: 16px; background: var(--red); color: #fff; font-family: var(--display); font-size: clamp(1.5rem, 4.6vw, 2.2rem); line-height: 1; box-shadow: 0 10px 20px -10px rgba(20, 17, 14, .7); transform: rotate(-1.5deg); }
+.board-name { position: absolute; left: 14px; bottom: -18px; padding: 8px 18px 10px; border-radius: 16px; background: var(--red); color: #fff; font-family: var(--display); font-size: clamp(1.5rem, 4.6vw, 2.2rem); line-height: 1; box-shadow: 2px 3px 0 -1px rgba(20, 17, 14, .16), 5px 9px 16px -9px rgba(20, 17, 14, .6); transform: rotate(-1.5deg); }
 .board-body { padding: 34px clamp(16px, 2.6vw, 32px) 22px; }
 .board-note { color: var(--muted); font-size: .95rem; margin-bottom: 8px; }
 .items { margin: 0; padding: 0; list-style: none; }
@@ -279,7 +280,7 @@ html.sheet-open { overflow: hidden; }
   .board { grid-template-columns: 1fr; }
   .board-photo { aspect-ratio: 21 / 9; }
   .slip { position: sticky; top: 100px; left: auto; right: auto; bottom: auto; z-index: 1; padding: 0; transform: none; visibility: visible; transition: none; }
-  .slip-paper { max-height: none; overflow: visible; border-radius: 6px 6px 0 0; padding: 18px 20px 30px; box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .9); transform: rotate(.6deg); }
+  .slip-paper { max-height: none; overflow: visible; border-radius: 6px 6px 0 0; padding: 18px 20px 30px; box-shadow: 1px 1px 0 rgba(0, 0, 0, .2), 12px 30px 56px -34px rgba(0, 0, 0, .9); transform: rotate(.6deg); }
   .slip-paper::after { opacity: 1; bottom: -9px; background: linear-gradient(-45deg, transparent 6.5px, var(--card) 0) 0 0 / 14px 10px repeat-x, linear-gradient(45deg, transparent 6.5px, var(--card) 0) 0 0 / 14px 10px repeat-x; }
   .slip-close { display: none; }
   .order-bar, .scrim { display: none !important; }
@@ -292,7 +293,7 @@ html.sheet-open { overflow: hidden; }
 .frame { position: relative; margin: 0; border-radius: var(--r); overflow: hidden; border: 6px solid var(--card); box-shadow: var(--shadow); background: var(--paper-2); }
 .salsa-photo { aspect-ratio: 5 / 4; }
 .salsa-photo img { width: 100%; height: 100%; object-fit: cover; }
-.salsa-sign { position: absolute; left: 16px; top: 16px; padding: 8px 18px 10px; border-radius: 12px 12px 4px 4px; background: var(--red); color: #fff; font-family: var(--display); font-size: clamp(1.4rem, 3.4vw, 2rem); line-height: 1; letter-spacing: .03em; text-transform: uppercase; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--red), 0 14px 26px -12px rgba(20, 17, 14, .8); }
+.salsa-sign { position: absolute; left: 16px; top: 16px; padding: 8px 18px 10px; border-radius: 12px 12px 4px 4px; background: var(--red); color: #fff; font-family: var(--display); font-size: clamp(1.4rem, 3.4vw, 2rem); line-height: 1; letter-spacing: .03em; text-transform: uppercase; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--red), 6px 14px 24px -12px rgba(20, 17, 14, .75); }
 .patio-copy p { margin-top: 16px; max-width: 56ch; color: var(--muted); font-size: 1.06rem; }
 .patio-facts { display: grid; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
 .patio-facts li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; background: var(--card); box-shadow: 0 1px 0 var(--line); font-weight: 600; }
@@ -312,7 +313,7 @@ html.sheet-open { overflow: hidden; }
 .visit .accent { color: var(--flesh); text-shadow: .04em .04em 0 var(--green-d); }
 .visit-head { margin-bottom: clamp(20px, 3vw, 36px); }
 .visit-grid { display: grid; gap: 18px; }
-.hours-card, .map-card { border-radius: 26px; background: var(--card); color: var(--ink); box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .7); overflow: hidden; }
+.hours-card, .map-card { border-radius: 26px; background: var(--card); color: var(--ink); box-shadow: 1px 1px 0 rgba(0, 0, 0, .18), 12px 30px 56px -34px rgba(0, 0, 0, .85); overflow: hidden; }
 .hours-card { padding: clamp(18px, 2.6vw, 32px); }
 .open-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 .open-sign { position: relative; width: 96px; height: 60px; flex: none; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
@@ -321,7 +322,10 @@ html.sheet-open { overflow: hidden; }
 .hours { width: 100%; border-collapse: collapse; font-size: 1rem; }
 .hours th, .hours td { padding: 9px 10px; text-align: left; border-bottom: 1px dashed rgba(20, 17, 14, .16); font-weight: 400; }
 .hours td { text-align: right; font-variant-numeric: tabular-nums; }
-.hours tr.today { background: var(--flesh-l); }
+/* B6 today's row is a highlighter stripe with round ends (the paint sits on the cells so the ends can round) */
+.hours tr.today th, .hours tr.today td { background: var(--flesh-l); border-bottom-color: transparent; }
+.hours tr.today th { border-radius: 10px 0 0 10px; }
+.hours tr.today td { border-radius: 0 10px 10px 0; }
 .hours tr.today th { font-weight: 700; }
 .hours tr.today th::after { content: " ·"; color: var(--red); }
 .hours-card .quiet { margin-top: 10px; }
@@ -344,13 +348,13 @@ html.sheet-open { overflow: hidden; }
 .reviews .sec-sub { color: #D3DDD2; }
 .rv-row { padding: 10px 0 18px; }
 .rv-track { display: flex; width: max-content; margin: 0; padding: 0 0 0 var(--gut); list-style: none; }
-.rv { position: relative; width: min(82vw, 380px); margin-right: clamp(12px, 1.6vw, 24px); padding: 20px 22px 22px; border-radius: 8px 8px 0 0; background: var(--card); color: var(--ink); box-shadow: 0 24px 40px -26px rgba(0, 0, 0, .9); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.rv { position: relative; width: min(82vw, 380px); margin-right: clamp(12px, 1.6vw, 24px); padding: 20px 22px 22px; border-radius: 8px 8px 0 0; background: var(--card); color: var(--ink); box-shadow: 1px 1px 0 rgba(0, 0, 0, .22), 10px 24px 38px -26px rgba(0, 0, 0, .9); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
 .rv::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px; background: linear-gradient(-45deg, transparent 6.5px, var(--card) 0) 0 0 / 14px 10px repeat-x, linear-gradient(45deg, transparent 6.5px, var(--card) 0) 0 0 / 14px 10px repeat-x; }
 .rv-label { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--paper-2); color: var(--red-d); font-size: .72rem; font-weight: 700; letter-spacing: .02em; }
-.rv blockquote { margin: 12px 0 14px; font-size: 1.02rem; line-height: 1.55; }
-.rv-who { font-family: var(--display); font-size: 1.2rem; color: var(--green); }
+.rv blockquote { margin: 12px 0 16px; font-size: 1.02rem; line-height: 1.55; }
+.rv-who { padding-top: 12px; border-top: 1.5px dashed rgba(20, 17, 14, .2); font-family: var(--display); font-size: 1.2rem; color: var(--green); } /* B2: printed tear rule, like the slip and the menu rows */
 .rv-who span { font-family: var(--body); font-size: .85rem; color: var(--muted); }
-@media (hover: hover) and (min-width: 1000px) { .rv:hover { transform: translateY(-6px); box-shadow: 0 34px 50px -28px rgba(0, 0, 0, .95); } }
+@media (hover: hover) and (min-width: 1000px) { .rv:hover { transform: translateY(-6px); box-shadow: 1px 1px 0 rgba(0, 0, 0, .22), 16px 34px 48px -28px rgba(0, 0, 0, .95); } }
 @media (prefers-reduced-motion: reduce) { .rv-track { width: auto; flex-wrap: wrap; gap: 18px; padding: 0 var(--gut); } .rv { margin-right: 0; flex: 1 1 280px; width: auto; } }
 
 /* ---------- FAQ ---------- */
@@ -358,7 +362,7 @@ html.sheet-open { overflow: hidden; }
 .faq-side .sec-sub a { color: var(--green); font-weight: 600; }
 .faq-avo { display: none; width: 150px; margin-top: 34px; transform: rotate(-12deg); filter: drop-shadow(0 18px 20px rgba(20, 17, 14, .25)); }
 .faq-list { display: grid; gap: 10px; align-content: start; }
-.q { border-radius: 18px; background: var(--card); box-shadow: 0 1px 0 var(--line), 0 12px 28px -22px rgba(20, 17, 14, .5); }
+.q { border-radius: 18px; background: var(--card); box-shadow: 0 0 0 1px rgba(20, 17, 14, .04), 1px 1px 0 var(--line), 6px 12px 26px -22px rgba(20, 17, 14, .5); }
 .q summary { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 12px 18px; cursor: pointer; list-style: none; font-weight: 600; font-size: 1.04rem; }
 .q summary::-webkit-details-marker { display: none; }
 .q-t { flex: 1; }
@@ -403,7 +407,7 @@ html.sheet-open { overflow: hidden; }
    ===================================================================== */
 :root {
   --ease-out: cubic-bezier(.23, 1, .32, 1);
-  --shadow-lg: 0 1px 2px rgba(20, 17, 14, .08), 0 10px 24px -14px rgba(20, 17, 14, .35), 0 40px 70px -40px rgba(20, 17, 14, .55);
+  --shadow-lg: 1px 1px 2px rgba(20, 17, 14, .08), 5px 10px 24px -14px rgba(20, 17, 14, .35), 18px 40px 70px -40px rgba(20, 17, 14, .55);
 }
 p, li, .a, blockquote { text-wrap: pretty; }
 h3, .q-t, .rv blockquote { text-wrap: balance; }
@@ -470,13 +474,15 @@ h3, .q-t, .rv blockquote { text-wrap: balance; }
 /* depth: one photo set (same warm grade), soft multi-layer shadows */
 .strip img, .board-photo img, .salsa-photo img, .cat img { filter: saturate(1.06) contrast(1.04) sepia(.05); }
 .salsa-photo::after, .board-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 30% 20%, rgba(255, 236, 200, .10), transparent 55%), linear-gradient(to top, rgba(20, 17, 14, .18), transparent 38%); }
-.strip figure { box-shadow: 0 1px 2px rgba(20, 17, 14, .08), 0 16px 30px -18px rgba(20, 17, 14, .55); }
+.strip figure { box-shadow: 1px 1px 2px rgba(20, 17, 14, .08), 7px 16px 30px -18px rgba(20, 17, 14, .55); }
 .strip figure::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); pointer-events: none; }
 @media (hover: hover) and (pointer: fine) {
   .strip img { transition: transform .6s var(--ease-out); }
   .strip figure:hover img { transform: scale(1.03); }
 }
-.patio-facts li { box-shadow: 0 1px 0 var(--line), 0 10px 24px -20px rgba(20, 17, 14, .5); }
+.patio-facts li { padding: 10px 16px 10px 10px; box-shadow: 0 0 0 1px rgba(20, 17, 14, .05), 1px 1px 0 var(--line), 6px 10px 22px -18px rgba(20, 17, 14, .5); }
+/* B3 the patio-fact icons sit in a salsa cup: the slip's step-number tile (.steps b: paper-2 disc, 1.5 px inset ring) in the icon's own orange; a pressed rim, no gloss */
+.patio-facts .ic { box-sizing: border-box; width: 38px; height: 38px; padding: 8px; border-radius: 50%; background: var(--paper-2); box-shadow: inset 0 0 0 1.5px rgba(217, 105, 43, .38), 1px 2px 3px -1px rgba(20, 17, 14, .18); }
 
 /* salsa photo: square-ish crop from the left so the branded jar stays out of frame */
 .salsa-photo { aspect-ratio: 5 / 6; }
@@ -531,7 +537,7 @@ h3, .q-t, .rv blockquote { text-wrap: balance; }
 .contact { display: grid; gap: clamp(22px, 3vw, 40px); padding: clamp(48px, 7vw, 110px) var(--gut); background: var(--paper-2) var(--terrazzo) 0 0 / 240px; border-top: 1px solid var(--line); }
 .contact h2 { font-family: var(--display); font-size: clamp(2.1rem, 6.4vw, 4.4rem); line-height: 1; color: var(--green); text-wrap: balance; }
 .ct-call { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; min-height: 56px; color: var(--ink); text-decoration: none; }
-.ct-call .ic { display: grid; place-items: center; width: 48px; height: 48px; padding: 12px; border-radius: 50%; background: var(--card); color: var(--red); box-shadow: 0 8px 20px -12px rgba(20, 17, 14, .5); box-sizing: border-box; }
+.ct-call .ic { display: grid; place-items: center; width: 48px; height: 48px; padding: 12px; border-radius: 50%; background: var(--card); color: var(--red); box-shadow: 0 0 0 1px rgba(20, 17, 14, .05), 4px 8px 18px -12px rgba(20, 17, 14, .5); box-sizing: border-box; }
 .ct-call span { display: grid; line-height: 1.15; }
 .ct-call small { font-size: .82rem; color: var(--muted); }
 .ct-call b { font-family: var(--display); font-weight: 400; font-size: 1.6rem; color: var(--green); }
@@ -639,3 +645,21 @@ html { touch-action: manipulation; -webkit-tap-highlight-color: rgba(31, 90, 51,
 .salsa-photo { border-radius: 20px; }
 @media (min-width: 1000px) { .cat { border-radius: 14px; } }
 .patio-facts li, .q, .deliver, .ct-status { border-radius: 14px; }
+
+/* ==========================================================================
+   Section B, finish (upgrade pass 2026-12-13, spec cw-site-maps\upgrade\aguacates-mexican-food.md).
+   B1-B3, B5, B6 are worked into their own rules above; these are the pieces that layer on section A.
+   ========================================================================== */
+/* B4 reviews rise on the site's own lip; A set the menu and footer lips to 26, so the reviews lip is 26 too.
+   The negative margin lets the corners show the teal visit band (and, for the footer, the contact band's paper-2). */
+.reviews { position: relative; margin-top: -26px; border-radius: 26px 26px 0 0; }
+.site-foot { position: relative; margin-top: -26px; }
+/* B7 focus on the dark grounds: avocado flesh (12.2:1 on ink, 7.7:1 on the green band) instead of red (3.5:1) */
+.cat:focus-visible, .site-foot :focus-visible, .reviews [data-marquee]:focus-visible { outline-color: var(--flesh); }
+/* B8 browser surfaces */
+::selection { background: var(--flesh); color: var(--ink); }
+/* B3 Rive patio icons (rive/ag-icons.js, drops in once ag-icons.riv is published): the wrapper is a box the size of the
+   tile; the canvas sits over the poster svg's content box (the 22 px glyph), so the tile itself stays CSS */
+.ic-rv { position: relative; display: grid; flex: none; }
+.ic-rv > canvas { position: absolute; pointer-events: none; }
+.ic-rv.is-live > svg > * { visibility: hidden; }
