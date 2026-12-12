@@ -304,6 +304,7 @@ body.menu-open { overflow: hidden; }
 
 .tips path, .tips rect { transition: d .55s var(--ease), fill .5s var(--ease), opacity .4s, transform .55s var(--ease); }
 .tips .tip { transition: transform .6s var(--ease); }
+.tips ellipse { transition: opacity .4s; }
 
 .ticket { position: relative; padding: 22px 20px 20px; border-radius: 24px; color: var(--ink); background: linear-gradient(180deg, #FFFFFF, #EEF3F4); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); }
 .ticket::before { content: ""; position: absolute; left: 18px; right: 18px; top: 58px; border-top: 1.5px dashed rgba(16, 35, 46, .18); }

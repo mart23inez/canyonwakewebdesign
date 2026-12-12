@@ -196,7 +196,7 @@
   // five swatch sticks: hand layout and toe layout
   var X = [-184, -92, 0, 92, 184];
   var HAND = { w: [.9, 1, 1.06, 1, .88], lift: [4, 26, 36, 26, 4], rot: [-9, -4.5, 0, 4.5, 9] };
-  var TOE = { w: [1.5, 1.02, .94, .86, .78], lift: [30, 22, 12, 2, -6], rot: [-4, -2, 0, 3, 6] };
+  var TOE = { w: [1.38, 1, .92, .84, .76], len: [1.72, 1.6, 1.56, 1.52, 1.48], lift: [30, 22, 12, 2, -6], rot: [-4, -2, 0, 3, 6] }; // hw = 26*w, L = hw*len
 
   function f(n) { return Math.round(n * 10) / 10; }
   function nailPath(shape, L, hw) {
@@ -207,24 +207,45 @@
     else { var r = Math.min(h, L * .6); y1 = -L + r; a = [-h, y1 - .552 * r, -.552 * h, -L]; b = [.552 * h, -L, h, y1 - .552 * r]; }
     return 'M' + f(-h) + ' 0L' + f(-h) + ' ' + f(y1) + 'C' + a.map(f).join(' ') + ' 0 ' + f(-L) + 'C' + b.map(f).join(' ') + ' ' + f(h) + ' ' + f(y1) + 'L' + f(h) + ' 0Q0 ' + f(h * .55) + ' ' + f(-h) + ' 0Z';
   }
+  // pedicure tips: short, wide squoval free edge, slightly narrower at the cuticle, half-moon base (art wiring 2026-12-12)
+  function toePath(L, hw) {
+    var hb = hw * .9, rc = hw * .42, dome = hw * .07, k = .45;
+    return 'M' + f(-hb) + ' 0C' + f(-hb) + ' ' + f(-L * .35) + ' ' + f(-hw) + ' ' + f(-L * .5) + ' ' + f(-hw) + ' ' + f(-L + rc) +
+      'C' + f(-hw) + ' ' + f(-L + rc * k) + ' ' + f(-hw + rc * k) + ' ' + f(-L - dome * .6) + ' ' + f(-hw + rc) + ' ' + f(-L - dome * .8) +
+      'Q0 ' + f(-L - dome * 1.6) + ' ' + f(hw - rc) + ' ' + f(-L - dome * .8) +
+      'C' + f(hw - rc * k) + ' ' + f(-L - dome * .6) + ' ' + f(hw) + ' ' + f(-L + rc * k) + ' ' + f(hw) + ' ' + f(-L + rc) +
+      'C' + f(hw) + ' ' + f(-L * .5) + ' ' + f(hb) + ' ' + f(-L * .35) + ' ' + f(hb) + ' 0Q0 ' + f(hw * .62) + ' ' + f(-hb) + ' 0Z';
+  }
   function el(name, attrs, parent) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   function setD(path, d) { path.setAttribute('d', d); path.style.d = 'path("' + d + '")'; }
 
+  var sticksG = $('[data-sticks]', form);
+  function box(r, x, y, w, hh) { r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', hh); r.style.x = x + 'px'; r.style.y = y + 'px'; r.style.width = w + 'px'; r.style.height = hh + 'px'; }
   var tips = X.map(function (x, i) {
+    // stick: frosted acrylic, glued under the tip, fading into the pad (all sticks sit in one masked layer behind the nails)
+    var sg = el('g', { 'class': 'tip' }, sticksG);
+    el('rect', { x: -5.5, y: -10, width: 11, height: 124, rx: 5.5, fill: '#B7C2C7' }, sg);
+    el('rect', { x: 1.2, y: -10, width: 4.3, height: 124, rx: 2.1, fill: '#8DA2AB' }, sg);
+    el('rect', { x: -3.6, y: -4, width: 1.8, height: 112, rx: .9, fill: '#fff', opacity: .6 }, sg);
+    var contact = el('path', { fill: '#10232E', opacity: .38 }, sg);
     var g = el('g', { 'class': 'tip' }, tipsG);
-    var stick = el('rect', { x: -5, y: 2, width: 10, height: 110, rx: 5, fill: '#8DA2AB' }, g);
-    var stickShine = el('rect', { x: -3, y: 6, width: 2.5, height: 100, rx: 1.25, fill: '#fff', opacity: .35 }, g);
     var clip = el('clipPath', { id: 'nc' + i }, g);
     var clipPath = el('path', {}, clip);
-    var nail = el('path', { stroke: 'rgba(255,255,255,.4)', 'stroke-width': 1.2 }, g);
+    var topClip = el('clipPath', { id: 'nt' + i }, g);
+    var topRect = el('rect', {}, topClip);
+    var nail = el('path', {}, g);
     var inner = el('g', { 'clip-path': 'url(#nc' + i + ')' }, g);
-    var french = el('rect', { x: -60, y: -200, width: 120, height: 0, fill: '#FBFAF6' }, inner);
+    var french = el('path', { fill: '#FBFAF6', opacity: 0 }, inner);
     var chrome = el('path', { fill: 'url(#chromeG)', opacity: 0 }, inner);
     var art = el('g', { opacity: 0 }, inner);
     var artDots = [el('circle', { cx: -9, cy: 0, r: 3.4 }, art), el('circle', { cx: 0, cy: -8, r: 4.4 }, art), el('circle', { cx: 9, cy: 0, r: 3.4 }, art), el('circle', { cx: 0, cy: 5, r: 2.2 }, art)];
     var artWave = el('path', { d: 'M-20 22c5-5 10-5 15 0s10 5 15 0 10-5 15 0', fill: 'none', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, art);
-    var gloss = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 4.5, 'stroke-linecap': 'round', opacity: .5 }, g);
-    return { g: g, x: x, clipPath: clipPath, nail: nail, french: french, chrome: chrome, art: art, artDots: artDots, artWave: artWave, gloss: gloss, stick: stick, stickShine: stickShine };
+    var ramp = el('rect', { fill: 'url(#cc)' }, inner);
+    var edge = el('path', { fill: 'none', stroke: 'rgba(16,35,46,.22)', 'stroke-width': 3.5 }, inner);
+    var rim = el('path', { fill: 'none', stroke: 'rgba(255,255,255,.42)', 'clip-path': 'url(#nt' + i + ')' }, inner);
+    var gloss = el('path', { fill: 'none', stroke: '#fff', 'stroke-linecap': 'round' }, g);
+    var spec = el('ellipse', { fill: '#fff' }, g);
+    return { g: g, sg: sg, x: x, contact: contact, clipPath: clipPath, topRect: topRect, nail: nail, french: french, chrome: chrome, art: art, artDots: artDots, artWave: artWave, ramp: ramp, edge: edge, rim: rim, gloss: gloss, spec: spec };
   });
 
   var rowsEl = $('[data-rows]', form), timeEl = $('[data-time]', form), codeEl = $('[data-code]', form), capEl = $('[data-caption]', form), lnote = $('[data-length-note]', form);
@@ -252,17 +273,22 @@
     var dark = /cherry|ink|lake/.test(val('shade'));
 
     tips.forEach(function (t, i) {
-      var hw = (svc.hands ? 27 : 33) * lay.w[i];
-      var L = svc.hands ? len[0] * (.92 + lay.w[i] * .08) : hw * 1.05;
-      var baseY = 300 - lay.lift[i];
-      t.g.style.transform = 'translate(' + (260 + t.x) + 'px,' + baseY + 'px) rotate(' + lay.rot[i] + 'deg)';
-      t.g.setAttribute('transform', 'translate(' + (260 + t.x) + ' ' + baseY + ') rotate(' + lay.rot[i] + ')');
-      var d = nailPath(shape, L, hw);
-      setD(t.nail, d); setD(t.clipPath, d); setD(t.chrome, d);
+      var hands = svc.hands;
+      var hw = (hands ? 27 : 26) * lay.w[i];
+      var L = hands ? len[0] * (.92 + lay.w[i] * .08) : hw * TOE.len[i];
+      var baseY = 300 - lay.lift[i], q = hands ? .55 : .62;
+      [t.g, t.sg].forEach(function (g) {
+        g.style.transform = 'translate(' + (260 + t.x) + 'px,' + baseY + 'px) rotate(' + lay.rot[i] + 'deg)';
+        g.setAttribute('transform', 'translate(' + (260 + t.x) + ' ' + baseY + ') rotate(' + lay.rot[i] + ')');
+      });
+      var d = hands ? nailPath(shape, L, hw) : toePath(L, hw);
+      setD(t.nail, d); setD(t.clipPath, d); setD(t.chrome, d); setD(t.rim, d);
+      setD(t.contact, 'M-5.5 0Q0 ' + f(hw * q) + ' 5.5 0V' + f(hw * q * .3 + 9) + 'Q0 ' + f(hw * q + 9) + ' -5.5 ' + f(hw * q * .3 + 9) + 'Z');
       t.nail.style.fill = shade[0]; t.nail.setAttribute('fill', shade[0]);
-      var fh = extras.indexOf('french') > -1 ? L * .28 + 4 : 0;
-      t.french.style.y = (-L - 4) + 'px'; t.french.setAttribute('y', -L - 4);
-      t.french.style.height = fh + 'px'; t.french.setAttribute('height', fh);
+      // French: a smile line whose horns run down the side walls
+      var yS = -L * .68, dep = Math.min(hw * .5, L * .18);
+      setD(t.french, 'M' + f(-hw - 3) + ' ' + f(yS + dep) + 'Q0 ' + f(yS - dep * 1.4) + ' ' + f(hw + 3) + ' ' + f(yS + dep) + 'V' + f(-L - 6) + 'H' + f(-hw - 3) + 'Z');
+      t.french.style.opacity = extras.indexOf('french') > -1 ? 1 : 0;
       t.chrome.style.opacity = extras.indexOf('chrome') > -1 ? .82 : 0;
       var artOn = extras.indexOf('art') > -1 && (i === 1 || i === 3);
       t.art.style.opacity = artOn ? 1 : 0;
@@ -270,11 +296,21 @@
       var ac = dark ? '#F1E6D4' : '#2E6577';
       t.artDots.forEach(function (c) { c.setAttribute('fill', ac); });
       t.artWave.setAttribute('stroke', ac);
-      var gl = 'M' + f(-hw * .5) + ' ' + f(-L * .22) + 'Q' + f(-hw * .62) + ' ' + f(-L * .5) + ' ' + f(-hw * .34) + ' ' + f(-L * .76);
-      setD(t.gloss, gl);
+      // C-curve ramp, proximal edge, lit free-edge rim
+      box(t.ramp, f(-hw), f(-L - 4), f(hw * 2), f(L + 24));
+      var b = hands ? hw : hw * .9;
+      setD(t.edge, 'M' + f(-b) + ' 0Q0 ' + f(hw * q) + ' ' + f(b) + ' 0');
+      t.rim.setAttribute('stroke-width', hands ? 2.6 : 2);
+      box(t.topRect, f(-hw - 6), f(-L - 6), f(hw * 2 + 12), f(hands ? Math.min(L * .42, 16) : L * .2));
       var glossy = svc.gel || extras.indexOf('gel') > -1;
-      t.gloss.style.opacity = glossy ? .85 : .45;
-      t.gloss.style.strokeWidth = (glossy ? 5 : 3.5) + 'px';
+      setD(t.gloss, 'M' + f(-hw * .5) + ' ' + f(-L * .2) + 'Q' + f(-hw * .64) + ' ' + f(-L * .5) + ' ' + f(-hw * .32) + ' ' + f(-L * .78));
+      t.gloss.style.opacity = glossy ? .8 : .48;
+      t.gloss.style.strokeWidth = (glossy ? 5 : 3.6) + 'px';
+      var sx = f(-hw * .1), sy = f(-L * .86);
+      t.spec.setAttribute('cx', sx); t.spec.setAttribute('cy', sy);
+      t.spec.setAttribute('rx', glossy ? 3.4 : 2.4); t.spec.setAttribute('ry', glossy ? 2 : 1.4);
+      t.spec.setAttribute('opacity', glossy ? .85 : .5);
+      t.spec.setAttribute('transform', 'rotate(-18 ' + sx + ' ' + sy + ')');
     });
 
     // ticket
