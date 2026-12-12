@@ -241,7 +241,7 @@ window.CW_ES = {
   ', cropped and resized': ', recortada y redimensionada',
   'Fonts: Ultra by Astigmatic (Apache License 2.0) and Libre Franklin by Impallari Type (SIL Open Font License)': 'Tipografías: Ultra de Astigmatic (Licencia Apache 2.0) y Libre Franklin de Impallari Type (SIL Open Font License)',
   'Motion: GSAP 3.15.1 with ScrollTrigger (GreenSock standard no-charge license, vendor/GSAP-LICENSE.md) and Lenis 1.3 by darkroom.engineering (MIT, vendor/LENIS-LICENSE)': 'Movimiento: GSAP 3.15.1 con ScrollTrigger (licencia estándar gratuita de GreenSock, vendor/GSAP-LICENSE.md) y Lenis 1.3 de darkroom.engineering (MIT, vendor/LENIS-LICENSE)',
-  'Drawings: made for this concept. The barber pole is an SVG built from geometry; the logo, sign, shears and clippers are animated with Rive (runtime: @rive-app/canvas-lite, MIT)': 'Dibujos: hechos para este concepto. El poste de barbería es un SVG construido con geometría; el logo, el letrero, las tijeras y la máquina están animados con Rive (runtime: @rive-app/canvas-lite, MIT)',
+  'Drawings: made for this concept. The barber pole is an SVG built from geometry; the logo and the OPEN sign are animated with Rive (runtime: @rive-app/canvas-lite, MIT)': 'Dibujos: hechos para este concepto. El poste de barbería es un SVG construido con geometría; el logo y el letrero de ABIERTO están animados con Rive (runtime: @rive-app/canvas-lite, MIT)',
   '© 2026 Canyon Wake Web Design. A concept: fictional shop, illustrative stock photography, no real bookings.': '© 2026 Canyon Wake Web Design. Un concepto: barbería ficticia, fotos de banco ilustrativas, sin citas reales.',
   'Back to Canyon Wake examples': 'Volver a los ejemplos de Canyon Wake',
 

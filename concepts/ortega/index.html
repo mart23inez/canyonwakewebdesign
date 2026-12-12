@@ -283,16 +283,16 @@
     <div class="plate" data-rv-host>
       <span class="screw s1" aria-hidden="true"></span><span class="screw s2" aria-hidden="true"></span><span class="screw s3" aria-hidden="true"></span><span class="screw s4" aria-hidden="true"></span>
       <div class="plate-head">
-        <span class="plate-rv rv" data-rv="Shears" aria-hidden="true"><img class="rv-poster" src="rive/poster-shears.svg" width="140" height="120" alt=""><canvas></canvas></span>
+        <span class="plate-rv" aria-hidden="true"><img src="images/shears.svg" width="140" height="120" alt="" decoding="async"></span>
         <h3 class="plate-h"><small>The short version</small>Before you head over</h3>
       </div>
       <div class="plate-cols">
         <div class="plate-col">
-          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>Walk in</h4>
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3h12v18M3 21h18M9 6h6v5H9zM14 14.5h1.5"/></svg>Walk in</h4>
           <p>Come in when a chair is free. The front desk tells you the wait before you sit, so you can stay or book a time instead.</p>
         </div>
         <div class="plate-col">
-          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9 3v4m6-4v4"/></svg>Book ahead</h4>
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9 3v4m6-4v4"/><rect x="13" y="13.5" width="4" height="4" fill="#E3797F" stroke="none"/></svg>Book ahead</h4>
           <p>Pick a barber, a service and a time, and the shop confirms by email. <a href="#book" data-book>Book a time</a></p>
         </div>
       </div>
@@ -414,7 +414,7 @@
         <li>360 waves: <a href="https://commons.wikimedia.org/wiki/File:360_wave_process_hair_waves.jpg">"360 wave process hair waves"</a> by 360WaveProcess, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, cropped and resized</li>
                 <li>Fonts: Ultra by Astigmatic (Apache License 2.0) and Libre Franklin by Impallari Type (SIL Open Font License)</li>
                 <li>Motion: GSAP 3.15.1 with ScrollTrigger (GreenSock standard no-charge license, vendor/GSAP-LICENSE.md) and Lenis 1.3 by darkroom.engineering (MIT, vendor/LENIS-LICENSE)</li>
-        <li>Drawings: made for this concept. The barber pole is an SVG built from geometry; the logo, sign, shears and clippers are animated with Rive (runtime: @rive-app/canvas-lite, MIT)</li>
+        <li>Drawings: made for this concept. The barber pole is an SVG built from geometry; the logo and the OPEN sign are animated with Rive (runtime: @rive-app/canvas-lite, MIT)</li>
       </ul>
     </details>
     </div>
@@ -435,7 +435,7 @@
 <dialog class="bk" id="book" aria-labelledby="bk-title" data-lenis-prevent>
   <div class="bk-in">
     <header class="bk-head" data-rv-host>
-      <img class="bk-clippers" src="rive/clippers.svg" width="120" height="56" alt="" aria-hidden="true">
+      <img class="bk-clippers" src="images/clippers.svg" width="120" height="56" alt="" aria-hidden="true">
       <div><p class="bk-kicker">Ortega Street Barbers</p><h2 id="bk-title">Book your appointment</h2></div>
       <button type="button" class="bk-x" data-close aria-label="Close booking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <ol class="bk-rail" aria-hidden="true"><li data-rail="barber">Barber</li><li data-rail="service">Service</li><li data-rail="when">Day and time</li><li data-rail="reach">Your details</li></ol>
