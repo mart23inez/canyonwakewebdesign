@@ -140,6 +140,8 @@ window.CW_ES = {
   'Photos from Athena’s own jobs': 'Fotos de trabajos propios de Athena’s',
   // reviews
   'What customers say': 'Lo que dicen los clientes',
+  'Sample reviews': 'Reseñas de muestra',
+  '© 2026 Athena’s Movers · Photos: Athena’s own job photos · Concept mockup by Canyon Wake Web Design, not the live site · reviews are samples.': '© 2026 Athena’s Movers · Fotos: trabajos reales de Athena’s · Maqueta de Canyon Wake Web Design, no es el sitio real · reseñas de ejemplo.',
   'Sample reviews · fictional, for this mockup': 'Reseñas de muestra · ficticias, para esta maqueta',
   'Athena’s real Google reviews go here at launch.': 'Las reseñas reales de Athena’s en Google van aquí al lanzar el sitio.',
   'Sample review · fictional, for this mockup': 'Reseña de muestra · ficticia, para esta maqueta',

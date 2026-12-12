@@ -1282,3 +1282,9 @@ p, li, dd { text-wrap: pretty; }
 /* keep the facts clear of the floating "Call or text" pill on the first screen */
 @media (min-width: 900px) { .hp-strip .proof { padding-right: clamp(0px, 11vw, 9rem); column-gap: clamp(1.5rem, 3vw, 2.75rem); } }
 @media (max-width: 599px) { .motto-stage:not(:has(.hk)) { aspect-ratio: 16 / 10; } .motto-stage:not(:has(.hk)) .stage-mark { width: 40%; } }
+
+/* launch look (2026-12-12): one quiet, always-visible label by the reviews heading; the per-card tags, the permit and rate placeholders and the add-on tag hide unless ?notes=1 */
+.rev-sample { display: block; margin: 0; font: 700 .8rem/1.4 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--kraft-l); }
+.show-notes .rev-sample { margin-bottom: .6rem; }
+@media (min-width: 900px) { html:not(.show-notes) .reviews .sec-head.row { grid-template-columns: 1fr; row-gap: .75rem; } }
+@media (min-width: 800px) { html:not(.show-notes) .foot-base { grid-template-columns: auto 1fr; } }

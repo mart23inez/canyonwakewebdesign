@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* owner notes: hidden unless ?notes=1 (kept for the tab) */(function(d){try{var m=/[?&]notes=([01])/.exec(location.search);if(m)sessionStorage.setItem('cw-notes',m[1]);if((m?m[1]:sessionStorage.getItem('cw-notes'))==='1')d.classList.add('show-notes')}catch(e){}})(document.documentElement)</script><style>html:not(.show-notes) .owner-note{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)\b/.exec(location.search),l=m?m[1]:localStorage.getItem('am-lang');if(l==='es'){d.lang='es';d.className+=' es-pending';setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
 <meta name="robots" content="noindex, nofollow">
@@ -10,7 +11,7 @@
 <link rel="preload" href="fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=up4">
+<link rel="stylesheet" href="styles.css?v=ll2">
 <meta name="theme-color" content="#15233F">
 </head>
 <body>
@@ -164,9 +165,9 @@
     </div>
   </div>
   <div class="wrap foot-base">
-    <p class="foot-permit"><span class="pl-ph" title="Placeholder: Athena’s CA mover permit number goes here, linked to the state lookup">CA mover permit # to confirm</span></p>
+    <p class="foot-permit owner-note"><span class="pl-ph" title="Placeholder: Athena’s CA mover permit number goes here, linked to the state lookup">CA mover permit # to confirm</span></p>
     <div class="lang foot-lang" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
-    <p>© 2026 Athena’s Movers · Photos: Athena’s own job photos · Concept mockup by Canyon Wake Web Design, not the live site.</p>
+    <p>© 2026 Athena’s Movers · Photos: Athena’s own job photos · Concept mockup by Canyon Wake Web Design, not the live site · reviews are samples.</p>
   </div>
 </footer>
 <div class="callbar" id="callbar">
@@ -187,7 +188,7 @@
     <p class="tu-note">Texting photos gets you a faster junk quote.</p>
   </div>
 </div>
-<script src="es.js?v=up4" defer></script>
+<script src="es.js?v=ll1" defer></script>
 <script src="lang.js?v=up4" defer></script>
 <script src="script.js?v=up4" defer></script>
 <script src="rive/athena-rive.js?v=up4" defer></script>
