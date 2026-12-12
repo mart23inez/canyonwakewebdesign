@@ -14,6 +14,14 @@ document.querySelectorAll('[data-plan]').forEach(link => link.addEventListener('
  form.elements.plan.value = link.dataset.plan;
  const more = form.querySelector('.mockup-more'); if (more) more.open = true;
 }));
+// A field inside the closed "Add details" disclosure (the link, type=url) can block a send with no visible
+// message. On its invalid event, open the disclosure and focus the field so the browser's own message shows.
+form.addEventListener('invalid', e => {
+ const field = e.target, more = field.closest && field.closest('.mockup-more');
+ if (!more || form.querySelector(':invalid') !== field) return;
+ if (!more.open) more.open = true;
+ setTimeout(() => { if (document.activeElement !== field) { field.focus(); field.reportValidity(); } }, 0);
+}, true);
 const goalLinks = [...document.querySelectorAll('[data-studio-goal]')];
 goalLinks.forEach(link => link.addEventListener('click', () => {
  form.elements.action.value = link.dataset.studioGoal;
