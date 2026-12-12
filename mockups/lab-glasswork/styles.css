@@ -421,3 +421,13 @@ html.i18n-wait body{visibility:hidden}
 @media (max-width:400px){.menu-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.menu-btn{width:44px;padding:0;justify-content:center}}
 @keyframes pm-in{from{opacity:0;transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.phone-menu:not([hidden]){animation:none}}
+
+/* Call option (2026-12-12): the studio is text-first, but a caller always has a way in */
+.call-note{margin-top:10px}
+.call-note a{color:#f2f3f5;text-decoration-color:var(--accent);text-underline-offset:3px}
+@media (max-width:1023px){
+  .pm-call{display:flex;align-items:center;gap:10px;margin:0}
+  .pm-call a{display:inline-flex;align-items:center;justify-content:center;min-width:88px;min-height:48px;padding:0 18px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#f2f3f5;font-size:15px;font-weight:600;text-decoration:none}
+  .pm-call a:hover{border-color:rgba(255,255,255,.45)}
+  .pm-call span{margin-left:4px;color:#9aa1ab;font-size:13px}
+}

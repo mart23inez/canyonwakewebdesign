@@ -3077,3 +3077,5 @@ html.es-pending body { visibility: hidden; }
 .shot .a { background: #8C6447; }
 /* photographer credit links: 44px tap height on every width */
 .cred-list a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.see-tel a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }

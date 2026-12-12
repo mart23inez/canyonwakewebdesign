@@ -27,6 +27,7 @@ window.CW_ES = {
   'Main (mobile)': 'Principal (celular)',
   'Home': 'Inicio',
   'Phone: added at launch': 'Teléfono: se agrega al lanzar',
+  'Call (951) 555-0151': 'Llamar al (951) 555-0151',
   'Language / Idioma': 'Idioma / Language',
   'La Mesa Larga, home': 'La Mesa Larga, inicio',
   'Cocina familiar · Lake Elsinore, CA': 'Cocina familiar · Lake Elsinore, CA',

@@ -218,6 +218,7 @@ window.CW_ES = {
   'Any time a chair is free': 'Cuando haya silla libre',
   'Sample hours': 'Horario de muestra',
   'Phone number added at launch.': 'El teléfono se agrega al lanzar el sitio.',
+  '· call or text': '· llamada o mensaje',
   'On this page': 'En esta página',
   'Footer': 'Pie de página',
   'Photo and font credits': 'Créditos de fotos y tipografías',
