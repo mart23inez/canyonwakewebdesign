@@ -57,6 +57,11 @@
       box.closest('.sec-head').addEventListener('pointerenter', function () { o.value = false; clearTimeout(t); t = setTimeout(function () { o.value = true; }, 420); });
     }
   }
-  function go() { boxes.forEach(start); }
+  // Load the runtime only when a piece nears the viewport, and never before the page has finished loading (keeps it off the LCP path).
+  function go() { boxes.forEach(function (box) { whenNear(box, function () { start(box); }); }); }
+  function whenNear(el, fn) {
+    if (!('IntersectionObserver' in window)) return fn();
+    new IntersectionObserver(function (es, io) { es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); fn(); } }); }, { rootMargin: '300px 0px' }).observe(el);
+  }
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
