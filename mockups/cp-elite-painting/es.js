@@ -124,6 +124,7 @@ window.CW_ES = {
   'Each review is paired with a paint colour named after the town it comes from.': 'Cada reseña va con un color de pintura que lleva el nombre de la ciudad de donde viene.',
   'These are sample reviews written for this mockup. Real reviews from CP Elite’s customers go here at launch.': 'Estas son reseñas de muestra escritas para esta maqueta. Las reseñas reales de los clientes de CP Elite van aquí al lanzar el sitio.',
   'Sample reviews, drag or scroll sideways': 'Reseñas de muestra, arrastre o deslice hacia los lados',
+  'Sample reviews': 'Reseñas de muestra',
   'Redlands Brick': 'Ladrillo Redlands',
   'Yucaipa Ochre': 'Ocre Yucaipa',
   'Loma Linda Sage': 'Salvia Loma Linda',
