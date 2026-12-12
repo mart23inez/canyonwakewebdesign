@@ -624,6 +624,18 @@
       f.addEventListener('input', function () { if (f.getAttribute('aria-invalid')) setErr(id, checks[id](f.value)); });
     });
     var sent = $('[data-sent]'), panel = $('[data-panel]'), status = $('[data-status]');
+    var sentWhen = function () {
+      var el = $('[data-sent-when]'); if (!el) return;
+      var d = (el.getAttribute('data-d') || '').split('-'), tm = (el.getAttribute('data-t') || '').split(':');
+      if (d.length !== 3) { el.textContent = ''; return; }
+      var es = window.CW && CW.lang() === 'es', loc = es ? 'es-MX' : 'en-US';
+      var dt = new Date(+d[0], +d[1] - 1, +d[2], tm.length === 2 ? +tm[0] : 12, tm.length === 2 ? +tm[1] : 0);
+      var day = new Intl.DateTimeFormat(loc, { weekday: 'long', month: 'long', day: 'numeric' }).format(dt);
+      var hr = tm.length === 2 ? new Intl.DateTimeFormat(loc, { hour: 'numeric', minute: '2-digit', hour12: true }).format(dt).replace(/ | /g, ' ') : '';
+      if (hr && !es) hr = hr.replace(/AM|PM/, function (x) { return x.toLowerCase(); });
+      el.textContent = day + (hr ? (es ? ', ' : ' at ') + hr : '');
+    };
+    document.addEventListener('cwlang', sentWhen);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = null;
@@ -633,7 +645,10 @@
       if (bad) { status.textContent = 'A couple of things are missing; they are marked above.'; var b = document.getElementById(bad); glide(b.closest('.field') || b, { then: function () { b.focus({ preventScroll: true }); } }); return; }
       status.textContent = '';
       $('[data-sent-email]').textContent = $('#f-email').value.trim();
-      $('[data-sent-list]').innerHTML = '<li><b>' + (picked(s) ? s.people + ' people, ' + (s.mode === 'catering' ? 'catering' : 'family meal') : 'Dishes from the menu') + '</b>, ' + esc(dateIn.value) + ($('#f-time').value ? ' at ' + esc($('#f-time').value) : '') + '</li>' + items.map(function (i) { return '<li>' + esc(i.name) + ': ' + esc(i.amt) + '</li>'; }).join('');
+      /* upgrade 2026-12-13: every piece is its own text node so the ES switch can translate it (name, amount, people line);
+         the date is written per locale by Intl and rewritten when the language changes, never as a raw ISO date */
+      $('[data-sent-list]').innerHTML = '<li><b>' + (picked(s) ? s.people + ' people, ' + (s.mode === 'catering' ? 'catering' : 'family meal') : 'Dishes from the menu') + '</b>, <span data-no-i18n data-sent-when data-d="' + esc(dateIn.value) + '" data-t="' + esc($('#f-time').value) + '"></span></li>' + items.map(function (i) { return '<li><span>' + esc(i.name) + '</span>: <span>' + esc(i.amt) + '</span></li>'; }).join('');
+      sentWhen();
       panel.hidden = true; sent.hidden = false; $('.side-jump').hidden = true;
       glide(sent, { focus: true });
     });

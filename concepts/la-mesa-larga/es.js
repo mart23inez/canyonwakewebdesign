@@ -582,6 +582,10 @@ window.CW_ES = {
 
 // text that script.js builds with numbers or dish names in it
 window.CW_ES_RX = [
+  // upgrade 2026-12-13 (Fresh Eyes): the rest of the order-summary amounts, so the confirmation never leaks English
+  // menu dishes as the order summary names them ("Al pastor tacos"): Spanish word order
+  [/^Al pastor tacos$/, 'Tacos al pastor'], [/^(Carnitas|Birria|Nopales|Rajas con queso) tacos$/, function (m, x) { return 'Tacos de ' + x.toLowerCase(); }], [/^Pollo asado tacos$/, 'Tacos de pollo asado'], [/^Pescado tacos$/, 'Tacos de pescado'],
+  [/^(\d+) pt$/, function (m, n) { return n + (n === '1' ? ' pinta' : ' pintas'); }], [/^pint$/, 'pinta'], [/^cup$/, 'taza'], [/^(\d+) gal$/, function (m, n) { return n + (n === '1' ? ' galón' : ' galones'); }], [/^½ gal$/, '½ galón'],
   [/^(\d+) people$/, '$1 personas'],
   [/^(\d+) dishes, ready to send$/, '$1 platillos, listos para enviar'],
   [/^Set the whole table for (\d+)$/, 'Arma toda la mesa para $1'],

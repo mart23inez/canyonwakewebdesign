@@ -3482,3 +3482,5 @@ p, li, figcaption { text-wrap: pretty; }
   #main .table-side.is-compact .side-head h2 { font-size: var(--t-h3-panel); }
   #main .table-side.is-compact .side-head p { font-size: var(--t-small); }
 }
+/* upgrade 2026-12-13 · Fresh Eyes: the copper sign's kicker is stamped into the metal (dark engraved brown, lit lower lip), not cream on copper */
+#main .sign--copper .sign-kick { color: #3B2416; text-shadow: 0 1px 0 rgba(255, 236, 200, .45); }
