@@ -588,3 +588,6 @@ html.menu-open .site-head { background: var(--porcelain); border-bottom-color: v
 
 /* round 6: header call link always a full 44px target */
 .head-call { height: 44px; min-height: 44px; }
+
+/* SEO re-check: 44px tap target for the hero call link */
+.call-line a{display:inline-flex;align-items:center;min-height:44px;}
