@@ -341,7 +341,8 @@
   });
 
   /* ---------- FAQ: 3 on phone, 5 on desktop, then More / Fewer ---------- */
-  var fl = $('[data-faq]'), qs = $$('.q', fl), more = $('.faq-more', fl), fmq = window.matchMedia('(min-width: 761px)');
+  // count only the questions on show: an owner-note question stays hidden unless ?notes=1
+  var fl = $('[data-faq]'), qs = $$('.q', fl).filter(function (q) { return !q.classList.contains('owner-note') || doc.classList.contains('show-notes'); }), more = $('.faq-more', fl), fmq = window.matchMedia('(min-width: 761px)');
   function faqLabel() { var openAll = fl.classList.contains('show-all'); $('[data-faq-label]', more).textContent = openAll ? t('fewer') : t('more'); more.classList.toggle('is-less', openAll); }
   function layoutFaq() {
     var n = fmq.matches ? 5 : 3;
