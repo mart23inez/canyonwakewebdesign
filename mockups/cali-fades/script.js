@@ -76,7 +76,7 @@
     mid: { n: '03', name: 'Mid fade', img: 'photo-1647140655214-e4a2d914971f', alt: 'A barber blending a mid fade with a comb and scissors', desc: 'The fade starts around the temple for a balanced shape. Works with curls, waves or a textured crop on top.', time: 'About 40 min', up: 'Every 2–3 weeks', sides: .18, top: .45, ask: 'Mid fade, scissor the top and keep the texture.' },
     classic: { n: '04', name: 'Classic cut', img: 'photo-1701885183616-cf00e2db1a3b', alt: 'A barber cutting with comb and scissors for a classic shape', desc: 'Shorter at the sides, longer on top, cut with scissors over comb for a soft, tidy shape. Side part optional.', time: 'About 40 min', up: 'Every 4 weeks', sides: .62, top: .78, ask: 'Classic cut, scissors on the sides, part on the left.' },
     crew: { n: '05', name: 'Crew cut', img: 'photo-1493256338651-d82f7acb2b38', alt: 'A barber running clippers up the back of a client’s head', desc: 'One or two guard lengths all over with a clean, squared-off neckline. Quick, cool and easy in the Lake Elsinore heat.', time: 'About 20 min', up: 'Every 2–3 weeks', sides: .26, top: .18, ask: 'Crew cut, a #2 on the sides, #4 on top, and line it up.' },
-    combo: { n: '06', name: 'Fade + beard', img: 'photo-1599351431202-1e0f0137899a', alt: 'A barber lining up a client’s beard and fade with a straight razor', desc: 'The full chair: your fade, plus a beard shaped and blended into it, lined up at the cheeks and neck with a razor finish.', time: 'About 60 min', up: 'Every 2 weeks', sides: .1, top: .5, ask: 'Low fade, blend it into the beard, line it all up.' }
+    combo: { n: '06', name: 'Fade + beard', img: 'photo-1599011176306-4a96f1516d4d', alt: 'A barber shaping a client’s beard with scissors', desc: 'The full chair: your fade, plus a beard shaped and blended into it, lined up at the cheeks and neck with a razor finish.', time: 'About 60 min', up: 'Every 2 weeks', sides: .1, top: .5, ask: 'Low fade, blend it into the beard, line it all up.' }
   };
   var tabs = [].slice.call(document.querySelectorAll('.pick')), panel = document.getElementById('ch-panel');
   var body = panel && panel.querySelector('.ch-body'), chImg = panel && panel.querySelector('[data-ch-img]'), swapT = 0;
@@ -93,7 +93,6 @@
       body.querySelector('[data-ch="time"]').textContent = c.time;
       body.querySelector('[data-ch="upkeep"]').textContent = c.up;
       body.querySelector('[data-ch="ask"]').textContent = c.ask;
-      body.querySelector('[data-ch="book"]').setAttribute('aria-label', 'Book a ' + c.name.toLowerCase() + ' by calling the shop');
       body.querySelector('[data-ch-meter="sides"]').style.setProperty('--v', c.sides);
       body.querySelector('[data-ch-meter="top"]').style.setProperty('--v', c.top);
       chImg.src = U + c.img + '?auto=format&fit=crop&w=900&h=700&q=70'; chImg.alt = c.alt;
@@ -165,17 +164,23 @@
       var n = mq.matches ? 5 : 3;
       qs.forEach(function (q, i) { q.classList.toggle('is-extra', i >= n); });
       more.hidden = qs.length <= n;
+      if (list.classList.contains('show-all')) more.hidden = false;
     }
     layoutFaq(); mq.addEventListener('change', layoutFaq);
     more.addEventListener('click', function () {
-      list.classList.add('show-all'); more.setAttribute('aria-expanded', 'true'); more.hidden = true;
-      var first = list.querySelector('.q.is-extra summary'); if (first) first.focus();
+      var open = !list.classList.contains('show-all');
+      list.classList.toggle('show-all', open);
+      more.setAttribute('aria-expanded', String(open));
+      more.firstChild.nodeValue = open ? 'Fewer questions ' : 'More questions ';
+      more.querySelector('span').textContent = open ? '−' : '+';
+      if (open) { var first = list.querySelector('.q.is-extra summary'); if (first) first.focus(); }
+      else { layoutFaq(); list.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
     });
   }
 
   /* ---------- Reveals: alternate left / right ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var els = [].slice.call(document.querySelectorAll('.sec-head, .svc, .crew, .hours-card, .map-card, .visit-photo, .ch-card, .ch-picks, .q, .faq-side, .ig-strip'));
+    var els = [].slice.call(document.querySelectorAll('.sec-head, .svc, .pages, .hours-card, .map-card, .visit-photo, .ch-card, .ch-picks, .q, .faq-side, .ig-strip'));
     els.forEach(function (el, i) { el.classList.add('rv'); if (i % 2) el.classList.add('rv-r'); });
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
     els.forEach(function (el) { io.observe(el); });

@@ -1,4 +1,4 @@
-// Cali Fades concept: Rive pieces (palm-pole logo mark, tall barber pole beside the cut chooser).
+// Cali Fades concept: Rive pieces (roundel logo with crossed shears, the shop's hex light grid over the chooser card).
 // Runtime: @rive-app/canvas-lite (MIT), self-hosted in rive/vendor. One local .riv, no scripts.
 // Each piece has a drawn SVG poster that stays with JS off, on any load error and under prefers-reduced-motion.
 (function () {
@@ -29,7 +29,7 @@
       var r = new rive.Rive({
         buffer: buf, canvas: canvas, artboard: box.dataset.rive, stateMachines: box.dataset.sm,
         autoplay: true, autoBind: true,
-        layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
+        layout: new rive.Layout({ fit: box.dataset.rive === 'Hex' ? rive.Fit.Cover : rive.Fit.Contain, alignment: rive.Alignment.Center }),
         onLoad: function () {
           var size = sizer(canvas, r); size();
           if ('ResizeObserver' in window) new ResizeObserver(size).observe(canvas); else window.addEventListener('resize', size);
@@ -48,10 +48,10 @@
       var h = vm.boolean('hover'), host = box.closest('a') || box;
       ['pointerenter', 'focusin'].forEach(function (ev) { host.addEventListener(ev, function () { h.value = true; }); });
       ['pointerleave', 'focusout'].forEach(function (ev) { host.addEventListener(ev, function () { h.value = false; }); });
-    } else if (box.dataset.sm === 'Pole') {
-      // picking a cut spins the pole up for a moment, then it rolls back to its idle pace
-      var f = vm.boolean('fast'), t = 0;
-      document.addEventListener('cut:pick', function () { f.value = true; clearTimeout(t); t = setTimeout(function () { f.value = false; }, 1100); });
+    } else if (box.dataset.sm === 'Hex') {
+      // picking a cut lights the whole hex grid for a moment, then the slow wave returns
+      var f = vm.boolean('pulse'), t = 0;
+      document.addEventListener('cut:pick', function () { f.value = true; clearTimeout(t); t = setTimeout(function () { f.value = false; }, 900); });
     }
   }
   var lazy = 'IntersectionObserver' in window ? new IntersectionObserver(function (es, io) {
