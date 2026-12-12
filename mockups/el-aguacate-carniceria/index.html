@@ -58,8 +58,9 @@
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bitter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="images/grill-640.webp" imagesrcset="images/grill-640.webp 640w, images/grill-1200.webp 1200w" imagesizes="(min-width: 1000px) 40vw, 92vw">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="preload" as="image" href="images/hero-art-phone-800.webp" imagesrcset="images/hero-art-phone-800.webp 800w, images/hero-art-phone.webp 1560w" imagesizes="100vw" media="(max-width: 999.98px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-art-1600.webp" imagesrcset="images/hero-art-800.webp 800w, images/hero-art-1600.webp 1600w, images/hero-art.webp 2880w" imagesizes="100vw" media="(min-width: 1000px)" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -125,33 +126,42 @@
 
 <main id="main">
 
-<!-- HERO -->
-<section class="hero" aria-labelledby="h1">
-  <div class="hero-copy">
-    <h1 id="h1" class="sign">
-      <span class="sign-top" data-en="Butcher shop in Fontana">Carnicería en Fontana</span>
-      <span class="sign-big" data-en="Prime meats, &lt;span class=&quot;nb&quot;&gt;cut your way.&lt;/span&gt;">Carnes de primera, <span class="nb">cortes a su gusto.</span></span>
-    </h1>
-    <p class="lede" data-en="Beef, pork, chicken, dairy and produce on Foothill Blvd. House marinades, meat cut the way you ask, and special pricing for taqueros. &lt;b&gt;Family owned.&lt;/b&gt;">Res, cerdo, pollo, cremería y verduras en Foothill Blvd. Marinados de la casa, la carne cortada como usted la pida y precios especiales a taqueros. <b>Negocio familiar.</b></p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="tel:+19093564902"><svg class="ic" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span data-en="Call the butcher">Llamar a la carnicería</span></a>
-      <a class="btn btn-ghost" href="https://maps.google.com/?cid=11933370850670264165" target="_blank" rel="noopener"><svg class="ic" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span data-en="Get directions">Cómo llegar</span><span class="sr-only" data-en=" (opens Google Maps in a new tab)"> (abre Google Maps en otra pestaña)</span></a>
+<!-- HERO (layout G, 2026-12-12): a full-width shop-sign banner with the headline as live HTML on its empty centre, then the store and the grill as a photo band.
+     Sign art = PLACEHOLDER blueprint until Derick's ChatGPT render (chatgpt-handoffs/el-aguacate-carniceria/hero-signage).
+     To swap: replace images/hero-art.webp (2880x507 desktop) and images/hero-art-phone.webp (1560x780 phone), then remake the -1600/-800 sizes. Names stay. -->
+<section class="hero hero-g" aria-labelledby="h1">
+  <div class="sign-banner">
+    <picture>
+      <source media="(min-width: 1000px)" srcset="images/hero-art-800.webp 800w, images/hero-art-1600.webp 1600w, images/hero-art.webp 2880w" sizes="100vw" width="2880" height="507">
+      <img class="sb-art" src="images/hero-art-phone-800.webp" srcset="images/hero-art-phone-800.webp 800w, images/hero-art-phone.webp 1560w" sizes="100vw" width="1560" height="780" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="sb-face">
+      <h1 id="h1" class="sb-h1">
+        <span class="sb-top" data-en="Butcher shop in Fontana">Carnicería en Fontana</span>
+        <span class="sb-big" data-en="Prime meats, &lt;span class=&quot;nb&quot;&gt;cut your way.&lt;/span&gt;">Carnes de primera, <span class="nb">cortes a su gusto.</span></span>
+      </h1>
+      <p class="sb-state" data-sign-state aria-hidden="true" hidden></p>
     </div>
-    <p class="live" data-live><span class="live-dot" aria-hidden="true"></span><span data-live-text>Abierto todos los días desde las 8 am</span></p>
   </div>
-  <div class="hero-media">
-    <figure class="frame hero-main">
-      <img src="images/grill-640.webp" srcset="images/grill-640.webp 640w, images/grill-1200.webp 1200w" sizes="(min-width: 1000px) 40vw, 92vw" width="1200" height="1500" alt="Bistecs dorándose en la parrilla sobre el carbón" data-en-alt="Steaks searing on a charcoal grill" fetchpriority="high" decoding="async">
+  <div class="hero-row">
+    <p class="lede" data-en="Beef, pork, chicken, dairy and produce on Foothill Blvd. House marinades, meat cut the way you ask, and special pricing for taqueros. &lt;b&gt;Family owned.&lt;/b&gt;">Res, cerdo, pollo, cremería y verduras en Foothill Blvd. Marinados de la casa, la carne cortada como usted la pida y precios especiales a taqueros. <b>Negocio familiar.</b></p>
+    <div class="hero-act">
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="tel:+19093564902"><svg class="ic" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span data-en="Call the butcher">Llamar a la carnicería</span></a>
+        <a class="btn btn-ghost" href="https://maps.google.com/?cid=11933370850670264165" target="_blank" rel="noopener"><svg class="ic" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span data-en="Get directions">Cómo llegar</span><span class="sr-only" data-en=" (opens Google Maps in a new tab)"> (abre Google Maps en otra pestaña)</span></a>
+      </div>
+      <p class="live" data-live><span class="live-dot" aria-hidden="true"></span><span data-live-text>Abierto todos los días desde las 8 am</span></p>
+    </div>
+  </div>
+  <div class="hero-band">
+    <figure class="frame hb-store">
+      <img src="images/tienda-560.webp" srcset="images/tienda-560.webp 560w, images/tienda-750.webp 750w" sizes="(min-width: 1000px) 52vw, 56vw" width="750" height="562" alt="La tienda en Foothill Blvd: toldo rojo, letrero amarillo de CARNICERIA y el letrero del aguacate" data-en-alt="The store on Foothill Blvd: red awning, yellow CARNICERIA sign and the avocado sign" decoding="async">
+      <figcaption class="hb-tag" data-en="Our store · Foothill Blvd">Nuestra tienda · Foothill Blvd</figcaption>
+    </figure>
+    <figure class="frame hb-grill">
+      <img src="images/grill-640.webp" srcset="images/grill-640.webp 640w, images/grill-1200.webp 1200w" sizes="(min-width: 1000px) 42vw, 40vw" width="1200" height="1500" alt="Bistecs dorándose en la parrilla sobre el carbón" data-en-alt="Steaks searing on a charcoal grill" loading="lazy" decoding="async">
       <figcaption class="standin" data-en="Stand-in photo">Foto de muestra</figcaption>
     </figure>
-    <figure class="polaroid hero-store">
-      <img src="images/tienda-560.webp" srcset="images/tienda-560.webp 560w, images/tienda-750.webp 750w" sizes="(min-width: 1000px) 18vw, 52vw" width="750" height="562" alt="La tienda en Foothill Blvd: toldo rojo, letrero amarillo de CARNICERIA y el letrero del aguacate" data-en-alt="The store on Foothill Blvd: red awning, yellow CARNICERIA sign and the avocado sign" decoding="async">
-      <figcaption data-en="Our store · Foothill Blvd">Nuestra tienda · Foothill Blvd</figcaption>
-    </figure>
-    <div class="hero-neon" data-rive="Neon" data-sm="Neon" role="img" aria-label="Letrero: abierto o cerrado según el horario" data-en-aria-label="Sign: open or closed by store hours">
-      <svg class="rive-poster neon-poster" viewBox="0 0 360 150" aria-hidden="true" focusable="false"><rect x="2" y="2" width="356" height="146" rx="20" fill="#17110F" stroke="#3A2A22" stroke-width="2"/><rect class="np-tube" x="14" y="14" width="332" height="122" rx="16" fill="none" stroke="#A6EB5A" stroke-width="3"/><g class="np-open"><text x="180" y="86" text-anchor="middle">ABIERTO</text><text class="np-small" x="180" y="122" text-anchor="middle">OPEN · PASE</text></g><g class="np-closed"><text x="180" y="86" text-anchor="middle">CERRADO</text><text class="np-small" x="180" y="122" text-anchor="middle">CLOSED · VUELVA PRONTO</text></g></svg>
-      <canvas width="360" height="150" aria-hidden="true"></canvas>
-    </div>
   </div>
 </section>
 
@@ -425,7 +435,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=1" defer></script>
+<script src="script.js?v=2" defer></script>
 <script src="rive/ag-rive.js?v=1" defer></script>
 </body>
 </html>

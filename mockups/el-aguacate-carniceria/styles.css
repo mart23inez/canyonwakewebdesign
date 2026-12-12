@@ -116,54 +116,62 @@ button{cursor:pointer}
 .sec-sub{color:var(--muted);max-width:62ch;margin-top:1rem;font-size:1.05rem}
 .sec-sub a{color:var(--red);font-weight:700}
 
-/* ---------- hero ---------- */
-.hero{position:relative;background:var(--ink);color:var(--cream);padding:clamp(24px,5vw,64px) var(--pad) clamp(40px,6vw,88px);display:grid;gap:clamp(28px,4vw,56px);overflow:clip;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 80% 30%,rgba(179,38,46,.32),transparent 70%),radial-gradient(50% 50% at 10% 100%,rgba(180,83,47,.25),transparent 70%),var(--grain)}
-.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--neon) 20%,var(--neon) 80%,transparent);box-shadow:0 0 18px 3px rgba(255,77,94,.55);opacity:.8}
+/* ---------- hero: layout G (2026-12-12). A full-width shop sign whose empty enamel centre carries the live HTML headline,
+   then the call row, then the store and the grill as a photo band. The sign art is a placeholder until the ChatGPT render;
+   the text zone below is set from the kit's safe zones (hero-signage/NOTES.md), so the swap is a file copy. ---------- */
+.hero{position:relative;background:var(--ink);color:var(--cream);display:flex;flex-direction:column;overflow:clip;isolation:isolate;padding-bottom:clamp(28px,4vw,52px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 45% at 88% 78%,rgba(179,38,46,.3),transparent 70%),radial-gradient(50% 45% at 6% 100%,rgba(180,83,47,.22),transparent 70%),var(--grain)}
 .hero>*{min-width:0}
-.sign .nb{white-space:normal}
-@media (min-width:480px){.sign .nb{white-space:nowrap}}
-.sign{display:block;background:var(--yellow);color:var(--red);border-radius:8px;padding:clamp(14px,2.4vw,26px) clamp(16px,2.8vw,34px) clamp(16px,2.6vw,30px);box-shadow:0 0 0 4px var(--yellow) inset,0 0 0 7px var(--red) inset,0 4px 0 var(--yellow-d),0 30px 50px -20px rgba(0,0,0,.7);position:relative;transform:rotate(-.6deg)}
-.sign::before{content:"";position:absolute;left:12%;right:12%;top:-14px;height:14px;background:linear-gradient(90deg,#8e8a82,#c9c5bb 50%,#8e8a82);clip-path:polygon(0 100%,4% 0,8% 100%,92% 100%,96% 0,100% 100%);opacity:.9}
-.sign-top{display:block;font:800 clamp(.82rem,1.8vw,1.05rem)/1.2 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);padding-bottom:.6rem;margin-bottom:.55rem;border-bottom:2px solid var(--red)}
-.sign-big{display:block;font:400 clamp(2.5rem,9.4vw,6.3rem)/.95 var(--f-d);text-transform:uppercase;letter-spacing:.005em;text-shadow:0 2px 0 rgba(255,236,170,.6)}
-.lede{margin-top:1.5rem;font-size:clamp(1.05rem,1.6vw,1.22rem);line-height:1.6;color:#eadcc0;max-width:56ch}
+.sign-banner{position:relative;aspect-ratio:1560/780;background:#1a110d;container-type:inline-size;flex:none}
+.sb-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sign-banner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9%;background:linear-gradient(rgba(27,21,18,0),var(--ink));pointer-events:none}
+.sb-face{position:absolute;left:21.5%;right:21.5%;top:23%;bottom:23%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;isolation:isolate}
+.sb-face::before{content:"";position:absolute;inset:-8% -6%;z-index:-1;background:radial-gradient(closest-side,rgba(17,12,10,.6),rgba(17,12,10,0));pointer-events:none}
+.sb-h1{margin:0}
+.sb-top{display:block;font:800 max(.62rem,2.7cqi)/1.2 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:.45em}
+.sb-big{display:block;font:400 6.9cqi/.98 var(--f-d);text-transform:uppercase;letter-spacing:.012em;color:var(--yellow);text-shadow:0 .05em 0 var(--red-d),0 0 .45em rgba(242,194,48,.25)}
+.sb-big .nb{display:block;white-space:nowrap}
+.sb-state{margin:.55em 0 0;font:400 max(.72rem,3cqi)/1 var(--f-d);letter-spacing:.22em;text-transform:uppercase;color:#a8968a}
+.sb-state.is-open{color:#ffe3e5;text-shadow:0 0 .2em #ff4d5e,0 0 .7em rgba(255,77,94,.75)}
+.hero-row{padding:clamp(18px,3vw,28px) var(--pad) 0;display:grid;gap:1.1rem}
+.lede{margin:0;font-size:clamp(1.02rem,1.5vw,1.2rem);line-height:1.6;color:#eadcc0;max-width:62ch}
 .lede b{color:var(--avo)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero-cta .btn{flex:1 1 220px}
-.live{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.2rem;font-size:.95rem;color:#eadcc0;background:rgba(243,231,204,.07);border:1px solid rgba(243,231,204,.14);padding:.55rem .9rem;border-radius:99px}
+.live{display:inline-flex;align-items:center;gap:.6rem;margin-top:.9rem;font-size:.95rem;color:#eadcc0;background:rgba(243,231,204,.07);border:1px solid rgba(243,231,204,.14);padding:.55rem .9rem;border-radius:99px}
 .live-dot{width:10px;height:10px;border-radius:50%;background:#8a7a6e;flex:none}
 .is-open .live-dot{background:#7be04a;box-shadow:0 0 0 0 rgba(123,224,74,.6);animation:pulse 2.2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(123,224,74,0)}100%{box-shadow:0 0 0 0 rgba(123,224,74,0)}}
-.hero-media{position:relative;padding-bottom:clamp(70px,16vw,120px)}
 .frame{position:relative;margin:0;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px rgba(243,231,204,.15),0 30px 60px -28px rgba(0,0,0,.8)}
 .frame img{width:100%;height:100%;object-fit:cover}
-.hero-main{aspect-ratio:5/4}
-.hero-main img{object-position:50% 40%}
-.polaroid{position:absolute;left:-2px;bottom:0;width:min(56%,300px);margin:0;background:#fbf7ee;padding:8px 8px 0;border-radius:4px;transform:rotate(-4deg);box-shadow:0 24px 40px -18px rgba(0,0,0,.85);transition:transform .5s var(--ease)}
-.polaroid img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.polaroid figcaption{font:400 clamp(.82rem,1.6vw,1rem)/1.2 var(--f-m);color:var(--ink);padding:.55rem .2rem .6rem;text-align:center}
-.polaroid:hover{transform:rotate(-1.5deg) translateY(-4px)}
-.hero-neon{position:absolute;right:-2px;bottom:clamp(14px,4vw,28px);width:min(48%,280px);aspect-ratio:360/150;transform:rotate(2.5deg);filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))}
-.hero-neon svg,.hero-neon canvas{position:absolute;inset:0;width:100%;height:100%}
-.neon-poster text{font-family:var(--f-d);font-size:54px;letter-spacing:3px}
-.neon-poster .np-small{font-size:18px;letter-spacing:5px}
-.neon-poster .np-open{fill:#ff5a64;display:none}
-.neon-poster .np-open .np-small{fill:#ffebc4}
-.neon-poster .np-closed{fill:#6e5d52}
-.neon-poster .np-tube{opacity:.25}
-.hero-neon.is-open .np-open{display:inline}
-.hero-neon.is-open .np-closed{display:none}
-.hero-neon.is-open .np-tube{opacity:1}
-@media (min-width:640px){.hero-main{aspect-ratio:16/10}}
+.hero-band{margin:clamp(20px,3vw,30px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;height:clamp(180px,50vw,360px)}
+.hero-band .frame img{position:absolute;inset:0;transition:transform .6s var(--ease)}
+.hb-store img{object-position:74% 42%}
+.hb-grill img{object-position:50% 48%}
+.hb-tag{position:absolute;left:10px;bottom:10px;z-index:2;max-width:calc(100% - 20px);font:400 clamp(.78rem,1.3vw,1rem)/1.15 var(--f-m);color:var(--ink);background:#fbf7ee;padding:.4rem .6rem .35rem;border-radius:3px;transform:rotate(-2deg);box-shadow:0 8px 16px -8px rgba(0,0,0,.7)}
+@media (hover:hover) and (pointer:fine){.hero-band .frame:hover img{transform:scale(1.025)}}
+@media (max-width:639.98px){.hero-band{grid-template-columns:minmax(0,1fr)}.hb-grill{display:none}.hb-tag{font-size:.8rem}} /* phones: the real storefront alone is wide enough */
+@media (min-width:640px){.hero-act{display:flex;flex-direction:column;align-items:flex-start}.hero-cta{width:100%}}
 @media (min-width:1000px){
-  .sign-big{font-size:clamp(3rem,5.3vw,6rem)}
-  .hero{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;min-height:calc(100svh - 110px)}
-  .hero-main{aspect-ratio:4/5;margin-left:12%}
-  .polaroid{left:0;bottom:4%;width:44%}
-  .hero-neon{right:-1%;bottom:auto;top:6%;width:52%}
-  .hero-media{padding-bottom:0}
+  .hero{min-height:calc(100svh - 110px)}
+  .sign-banner{aspect-ratio:2880/507}
+  .sb-face{left:15%;right:15%;top:23%;bottom:23%}
+  .sb-top{font-size:max(.75rem,.95cqi)}
+  .sb-big{font-size:3.85cqi}
+  .sb-big .nb{display:inline}
+  .sb-state{font-size:max(.75rem,1.1cqi)}
+  .hero-row{grid-template-columns:minmax(0,1fr) minmax(0,min(560px,44%));align-items:center;column-gap:clamp(32px,4vw,72px)}
+  .hero-band{flex:1 1 240px;height:auto;min-height:240px;max-height:560px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 }
+/* one calm entrance: the sign's words settle in, then the photo band (off under reduced motion) */
+@media (prefers-reduced-motion:no-preference){
+  .sb-top,.sb-big,.sb-state{animation:sbIn .7s var(--ease) both}
+  .sb-big{animation-delay:.08s}
+  .sb-state{animation-delay:.22s}
+  .hero-band .frame{animation:sbIn .8s var(--ease) .28s both}
+  .hero-band .frame+.frame{animation-delay:.36s}
+}
+@keyframes sbIn{from{opacity:0;transform:translateY(10px)}}
 
 /* ---------- ribbed awning band with the departments gliding ---------- */
 .band{background:repeating-linear-gradient(90deg,var(--terra) 0 26px,#c0603a 26px 29px,var(--terra-d) 29px 32px,var(--terra) 32px 58px);color:#fbf1dc;overflow:hidden;position:relative;box-shadow:0 -8px 20px -8px rgba(0,0,0,.5) inset,0 8px 16px -10px rgba(0,0,0,.4) inset}

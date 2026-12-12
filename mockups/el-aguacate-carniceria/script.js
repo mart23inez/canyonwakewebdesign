@@ -15,6 +15,7 @@
       openNow: function (c) { return 'Abierto ahora · hasta las ' + c; },
       closedNow: function (n) { return 'Cerrado ahora · abre ' + n; },
       today8: 'hoy a las 8 am', tomorrow8: 'mañana a las 8 am',
+      signOpen: 'Abierto', signClosed: 'Cerrado',
       visitOpen: function (c) { return 'Abierto ahora, hasta las ' + c; },
       more: 'Más preguntas', fewer: 'Menos preguntas',
       scale: function (w) { return 'Báscula: ' + w; },
@@ -32,6 +33,7 @@
       openNow: function (c) { return 'Open now · until ' + c; },
       closedNow: function (n) { return 'Closed now · opens ' + n; },
       today8: 'today at 8 am', tomorrow8: 'tomorrow at 8 am',
+      signOpen: 'Open', signClosed: 'Closed',
       visitOpen: function (c) { return 'Open now, until ' + c; },
       more: 'More questions', fewer: 'Fewer questions',
       scale: function (w) { return 'Scale: ' + w; },
@@ -106,6 +108,8 @@
     if (on) { on.classList.toggle('is-open', isOpen); $('[data-open-text]', on).textContent = isOpen ? T[lang].visitOpen(closeTxt) : T[lang].closedNow(next); }
     $$('.hours tr').forEach(function (r) { r.classList.toggle('today', +r.dataset.day === t.d); });
     var neon = $('.hero-neon'); if (neon) neon.classList.toggle('is-open', isOpen);
+    var sign = $('[data-sign-state]'); // the hero sign's open/closed word (hero layout G, 2026-12-12)
+    if (sign) { sign.hidden = false; sign.classList.toggle('is-open', isOpen); sign.textContent = isOpen ? T[lang].signOpen : T[lang].signClosed; }
     document.dispatchEvent(new CustomEvent('ag:open', { detail: isOpen }));
   }
   window.agIsOpen = function () { return isOpen; };
