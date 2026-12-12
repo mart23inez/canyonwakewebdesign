@@ -2336,3 +2336,10 @@ html { scroll-padding-top: 76px; }
 .cw-ledger dt > .rvi { padding-top: 0; }  /* the wrapper is a span: pages.css gives `dt > span` a top padding */
 /* the posters carry their own paint: undo the old slot rules (stroke, width, fill:none on the svg) so poster = Rive rest frame */
 .rvi[data-rvi] > svg { fill: #000; stroke: none; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter; }
+
+/* ---- Upgrade pass, section A (2026-12-13): privacy, credits and 404 use the inner pages' Inter type and heading tier (A9) */
+.cw.cw-doc h1 { font-size: clamp(2.5rem, 4.6vw, 4.9rem); line-height: 1.04; }
+.cw.cw-doc h2 { font-size: clamp(2.2rem, 3.8vw, 3.6rem); line-height: 1.04; margin: 2.4rem 0 1rem; }
+@media (max-width: 400px) { .cw.cw-doc h1 { font-size: 2.3rem; } }
+.cw.cw-doc main > p:has(> .button) { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.2rem; }
+.cw.cw-doc main > p:has(> .button) > a { white-space: nowrap; }

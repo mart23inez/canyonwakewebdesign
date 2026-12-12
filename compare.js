@@ -68,7 +68,7 @@
         { t: "A service picker", d: "A small interactive piece, from $150. Customers pick their vehicle and how it looks, and get a ballpark before they call.", cls: "is-add", go: ["home", ".s-picker"] },
         { t: "An extra page: Ceramic coating", d: "$150 each, beyond the plan's page count. The tabs grow from 2 to 3.", cls: "is-add", go: ["ceramic", ".s-ceramic"] },
         { t: "Everything else stays Starter", d: "Same build. Add-on prices are “from” prices: $350 + $150 + $150 = from $650.", cls: "is-same" },
-        { t: "Other add-ons, if you want them", d: "Another booking service $50, business email setup $50 on Starter, bigger tools quoted, bigger changes after launch $60/hour." },
+        { t: "Other add-ons, if you want them", d: "Another booking service $50, business email setup $50 on Starter, bigger tools quoted, bigger changes after launch $60 an hour." },
       ],
     },
     "starter-care": {
