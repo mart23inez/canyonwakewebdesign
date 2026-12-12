@@ -193,7 +193,7 @@
   (function () {
     var list = $('.faq-list'); if (!list) return;
     var show = window.matchMedia('(max-width: 760px)').matches ? 3 : 5;  /* round 8: three on phones (Derick's rule, all sites) */
-    var qs = $$('.faq-q', list); if (qs.length <= show) return;
+    var notes = document.documentElement.classList.contains('show-notes'); var qs = $$('.faq-q', list).filter(function (q) { return notes || !q.classList.contains('owner-note'); }); if (qs.length <= show) return;  /* launch look: owner-note questions hide unless ?notes=1 */
     var rest = qs.slice(show);
     rest.forEach(function (q) { q.hidden = true; });
     var b = document.createElement('button');
