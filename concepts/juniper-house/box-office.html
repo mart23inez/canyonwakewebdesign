@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* owner notes: hidden unless ?notes=1 (kept for the tab) */(function(d){try{var m=/[?&]notes=([01])/.exec(location.search);if(m)sessionStorage.setItem('cw-notes',m[1]);if((m?m[1]:sessionStorage.getItem('cw-notes'))==='1')d.classList.add('show-notes')}catch(e){}})(document.documentElement)</script><style>html:not(.show-notes) .owner-note{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Seat map | Juniper House (concept)</title>
@@ -11,25 +12,25 @@
 <link rel="preload" href="fonts/bodoni-moda-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/commissioner-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<script>(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)/.exec(location.search),l=m?m[1]:localStorage.getItem('jh-lang');if(l==='es'){d.lang='es';d.className+=' es-pending';var p=document.createElement('link');p.rel='preload';p.as='script';p.href='es.js?v=80';document.head.appendChild(p);setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
+<script>(function(){try{var d=document.documentElement,m=/[?&]lang=(es|en)/.exec(location.search),l=m?m[1]:localStorage.getItem('jh-lang');if(l==='es'){d.lang='es';d.className+=' es-pending';var p=document.createElement('link');p.rel='preload';p.as='script';p.href='es.js?v=81ll';document.head.appendChild(p);setTimeout(function(){d.classList.remove('es-pending')},3000)}}catch(e){}})()</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=81">
-<script src="script.js?v=80" defer></script>
+<link rel="stylesheet" href="styles.css?v=flow2ll">
+<script src="script.js?v=83ll" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="box-office.js?v=68" defer></script>
+<script src="box-office.js?v=69ll" defer></script>
 <script src="motion.js?v=68" defer></script>
 <script src="rive/rive-pieces.js?v=80" defer></script>
 <script src="upgrade.js?v=80" defer></script>
-<script src="lang.js?v=81" defer></script>
+<script src="lang.js?v=83ll" defer></script>
 </head>
 <body>
 <div class="safe-top" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="notice">
-  <div class="wrap n-row"><p role="note"><span class="n-chip">Concept</span><span class="n-long">Juniper House is a fictional business: a design concept by Canyon Wake Web Design. Shows, seats and forms are samples and send nothing.</span><span class="n-short">Fictional venue, design concept. Nothing here is sent.</span></p><div class="lang lang-top" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div></div>
+  <div class="wrap n-row"><p role="note" class="owner-note"><span class="n-chip">Concept</span><span class="n-long">Juniper House is a fictional business: a design concept by Canyon Wake Web Design. Shows, seats and forms are samples and send nothing.</span><span class="n-short">Fictional venue, design concept. Nothing here is sent.</span></p><div class="lang lang-top" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div></div>
 </div>
 
 <header class="site-header" id="top">
@@ -50,8 +51,8 @@
         <li><a href="index.html#private" data-nav="private">Private events</a></li>
       </ul>
     </nav>
-    <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night · sample</small><b>See the calendar</b></span></a>
-    <a class="hdr-call" href="index.html#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>Ask the box office</b><i>Questions, groups, access</i></span></a>
+    <a class="hdr-next" id="hdr-next" href="box-office.html"><i class="hn-lamp" aria-hidden="true"></i><span><small>Next night<span class="owner-note"> · sample</span></small><b>See the calendar</b></span></a>
+    <a class="hdr-call" href="index.html#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-opacity="0.22" stroke="none" d="M4 4.6h16v11.2H9.4L4 20z"/><path d="M4 4.6h16v11.2H9.4L4 20z"/><path d="M8 8.8h8M8 11.8h5"/></svg><span><b>Ask the box office</b><i>Questions, groups, access</i></span></a>
     <div class="lang lang-hdr" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
   </div>
 </header>
@@ -60,7 +61,7 @@
 
   <section class="bo-head bo-head-photo" id="bo-top" aria-labelledby="bo-h">
     <img class="head-photo" src="images/stage-band.webp" width="1180" height="1000" alt="" decoding="async">
-    <p class="photo-note">Stand-in photo: musicians on a red-lit stage. Not the venue.</p>
+    <p class="photo-note owner-note">Stand-in photo: musicians on a red-lit stage. Not the venue.</p>
     <div class="wrap">
       <p class="kicker">Box office · seat map</p>
       <h1 id="bo-h">Pick your <span class="hl">seats.</span></h1>
@@ -121,7 +122,7 @@
               <li><span class="seat key-seat" aria-hidden="true"><span class="sl">A1</span></span><span><b>Open</b>Tap to add it</span></li>
               <li><span class="seat key-seat is-mine" aria-hidden="true"><span class="sl">A2</span><i class="mk">✓</i></span><span><b>Yours</b>In your hold, up to 4</span></li>
               <li><span class="seat key-seat is-taken" aria-hidden="true"><span class="sl">A3</span><i class="mk">×</i></span><span><b>Taken</b>Already held</span></li>
-              <li><span class="seat key-seat is-w" aria-hidden="true"><span class="sl">H1</span><i class="mk mk-w"><svg class="wc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="4" r="2"/><path d="M10 7v7h6l3 6M10 10h6"/><path d="M7.5 12a6 6 0 1 0 8 7"/></svg></i></span><span><b>Wheelchair space</b>Row H, both ends</span></li>
+              <li><span class="seat key-seat is-w" aria-hidden="true"><span class="sl">H1</span><i class="mk mk-w"><svg class="wc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11.2" cy="3.9" r="2"/><path d="M10.6 7.4v6.4h5.4l2.8 5.8M10.6 10.2h5"/><path d="M7.2 12.2a5 5 0 1 0 7.9 5.8"/></svg></i></span><span><b>Wheelchair space</b>Row H, both ends</span></li>
               <li><span class="seat key-seat is-c" aria-hidden="true"><span class="sl">H2</span><i class="mk">C</i></span><span><b>Companion seat</b>Beside each wheelchair space</span></li>
               <li class="key-steps"><span class="key-rake" aria-hidden="true"><i></i><i></i><i></i></span><span><b>One band, one step</b>Each row sits a step above the one in front</span></li>
             </ul>
@@ -157,10 +158,52 @@
       <aside class="bo-aside" id="bo-aside" aria-labelledby="yours-h" tabindex="-1">
         <div class="ticket">
           <div class="t-top">
-            <span class="rv rv-seat" data-rv="Seat" aria-hidden="true">
-              <svg class="poster" viewBox="0 0 120 120"><rect x="26" y="20" width="68" height="58" rx="14" fill="#c43d63"/><rect x="34" y="28" width="52" height="44" rx="9" fill="#a3304f"/><rect x="18" y="70" width="12" height="36" rx="4" fill="#3d3040"/><rect x="90" y="70" width="12" height="36" rx="4" fill="#3d3040"/><rect x="28" y="80" width="64" height="10" rx="5" fill="#8b2346"/></svg>
-              <canvas></canvas>
-            </span>
+            <span class="rv rv-seat" aria-hidden="true"><svg class="poster seat-up" viewBox="0 0 120 120"><defs>
+<linearGradient id="jsu-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9577b"/><stop offset=".5" stop-color="#c43d63"/><stop offset="1" stop-color="#9c2c4d"/></linearGradient>
+<linearGradient id="jsu-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c43d63"/><stop offset="1" stop-color="#8b2346"/></linearGradient>
+<linearGradient id="jsu-std" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55445a"/><stop offset=".28" stop-color="#3d3040"/><stop offset="1" stop-color="#2c2230"/></linearGradient>
+<linearGradient id="jsu-cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fad9a0"/><stop offset=".5" stop-color="#d9963a"/><stop offset="1" stop-color="#8b7656"/></linearGradient>
+<linearGradient id="jsu-under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3550"/><stop offset="1" stop-color="#33263d"/></linearGradient>
+<linearGradient id="jsu-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e26c8d"/><stop offset="1" stop-color="#d9577b"/></linearGradient>
+<linearGradient id="jsu-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c43d63"/><stop offset="1" stop-color="#9c2c4d"/></linearGradient>
+</defs>
+<ellipse cx="60" cy="108" rx="50" ry="4.2" fill="#0a070c" opacity="0.45"/>
+<path d="M30 80V26a12 12 0 0 1 12-12h36a12 12 0 0 1 12 12v54z" fill="url(#jsu-back)"/>
+<rect x="37" y="21" width="46" height="46" rx="8" fill="url(#jsu-panel)" opacity=".55"/>
+<rect x="37" y="21" width="46" height="46" rx="8" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.1"/>
+<path d="M40 16.4h30" stroke="#e26c8d" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+<rect x="51" y="25" width="18" height="7" rx="1.6" fill="url(#jsu-cap)"/><path d="M52.6 26.4h14.8" stroke="#fad9a0" stroke-width=".8" opacity=".9"/>
+<rect x="31" y="54" width="58" height="33" rx="5" fill="url(#jsu-under)"/>
+<path d="M37 58h46" stroke="#6a5070" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+<rect x="31" y="82" width="58" height="5" rx="2" fill="#241a2a"/>
+
+<rect x="16" y="66" width="14" height="40" rx="2.4" fill="url(#jsu-std)"/>
+<rect x="14" y="60" width="18" height="7" rx="2.2" fill="url(#jsu-cap)"/><path d="M15.4 61.3h15.2" stroke="#fad9a0" stroke-width=".9" stroke-linecap="round" opacity=".85"/>
+<rect x="90" y="66" width="14" height="40" rx="2.4" fill="url(#jsu-std)"/>
+<rect x="88" y="60" width="18" height="7" rx="2.2" fill="url(#jsu-cap)"/><path d="M89.4 61.3h15.2" stroke="#fad9a0" stroke-width=".9" stroke-linecap="round" opacity=".85"/></svg><svg class="poster seat-down" viewBox="0 0 120 120"><defs>
+<linearGradient id="jsd-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9577b"/><stop offset=".5" stop-color="#c43d63"/><stop offset="1" stop-color="#9c2c4d"/></linearGradient>
+<linearGradient id="jsd-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c43d63"/><stop offset="1" stop-color="#8b2346"/></linearGradient>
+<linearGradient id="jsd-std" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55445a"/><stop offset=".28" stop-color="#3d3040"/><stop offset="1" stop-color="#2c2230"/></linearGradient>
+<linearGradient id="jsd-cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fad9a0"/><stop offset=".5" stop-color="#d9963a"/><stop offset="1" stop-color="#8b7656"/></linearGradient>
+<linearGradient id="jsd-under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3550"/><stop offset="1" stop-color="#33263d"/></linearGradient>
+<linearGradient id="jsd-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e26c8d"/><stop offset="1" stop-color="#d9577b"/></linearGradient>
+<linearGradient id="jsd-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c43d63"/><stop offset="1" stop-color="#9c2c4d"/></linearGradient>
+</defs>
+<ellipse cx="60" cy="108" rx="50" ry="4.2" fill="#0a070c" opacity="0.45"/>
+<path d="M30 80V26a12 12 0 0 1 12-12h36a12 12 0 0 1 12 12v54z" fill="url(#jsd-back)"/>
+<rect x="37" y="21" width="46" height="46" rx="8" fill="url(#jsd-panel)" opacity=".55"/>
+<rect x="37" y="21" width="46" height="46" rx="8" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.1"/>
+<path d="M40 16.4h30" stroke="#e26c8d" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+<rect x="51" y="25" width="18" height="7" rx="1.6" fill="url(#jsd-cap)"/><path d="M52.6 26.4h14.8" stroke="#fad9a0" stroke-width=".8" opacity=".9"/><path d="M65 25.4l1.6 1.6M66.6 25.4l-1.6 1.6" stroke="#fffbef" stroke-width=".7" stroke-linecap="round" opacity=".9"/><circle cx="65.8" cy="26.2" r="1.1" fill="#fffbef"/>
+<path d="M30 75h60l0 9H30Z" fill="url(#jsd-top)"/>
+<rect x="30" y="83" width="60" height="9" rx="3.5" fill="url(#jsd-edge)"/>
+<path d="M34 76.8h52" stroke="#fffbef" stroke-opacity=".35" stroke-width="1" stroke-linecap="round"/>
+<path d="M32 91.6h56" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+
+<rect x="16" y="66" width="14" height="40" rx="2.4" fill="url(#jsd-std)"/>
+<rect x="14" y="60" width="18" height="7" rx="2.2" fill="url(#jsd-cap)"/><path d="M15.4 61.3h15.2" stroke="#fad9a0" stroke-width=".9" stroke-linecap="round" opacity=".85"/>
+<rect x="90" y="66" width="14" height="40" rx="2.4" fill="url(#jsd-std)"/>
+<rect x="88" y="60" width="18" height="7" rx="2.2" fill="url(#jsd-cap)"/><path d="M89.4 61.3h15.2" stroke="#fad9a0" stroke-width=".9" stroke-linecap="round" opacity=".85"/></svg></span>
             <div>
               <h2 id="yours-h">Your seats</h2>
               <p class="t-show" id="t-show"></p>
@@ -174,7 +217,7 @@
           <p class="t-empty" id="t-empty">No seats yet. Tap an open seat on the map, or use the list.</p>
           <dl class="t-facts">
             <div><dt>Seats</dt><dd id="t-count">0 of 4</dd></div>
-            <div><dt>Ticket prices</dt><dd>Added at launch</dd></div>
+            <div class="owner-note"><dt>Ticket prices</dt><dd>Added at launch</dd></div>
             <div><dt>Charged today</dt><dd>Nothing</dd></div>
           </dl>
           <button type="button" class="btn t-go" id="t-go" disabled>Hold these seats <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -184,7 +227,7 @@
 
         <form class="form-card hold-form" id="hold-form" action="FORM_ENDPOINT" method="post" novalidate hidden>
           <p class="fc-h">Where should we send the hold?</p>
-          <p class="fc-sub">Concept form: it checks your answers and confirms here, but sends nothing.</p>
+          <p class="fc-sub owner-note">Concept form: it checks your answers and confirms here, but sends nothing.</p>
           <input type="hidden" name="show" id="h-show"><input type="hidden" name="seats" id="h-seats">
           <div class="fields">
             <div class="field full"><label for="h-name">Your name</label><input id="h-name" name="name" autocomplete="name" required><p class="err" id="eh-name"></p></div>
@@ -204,12 +247,12 @@
         <h2 id="help-h">Good to <span class="hl">know.</span></h2>
         <ul role="list" class="help-list">
           <li><i class="hl-ico" aria-hidden="true">A</i><b>Row A is nearest the stage.</b><span>Rows A to C hear the instruments first; D to F get the most even mix.</span></li>
-          <li><i class="hl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h5v-4h5v-4h5V7h3"/></svg></i><b>The floor is raked.</b><span>Each row sits one step above the row in front, so the view stays clear.</span></li>
+          <li><i class="hl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.22" stroke="none" d="M3 20h18V5h-3v4h-5v4H8v4H3z"/><path d="M3 20h18M3 17h5v-4h5V9h5V5h3"/><path d="M5.5 15.2v-1.6M10.5 11.2V9.6M15.5 7.2V5.6" stroke-width="1.3"/></svg></i><b>The floor is raked.</b><span>Each row sits one step above the row in front, so the view stays clear.</span></li>
           <li><i class="hl-ico" aria-hidden="true">W</i><b>Step-free spaces are in row H.</b><span>Seats 1 and 12 are wheelchair spaces, with companion seats 2 and 11 beside them.</span></li>
           <li><i class="hl-ico" aria-hidden="true">4</i><b>Up to four seats per hold.</b><span>For a bigger group, say so in the note and the box office will help.</span></li>
           <li><i class="hl-ico" aria-hidden="true">2</i><b>Seats together.</b><span>In List view, Filter shows only the rows with 2 open seats side by side.</span></li>
-          <li><i class="hl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></i><b>Holds are confirmed by email.</b><span>The box office replies to the address you give.</span></li>
-          <li><i class="hl-ico" aria-hidden="true">0</i><b>Nothing is charged online.</b><span>Ticket prices and how to pay are added at launch.</span></li>
+          <li><i class="hl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.2" y="5.6" width="17.6" height="12.8" rx="1.4"/><path fill="currentColor" fill-opacity="0.22" stroke="none" d="M3.6 6.2L12 12.6l8.4-6.4z"/><path d="M3.6 6.4L12 12.6l8.4-6.2"/></svg></i><b>Holds are confirmed by email.</b><span>The box office replies to the address you give.</span></li>
+          <li><i class="hl-ico" aria-hidden="true">0</i><b>Nothing is charged online.</b><span class="owner-note">Ticket prices and how to pay are added at launch.</span></li>
         </ul>
       </aside>
     </div>
@@ -220,19 +263,19 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
-      <div><p class="foot-name">Juniper House</p><p>A fictional 96-seat listening room. Concept only.</p><div class="foot-social" role="group" aria-label="Social links (sample, not live)"><span class="fs-i" role="img" aria-label="Instagram (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg></span><span class="fs-i" role="img" aria-label="Facebook (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7h3l.5-3.5H14V8.6c0-1 .4-1.8 1.9-1.8h1.7V3.7c-.6-.1-1.6-.2-2.6-.2-2.6 0-4.3 1.6-4.3 4.4v2.6H8V14h2.7v7"/></svg></span><span class="fs-i" role="img" aria-label="Google (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9.5A8 8 0 1 0 20 12h-8"/></svg></span><small class="smp">Sample links</small></div></div>
-      <div><p class="foot-h">Visit</p><ul role="list"><li>Main Street, Lake Elsinore, CA <small class="smp">sample</small></li><li>Box office Tue to Sat, 2 to 8 PM <small class="smp">sample</small></li></ul></div>
+      <div><p class="foot-name">Juniper House</p><p>A 96-seat listening room in Lake Elsinore.<span class="owner-note"> Fictional, concept only.</span></p><div class="foot-social" role="group" aria-label="Social links (sample, not live)"><span class="fs-i" role="img" aria-label="Instagram (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg></span><span class="fs-i" role="img" aria-label="Facebook (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7h3l.5-3.5H14V8.6c0-1 .4-1.8 1.9-1.8h1.7V3.7c-.6-.1-1.6-.2-2.6-.2-2.6 0-4.3 1.6-4.3 4.4v2.6H8V14h2.7v7"/></svg></span><span class="fs-i" role="img" aria-label="Google (sample)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9.5A8 8 0 1 0 20 12h-8"/></svg></span><small class="smp owner-note">Sample links</small></div></div>
+      <div><p class="foot-h">Visit</p><ul role="list"><li>Main Street, Lake Elsinore, CA <small class="smp owner-note">sample</small></li><li>Box office Tue to Sat, 2 to 8 PM <small class="smp owner-note">sample</small></li></ul></div>
       <div><p class="foot-h">Pages</p><ul role="list"><li><a href="index.html#shows">Shows</a></li><li><a href="index.html#room">The room</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
       <div><p class="foot-h">Made by</p><ul role="list"><li>Canyon Wake Web Design</li><li><a href="credits.html">Photo &amp; font credits</a></li></ul><p class="foot-h foot-lang-h">Language · Idioma</p><div class="lang lang-foot" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div></div>
     </div>
-    <p class="credits">Photos are illustrative stock, not the venue or its performers: stage by Priyanka Chechi (Unsplash); crowd by donterase (StockSnap, CC0); bar and microphone via rawpixel (CC0); saxophone by Image Catalog and piano keys via Flickr (CC0). Full list on the <a href="credits.html">credits page</a>. Fonts: Bodoni Moda, Commissioner, Source Serif 4 and Just Another Hand (SIL Open Font License), self-hosted.</p>
+    <p class="credits">Concept by Canyon Wake Web Design &middot; fictional listening room &middot; photos are stand-ins &middot; reviews are samples &middot; nothing here takes payment or sends a message.<span class="owner-note"> Photos are illustrative stock, not the venue or its performers: stage by Priyanka Chechi (Unsplash); crowd by donterase (StockSnap, CC0); bar and microphone via rawpixel (CC0); saxophone by Image Catalog and piano keys via Flickr (CC0). Full list on the <a href="credits.html">credits page</a>. Fonts: Bodoni Moda, Commissioner, Source Serif 4 and Just Another Hand (SIL Open Font License), self-hosted.</span></p>
   </div>
 </footer>
 
 <nav class="mbar mbar-tix is-away" id="mbar" aria-label="Tickets and box office">
   <a class="mb-next" href="#bo-aside"><span class="mb-copy"><small>Your hold</small><b>Your seats</b></span><span class="mb-go">Review</span></a>
-  <a class="mb-util" href="index.html#ask" data-no-number="call" aria-label="Call the box office: the number is added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>
-  <a class="mb-util" href="index.html#ask" data-no-number="text" aria-label="Text the box office: texting is set up at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>Text</span></a>
+  <a class="mb-util" href="tel:+19515550147" aria-label="Call the box office, (951) 555-0147"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-opacity="0.22" stroke="none" d="M6.2 3.4h3.6l1.9 4.9-2.7 1.8a11 11 0 0 0 4.9 4.9l1.8-2.7 4.9 1.9v3.6a2 2 0 0 1-2 2A16.6 16.6 0 0 1 4.2 5.4a2 2 0 0 1 2-2z"/><path d="M6.2 3.4h3.6l1.9 4.9-2.7 1.8a11 11 0 0 0 4.9 4.9l1.8-2.7 4.9 1.9v3.6a2 2 0 0 1-2 2A16.6 16.6 0 0 1 4.2 5.4a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>
+  <a class="mb-util" href="sms:+19515550147" aria-label="Text the box office, (951) 555-0147"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-opacity="0.22" stroke="none" d="M4 4.6h16v11.2H9.4L4 20z"/><path d="M4 4.6h16v11.2H9.4L4 20z"/><path d="M8 8.8h8M8 11.8h5"/></svg><span>Text</span></a>
 </nav>
 </body>
 </html>

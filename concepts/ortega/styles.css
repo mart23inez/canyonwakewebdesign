@@ -377,6 +377,7 @@ em { font-style: normal; }
 .s1 { left: 15px; top: 15px; } .s2 { right: 15px; top: 15px; } .s3 { left: 15px; bottom: 15px; } .s4 { right: 15px; bottom: 15px; }
 .plate-head { display: flex; align-items: center; gap: 12px; }
 .plate-rv { width: 84px; height: 72px; flex: none; margin: -8px -6px -8px -10px; }
+.plate-rv img { display: block; width: 100%; height: 100%; }
 .plate-h { font: 400 1.85rem/.98 var(--display); letter-spacing: -.015em; color: var(--text); }
 .plate-h small { display: block; margin-bottom: 8px; font: 600 .7rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
 .plate-cols { display: grid; gap: 18px; margin-top: 18px; }
@@ -1728,3 +1729,77 @@ html[lang="es"] .rota-t thead th.is-today::after { content: "Hoy"; }
   .pst-act .tlink:hover::after { color: var(--text); }
 }
 @media (max-width: 760px) { .pst-l2 { font-size: .54em; margin: .26em 0 .2em; } }
+
+/* ==========================================================================
+   Flow pass, 2026-12-12: the poster's cream frame carries on into the shop.
+   Dark poster → cream barbers → cream bill → pole → dark reel → quotes on the
+   work → photo visit → cream answers → maroon statement close + footer.
+   ========================================================================== */
+:root { --frame-cream: #F2EBDD; }
+
+/* header D (1360px+): the name centred, links either side, language + call on the right */
+@media (min-width: 1360px) {
+  .os-bar-in { grid-template-columns: minmax(0, 1fr) auto; min-height: 96px; }
+  .os-bar-in > .os-brand { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; }
+  .os-bar-in > .os-nav { position: absolute; left: 50%; top: 50%; translate: calc(-50% + var(--nav-nudge, 0px)) -50%; z-index: 1; }
+  .os-nav > a:nth-child(2) { margin-right: var(--brand-gap, 340px); }
+  .os-acts { grid-column: 2; }
+}
+@media (min-width: 1360px) { .os-bar-in { --brand-gap: 388px; --nav-nudge: 12px; } .os-bar-in > .os-nav .os-nav-n { display: none; } }
+@media (min-width: 1360px) and (max-width: 1799px) { .os-bar .os-call > span { display: none; } }
+
+/* seal F: the poster's imprint is a stamped seal */
+@media (min-width: 1024px) {
+  .pst-imprint .pst-mark { display: inline-flex; flex-wrap: nowrap; width: auto; margin: 4px 6px 12px; letter-spacing: .14em; padding: 9px 18px; border: 2px solid var(--red-on-tile); border-radius: 999px; box-shadow: 0 0 0 3px var(--frame-cream), 0 0 0 4px rgb(154 44 51 / .6); color: var(--red-on-tile); transform: rotate(-2.5deg); }
+}
+
+/* the cream frame + red keyline the poster uses, carried onto the barbers */
+.barbers > .wrap { padding-block: clamp(26px, 3vw, 52px); }
+@media (min-width: 700px) {
+  main > section.barbers > .wrap, main > section.barbers:has(> .wrap) > .wrap { padding-inline: clamp(24px, 3vw, 56px); background: rgb(250 247 241 / .55); border: 1px solid rgb(154 44 51 / .7); box-shadow: 0 0 0 10px var(--frame-cream), 0 0 0 11px rgb(26 24 19 / .2), 0 30px 60px -40px rgb(26 24 19 / .5); }
+}
+
+/* services E: the bill, plain rows with air, in the same frame */
+.bill { position: relative; padding: 0 0 clamp(64px, 7vw, 120px); background: var(--subway), linear-gradient(180deg, var(--tile), #DEDCD6); color: var(--on-tile); }
+.bill::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--pole); }
+.bill-frame { max-width: 1040px; margin-inline: auto; padding: clamp(30px, 4vw, 64px) clamp(22px, 4vw, 72px); background: var(--frame-cream); border: 1px solid rgb(154 44 51 / .7); outline: 1px solid rgb(154 44 51 / .35); outline-offset: -8px; box-shadow: 0 30px 60px -40px rgb(26 24 19 / .55); }
+.bill-head { text-align: center; margin-bottom: clamp(22px, 2.6vw, 40px); }
+.bill-head .eyebrow { justify-content: center; color: var(--on-tile-muted); }
+.bill-head .sec-h { color: var(--on-tile); text-shadow: var(--shade-tile); }
+.bill-note { max-width: 56ch; margin: 12px auto 0; color: var(--on-tile-muted); }
+.bill-rows { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--on-tile); }
+.bill-rows li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; padding: 18px 0; border-bottom: 1px solid rgb(26 24 19 / .16); }
+.bill-rows li:last-child { border-bottom: 2px solid var(--on-tile); }
+.bill-n { grid-row: span 2; font: 700 .8rem/1.9 var(--label); letter-spacing: .14em; color: var(--red-on-tile); }
+.bill-rows b { font: 400 clamp(1.25rem, 1.6vw, 1.6rem)/1.15 var(--display); color: var(--on-tile); text-transform: uppercase; letter-spacing: .01em; }
+.bill-d { color: var(--on-tile-muted); font-size: .98rem; }
+@media (min-width: 800px) { .bill-rows li { grid-template-columns: 52px minmax(220px, 1fr) minmax(0, 1.5fr); align-items: baseline; } .bill-n { grid-row: auto; } }
+.bill-link { display: flex; width: fit-content; margin: clamp(20px, 2.4vw, 32px) auto 0; color: var(--on-tile); }
+
+/* reviews I: each quote sits on the photo of the kind of cut it talks about */
+.reviews.on-work .rev { padding-top: 0; overflow: hidden; }
+.rev-pic { position: relative; display: block; margin: 0 -22px 2px; aspect-ratio: 4 / 3; overflow: hidden; background: #2A2721; }
+.rev-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9) contrast(1.03); }
+.rev-ref { position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; background: rgb(15 14 11 / .78); color: #F2F0EC; font: 700 .62rem/1.3 var(--label); letter-spacing: .16em; text-transform: uppercase; }
+.reviews.on-work .rev > .sample-tag { align-self: flex-start; }
+.reviews.on-work .rev-row { align-items: stretch; }
+
+/* footer H: the close band and the footer read as one maroon statement close */
+.close { padding-top: calc(clamp(32px, 3.4vw, 56px) + 10px); box-shadow: none; }
+.close::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--pole); z-index: 1; }
+.foot { background: linear-gradient(180deg, #3A1517, #1E0C0D 38%, var(--ink)); }
+.foot .foot-in { border-top: 1px solid rgb(255 255 255 / .1); padding-top: clamp(28px, 3vw, 44px); }
+
+/* Sample number in the header call block (2026-12-12): same quiet label as the old launch tag, without the dashed box */
+.os-call .os-num { display: block; font: 600 .74rem/1.1 var(--body); letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1279px) { .os-call .os-num { display: none; } }
+.foot-small a { color: inherit; }
+/* Spanish "Llamar a la barbería" is wider than "Call the shop": the centred header keeps just "Llamar" + the number */
+@media (min-width: 1360px) { html[lang="es"] .os-bar .os-call-x { display: none; } }
+/* Spanish nav words run longer on the right of the name: re-centre the gap on the name and tighten the tracking a touch */
+@media (min-width: 1360px) { html[lang="es"] .os-bar-in { --nav-nudge: 34px; --brand-gap: 376px; } html[lang="es"] .os-bar-in > .os-nav a { letter-spacing: .07em; } }
+@media (min-width: 1360px) and (max-width: 1579px) { html[lang="es"] .os-bar-in { --nav-nudge: 28px; } html[lang="es"] .os-bar-in > .os-nav a { letter-spacing: .05em; } }
+@media (min-width: 1580px) { html[lang="es"] .os-bar-in { --nav-nudge: 42px; } }
+
+/* launch look (2026-12-12): one quiet, always-visible label under the reviews heading; owner notes hide unless ?notes=1 */
+.rev-head .rev-sample { grid-column: 1; margin: 20px 0 0; font: 700 .68rem/1.25 var(--label); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }

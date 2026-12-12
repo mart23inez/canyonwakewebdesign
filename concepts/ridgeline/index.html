@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* owner notes: hidden unless ?notes=1 (kept for the tab) */(function(d){try{var m=/[?&]notes=([01])/.exec(location.search);if(m)sessionStorage.setItem('cw-notes',m[1]);if((m?m[1]:sessionStorage.getItem('cw-notes'))==='1')d.classList.add('show-notes')}catch(e){}})(document.documentElement)</script><style>html:not(.show-notes) .owner-note{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobile Car Detailing in Menifee &amp; Temecula | Ridgeline Mobile Detail (concept)</title>
 <link rel="canonical" href="https://canyonwakewebdesign.com/concepts/ridgeline/">
@@ -13,15 +14,15 @@
 <link rel="preload" href="fonts/dela-gothic-one-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bitter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";(function(){var d=document.documentElement,l='en',k='cw-ridgeline-lang';try{var m=/[?&]lang=(es|en)\b/.exec(location.search);if(m){l=m[1];try{localStorage.setItem(k,l)}catch(e){}}else if(localStorage.getItem(k)==='es')l='es'}catch(e){}d.lang=l;if(l==='es'){d.className+=' i18n-wait';setTimeout(function(){d.className=d.className.replace(' i18n-wait','')},3000)}})();</script>
-<link rel="stylesheet" href="styles.css?v=27">
-<script src="i18n.js?v=3" defer></script>
+<link rel="stylesheet" href="styles.css?v=ll1">
+<script src="i18n.js?v=ll2" defer></script>
 <script src="script.js?v=25" defer></script>
-<script src="rive/rive-pieces.js?v=2" defer></script>
+<script src="rive/rive-pieces.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="notice">
+<div class="notice owner-note">
   <p><span class="notice-long">Concept mockup by Canyon Wake Web Design. Ridgeline Mobile Detail is a fictional business and the photos are illustrative stock.</span><span class="notice-short">Fictional concept by Canyon Wake. Illustrative photos.</span></p>
 </div>
 
@@ -42,7 +43,7 @@
         <li><a href="#request">Request</a></li>
       </ul>
     </nav>
-    <a class="header-call" href="tel:PHONE_PLACEHOLDER" title="Phone number added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call or text</span></a>
+    <a class="header-call" href="tel:+19515550174"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call or text</span></a>
     <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="pmenu" hidden><span class="mb-ico" aria-hidden="true"><i></i><i></i></span><span class="mb-t">Menu</span></button>
   </div>
@@ -93,7 +94,7 @@
         </ul>
       </div>
     </div>
-    <p class="tape tape-hero">Illustrative photo: foam pre-wash on a home driveway</p>
+    <p class="tape tape-hero owner-note">Illustrative photo: foam pre-wash on a home driveway</p>
   </section>
 
   <!-- 2. SERVICES: showroom. The photo runs through the four services once, then stops on the first (no pause
@@ -116,9 +117,9 @@
             <img data-slide="3" src="images/photos/1758219944336-c164e8d05892-1400x1100-a56e23.webp" srcset="images/photos/1758219944336-c164e8d05892-1400x1100-a56e23-w720.webp 720w, images/photos/1758219944336-c164e8d05892-1400x1100-a56e23.webp 1400w" sizes="(min-width: 1080px) 50vw, 94vw" width="1400" height="1100" loading="lazy" decoding="async" alt="" style="--focus:55% 55%">
             <div class="sr-segs"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
           </div>
-          <figcaption class="tape" data-caption>Illustrative photo: hand wash after the foam</figcaption>
+          <figcaption class="tape owner-note" data-caption>Illustrative photo: hand wash after the foam</figcaption>
         </figure>
-        <p class="price-note"><span class="pn-l">Pricing</span>Each car is quoted on its size and condition. Ridgeline's price list goes here at launch.</p>
+        <p class="price-note"><span class="pn-l">Pricing</span><span>Each car is quoted on its size and condition.<span class="owner-note"> Ridgeline's price list goes here at launch.</span></span></p>
         </div>
 
         <div class="sr-side">
@@ -133,7 +134,7 @@
 
           <div class="sr-panels">
             <article class="sr-panel is-on" id="svc-wash" data-i="0" aria-labelledby="svc-wash-t">
-              <figure class="sr-swatch"><img src="images/photos/1781890381002-8cdb499b406a-1200x420-5ab89d.webp" width="1200" height="420" loading="lazy" decoding="async" alt="A wash mitt full of suds pressed against dark paint."><figcaption class="tape">Stock photo: hand wash with a mitt</figcaption></figure>
+              <figure class="sr-swatch"><img src="images/photos/1781890381002-8cdb499b406a-1200x420-5ab89d.webp" width="1200" height="420" loading="lazy" decoding="async" alt="A wash mitt full of suds pressed against dark paint."><figcaption class="tape owner-note">Stock photo: hand wash with a mitt</figcaption></figure>
               <h3 id="svc-wash-t">Maintenance wash</h3>
               <p class="sr-benefit">For the dust that settles on a car parked outside all week, washed by hand right where it sits.</p>
               <dl class="spec">
@@ -145,7 +146,7 @@
               <a class="text-link" href="#tag" data-tag-preset="wash">Start a service tag for a wash</a>
             </article>
             <article class="sr-panel" id="svc-interior" data-i="1" aria-labelledby="svc-interior-t">
-              <figure class="sr-swatch"><img src="images/photos/1760688965950-e8dcca426544-1200x420-13cf04.webp" width="1200" height="420" loading="lazy" decoding="async" alt="A black leather seat with diamond stitching, close up."><figcaption class="tape">Stock photo: cabin leather</figcaption></figure>
+              <figure class="sr-swatch"><img src="images/photos/1760688965950-e8dcca426544-1200x420-13cf04.webp" width="1200" height="420" loading="lazy" decoding="async" alt="A black leather seat with diamond stitching, close up."><figcaption class="tape owner-note">Stock photo: cabin leather</figcaption></figure>
               <h3 id="svc-interior-t">Interior deep clean</h3>
               <p class="sr-benefit">For crumbs in the seat rails, pet hair in the carpet, and the smell you stopped noticing.</p>
               <dl class="spec">
@@ -157,7 +158,7 @@
               <a class="text-link" href="#tag" data-tag-preset="interior">Start a service tag for the interior</a>
             </article>
             <article class="sr-panel" id="svc-paint" data-i="2" aria-labelledby="svc-paint-t">
-              <figure class="sr-swatch"><img src="images/photos/1632823469901-5d2cfff5ba50-1200x420-654067.webp" width="1200" height="420" loading="lazy" decoding="async" alt="A machine polisher with a yellow foam pad working on white paint."><figcaption class="tape">Stock photo: machine polishing</figcaption></figure>
+              <figure class="sr-swatch"><img src="images/photos/1632823469901-5d2cfff5ba50-1200x420-654067.webp" width="1200" height="420" loading="lazy" decoding="async" alt="A machine polisher with a yellow foam pad working on white paint."><figcaption class="tape owner-note">Stock photo: machine polishing</figcaption></figure>
               <h3 id="svc-paint-t">Paint correction + ceramic coating</h3>
               <p class="sr-benefit">For paint that sun and tunnel-wash brushes have dulled: polished back, then sealed so water beads off.</p>
               <dl class="spec">
@@ -169,7 +170,7 @@
               <a class="text-link" href="#tag" data-tag-preset="paint">Start a service tag for the paint</a>
             </article>
             <article class="sr-panel" id="svc-fleet" data-i="3" aria-labelledby="svc-fleet-t">
-              <figure class="sr-swatch"><img src="images/photos/1565689876697-e467b6c54da2-1200x420-2214fd.webp" width="1200" height="420" loading="lazy" decoding="async" alt="A long brush scrubbing a red alloy wheel under running suds."><figcaption class="tape">Stock photo: wheel and tire scrub</figcaption></figure>
+              <figure class="sr-swatch"><img src="images/photos/1565689876697-e467b6c54da2-1200x420-2214fd.webp" width="1200" height="420" loading="lazy" decoding="async" alt="A long brush scrubbing a red alloy wheel under running suds."><figcaption class="tape owner-note">Stock photo: wheel and tire scrub</figcaption></figure>
               <h3 id="svc-fleet-t">Fleet and work trucks</h3>
               <p class="sr-benefit">Company pickups and vans cleaned in your yard, so they don't leave the job to get washed.</p>
               <dl class="spec">
@@ -192,32 +193,32 @@
   <section class="kit" aria-labelledby="kit-title">
     <div class="wrap kit-head">
       <h2 id="kit-title" class="kit-h sec-h" data-inview><span class="kit-k">Gallery</span>The work up close</h2>
-      <p class="kit-note">Stock photos of detailing work, matched to what each service includes. Not Ridgeline's own photos; those replace these at launch.</p>
+      <p class="kit-note owner-note">Stock photos of detailing work, matched to what each service includes. Not Ridgeline's own photos; those replace these at launch.</p>
     </div>
     <ul class="kit-rail" data-inview tabindex="0" aria-label="Detailing photos; scroll sideways on small screens" role="list">
         <li class="kit-tile" data-rv-host>
           <img src="images/photos/1781890424630-ea9e1f931f08-900x1100-021af1.webp" srcset="images/photos/1781890424630-ea9e1f931f08-900x1100-021af1-w480.webp 480w, images/photos/1781890424630-ea9e1f931f08-900x1100-021af1.webp 900w" sizes="(min-width: 1000px) 20vw, 72vw" width="900" height="1100" loading="lazy" decoding="async" alt="A gray car buried under thick white foam pre-wash, parked on cobbles." style="--fp:50% 60%">
-          <span class="rv rv-badge" data-rv="Foam" aria-hidden="true"><img class="rv-poster" src="rive/poster-foam.png" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
+          <span class="rv rv-badge" data-rv="Foam" aria-hidden="true"><img class="rv-poster" src="rive/badge-foam.svg" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
           <p class="kit-cap"><span class="kit-svc">Maintenance wash</span>Foam pre-wash, then a hand wash</p>
         </li>
         <li class="kit-tile" data-rv-host>
           <img src="images/photos/1708805282683-50a060eba80f-900x1100-40f928.webp" srcset="images/photos/1708805282683-50a060eba80f-900x1100-40f928-w480.webp 480w, images/photos/1708805282683-50a060eba80f-900x1100-40f928.webp 900w" sizes="(min-width: 1000px) 20vw, 72vw" width="900" height="1100" loading="lazy" decoding="async" alt="A gloved hand scrubbing a tire sidewall with a soft brush." style="--fp:50% 50%">
-          <span class="rv rv-badge" data-rv="Wheel" aria-hidden="true"><img class="rv-poster" src="rive/poster-wheel.png" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
+          <span class="rv rv-badge" data-rv="Wheel" aria-hidden="true"><img class="rv-poster" src="rive/badge-wheel.svg" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
           <p class="kit-cap"><span class="kit-svc">Maintenance wash</span>Wheels, tires and wheel wells</p>
         </li>
         <li class="kit-tile" data-rv-host>
           <img src="images/photos/1658244500543-47f32dc51dc2-900x1100-92d926.webp" srcset="images/photos/1658244500543-47f32dc51dc2-900x1100-92d926-w480.webp 480w, images/photos/1658244500543-47f32dc51dc2-900x1100-92d926.webp 900w" sizes="(min-width: 1000px) 20vw, 72vw" width="900" height="1100" loading="lazy" decoding="async" alt="A dual-action polisher with an orange pad working on a black car beside its headlight." style="--fp:55% 50%">
-          <span class="rv rv-badge" data-rv="Polisher" aria-hidden="true"><img class="rv-poster" src="rive/poster-polisher.png" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
+          <span class="rv rv-badge" data-rv="Polisher" aria-hidden="true"><img class="rv-poster" src="rive/badge-polisher.svg" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
           <p class="kit-cap"><span class="kit-svc">Paint correction</span>Machine polishing in stages</p>
         </li>
         <li class="kit-tile" data-rv-host>
           <img src="images/photos/1761934657948-708146148588-900x1100-269656.webp" srcset="images/photos/1761934657948-708146148588-900x1100-269656-w480.webp 480w, images/photos/1761934657948-708146148588-900x1100-269656.webp 900w" sizes="(min-width: 1000px) 20vw, 72vw" width="900" height="1100" loading="lazy" decoding="async" alt="A folded gray microfiber towel resting on glossy black paint." style="--fp:50% 45%">
-          <span class="rv rv-badge" data-rv="Glass" aria-hidden="true"><img class="rv-poster" src="rive/poster-glass.png" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
+          <span class="rv rv-badge" data-rv="Glass" aria-hidden="true"><img class="rv-poster" src="rive/badge-glass.svg" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
           <p class="kit-cap"><span class="kit-svc">Maintenance wash</span>Glass, inside and out</p>
         </li>
         <li class="kit-tile" data-rv-host>
           <img src="images/photos/1771491237218-cbd4a707497e-900x1100-c026ee.webp" srcset="images/photos/1771491237218-cbd4a707497e-900x1100-c026ee-w480.webp 480w, images/photos/1771491237218-cbd4a707497e-900x1100-c026ee.webp 900w" sizes="(min-width: 1000px) 20vw, 72vw" width="900" height="1100" loading="lazy" decoding="async" alt="A gloved hand brushing dust out of a classic car dashboard." style="--fp:50% 50%">
-          <span class="rv rv-badge" data-rv="Spray" aria-hidden="true"><img class="rv-poster" src="rive/poster-spray.png" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
+          <span class="rv rv-badge" data-rv="Spray" aria-hidden="true"><img class="rv-poster" src="rive/badge-spray.svg" width="240" height="240" alt="" decoding="async" loading="lazy"><canvas width="120" height="120"></canvas></span>
           <p class="kit-cap"><span class="kit-svc">Interior deep clean</span>Vents, seams and cup holders brushed out</p>
         </li>
     </ul>
@@ -238,30 +239,43 @@
       </div>
       <div class="proc-road" aria-hidden="true" data-inview>
         <div class="pr-road"><span class="pr-centre"></span></div>
-        <svg class="pr-rig" viewBox="0 0 200 92" focusable="false">
+        <svg class="pr-rig" viewBox="0 0 200 92" focusable="false" aria-hidden="true">
           <defs>
             <linearGradient id="prb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#ECEAE5"/><stop offset="1" stop-color="#C9C5BD"/></linearGradient>
             <linearGradient id="prg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5D6A74"/><stop offset=".5" stop-color="#26303A"/><stop offset="1" stop-color="#151B21"/></linearGradient>
             <radialGradient id="prw" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#C9CDD0"/><stop offset=".8" stop-color="#7D8388"/><stop offset="1" stop-color="#3A3F43"/></radialGradient>
+            <clipPath id="prc"><path d="M173.38 80.89C174.82 80.89 175.98 79.73 175.98 78.29C175.98 78.29 175.98 65.31 175.98 65.31C175.98 65.09 175.96 64.88 175.92 64.67C175.92 64.67 175.49 62.35 175.49 62.35C175.25 61.09 174.47 59.99 173.35 59.37C173.35 59.37 169.24 57.06 169.24 57.06C169.2 57.04 169.17 57.02 169.13 57C169.13 57 157.34 50.66 157.34 50.66C156.28 50.09 155.32 49.35 154.49 48.47C154.49 48.47 132.02 24.28 132.02 24.28C127.86 19.81 122.03 17.26 115.92 17.26C115.92 17.26 20.82 17.26 20.82 17.26C18.38 17.26 16.35 19.16 16.19 21.6C16.19 21.6 15.92 25.65 15.92 25.65C15.9 25.84 15.9 26.04 15.9 26.23C15.9 26.23 15.9 78.29 15.9 78.29C15.9 79.73 17.06 80.89 18.5 80.89C18.5 80.89 30.05 80.89 30.05 80.89C30.6 80.89 31.13 80.67 31.52 80.26C31.9 79.86 32.1 79.32 32.07 78.77C31.79 72.9 34.76 67.34 39.81 64.32C44.85 61.3 51.15 61.3 56.19 64.32C61.24 67.34 64.21 72.9 63.93 78.77C63.9 79.32 64.1 79.86 64.48 80.26C64.87 80.67 65.4 80.89 65.95 80.89C65.95 80.89 136.05 80.89 136.05 80.89C136.6 80.89 137.13 80.67 137.52 80.26C137.9 79.86 138.1 79.32 138.07 78.77C137.79 72.9 140.76 67.34 145.81 64.32C150.85 61.3 157.15 61.3 162.19 64.32C167.24 67.34 170.21 72.9 169.93 78.77C169.9 79.32 170.1 79.86 170.48 80.26C170.87 80.67 171.4 80.89 171.95 80.89C171.95 80.89 173.38 80.89 173.38 80.89Z"/></clipPath>
           </defs>
-          <ellipse class="pr-shadow" cx="100" cy="86" rx="92" ry="5"/>
-          <path class="pr-body" d="M8 74V20Q8 10 18 10H124Q134 10 141 17L165 44Q186 47 192 56Q195 60 195 66V74Q195 78 191 78H12Q8 78 8 74Z"/>
-          <path class="pr-roofline" d="M14 15H124"/>
-          <path class="pr-glass" d="M137 20L159 45H137Q134 45 134 42V23Q134 20 137 20Z"/>
-          <path class="pr-glass" d="M112 20H128V45H112Q110 45 110 43V22Q110 20 112 20Z"/>
-          <path class="pr-seam" d="M108 14V76M131 18V76M62 14V76"/>
-          <rect class="pr-stripe" x="8" y="52" width="187" height="7"/>
-          <rect class="pr-stripe2" x="8" y="60" width="187" height="2"/>
-          <text class="pr-word" x="16" y="39">RIDGELINE</text>
-          <text class="pr-word2" x="17" y="47">MOBILE DETAIL</text>
-          <path class="pr-handle" d="M114 50H122M66 50H76"/>
-          <path class="pr-mirror" d="M156 38L163 38L163 46L158 46Z"/>
-          <path class="pr-head" d="M186 52Q193 53 194 58L186 58Z"/>
-          <rect class="pr-tail" x="8" y="22" width="4" height="16" rx="1"/>
-          <path class="pr-bumper" d="M8 74H196V78Q196 80 193 80H10Q8 80 8 78Z"/>
-          <path class="pr-arch" d="M28 78A20 20 0 0 1 68 78Z M134 78A20 20 0 0 1 174 78Z"/>
-          <g class="whl" transform="translate(48 78)"><g class="pr-spin"><circle r="15" class="pr-tyre"/><circle r="9" fill="url(#prw)"/><path class="pr-spoke" d="M0-8V8M-8 0H8M-5.6-5.6L5.6 5.6M-5.6 5.6L5.6-5.6"/><circle r="2.6" class="pr-hub"/></g></g>
-          <g class="whl" transform="translate(154 78)"><g class="pr-spin"><circle r="15" class="pr-tyre"/><circle r="9" fill="url(#prw)"/><path class="pr-spoke" d="M0-8V8M-8 0H8M-5.6-5.6L5.6 5.6M-5.6 5.6L5.6-5.6"/><circle r="2.6" class="pr-hub"/></g></g>
+          <ellipse class="pr-shadow" cx="98" cy="92.9" rx="86" ry="2.4" fill="rgba(0,0,0,.35)"/>
+          <path class="pr-arch" d="M137.47 81.05C136.24 74.42 139.1 67.7 144.72 63.98C150.35 60.26 157.65 60.26 163.28 63.98C168.9 67.7 171.76 74.42 170.53 81.05Z M31.47 81.05C30.24 74.42 33.1 67.7 38.72 63.98C44.35 60.26 51.65 60.26 57.28 63.98C62.9 67.7 65.76 74.42 64.53 81.05Z" fill="#141312"/>
+          <path class="pr-body" d="M173.38 80.89C174.82 80.89 175.98 79.73 175.98 78.29C175.98 78.29 175.98 65.31 175.98 65.31C175.98 65.09 175.96 64.88 175.92 64.67C175.92 64.67 175.49 62.35 175.49 62.35C175.25 61.09 174.47 59.99 173.35 59.37C173.35 59.37 169.24 57.06 169.24 57.06C169.2 57.04 169.17 57.02 169.13 57C169.13 57 157.34 50.66 157.34 50.66C156.28 50.09 155.32 49.35 154.49 48.47C154.49 48.47 132.02 24.28 132.02 24.28C127.86 19.81 122.03 17.26 115.92 17.26C115.92 17.26 20.82 17.26 20.82 17.26C18.38 17.26 16.35 19.16 16.19 21.6C16.19 21.6 15.92 25.65 15.92 25.65C15.9 25.84 15.9 26.04 15.9 26.23C15.9 26.23 15.9 78.29 15.9 78.29C15.9 79.73 17.06 80.89 18.5 80.89C18.5 80.89 30.05 80.89 30.05 80.89C30.6 80.89 31.13 80.67 31.52 80.26C31.9 79.86 32.1 79.32 32.07 78.77C31.79 72.9 34.76 67.34 39.81 64.32C44.85 61.3 51.15 61.3 56.19 64.32C61.24 67.34 64.21 72.9 63.93 78.77C63.9 79.32 64.1 79.86 64.48 80.26C64.87 80.67 65.4 80.89 65.95 80.89C65.95 80.89 136.05 80.89 136.05 80.89C136.6 80.89 137.13 80.67 137.52 80.26C137.9 79.86 138.1 79.32 138.07 78.77C137.79 72.9 140.76 67.34 145.81 64.32C150.85 61.3 157.15 61.3 162.19 64.32C167.24 67.34 170.21 72.9 169.93 78.77C169.9 79.32 170.1 79.86 170.48 80.26C170.87 80.67 171.4 80.89 171.95 80.89C171.95 80.89 173.38 80.89 173.38 80.89Z" fill="url(#prb)" stroke="#1F1D1B" stroke-width="2" stroke-linejoin="round"/>
+          <g clip-path="url(#prc)">
+            <path class="pr-bumper" d="M181.77 93.91 181.77 64.98 173.67 64.84 166.73 66.72 165.16 69.32 154 69.61 154 93.91Z M10.11 93.91 10.11 71.06 25.44 71.06 36.84 71.93 48 71.93 48 93.91Z" fill="#3A3733"/>
+            <rect class="pr-stripe" x="0" y="57.03" width="200" height="5.64" fill="#F1B53A"/>
+            <rect class="pr-stripe2" x="0" y="63.31" width="200" height="1.24" fill="#1F1D1B"/>
+            <path d="M141.71 52.9 17.63 52.9" stroke="rgba(31,29,27,.16)" stroke-width=".8"/>
+            <path d="M141.71 52.32 17.63 52.32" stroke="rgba(255,255,255,.85)" stroke-width=".9"/>
+          </g>
+          <path class="pr-roofline" d="M113.35 18.56 23.42 18.56" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M153.99 47.92 132.22 24.49 131.05 25.58 152.82 49Z" fill="#2A2E33"/>
+          <path class="pr-glass" d="M148.89 47.75C149.48 48.38 149.63 49.3 149.29 50.09C148.95 50.88 148.16 51.39 147.3 51.39C147.3 51.39 120.02 51.39 120.02 51.39C119.06 51.39 118.28 50.61 118.28 49.66C118.28 49.66 118.28 34.76 118.28 34.76C118.28 31.57 120.87 28.98 124.07 28.98C124.07 28.98 130.06 28.98 130.06 28.98C130.95 28.98 131.79 29.34 132.39 29.99C132.39 29.99 148.89 47.75 148.89 47.75Z" fill="url(#prg)" stroke="#1F1D1B" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M132 31.44 124.19 31.44 137.25 38.95 139.56 38.95Z" fill="#FFFFFF" opacity=".2"/>
+          <path class="pr-seam" d="M123.79 20.73 151.2 50.23 143.44 52.55 143.44 64.36 142.04 65.57 140.78 66.92 139.67 68.4 138.72 70 137.95 71.68 137.37 73.44 136.97 75.24 136.78 77.08 136.78 78.94 136.98 80.78 M116.17 18.85 116.17 80.78 M68.59 18.85 68.59 80.78" fill="none" stroke="rgba(31,29,27,.35)" stroke-width="1.1" stroke-linejoin="round"/>
+          <path d="M68.59 49.22 18.5 49.22" stroke="rgba(31,29,27,.22)" stroke-width="1.1" stroke-linecap="round"/>
+          <text class="pr-word" x="20.4" y="35.2" textLength="43.7" lengthAdjust="spacingAndGlyphs" style="font:400 9.4px/1 'Dela Gothic One','Arial Black',sans-serif;letter-spacing:.3px" fill="#1F1D1B">RIDGELINE</text>
+          <text class="pr-word2" x="20.4" y="44.2" textLength="43.7" lengthAdjust="spacingAndGlyphs" style="font:700 5.3px/1 Bitter,Georgia,serif;letter-spacing:1px" fill="#5C574F">MOBILE DETAIL</text>
+          <path class="pr-handle" d="M124.5 54.86 120.74 54.86 M109.75 54.86 105.7 54.86" stroke="#6E6A63" stroke-width="2" stroke-linecap="round"/>
+          <path class="pr-head" d="M174.55 62.52C174.81 62.56 175.08 62.47 175.27 62.29C175.46 62.11 175.56 61.85 175.53 61.58C175.53 61.58 175.39 60 175.39 60C175.33 59.31 174.85 58.72 174.18 58.51C174.18 58.51 164.63 55.49 164.63 55.49C164.03 55.3 163.38 55.63 163.18 56.23C163.18 56.23 163.06 56.6 163.06 56.6C162.84 57.27 163.13 58 163.75 58.33C163.75 58.33 170.17 61.78 170.17 61.78C170.38 61.89 170.61 61.97 170.84 62C170.84 62 174.55 62.52 174.55 62.52Z" fill="#FFF6D8" stroke="#8E8A83" stroke-width=".8"/>
+          <path d="M173.96 60.21 170.49 58.33 164.41 56.45" fill="none" stroke="#C9C5BD" stroke-width=".7" stroke-linecap="round"/>
+          <path d="M175.11 71.35C175.11 71.67 174.85 71.93 174.53 71.93C174.53 71.93 171.64 71.93 171.64 71.93C171.32 71.93 171.06 71.67 171.06 71.35C171.06 71.35 171.06 70.91 171.06 70.91C171.06 70.59 171.32 70.34 171.64 70.34C171.64 70.34 174.53 70.34 174.53 70.34C174.85 70.34 175.11 70.59 175.11 70.91C175.11 70.91 175.11 71.35 175.11 71.35Z" fill="#F1B53A"/>
+          <path class="pr-tail" d="M16.88 66.86C16.88 67.1 16.69 67.3 16.45 67.3C16.45 67.3 16.19 67.3 16.19 67.3C15.95 67.3 15.75 67.1 15.75 66.86C15.75 66.86 15.75 52.11 15.75 52.11C15.75 51.87 15.95 51.68 16.19 51.68C16.19 51.68 16.45 51.68 16.45 51.68C16.69 51.68 16.88 51.87 16.88 52.11C16.88 52.11 16.88 66.86 16.88 66.86Z" fill="#C0392B"/>
+          <path d="M173.38 80.89C174.82 80.89 175.98 79.73 175.98 78.29C175.98 78.29 175.98 65.31 175.98 65.31C175.98 65.09 175.96 64.88 175.92 64.67C175.92 64.67 175.49 62.35 175.49 62.35C175.25 61.09 174.47 59.99 173.35 59.37C173.35 59.37 169.24 57.06 169.24 57.06C169.2 57.04 169.17 57.02 169.13 57C169.13 57 157.34 50.66 157.34 50.66C156.28 50.09 155.32 49.35 154.49 48.47C154.49 48.47 132.02 24.28 132.02 24.28C127.86 19.81 122.03 17.26 115.92 17.26C115.92 17.26 20.82 17.26 20.82 17.26C18.38 17.26 16.35 19.16 16.19 21.6C16.19 21.6 15.92 25.65 15.92 25.65C15.9 25.84 15.9 26.04 15.9 26.23C15.9 26.23 15.9 78.29 15.9 78.29C15.9 79.73 17.06 80.89 18.5 80.89C18.5 80.89 30.05 80.89 30.05 80.89C30.6 80.89 31.13 80.67 31.52 80.26C31.9 79.86 32.1 79.32 32.07 78.77C31.79 72.9 34.76 67.34 39.81 64.32C44.85 61.3 51.15 61.3 56.19 64.32C61.24 67.34 64.21 72.9 63.93 78.77C63.9 79.32 64.1 79.86 64.48 80.26C64.87 80.67 65.4 80.89 65.95 80.89C65.95 80.89 136.05 80.89 136.05 80.89C136.6 80.89 137.13 80.67 137.52 80.26C137.9 79.86 138.1 79.32 138.07 78.77C137.79 72.9 140.76 67.34 145.81 64.32C150.85 61.3 157.15 61.3 162.19 64.32C167.24 67.34 170.21 72.9 169.93 78.77C169.9 79.32 170.1 79.86 170.48 80.26C170.87 80.67 171.4 80.89 171.95 80.89C171.95 80.89 173.38 80.89 173.38 80.89Z" fill="none" stroke="#1F1D1B" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M148.81 50.96 154.29 45.03" stroke="#1F1D1B" stroke-width="2.2" stroke-linecap="round"/>
+          <path class="pr-mirror" d="M159.8 45.48C159.79 46.35 159.08 47.05 158.21 47.05C158.21 47.05 154.98 47.05 154.98 47.05C154.11 47.05 153.41 46.36 153.39 45.5C153.39 45.5 153.18 35.53 153.18 35.53C153.16 34.98 153.37 34.46 153.75 34.07C154.13 33.68 154.66 33.46 155.2 33.46C155.2 33.46 157.88 33.46 157.88 33.46C158.42 33.46 158.94 33.68 159.32 34.06C159.7 34.44 159.91 34.97 159.91 35.51C159.91 35.51 159.8 45.48 159.8 45.48Z" fill="#1F1D1B"/>
+          <path d="M158.78 44.75C158.78 45.3 158.32 45.75 157.77 45.75C157.77 45.75 155.28 45.75 155.28 45.75C154.73 45.75 154.28 45.31 154.27 44.76C154.27 44.76 154.09 35.95 154.09 35.95C154.08 35.6 154.21 35.26 154.46 35.01C154.7 34.76 155.04 34.62 155.39 34.62C155.39 34.62 157.55 34.62 157.55 34.62C157.89 34.62 158.23 34.76 158.47 35C158.72 35.25 158.85 35.58 158.85 35.93C158.85 35.93 158.78 44.75 158.78 44.75Z" fill="url(#prg)"/>
+          <path d="M157.76 35.48 157.76 38.95" stroke="rgba(255,255,255,.55)" stroke-width=".7" stroke-linecap="round"/>
+          <g class="whl" transform="translate(48 78)"><g class="pr-spin"><circle r="13.5" class="pr-tyre" fill="#1A1918" stroke="#2E2C29" stroke-width="2"/><circle r="9.3" fill="#2A2826"/><circle r="8.4" fill="url(#prw)"/><circle r="6.800000000000001" fill="none" stroke="#9AA0A5" stroke-width=".7"/><path class="pr-spoke" d="M0.00 -2.60L0.00 -6.50M2.47 -0.80L6.18 -2.01M1.53 2.10L3.82 5.26M-1.53 2.10L-3.82 5.26M-2.47 -0.80L-6.18 -2.01" stroke="#5F656A" stroke-width="2.1" stroke-linecap="round"/><circle r="2.6" class="pr-hub" fill="#3A3F43"/><circle r="1" fill="#C9CDD0"/></g><path d="M-10.92 -4.73A11.9 11.9 0 0 1 -2.96 -11.53" fill="none" stroke="#5A554E" stroke-width="1.3" stroke-linecap="round"/></g>
+          <g class="whl" transform="translate(154 78)"><g class="pr-spin"><circle r="13.5" class="pr-tyre" fill="#1A1918" stroke="#2E2C29" stroke-width="2"/><circle r="9.3" fill="#2A2826"/><circle r="8.4" fill="url(#prw)"/><circle r="6.800000000000001" fill="none" stroke="#9AA0A5" stroke-width=".7"/><path class="pr-spoke" d="M0.00 -2.60L0.00 -6.50M2.47 -0.80L6.18 -2.01M1.53 2.10L3.82 5.26M-1.53 2.10L-3.82 5.26M-2.47 -0.80L-6.18 -2.01" stroke="#5F656A" stroke-width="2.1" stroke-linecap="round"/><circle r="2.6" class="pr-hub" fill="#3A3F43"/><circle r="1" fill="#C9CDD0"/></g><path d="M-10.92 -4.73A11.9 11.9 0 0 1 -2.96 -11.53" fill="none" stroke="#5A554E" stroke-width="1.3" stroke-linecap="round"/></g>
         </svg>
       </div>
       <ol class="steps" role="list">
@@ -576,13 +590,13 @@
           <div class="scale-ticks" aria-hidden="true"><span>Dull, spotted</span><span>Half and half</span><span>Gloss, beading</span></div>
           <div class="cmp-taps" role="group" aria-label="Jump to a view"><button type="button" data-cmp="40">Uncoated</button><button type="button" data-cmp="500">Half and half</button><button type="button" data-cmp="960">Coated</button></div>
         </div>
-        <p id="bleed-how">Drag the handle on the photo, glide across it, or use this scale (arrow keys work too). Two real stock photos, not Ridgeline's work: the left is an uncoated hood where water dried into spots (shown in grayscale so the two match), the right is coated paint, as taken.</p>
+        <p id="bleed-how">Drag the handle on the photo, glide across it, or use this scale (arrow keys work too).<span class="owner-note"> Two real stock photos, not Ridgeline's work: the left is an uncoated hood where water dried into spots (shown in grayscale so the two match), the right is coated paint, as taken.</span></p>
       </div>
     </div>
 
     <div class="loupe-band">
     <img class="loupe-photo" src="images/photos/1550565076-b2371ea1a324-2400x1200-a42510.webp" srcset="images/photos/1550565076-b2371ea1a324-2400x1200-a42510-w800.webp 800w, images/photos/1550565076-b2371ea1a324-2400x1200-a42510-w1200.webp 1200w, images/photos/1550565076-b2371ea1a324-2400x1200-a42510.webp 2400w" sizes="100vw" width="2400" height="1200" loading="lazy" decoding="async" alt="" aria-hidden="true">
-    <p class="tape tape-loupe" aria-hidden="true">Stock photo: water standing on dark paint</p>
+    <p class="tape tape-loupe owner-note" aria-hidden="true">Stock photo: water standing on dark paint</p>
     <div class="wrap cmp-below">
       <div class="bleed-card">
         <div class="bleed-copy">
@@ -819,7 +833,7 @@
 
         <figure class="town-photo">
           <img src="images/photos/1781890256746-ac21b0f9c7c3-1100x800-e9e1ce.webp" srcset="images/photos/1781890256746-ac21b0f9c7c3-1100x800-e9e1ce-w600.webp 600w, images/photos/1781890256746-ac21b0f9c7c3-1100x800-e9e1ce.webp 1100w" sizes="(min-width: 1100px) 60vw, 94vw" width="1100" height="800" loading="lazy" decoding="async" alt="A detailer bending over the front of a black car covered in suds, parked in a paved courtyard.">
-          <figcaption class="tape">Stock photo: a wash where the car is parked</figcaption>
+          <figcaption class="tape owner-note">Stock photo: a wash where the car is parked</figcaption>
         </figure>
       </div>
     </div>
@@ -837,7 +851,7 @@
       </div>
       <div class="answers" id="answers">
         <details class="ans" open><summary><h3>What does it cost?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
-          <p>Each car is quoted on its size and condition. Ridgeline's price list goes here at launch.</p></details>
+          <p>Each car is quoted on its size and condition.<span class="owner-note"> Ridgeline's price list goes here at launch.</span></p></details>
         <details class="ans" open><summary><h3>How long does it take?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>Typically 1 to 2 hours for a wash, 2 to 4 for an interior, and a full day for paint correction and coating. You get a firm time window when Ridgeline confirms.</p></details>
         <details class="ans" open><summary><h3>Do I need to leave out a hose or an outlet?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
@@ -851,7 +865,7 @@
         <details class="ans ans-x" open><summary><h3>How do I book?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>Fill in the work order below, or call or text. Nothing is booked until Ridgeline replies with a time window.</p></details>
         <details class="ans ans-x" open><summary><h3>How and when do I pay?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
-          <p>Ridgeline confirms how and when to pay as it books you. Accepted methods are listed here at launch.</p></details>
+          <p>Ridgeline confirms how and when to pay as it books you.<span class="owner-note"> Accepted methods are listed here at launch.</span></p></details>
         <details class="ans ans-x" open><summary><h3>Can it be done at my office?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
           <p>Yes, in your work lot while you work. Check the property allows washing on site, and say which lot and space.</p></details>
         <details class="ans ans-x" open><summary><h3>Do you do company trucks?</h3><span class="ans-mark" aria-hidden="true"></span></summary>
@@ -873,13 +887,13 @@
     <div class="wrap rv-wrap">
       <header class="rv-head">
         <h2 id="reviews-title" class="reviews-h sec-h" data-inview>Sample reviews</h2>
-        <p class="rv-lede">Written for this concept, not by real customers. Ridgeline&rsquo;s own Google reviews replace them at launch.</p>
+        <p class="rv-lede owner-note">Written for this concept, not by real customers. Ridgeline&rsquo;s own Google reviews replace them at launch.</p>
       </header>
       <ul class="rv-grid" role="list" tabindex="0" aria-label="Sample reviews; scroll or drag sideways">
         <li class="rv-card">
           <figure>
             <span class="ink-stamp rv-stamp" aria-hidden="true" style="--r:-5deg">Wash</span>
-            <span class="tape sample-tag">Sample review &middot; fictional, for this concept</span>
+            <span class="tape sample-tag owner-note">Sample review &middot; fictional, for this concept</span>
             <blockquote>&ldquo;He washed the SUV in our driveway while I was on work calls. Brought his own water and power, and the concrete was dry by the time he left.&rdquo;</blockquote>
             <figcaption><b>Dana R.</b><span>Maintenance wash</span><span class="rv-town">Menifee</span></figcaption>
           </figure>
@@ -887,7 +901,7 @@
         <li class="rv-card">
           <figure>
             <span class="ink-stamp rv-stamp" aria-hidden="true" style="--r:4deg">Interior</span>
-            <span class="tape sample-tag">Sample review &middot; fictional, for this concept</span>
+            <span class="tape sample-tag owner-note">Sample review &middot; fictional, for this concept</span>
             <blockquote>&ldquo;Two kids and a golden retriever. I didn&rsquo;t think the third row was coming back, but the carpet looks new and the smell is gone.&rdquo;</blockquote>
             <figcaption><b>Priya S.</b><span>Interior deep clean</span><span class="rv-town">Temecula</span></figcaption>
           </figure>
@@ -895,7 +909,7 @@
         <li class="rv-card">
           <figure>
             <span class="ink-stamp rv-stamp" aria-hidden="true" style="--r:-3deg">Coating</span>
-            <span class="tape sample-tag">Sample review &middot; fictional, for this concept</span>
+            <span class="tape sample-tag owner-note">Sample review &middot; fictional, for this concept</span>
             <blockquote>&ldquo;The sprinkler spots are off the hood and the swirls are gone. Now the water beads up and rolls off when I rinse it.&rdquo;</blockquote>
             <figcaption><b>Marcus T.</b><span>Paint correction + coating</span><span class="rv-town">Temecula</span></figcaption>
           </figure>
@@ -903,7 +917,7 @@
         <li class="rv-card">
           <figure>
             <span class="ink-stamp rv-stamp" aria-hidden="true" style="--r:5deg">Fleet</span>
-            <span class="tape sample-tag">Sample review &middot; fictional, for this concept</span>
+            <span class="tape sample-tag owner-note">Sample review &middot; fictional, for this concept</span>
             <blockquote>&ldquo;Six work trucks done in our yard on a Friday afternoon. Nobody had to leave a job to sit in line at a car wash.&rdquo;</blockquote>
             <figcaption><b>Luis G.</b><span>Fleet and work trucks</span><span class="rv-town">Menifee</span></figcaption>
           </figure>
@@ -911,7 +925,7 @@
         <li class="rv-card">
           <figure>
             <span class="ink-stamp rv-stamp" aria-hidden="true" style="--r:-4deg">Rebooked</span>
-            <span class="tape sample-tag">Sample review &middot; fictional, for this concept</span>
+            <span class="tape sample-tag owner-note">Sample review &middot; fictional, for this concept</span>
             <blockquote>&ldquo;Showed up when he said he would, and walked around the car with me before he packed up. Booked him again for next month.&rdquo;</blockquote>
             <figcaption><b>Karen W.</b><span>Maintenance wash</span><span class="rv-town">Temecula</span></figcaption>
           </figure>
@@ -932,8 +946,8 @@
         <p class="close-lead lede">Fill in the work order the way you'd say it in the driveway. Clip a service tag first and Ridgeline sees what it's walking up to.</p>
         <dl class="facts">
           <div><dt>Area</dt><dd>Menifee, Canyon Lake, Lake Elsinore, Wildomar, Murrieta and Temecula</dd></div>
-          <div><dt>Call or text</dt><dd class="ph">Number added at launch</dd></div>
-          <div><dt>Hours</dt><dd>Mon&ndash;Sat, 7 am&ndash;6 pm <span class="foot-sample">(sample)</span></dd></div>
+          <div><dt>Call or text</dt><dd><a href="tel:+19515550174">(951) 555-0174</a></dd></div>
+          <div><dt>Hours</dt><dd>Mon&ndash;Sat, 7 am&ndash;6 pm <span class="foot-sample owner-note">(sample)</span></dd></div>
         </dl>
       </div>
 
@@ -954,7 +968,7 @@
           </div>
           <figure class="close-photo">
             <img src="images/photos/1796704237865-892ef36442e7-900x1100-48bc57.webp" srcset="images/photos/1796704237865-892ef36442e7-900x1100-48bc57-w480.webp 480w, images/photos/1796704237865-892ef36442e7-900x1100-48bc57.webp 900w" sizes="(min-width: 1000px) 20vw, 72vw" width="900" height="1100" loading="lazy" decoding="async" alt="A man rinsing foam off a white SUV parked in front of a garage.">
-            <figcaption class="tape">Stock photo: foam and rinse at home</figcaption>
+            <figcaption class="tape owner-note">Stock photo: foam and rinse at home</figcaption>
           </figure>
         </div>
 
@@ -1096,12 +1110,12 @@
         <p class="foot-name">Ridgeline Mobile Detail</p>
         <p>Driveway and office-lot detailing, Menifee to Temecula, with water and power on the rig.</p>
         <dl class="foot-facts">
-          <div><dt>Hours</dt><dd>Mon&ndash;Sat, 7 am&ndash;6 pm <span class="foot-sample">(sample)</span></dd></div>
+          <div><dt>Hours</dt><dd>Mon&ndash;Sat, 7 am&ndash;6 pm <span class="foot-sample owner-note">(sample)</span></dd></div>
           <div><dt>Based in</dt><dd>Menifee, CA. A mobile service: no shop to visit.</dd></div>
           <div><dt>Goes to</dt><dd>Menifee, Canyon Lake, Lake Elsinore, Wildomar, Murrieta and Temecula</dd></div>
-          <div><dt>Call or text</dt><dd>Number added at launch</dd></div>
+          <div><dt>Call or text</dt><dd><a href="tel:+19515550174">(951) 555-0174</a></dd></div>
         </dl>
-        <div class="foot-social">
+        <div class="foot-social owner-note">
           <ul role="list" aria-label="Instagram, Facebook and TikTok (added at launch)">
             <li><span class="soc" title="Instagram, added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.2" cy="6.8" r="1.1"/></svg><span class="sr-only">Instagram</span></span></li>
             <li><span class="soc" title="Facebook, added at launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21"/></svg><span class="sr-only">Facebook</span></span></li>
@@ -1120,19 +1134,19 @@
           <li><a href="#request">Request a detail</a></li>
         </ul>
       </nav>
-      <p class="credits">Illustrative stock photography, to be replaced with Ridgeline's own. Unsplash: <a href="https://unsplash.com/@luaybarani">Luay Barani</a>, <a href="https://unsplash.com/photos/phP5Qa0CauQ">Nik</a>, <a href="https://unsplash.com/photos/BdJXhC-a1XA">Dan Williams</a>, <a href="https://unsplash.com/photos/GqSVfquxyoo">Christian Lue</a>, <a href="https://unsplash.com/photos/tbHzrVqZzbA">Vitalii Abakumov</a>, <a href="https://unsplash.com/photos/tGM8nCQdnq0">Sem Ramon</a>, <a href="https://unsplash.com/photos/jVm9stv6UpE">Sem Ramon</a>, <a href="https://unsplash.com/photos/SzzlgwpNuxs">Sem Ramon</a>, <a href="https://unsplash.com/photos/-ucl21VYOtc">Luke Miller</a>, <a href="https://unsplash.com/photos/RnqhjxG9hMM">Deniz Demirci</a>, <a href="https://unsplash.com/photos/Ce_gQ7Z0eAc">Adrian Dascal</a>, <a href="https://unsplash.com/photos/8k_T1EwTySs">Zac Nielson</a>, <a href="https://unsplash.com/photos/wTW51lUpC6k">Zac Nielson</a>, <a href="https://unsplash.com/photos/CsZjHjFN3N8">Zac Nielson</a>, <a href="https://unsplash.com/photos/B7hVEFTFUWs">Vitali Adutskevich</a>, <a href="https://unsplash.com/photos/Df9XCGX9Y2U">GoGoNano</a>, <a href="https://unsplash.com/photos/_5kMK55CK9M">GoGoNano</a>, <a href="https://unsplash.com/photos/pRppMPh4Zho">Andre Tan</a>, <a href="https://unsplash.com/photos/fi9zsbf3f5Y">Tuomas Nylund</a>, <a href="https://unsplash.com/photos/zxG1ITBpakc">Rana Singh</a>, <a href="https://unsplash.com/photos/5SmPnmCjwcU">Luay Barani</a>. Pexels: <a href="https://www.pexels.com/photo/4876654/">Erik Mclean</a>, <a href="https://www.pexels.com/photo/4870702/">Karola G</a>, <a href="https://www.pexels.com/photo/5233285/">Khunkorn Laowisit</a>, <a href="https://www.pexels.com/photo/15040066/">Zechen Li</a>. Service-tag vehicles, from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Lexus_ES_300h_AXZH10_Nebula_Gray_Pearl_(3).jpg">Damian B Oh</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:%2713_BMW_E70_X5_xDrive_40d.jpg">Mark König</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:2014_Washington_Auto_Show_(12089868535).jpg">U.S. Department of Energy</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:2024_Mercedes-Benz_Sprinter_311_CDI_(Argentina).jpg">Just a Man</a> (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Ferrari-Monaco-4071008.jpg">ermell</a> (CC BY-SA 4.0); the makes shown belong to their makers, and none of them endorse Ridgeline. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Animated marks made with Rive. Concept by Canyon Wake Web Design. Ridgeline Mobile Detail is fictional.</p>
+      <details class="credits cred-more"><summary>Photo, map and animation credits</summary><p><span class="owner-note">Illustrative stock photography, to be replaced with Ridgeline's own. </span>Unsplash: <a href="https://unsplash.com/@luaybarani">Luay Barani</a>, <a href="https://unsplash.com/photos/phP5Qa0CauQ">Nik</a>, <a href="https://unsplash.com/photos/BdJXhC-a1XA">Dan Williams</a>, <a href="https://unsplash.com/photos/GqSVfquxyoo">Christian Lue</a>, <a href="https://unsplash.com/photos/tbHzrVqZzbA">Vitalii Abakumov</a>, <a href="https://unsplash.com/photos/tGM8nCQdnq0">Sem Ramon</a>, <a href="https://unsplash.com/photos/jVm9stv6UpE">Sem Ramon</a>, <a href="https://unsplash.com/photos/SzzlgwpNuxs">Sem Ramon</a>, <a href="https://unsplash.com/photos/-ucl21VYOtc">Luke Miller</a>, <a href="https://unsplash.com/photos/RnqhjxG9hMM">Deniz Demirci</a>, <a href="https://unsplash.com/photos/Ce_gQ7Z0eAc">Adrian Dascal</a>, <a href="https://unsplash.com/photos/8k_T1EwTySs">Zac Nielson</a>, <a href="https://unsplash.com/photos/wTW51lUpC6k">Zac Nielson</a>, <a href="https://unsplash.com/photos/CsZjHjFN3N8">Zac Nielson</a>, <a href="https://unsplash.com/photos/B7hVEFTFUWs">Vitali Adutskevich</a>, <a href="https://unsplash.com/photos/Df9XCGX9Y2U">GoGoNano</a>, <a href="https://unsplash.com/photos/_5kMK55CK9M">GoGoNano</a>, <a href="https://unsplash.com/photos/pRppMPh4Zho">Andre Tan</a>, <a href="https://unsplash.com/photos/fi9zsbf3f5Y">Tuomas Nylund</a>, <a href="https://unsplash.com/photos/zxG1ITBpakc">Rana Singh</a>, <a href="https://unsplash.com/photos/5SmPnmCjwcU">Luay Barani</a>. Pexels: <a href="https://www.pexels.com/photo/4876654/">Erik Mclean</a>, <a href="https://www.pexels.com/photo/4870702/">Karola G</a>, <a href="https://www.pexels.com/photo/5233285/">Khunkorn Laowisit</a>, <a href="https://www.pexels.com/photo/15040066/">Zechen Li</a>. Service-tag vehicles, from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Lexus_ES_300h_AXZH10_Nebula_Gray_Pearl_(3).jpg">Damian B Oh</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:%2713_BMW_E70_X5_xDrive_40d.jpg">Mark König</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:2014_Washington_Auto_Show_(12089868535).jpg">U.S. Department of Energy</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:2024_Mercedes-Benz_Sprinter_311_CDI_(Argentina).jpg">Just a Man</a> (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Ferrari-Monaco-4071008.jpg">ermell</a> (CC BY-SA 4.0); the makes shown belong to their makers, and none of them endorse Ridgeline. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Animated marks made with Rive. Concept by Canyon Wake Web Design. Ridgeline Mobile Detail is fictional.</p></details>
     </div>
     <div class="foot-base">
-      <p class="foot-lic">Business licence and liability insurance numbers are listed here at launch.</p>
+      <p class="foot-lic owner-note">Business licence and liability insurance numbers are listed here at launch.</p>
       <div class="lang lang-foot" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">Espa&ntilde;ol</button></div>
-      <p class="foot-credit">&copy; 2026 &middot; Concept site by <a href="https://canyonwakewebdesign.com/">Canyon Wake Web Design</a></p>
+      <p class="foot-credit">&copy; 2026 &middot; Concept by <a href="https://canyonwakewebdesign.com/">Canyon Wake Web Design</a> &middot; fictional mobile detailer &middot; photos are stand-ins &middot; reviews are samples &middot; nothing here sends a request</p>
     </div>
   </div>
 </footer>
 
 <nav class="utility" aria-label="Quick links">
-  <a href="tel:PHONE_PLACEHOLDER">Call</a>
-  <a href="sms:PHONE_PLACEHOLDER?&amp;body=Hi%20Ridgeline%2C%20I%27d%20like%20a%20detail.%20Car%3A%20%20Town%3A%20" data-href-es="sms:PHONE_PLACEHOLDER?&amp;body=Hola%20Ridgeline%2C%20quisiera%20un%20detallado.%20Auto%3A%20%20Ciudad%3A%20">Text</a>
+  <a href="tel:+19515550174">Call</a>
+  <a href="sms:+19515550174?&amp;body=Hi%20Ridgeline%2C%20I%27d%20like%20a%20detail.%20Car%3A%20%20Town%3A%20" data-href-es="sms:+19515550174?&amp;body=Hola%20Ridgeline%2C%20quisiera%20un%20detallado.%20Auto%3A%20%20Ciudad%3A%20">Text</a>
   <a href="#tag">Service tag</a>
 </nav>
 </body>

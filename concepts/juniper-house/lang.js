@@ -17,7 +17,7 @@
     wait.push(cb); if (wait.length > 1) return;
     var done = function () { var raw = window.JH_ES || {}; RX = window.JH_ES_RX || []; Object.keys(raw).forEach(function (k) { M[norm(ent(k))] = raw[k]; }); ready = true; var w = wait; wait = []; w.forEach(function (f) { f(); }); };
     if (window.JH_ES) return done();
-    var sc = document.createElement('script'); sc.src = 'es.js?v=80'; sc.onload = done; sc.onerror = function () { wait = []; doc.classList.remove('es-pending'); };
+    var sc = document.createElement('script'); sc.src = 'es.js?v=81ll'; sc.onload = done; sc.onerror = function () { wait = []; doc.classList.remove('es-pending'); };
     document.head.appendChild(sc);
   }
   var SKIP = { SCRIPT: 1, STYLE: 1, CANVAS: 1, NOSCRIPT: 1, TEMPLATE: 1, HEAD: 1 };
@@ -150,7 +150,8 @@
     try { var q = /[?&]lang=(es|en)\b/.exec(location.search); l = q ? q[1] : (localStorage.getItem(KEY) || 'en'); if (q) localStorage.setItem(KEY, l); } catch (e) {}
     [].forEach.call(document.querySelectorAll('.lang-btn'), function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-lang'), true); }); });
     set(l, false);
-    doc.classList.remove('es-pending');
+    // Spanish still loading: set() lifts the guard itself once the Spanish is on the page, so it never paints in English first
+    if (l !== 'es' || ready) doc.classList.remove('es-pending');
   }
   // deferred scripts run before DOMContentLoaded, so script.js and box-office.js have built their DOM by then
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

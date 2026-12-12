@@ -27,7 +27,7 @@
   var phone = window.matchMedia('(max-width: 699px)').matches;
   var cart = [], cursor = 0, view = phone && !zoneHint ? 'list' : 'map', rowsShown = 3;
   var phoneMQ = window.matchMedia('(max-width: 699px)');
-  var WC = '<svg class="wc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="4" r="2"/><path d="M10 7v7h6l3 6M10 10h6"/><path d="M7.5 12a6 6 0 1 0 8 7"/></svg>';
+  var WC = '<svg class="wc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11.2" cy="3.9" r="2"/><path d="M10.6 7.4v6.4h5.4l2.8 5.8M10.6 10.2h5"/><path d="M7.2 12.2a5 5 0 1 0 7.9 5.8"/></svg>';
   var taken = function (s) { return show.taken.indexOf(s.id) > -1; };
   var mine = function (s) { return cart.indexOf(s.id) > -1; };
   var kindName = function (s) { return s.kind === 'W' ? 'wheelchair space' : s.kind === 'C' ? 'companion seat' : ''; };
@@ -89,7 +89,7 @@
     $('#cal-mnext').setAttribute('aria-label', calM < calMonths.length - 1 ? 'Next month, ' + calMonths[calM + 1].label : 'Next month');
     spList.innerHTML = html;
     var last = JH.shows[JH.shows.length - 1];
-    $('#sp-count').textContent = JH.shows.length + ' sample nights, through ' + last.date.month + ' ' + last.date.num + '. The real calendar is added at launch.';
+    $('#sp-count').innerHTML = JH.shows.length + ' nights, through ' + last.date.month + ' ' + last.date.num + '.<span class="owner-note"> Sample nights; the real calendar is added at launch.</span>';
   }
   /* anything that opens also closes with its opening motion reversed: the element keeps its place while
      .is-closing fades it back out (styles.css), then it is hidden. Opening again mid-close simply cancels the close. */
@@ -342,6 +342,7 @@
     var rowsOn = list.map(function (s) { return s.r; });
     $$('#t-rake i').forEach(function (p, k) { p.classList.toggle('is-on', rowsOn.indexOf(k) > -1); });
     if (window.JHRive) window.JHRive.set('Seat', !!list.length);
+    var seatArt = document.querySelector('.rv-seat'); if (seatArt) seatArt.classList.toggle('is-down', !!list.length);
   }
   $('#t-seats').addEventListener('click', function (e) {
     var b = e.target.closest('[data-x]'); if (!b) return;
