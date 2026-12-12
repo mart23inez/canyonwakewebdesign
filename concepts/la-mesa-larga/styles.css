@@ -3468,3 +3468,5 @@ p, li, figcaption { text-wrap: pretty; }
 #main .ways3 .gal-slide { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
 /* reviews head: at the shared sign size the board sits between the two corner slips with air on both sides */
 @media (min-width: 1081px) { #main #resenas .sec-head--stack { max-width: min(480px, 34vw); } }
+/* dish wall on phones: the caption name is what people scan, so it stays on one line in the 141 px caption (Art Manager, 2026-12-13) */
+@media (max-width: 599px) { #main .dishes .dish:not(.dish--big) figcaption h3 { font-size: 16px; } }
